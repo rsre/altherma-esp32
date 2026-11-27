@@ -2949,7 +2949,7 @@
             (font
               (size 1.27 1.27))))))
     (embedded_fonts no))
-  (symbol "TLV1117LV33"
+  (symbol "AP2114H"
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
@@ -2978,7 +2978,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf"
+    (property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2114.pdf"
       (at 2.54 -6.35 0)
       (show_name no)
       (do_not_autoplace no)
@@ -2986,7 +2986,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Description" "TLV1117LV33DCYR; 1A ceramic-stable 3.3V LDO; pin-compatible symbol"
+    (property "Description" "AP2114H-3.3TRG1; 1A CMOS LDO; H pinout 1 GND, 2 OUT, 3 IN; ceramic Cout >=4.7uF"
       (at 0 0 0)
       (show_name no)
       (do_not_autoplace no)
@@ -3010,7 +3010,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (symbol "TLV1117LV33_0_1"
+    (symbol "AP2114H_0_1"
       (rectangle
         (start -5.08 -5.08)
         (end 5.08 1.905)
@@ -3019,7 +3019,7 @@
           (type default))
         (fill
           (type background))))
-    (symbol "TLV1117LV33_1_1"
+    (symbol "AP2114H_1_1"
       (pin power_in line
         (at 0 -7.62 90)
         (length 2.54)
@@ -4010,7 +4010,7 @@
             (font
               (size 1.27 1.27))))))
     (embedded_fonts no))
-  (symbol "MAX22088"
+  (symbol "CA_IF42088"
     (pin_names
       (offset 0.7))
     (in_bom yes)
@@ -4020,30 +4020,30 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "MAX22088"
+    (property "Value" "CA_IF42088"
       (at 0 24.130000000000003 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Altherma:MAX22088_T2444_4C"
+    (property "Footprint" "Altherma:CA_IF42088_QFN24"
       (at 0 0 0)
       (effects
         (font
           (size 1 1))
         (hide yes)))
-    (property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/max22088.pdf"
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C39673499.pdf"
       (at 0 0 0)
       (effects
         (font
           (size 1 1))
         (hide yes)))
-    (property "Description" "MAX22088GTG+; exposed pad numbered 25; T2444+4C"
+    (property "Description" "CA-IF42088; QFN24 4x4mm; DTA pin 24; exposed pad numbered 25 locally"
       (at 0 0 0)
       (effects
         (font
           (size 1 1))
         (hide yes)))
-    (symbol "MAX22088_0_1"
+    (symbol "CA_IF42088_0_1"
       (rectangle
         (start -12.7 19.05)
         (end 12.7 -19.05)
@@ -4052,7 +4052,7 @@
           (type default))
         (fill
           (type background))))
-    (symbol "MAX22088_1_1"
+    (symbol "CA_IF42088_1_1"
       (pin input line
         (at -17.78 16.51 0)
         (length 5.08)
@@ -4196,10 +4196,10 @@
           (effects
             (font
               (size 1.0 1.0)))))
-      (pin no_connect line
+      (pin input line
         (at -17.78 -16.51 0)
         (length 5.08)
-        (name "NC"
+        (name "DTA"
           (effects
             (font
               (size 1.0 1.0))))
@@ -4328,7 +4328,7 @@
           (effects
             (font
               (size 1.0 1.0)))))))
-  (symbol "TMR_0511"
+  (symbol "WRB0505"
     (pin_names
       (offset 0.7))
     (in_bom yes)
@@ -4338,30 +4338,30 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "TMR_0511"
+    (property "Value" "WRB0505"
       (at 0 11.43 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Altherma:TRACO_TMR_0511"
+    (property "Footprint" "Altherma:EVISUN_WRB_S3WR2"
       (at 0 0 0)
       (effects
         (font
           (size 1 1))
         (hide yes)))
-    (property "Datasheet" "https://www.tracopower.com/products/tmr2.pdf"
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C7500948.pdf"
       (at 0 0 0)
       (effects
         (font
           (size 1 1))
         (hide yes)))
-    (property "Description" "TMR 0511; 5V 400mA regulated isolated converter"
+    (property "Description" "EVISUN WRB0505S-3WR2; regulated 5V 600mA; minimum load 30mA; CTRL open enables"
       (at 0 0 0)
       (effects
         (font
           (size 1 1))
         (hide yes)))
-    (symbol "TMR_0511_0_1"
+    (symbol "WRB0505_0_1"
       (rectangle
         (start -12.7 6.35)
         (end 12.7 -6.35)
@@ -4370,7 +4370,7 @@
           (type default))
         (fill
           (type background))))
-    (symbol "TMR_0511_1_1"
+    (symbol "WRB0505_1_1"
       (pin power_in line
         (at -17.78 3.81 0)
         (length 5.08)
@@ -4396,7 +4396,7 @@
       (pin input line
         (at -17.78 -1.27 0)
         (length 5.08)
-        (name "REMOTE"
+        (name "CTRL"
           (effects
             (font
               (size 1.0 1.0))))

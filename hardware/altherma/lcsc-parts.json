@@ -1,0 +1,1391 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-27T23:30:26+00:00",
+  "stock_source": "LCSC product-detail __NEXT_DATA__.props.pageProps.webData.overseasStockVO.shipImmediately",
+  "scope": "PCB components only; copper test points, mounting holes and board logo need no component purchase. External relay modules, pump, sensors, cables and mating housings are not included.",
+  "parts": [
+    {
+      "references": [
+        "U1"
+      ],
+      "lcsc": "C5736265",
+      "manufacturer": "ESPRESSIF",
+      "mpn": "ESP32-C6-MINI-1-N4",
+      "package": "SMD-53P",
+      "url": "https://www.lcsc.com/product-detail/C5736265.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/8c9e790e742a6ae68ec7257bca2d3e51.pdf?productCode=C5736265",
+      "stock": 4784,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "Frequency Range": "2.4GHz",
+        "Voltage - Supply": "3V~3.6V",
+        "Utilized IC / Part": "ESP32-C6FH4",
+        "Output Power": "21dBm",
+        "Antenna Type": "On-board PCB Antenna",
+        "Sensitivity": "-106dBm",
+        "Receive  Current": "71mA",
+        "Features": "Integrated Bluetooth function;Integrated Zigbee function",
+        "Interface": "GPIO;SPI;UART;I2C;I2S",
+        "Operating Temperature": "-40℃~+85℃",
+        "Current Of Transmitting": "354mA"
+      },
+      "evidence_sha256": "344f16537c620ad1b5cbf4fb7b308626299af728d8e7e5b2c56550b9d3b4293a",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "U2"
+      ],
+      "lcsc": "C39673499",
+      "manufacturer": "Chipanalog",
+      "mpn": "CA-IF42088",
+      "package": "QFN-24-EP(4x4)",
+      "url": "https://www.lcsc.com/product-detail/C39673499.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f3904194ecbf4b11787a9422128dbfc7.pdf?productCode=C39673499",
+      "stock": 3865,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "Function": "Edge rate controllable",
+        "Input type": "-",
+        "Current - Output High(IOH)": "-",
+        "Series": "-",
+        "Voltage - Supply": "9V~24V",
+        "Current - Output Low(IOL)": "-",
+        "Output Type": "Open-drain",
+        "Number of Bits per Element": "-",
+        "Channel Type": "Bidirectional",
+        "Operating Temperature": "-40℃~+105℃",
+        "Number of Elements": "-",
+        "Quiescent Supply Current": "5mA",
+        "Propagation Delay": "1us"
+      },
+      "evidence_sha256": "e747c2af988e970b299fbeec394c68e216d2e7216b0b1a4ded74fd17c56be16f",
+      "value": "CA-IF42088",
+      "footprint": "CA_IF42088_QFN24",
+      "note": "DTA pin 24 uses R15=180k for the 9.6kbps application; EP uses project pad number 25.",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "U3"
+      ],
+      "lcsc": "C2071056",
+      "manufacturer": "DIODES",
+      "mpn": "AP63205WU-7",
+      "package": "TSOT-23-6",
+      "url": "https://www.lcsc.com/product-detail/C2071056.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/94820cc9e44613233ddcc1a15801eca3.pdf?productCode=C2071056",
+      "stock": 25191,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "Operating Temperature": "-40℃~+85℃@(TA)",
+        "Frequency - Switching": "1.1MHz",
+        "Function": "Step-down type",
+        "Number of Outputs": "1",
+        "Features": "Cycle-by-cycle current limiting;Hiccup current limiting;EMI optimization (spread spectrum);Light load efficient mode;Overcurrent Protection",
+        "Topology": "Buck",
+        "Output Type": "Fixed",
+        "Operating Voltage": "3.8V~32V",
+        "Switch tube (built-in/external)": "Built-in",
+        "Output Current": "2A",
+        "Output Voltage": "5V",
+        "Quiescent Current": "22uA"
+      },
+      "evidence_sha256": "0c30ac4885637ae9bf8ab9e29bb9ff2cce85b74b497db73bc2076c4cff7c96d1",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "U4"
+      ],
+      "lcsc": "C7500948",
+      "manufacturer": "EVISUN",
+      "mpn": "WRB0505S-3WR2",
+      "package": "SIP-7",
+      "url": "https://www.lcsc.com/product-detail/C7500948.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/08fd7b83ad91c04d627149051a92544b.pdf?productCode=C7500948",
+      "stock": 42,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "Output Voltage": "5V",
+        "Ripple Noise": "35mVp-p",
+        "Operating Temperature": "-40℃~+85℃",
+        "Voltage - Supply": "4.5V~9V",
+        "Capacitive Load(Max)": "2200uF",
+        "Number of Outputs": "-",
+        "Iout": "600mA",
+        "Height": "9.2mm",
+        "Frequency - Switching": "250kHz",
+        "Isolation Voltage(Vrms)": "1.5kV",
+        "Features": "Short Circuit Protection;Automatic fault recovery",
+        "Conversion Efficiency": "76%",
+        "Output Power": "3W",
+        "Length": "21.9mm",
+        "Width": "11.2mm"
+      },
+      "evidence_sha256": "a0b47ec17dfef5b172a0f04c0f4cc87157503da03fe885dcbf6a2e84a9bc36b9",
+      "value": "WRB0505S-3WR2",
+      "footprint": "EVISUN_WRB_S3WR2",
+      "note": "Regulated 5V/600mA; R22 provides at least the 5% minimum load. X10A source current remains unverified.",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "U5"
+      ],
+      "lcsc": "C5216430",
+      "manufacturer": "TI",
+      "mpn": "ISO6721BDR",
+      "package": "SOIC-8",
+      "url": "https://www.lcsc.com/product-detail/C5216430.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/7581e9a11f413c79f1e130f8236b69bc.pdf?productCode=C5216430",
+      "stock": 2540,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "Features": "-",
+        "CMTI(kV/us)": "150kV/us",
+        "Propagation Delay(tpd)": "11ns",
+        "Number of Channels": "2",
+        "Number of Forward Channels": "1",
+        "Voltage - Supply": "-;-",
+        "Number of Reverse Channels": "1",
+        "Operating Temperature": "-40℃~+125℃",
+        "Isolation Voltage(Vrms)": "3000",
+        "Data Rate(Max)": "50Mbps",
+        "Default Output": "High Level"
+      },
+      "evidence_sha256": "584f48cec86fc48e4d16fcaee75b1215b7a18d65a18c862767195c8c45338562",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "U6"
+      ],
+      "lcsc": "C783615",
+      "manufacturer": "TI",
+      "mpn": "TCA9534PWR",
+      "package": "TSSOP-16",
+      "url": "https://www.lcsc.com/product-detail/C783615.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/8925ca4161c170f92886d7e9c8e1a6e1.pdf?productCode=C783615",
+      "stock": 4759,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "Operating Temperature": "-40℃~+85℃",
+        "Interrupt Output": "Interrupt Output",
+        "Number of I/O": "8",
+        "Features": "Reset function;Built-in LED driver;Cascade and address expansion",
+        "Voltage - Supply": "1.65V~5.5V",
+        "Quiescent Supply Current": "1.5uA",
+        "Number of Supporting Devices": "8",
+        "Current - Output High(IOH)": "10mA",
+        "Interface": "I2C"
+      },
+      "evidence_sha256": "133e82efaadb9b14954386ee8a017cdfe810d3ed6335f4dc3570e1ea0efeda1b",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "U7"
+      ],
+      "lcsc": "C150716",
+      "manufacturer": "DIODES",
+      "mpn": "AP2114H-3.3TRG1",
+      "package": "SOT-223",
+      "url": "https://www.lcsc.com/product-detail/C150716.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/11925722caecb155eb3f8664b8021015.pdf?productCode=C150716",
+      "stock": 9420,
+      "minimum_order": 5,
+      "order_multiple": 5,
+      "specifications": {
+        "Output Voltage": "3.3V",
+        "Number of Outputs": "1",
+        "Operating Temperature": "-40℃~+85℃@(Ta)",
+        "Supply Current (Iq)": "65uA",
+        "Output Configuration": "Positive",
+        "Output Current": "1A",
+        "Operating Voltage": "6V",
+        "Features": "Enable control;Short Circuit Protection;Thermal shutdown;Output discharge;Over Current Protection",
+        "Output Type": "Fixed"
+      },
+      "evidence_sha256": "f57d2550a087500d87a83aa4a8ba20b77a4043d8a37dfd2ee41aec956bafe51d",
+      "value": "AP2114H-3.3TRG1",
+      "note": "H pinout: 1 GND, 2/tab OUT, 3 IN. HA has a different pinout and is not an approved substitute.",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "U8"
+      ],
+      "lcsc": "C7519",
+      "manufacturer": "ST",
+      "mpn": "USBLC6-2SC6",
+      "package": "SOT-23-6L",
+      "url": "https://www.lcsc.com/product-detail/C7519.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0d3a2ab954b34651a0695e7ccf534db0.pdf?productCode=C7519",
+      "stock": 27365,
+      "minimum_order": 5,
+      "order_multiple": 5,
+      "specifications": {
+        "Clamping Voltage": "17V",
+        "Operating Temperature": "-40℃~+125℃",
+        "Peak Pulse Current (Ipp)": "5A",
+        "Number of Channels": "2",
+        "Voltage - Breakdown": "6V",
+        "type": "ESD",
+        "Reverse Leakage Current (Ir)": "150nA",
+        "Polarity": "Unidirectional",
+        "Reverse Stand-Off Voltage (Vrwm)": "5.25V"
+      },
+      "evidence_sha256": "964a064a89d6eab0a323f0fac20581b0dae8acf2e3e6cc879d8384959f6c33a8",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "lcsc": "C8667",
+      "manufacturer": "Nexperia",
+      "mpn": "PMBT3904,215",
+      "package": "SOT-23",
+      "url": "https://www.lcsc.com/product-detail/C8667.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f1f21de9af9a3906d81205cadea09879.pdf?productCode=C8667",
+      "stock": 6580,
+      "minimum_order": 20,
+      "order_multiple": 20,
+      "specifications": {
+        "Operating Temperature": "-65℃~+150℃",
+        "Current - Collector Cutoff": "50nA",
+        "Transition frequency(fT)": "300MHz",
+        "Collector - Emitter Voltage VCEO": "40V",
+        "Emitter-Base Voltage VEBO": "6V",
+        "DC Current Gain": "100",
+        "Pd - Power Dissipation": "250mW",
+        "Current - Collector(Ic)": "200mA",
+        "Configuration": "Standalone",
+        "Number": "1 NPN",
+        "type": "NPN",
+        "Vce Saturation(VCE(sat))": "200mV"
+      },
+      "evidence_sha256": "1f7479ca6846d5aeffa0ace37bf2bfe12330b5e6239150dd909901c4150832a6",
+      "value": "PMBT3904,215",
+      "note": "SOT23: 1 base, 2 emitter, 3 collector; same circuit as the previous MMBT3904.",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D8",
+        "D9",
+        "D10",
+        "D11"
+      ],
+      "lcsc": "C2480",
+      "manufacturer": "MDD(Microdiode Semiconductor)",
+      "mpn": "SS14",
+      "package": "SMA(DO-214AC)",
+      "url": "https://www.lcsc.com/product-detail/C2480.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480",
+      "stock": 513150,
+      "minimum_order": 50,
+      "order_multiple": 50,
+      "specifications": {
+        "Operating Junction Temperature Range": "-55℃~+150℃",
+        "Voltage - DC Reverse (Vr) (Max)": "40V",
+        "Diode Configuration": "Standalone",
+        "Pd - Power Dissipation": "-",
+        "Voltage - Forward(Vf@If)": "550mV@1A",
+        "Reverse Leakage Current (Ir)": "300uA@40V",
+        "Non-Repetitive Peak Forward Surge Current": "25A",
+        "Current - Rectified": "1A"
+      },
+      "evidence_sha256": "560c62980171c47aacf1a7ad2a994e2ecb301cc92b98aec803e1cfee8a7c31f9",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "D5"
+      ],
+      "lcsc": "C2993982",
+      "manufacturer": "MDD(Microdiode Semiconductor)",
+      "mpn": "SMBJ16A",
+      "package": "DO-214AA(SMB)",
+      "url": "https://www.lcsc.com/product-detail/C2993982.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C2993982",
+      "stock": 700,
+      "minimum_order": 10,
+      "order_multiple": 10,
+      "specifications": {
+        "Clamping Voltage": "26V",
+        "Operating Temperature": "-65℃~+150℃",
+        "Peak Pulse Current (Ipp)": "23.1A",
+        "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
+        "Number of Channels": "Single-channel",
+        "Voltage - Breakdown": "19.7V",
+        "type": "TVS",
+        "Polarity": "Unidirectional",
+        "Reverse Leakage Current (Ir)": "1uA",
+        "Reverse Stand-Off Voltage (Vrwm)": "16V"
+      },
+      "evidence_sha256": "5e619d50cc8e2e365a59522d0e43de3d0945a202f56945f8825580e3a2055b86",
+      "value": "SMBJ16A",
+      "checked_at": "2026-11-27T23:45:22+00:00",
+      "note": "16V standoff, 26V maximum tabulated clamp versus CA-IF42088 28V absolute maximum. Verify rectified bus remains <=16V and actual pulse clamping including temperature/overshoot before release.",
+      "lifecycle": "normal"
+    },
+    {
+      "references": [
+        "D6",
+        "D7"
+      ],
+      "lcsc": "C113952",
+      "manufacturer": "MDD(Microdiode Semiconductor)",
+      "mpn": "SMAJ5.0A",
+      "package": "DO-214AC(SMA)",
+      "url": "https://www.lcsc.com/product-detail/C113952.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113952",
+      "stock": 339700,
+      "minimum_order": 20,
+      "order_multiple": 20,
+      "specifications": {
+        "Clamping Voltage": "9.2V",
+        "Operating Temperature": "-65℃~+150℃",
+        "Peak Pulse Current (Ipp)": "43.5A",
+        "Peak Pulse Power Dissipation (Ppp)": "400W@10/1000us",
+        "Number of Channels": "Single-channel",
+        "Voltage - Breakdown": "7V",
+        "type": "TVS",
+        "Polarity": "Unidirectional",
+        "Reverse Leakage Current (Ir)": "800uA",
+        "Reverse Stand-Off Voltage (Vrwm)": "5V"
+      },
+      "evidence_sha256": "689a96c84e16e32179efa6ac5887770fd87f8acc8e797db7ef4b9cb04322b0e1",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "L1"
+      ],
+      "lcsc": "C18222083",
+      "manufacturer": "MetalLions",
+      "mpn": "MNR6028T4R7MT",
+      "package": "SMD,6x6mm",
+      "url": "https://www.lcsc.com/product-detail/C18222083.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/913e78181c8b05041d49af3423392980.pdf?productCode=C18222083",
+      "stock": 2010,
+      "minimum_order": 10,
+      "order_multiple": 10,
+      "specifications": {
+        "Current Rating": "3.4A",
+        "Inductance": "4.7uH",
+        "Tolerance": "±20%",
+        "Current - Saturation(Isat)": "3.3A",
+        "DC Resistance(DCR)": "32mΩ",
+        "Magnetic Core": "Ferrite",
+        "Type": "Magnetic Shielded Inductor",
+        "Application Grade": "Consumer grade"
+      },
+      "evidence_sha256": "618d9951611d07f095768101be048f0d02362a729aae721a2c8b39c6a8e21d3b",
+      "value": "4.7uH MNR6028T4R7MT",
+      "footprint": "L_MNR6028",
+      "note": "4.7uH ±20%, Isat >=3.0A, Irms >=3.08A, DCR <=39mohm.",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "lcsc": "C22388553",
+      "manufacturer": "PSA",
+      "mpn": "FS43X226K500ERG",
+      "package": "1812",
+      "url": "https://www.lcsc.com/product-detail/C22388553.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553",
+      "stock": 755,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "Capacitance": "22uF",
+        "Temperature Coefficient": "X7R",
+        "Tolerance": "±10%",
+        "Voltage Rating": "50V"
+      },
+      "evidence_sha256": "a88760f9baed76669a83ed621395c72550e45c4528d767c767b366f82733bb6a",
+      "value": "22uF 50V X7R",
+      "footprint": "C1812",
+      "note": "1812 package replaces the unsourced 1210 requirement. Check effective capacitance at bus bias before release.",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "C5",
+        "C6",
+        "C12",
+        "C21",
+        "C23",
+        "C31",
+        "C33",
+        "C37"
+      ],
+      "lcsc": "C49678",
+      "manufacturer": "YAGEO",
+      "mpn": "CC0805KRX7R9BB104",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C49678.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678",
+      "stock": 4899820,
+      "minimum_order": 20,
+      "order_multiple": 20,
+      "specifications": {
+        "Capacitance": "100nF",
+        "Temperature Coefficient": "X7R",
+        "Tolerance": "±10%",
+        "Voltage Rating": "50V"
+      },
+      "evidence_sha256": "baf33a6672cae6e2bda18ad47b917e8a45808a0d570632e6d01ddb0c7d90b760",
+      "value": "100nF 50V X7R",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "C7",
+        "C9",
+        "C36"
+      ],
+      "lcsc": "C126592",
+      "manufacturer": "muRata",
+      "mpn": "GCM21BR71H105KA03L",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C126592.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592",
+      "stock": 11990,
+      "minimum_order": 5,
+      "order_multiple": 5,
+      "specifications": {
+        "Capacitance": "1uF",
+        "Temperature Coefficient": "X7R",
+        "Tolerance": "±10%",
+        "Voltage Rating": "50V"
+      },
+      "evidence_sha256": "47868f2b02ee74116e04e9322faeb62f12e27fe7ecec85b3d8a63ca1893c0d4e",
+      "value": "1uF 50V X7R",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "C8"
+      ],
+      "lcsc": "C75177",
+      "manufacturer": "Rubycon",
+      "mpn": "35ZLH330MEFC10X12.5",
+      "package": "Through Hole,D10xL12.5mm",
+      "url": "https://www.lcsc.com/product-detail/C75177.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/17ccbf5356ca99ece6c03375e1292f63.pdf?productCode=C75177",
+      "stock": 30110,
+      "minimum_order": 5,
+      "order_multiple": 5,
+      "specifications": {
+        "Tolerance": "±20%",
+        "Voltage Rating": "35V",
+        "Lifetime": "10000hrs@105℃",
+        "Capacitance": "330uF",
+        "Ripple Current": "1.33A@100kHz",
+        "Pin Spacing": "5mm",
+        "Polarity type": "Polarized",
+        "Operating Temperature": "-40℃~+105℃",
+        "Equivalent Series Resistance(ESR)": "39mΩ@100kHz",
+        "Height - Seated (Max)": "12.5mm",
+        "Diameter": "10mm"
+      },
+      "evidence_sha256": "cd7c7c7dc0a2e3455612612b8631c4665ee450759026873bb449b79dc4ec402e",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "C10",
+        "C20",
+        "C22",
+        "C32"
+      ],
+      "lcsc": "C2182156",
+      "manufacturer": "Taiyo Yuden",
+      "mpn": "EMK212BB7106KG-T",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C2182156.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156",
+      "stock": 20590,
+      "minimum_order": 5,
+      "order_multiple": 5,
+      "specifications": {
+        "Capacitance": "10uF",
+        "Temperature Coefficient": "X7R",
+        "Tolerance": "±10%",
+        "Voltage Rating": "16V"
+      },
+      "evidence_sha256": "4818f6bfe2ed26db8bcbf34ab4e1239e88caa305d296246515af4f9d85400d12",
+      "value": "10uF 16V X7R",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "C11"
+      ],
+      "lcsc": "C138687",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL32B106KBJNNNE",
+      "package": "1210",
+      "url": "https://www.lcsc.com/product-detail/C138687.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/e42a32c717cc8f47823b44fed272ab10.pdf?productCode=C138687",
+      "stock": 19531,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "Capacitance": "10uF",
+        "Temperature Coefficient": "X7R",
+        "Tolerance": "±10%",
+        "Voltage Rating": "50V"
+      },
+      "evidence_sha256": "3fc03808016188b805db28526afb9a15cd52224856a125c6c9f875f351cc6b46",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "C13",
+        "C14",
+        "C35"
+      ],
+      "lcsc": "C309062",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL32B226KAJNNNE",
+      "package": "1210",
+      "url": "https://www.lcsc.com/product-detail/C309062.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062",
+      "stock": 39537,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "Capacitance": "22uF",
+        "Temperature Coefficient": "X7R",
+        "Tolerance": "±10%",
+        "Voltage Rating": "25V"
+      },
+      "evidence_sha256": "adddea31843577cc29ebd206ff93e25ddee29ccae9e274e037b7451d180b9b3d",
+      "value": "22uF 25V X7R",
+      "footprint": "C1210",
+      "note": "C35 provides extra effective-capacitance margin over the AP2114H 4.7uF stability requirement.",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "C30"
+      ],
+      "lcsc": "C109066",
+      "manufacturer": "Rubycon",
+      "mpn": "16ZLH470MEFC8X11.5",
+      "package": "Through Hole,D8xL11.5mm",
+      "url": "https://www.lcsc.com/product-detail/C109066.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/50f3a841f85dfb5d88741d8067095ef9.pdf?productCode=C109066",
+      "stock": 78145,
+      "minimum_order": 5,
+      "order_multiple": 5,
+      "specifications": {
+        "Tolerance": "±20%",
+        "Voltage Rating": "16V",
+        "Capacitance": "470uF",
+        "Lifetime": "8000hrs@105℃",
+        "Ripple Current": "945mA@100kHz",
+        "Pin Spacing": "3.5mm",
+        "Polarity type": "Polarized",
+        "Operating Temperature": "-40℃~+105℃",
+        "Equivalent Series Resistance(ESR)": "56mΩ@100kHz",
+        "Height - Seated (Max)": "11.5mm",
+        "Diameter": "8mm"
+      },
+      "evidence_sha256": "b55c3ca84261c867ae76d16d4dfac7dd670333ddebd1fb0ea2321cf74b8a6f1e",
+      "value": "470uF 16V low ESR",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "C34"
+      ],
+      "lcsc": "C163186",
+      "manufacturer": "Taiyo Yuden",
+      "mpn": "TMK212AB7475KG-T",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C163186.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/2bb1e856846d4073dcd403f55084177c.pdf?productCode=C163186",
+      "stock": 204855,
+      "minimum_order": 5,
+      "order_multiple": 5,
+      "specifications": {
+        "Capacitance": "4.7uF",
+        "Temperature Coefficient": "X7R",
+        "Tolerance": "±10%",
+        "Voltage Rating": "25V"
+      },
+      "evidence_sha256": "b27967036dbc17f5c58fd1682db7d628bb76e66a01d71be77f775164cf5a7558",
+      "value": "4.7uF 25V X7R",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R1"
+      ],
+      "lcsc": "C844653",
+      "manufacturer": "VISHAY",
+      "mpn": "CRCW12061R00FKEAHP",
+      "package": "1206",
+      "url": "https://www.lcsc.com/product-detail/C844653.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/70e99cdc272b25c1326e86f9599283f7.pdf?productCode=C844653",
+      "stock": 63415,
+      "minimum_order": 5,
+      "order_multiple": 5,
+      "specifications": {
+        "Resistance": "1Ω",
+        "Power(Watts)": "750mW",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "f14914ff139cbed36962ac2ec117e9306ca6d52d3eeb9f188dc225ca30238379",
+      "value": "1R 1% 0.75W pulse-rated",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R2",
+        "R3"
+      ],
+      "lcsc": "C2785702",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "PS06W2F470KT5E",
+      "package": "1206",
+      "url": "https://www.lcsc.com/product-detail/C2785702.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/72ec9a363d94a6fd0729e3976f9248d5.pdf?productCode=C2785702",
+      "stock": 4980,
+      "minimum_order": 20,
+      "order_multiple": 20,
+      "specifications": {
+        "Power(Watts)": "500mW",
+        "Resistance": "4.7Ω",
+        "Voltage Rating": "200V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "1108a095b628922eaf2812c3935afdd76b1076789eda286579528583b9b6f83b",
+      "value": "4.7R 1% 0.5W anti-surge",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R4",
+        "R15"
+      ],
+      "lcsc": "C17501",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F1803T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17501.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501",
+      "stock": 31100,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "180kΩ",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "deab298e45784ca1ae0c3db20cf22caa672e710928102ba3cbf1d512a8cdc138",
+      "value": "180k 1%",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R5"
+      ],
+      "lcsc": "C17783",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F6202T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17783.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17783",
+      "stock": 129300,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "62kΩ",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "616e0206c827dc60a9bb52db6641c6c25abe1f213d60badcfef4f0dbaf058867",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R6"
+      ],
+      "lcsc": "C17593",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F2702T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17593.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17593",
+      "stock": 148400,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Resistance": "27kΩ",
+        "Power(Watts)": "125mW",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "ba817df02eade7fc8da54a532e3b547000c5085f7b982136fee004f14dc21d0d",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R7"
+      ],
+      "lcsc": "C17667",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F4301T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17667.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17667",
+      "stock": 57600,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "4.3kΩ",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "6c4be9882d2f305cbdbe52f3e336e661498138e53bfda6988a2358761c8a3ac1",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R8"
+      ],
+      "lcsc": "C4328",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F2002T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C4328.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328",
+      "stock": 438500,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "20kΩ",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "94c4c40409478568ffbd47667505d4692db503434b3cc514d662c8e227ab3839",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R9"
+      ],
+      "lcsc": "C17841",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F820JT5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17841.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17841",
+      "stock": 59100,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "82Ω",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Tolerance": "±1%",
+        "Temperature Coefficient": "±200ppm/℃",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "8059245006c3d7822cf407861d63a1d462d9048814420dc78cb25be32304f6b7",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R10",
+        "R30",
+        "R31",
+        "R60"
+      ],
+      "lcsc": "C17673",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F4701T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17673.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17673",
+      "stock": 1137800,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "4.7kΩ",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "c4b12016304e50d581efbda0cd46ece19dfd84b28db49ca7a9b7f625a58c2698",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R11",
+        "R12",
+        "R20",
+        "R21",
+        "R32",
+        "R33",
+        "R34",
+        "R42",
+        "R45",
+        "R48",
+        "R51"
+      ],
+      "lcsc": "C17414",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F1002T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17414.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414",
+      "stock": 30923500,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "10kΩ",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "37e776f561eff88857619f9492b0214a2398d5531f61e05b413b21c2c28808a7",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R22"
+      ],
+      "lcsc": "C965062",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "NQ06W4F1500T5E",
+      "package": "1206",
+      "url": "https://www.lcsc.com/product-detail/C965062.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/d0e2bf20b057685ecbd7986b762e82e9.pdf?productCode=C965062",
+      "stock": 4800,
+      "minimum_order": 50,
+      "order_multiple": 50,
+      "specifications": {
+        "Power(Watts)": "250mW",
+        "Resistance": "150Ω",
+        "Voltage Rating": "200V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "0577293646dcda241bb2f6ab8dcf09cd43788f1e4aa9bdb46ffb40e3b26c752d",
+      "value": "150R 1% 0.25W",
+      "footprint": "R1206",
+      "note": "5V/150ohm =33mA and 0.167W; permanent load for U4 even when D9 is reverse biased.",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R35",
+        "R36"
+      ],
+      "lcsc": "C27834",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F5101T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C27834.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C27834",
+      "stock": 437500,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "5.1kΩ",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "f4bbc40e36ef58c9cbe597b33ecede29b9e795b00878152eed127dac900f20c4",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R37",
+        "R38"
+      ],
+      "lcsc": "C17561",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F220JT5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17561.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17561",
+      "stock": 419800,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "22Ω",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "02c2a7239b7d7f0a0aa65765254b317c3b3e1f5350732345974a91c19b4aa284",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R40",
+        "R43",
+        "R46",
+        "R49",
+        "R52",
+        "R54"
+      ],
+      "lcsc": "C17513",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F1001T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17513.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17513",
+      "stock": 30447800,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "1kΩ",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "42f8e38f949c126bbd5494570068c5bbf52733ed8e543589e88992fa2ec04588",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R41",
+        "R44",
+        "R47",
+        "R50",
+        "R53",
+        "R55"
+      ],
+      "lcsc": "C149504",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F1003T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C149504.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504",
+      "stock": 561400,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "100kΩ",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "f333992c6c9ae255cc664ddf21e7846eb6c196edb344650eca935d82220f7d85",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "R61",
+        "R62",
+        "R63"
+      ],
+      "lcsc": "C17408",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F1000T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17408.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17408",
+      "stock": 3246200,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "100Ω",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "94c2e6e55bb37867b6765273976da49305d7e3f321e5e97ea97227a1798797ab",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "J1",
+        "J11",
+        "J12"
+      ],
+      "lcsc": "C160262",
+      "manufacturer": "JST",
+      "mpn": "B2B-EH-A(LF)(SN)",
+      "package": "Through Hole,P=2.5mm",
+      "url": "https://www.lcsc.com/product-detail/C160262.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160262",
+      "stock": 79180,
+      "minimum_order": 20,
+      "order_multiple": 20,
+      "specifications": {
+        "Connector Type": "Through Hole",
+        "Reference Series": "EH",
+        "Voltage Rating (Max)": "250V",
+        "Contact Material": "Brass",
+        "Number of PINs Per Row": "2",
+        "Number of Rows": "1",
+        "Pitch": "2.5mm",
+        "Flame Retardant Rating": "UL94V-0",
+        "Current Rating": "3A",
+        "Operating Temperature": "-25℃~+85℃",
+        "Contact Plating": "Tin",
+        "Number of PINs": "2P",
+        "Plastic Material": "PA66",
+        "Color": "White",
+        "X-Length of Bottom Edge on Board (Spacing Line)": "7.5mm",
+        "Row Spacing": "-",
+        "Pin Structure": "1x2P"
+      },
+      "evidence_sha256": "3364eb4e2db11a3b058edad808348917db776ad3beb3ab8a3bcc3ede2967fbe8",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "J2"
+      ],
+      "lcsc": "C160256",
+      "manufacturer": "JST",
+      "mpn": "B5B-EH-A(LF)(SN)",
+      "package": "Through Hole,P=2.5mm",
+      "url": "https://www.lcsc.com/product-detail/C160256.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160256",
+      "stock": 51150,
+      "minimum_order": 10,
+      "order_multiple": 10,
+      "specifications": {
+        "Connector Type": "Through Hole",
+        "Reference Series": "EH",
+        "Voltage Rating (Max)": "250V",
+        "Contact Material": "Brass",
+        "Number of PINs Per Row": "5",
+        "Number of Rows": "1",
+        "Pitch": "2.5mm",
+        "Flame Retardant Rating": "UL94V-0",
+        "Current Rating": "3A",
+        "Supplementary Features": "Kinked Pin",
+        "Operating Temperature": "-25℃~+85℃",
+        "Contact Plating": "Tin",
+        "Number of PINs": "5P",
+        "Plastic Material": "PA66",
+        "Color": "White",
+        "X-Length of Bottom Edge on Board (Spacing Line)": "15mm",
+        "Row Spacing": "-",
+        "Pin Structure": "1x5P"
+      },
+      "evidence_sha256": "c32b50ff7889a3eb3cabb1d3169fcc45b320b3d4ccb380aa075f54b819a97214",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "J3",
+        "J4",
+        "J5",
+        "J7",
+        "J8",
+        "J9",
+        "J10"
+      ],
+      "lcsc": "C160259",
+      "manufacturer": "JST",
+      "mpn": "B3B-EH-A(LF)(SN)",
+      "package": "Through Hole,P=2.5mm",
+      "url": "https://www.lcsc.com/product-detail/C160259.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259",
+      "stock": 6900,
+      "minimum_order": 10,
+      "order_multiple": 10,
+      "specifications": {
+        "Connector Type": "Through Hole",
+        "Reference Series": "EH",
+        "Voltage Rating (Max)": "250V",
+        "Contact Material": "Brass",
+        "Number of PINs Per Row": "3",
+        "Number of Rows": "1",
+        "Pitch": "2.5mm",
+        "Flame Retardant Rating": "UL94V-0",
+        "Current Rating": "3A",
+        "Supplementary Features": "Kinked Pin",
+        "Operating Temperature": "-25℃~+85℃",
+        "Contact Plating": "Tin",
+        "Number of PINs": "3P",
+        "Plastic Material": "PA66",
+        "Color": "White",
+        "X-Length of Bottom Edge on Board (Spacing Line)": "10mm",
+        "Row Spacing": "-",
+        "Pin Structure": "1x3P"
+      },
+      "evidence_sha256": "d3b3a6614cb811403ecdcdd4abb1736d97310129c365d75c9c5b7aed59530747",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "J13",
+        "J15"
+      ],
+      "lcsc": "C124378",
+      "manufacturer": "Ckmtw",
+      "mpn": "B-2100S04P-A110",
+      "package": "Through Hole,P=2.54mm",
+      "url": "https://www.lcsc.com/product-detail/C124378.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/219f7e7eb5f34457895b2c164313179f.pdf?productCode=C124378",
+      "stock": 68150,
+      "minimum_order": 10,
+      "order_multiple": 10,
+      "specifications": {
+        "Connector Type": "Through Hole",
+        "Voltage Rating (Max)": "250V",
+        "Contact Material": "Brass",
+        "Number of Rows": "1",
+        "Pitch": "2.54mm",
+        "Circluar Pins/Square Pins": "Square pin",
+        "Current Rating": "3A",
+        "Insulation Height": "2.54mm",
+        "Length of Mating Pin": "6mm",
+        "Number of PINs": "4P",
+        "Operating Temperature": "-40℃~+105℃",
+        "Length of End Connection Pin": "3mm",
+        "Contact Plating": "Gold",
+        "Color": "Black",
+        "Pin Structure": "1x4P",
+        "Row Spacing": "-"
+      },
+      "evidence_sha256": "3ff93e1ac6167c9e40add07053388efbb9a87118497b2cd8cdd662a7df0852eb",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "JP3"
+      ],
+      "lcsc": "C124375",
+      "manufacturer": "Ckmtw",
+      "mpn": "B-2100S02P-A110",
+      "package": "Through Hole,P=2.54mm",
+      "url": "https://www.lcsc.com/product-detail/C124375.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/c97166a9fa81fc94cb289f4b496e4403.pdf?productCode=C124375",
+      "stock": 85500,
+      "minimum_order": 20,
+      "order_multiple": 20,
+      "specifications": {
+        "Connector Type": "Through Hole",
+        "Voltage Rating (Max)": "250V",
+        "Contact Material": "Brass",
+        "Number of Rows": "1",
+        "Pitch": "2.54mm",
+        "Circluar Pins/Square Pins": "Square pin",
+        "Current Rating": "3A",
+        "Insulation Height": "2.54mm",
+        "Length of Mating Pin": "6mm",
+        "Number of PINs": "2P",
+        "Operating Temperature": "-40℃~+105℃",
+        "Length of End Connection Pin": "3mm",
+        "Contact Plating": "Gold",
+        "Color": "Black",
+        "Pin Structure": "1x2P",
+        "Row Spacing": "-"
+      },
+      "evidence_sha256": "23e4affdd60ca00acf5a6cd144e2d2a73e5958c56accc7808fb9aac672b2d075",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "J14"
+      ],
+      "lcsc": "C2765186",
+      "manufacturer": "SHOU HAN",
+      "mpn": "TYPE-C 16PIN 2MD(073)",
+      "package": "SMD",
+      "url": "https://www.lcsc.com/product-detail/C2765186.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/2d53d8d8199c9dd6666d9bc9ac7c3a1e.pdf?productCode=C2765186",
+      "stock": 932180,
+      "minimum_order": 20,
+      "order_multiple": 20,
+      "specifications": {
+        "Protocol Standard": "-",
+        "Number of Ports": "1",
+        "Supplementary Features": "-",
+        "Number of Contacts": "16P",
+        "Connector Type": "Type-C",
+        "Center Height": "-",
+        "Voltage Rating": "5V",
+        "Operating Temperature": "-25℃~+85℃",
+        "Length": "7.35mm",
+        "Mounting Type": "Surface Mount, Right Angle",
+        "Gender": "Female"
+      },
+      "evidence_sha256": "363264803fbc819d81b51e35272decd368d73dd22d95084f571c11d15803a85a",
+      "value": "TYPE-C 16PIN 2MD(073)",
+      "footprint": "USB_C_SH_2MD073",
+      "note": "Manufacturer drawing checked against the cloned USB4105 land pattern: contact mapping, locating holes and shell slots.",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "SW1",
+        "SW2"
+      ],
+      "lcsc": "C412369",
+      "manufacturer": "SHOU HAN",
+      "mpn": "TS5215A 160gf",
+      "package": "SMD-4P,5.2x5.2mm",
+      "url": "https://www.lcsc.com/product-detail/C412369.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/1db8d028670a7dd172b4f41b8dcd0abb.pdf?productCode=C412369",
+      "stock": 22280,
+      "minimum_order": 20,
+      "order_multiple": 20,
+      "specifications": {
+        "with Bracket": "Without Bracket",
+        "Length": "5.15mm",
+        "Height": "1.5mm",
+        "Operating Force": "1.6N",
+        "Voltage Rating": "12V",
+        "Switching Life": "100,000 Cycles",
+        "Operating Temperature": "-20℃~+80℃",
+        "Width": "5.15mm",
+        "Termination Style": "Gull Wing",
+        "Actuator Style": "Round Button",
+        "With Lamp": "No",
+        "Mounting Type": "Surface Mount,Vertical",
+        "Actuator/Cap Color": "Gold",
+        "Circuit": "SPST",
+        "Contact Current": "50mA"
+      },
+      "evidence_sha256": "ff8820fd1bd59614d6e372ecdcc6dfeb418db6fcd6f92e0028210c4b0973b930",
+      "footprint": "SW_TS5215A",
+      "note": "1/2 on top are common; 3/4 on bottom are common. Footprint numbers these two switch poles 1 and 2.",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    }
+  ],
+  "accessories": [
+    {
+      "description": "JP3 2.54mm shunt, fit for Daikin-powered operation",
+      "quantity": 1,
+      "lcsc": "C5305",
+      "mpn": "2.54",
+      "manufacturer": "BOOMELE(Boom Precision Elec)",
+      "url": "https://www.lcsc.com/product-detail/C5305.html",
+      "stock": 974600,
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    }
+  ]
+}

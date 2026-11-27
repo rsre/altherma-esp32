@@ -4,7 +4,7 @@
 
 The KiCad 10 project, local symbol/footprint libraries, schematic PDF, BOM and
 PCB review files are in [hardware/altherma](hardware/altherma/README.md).
-Revision 0.2 is an engineering draft for the D6V7/D9W7 family, using an
+Revision 0.3 is an engineering draft for the D6V7/D9W7 family, using an
 ESP32-C6-MINI-1-N4 module, simultaneous isolated X10A and P1/P2, four external relay
 controls, a separate pump PWM output, and three DS18B20 connections.
 The [C6 pinout and programming reference](docs/esp32-c6-mini-1.md) documents
@@ -13,7 +13,8 @@ the module pads, GPIO assignments and power circuit.
 ## Features
 
 - ESP32-C6-MINI-1 for control, with USB-C programming and onboard 3.3 V regulation.
-- Uses [Analog Devices MAX22088](https://www.analog.com/en/products/max22088.html).
+- Uses the Chipanalog CA-IF42088 HBS transceiver.
+- Every fitted PCB component has an [LCSC ordering code](hardware/altherma/SOURCING.md).
 - Connects also on port X10A for extra information.
 
 - 5 pin JST EH 2.5mm connector for X10A.

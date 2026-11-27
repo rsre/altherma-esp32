@@ -231,6 +231,7 @@ def x10a(l):
     l.note('X10A — isolated power and UART',25.4,20.32,2)
     l.note('Carrier J2 pin order: +5V / Daikin TX / Daikin RX / NC / X10A GND. Verify the cable mating orientation.',25.4,31.75)
     l.place('J2',40.64,106.68,mirror='y')
+    l.place('R22',355.6,116.84)
     l.place('U4',180.34,73.66)
     l.place('C20',101.6,66.04)
     l.place('D9',261.62,69.85,180)
@@ -261,7 +262,7 @@ def x10a(l):
     l.tag('X10A_5V',111.76,127); l.tag('X10A_GND',111.76,200.66)
     l.tag('+3V3',220.98,127); l.tag('GND',200.66,200.66)
     l.note('ISOLATION BARRIER\nPower and data cross only through U4 and U5.',276.86,104.14,1.5)
-    l.note('TMR REMOTE is open (enabled); pins 5/8 are NC.\nISO6721BDR defaults to HIGH when input power is lost.\nD8/D9 prevent one supply from driving the other.',276.86,142.24)
+    l.note('WRB CTRL is open (enabled); pins 5/8 are NC.\nISO6721BDR defaults to HIGH when input power is lost.\nD8/D9 prevent one supply from driving the other.',276.86,142.24)
     l.note('X10A_GND and GND are separate domains.\nFunctional isolation; no mains switching on this PCB.',25.4,238.76,1.3)
 
 
@@ -286,7 +287,9 @@ def p1p2(l):
     l.place('#FLG03',114.3,104.14)
     l.place('#FLG04',154.94,45.72); l.join('#FLG04.1','R1.2')
     # Main transceiver, with a drawn threshold divider and common ground return.
+    l.place('R15',233.68,139.7)
     l.place('U2',271.78,78.74)
+    l.join('U2.24','R15.1',(246.38,l.p('U2.24')[1]),(246.38,135.89))
     l.place('R6',215.9,55.88); l.place('R7',215.9,78.74); l.place('R8',215.9,101.6)
     l.join('R6.2','R7.1'); l.join('R7.2','R8.1')
     l.join('R6.2','U2.21',(215.9,67.31),(241.3,67.31),(241.3,72.39))

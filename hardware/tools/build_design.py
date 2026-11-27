@@ -121,23 +121,24 @@ def setup_libraries():
         'J4': 'Connector_Generic:Conn_01x04', 'J5': 'Connector_Generic:Conn_01x05',
         'TP': 'Connector:TestPoint', 'FLAG': 'power:PWR_FLAG',
         'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
-        'TLV1117LV33': 'Regulator_Linear:LD1117S33TR_SOT223',
+        'AP2114H': 'Regulator_Linear:LD1117S33TR_SOT223',
         'USB_C': 'Connector:USB_C_Receptacle_USB2.0_16P',
         'USB_ESD': 'Power_Protection:USBLC6-2SC6', 'SW': 'Switch:SW_Push',
     }.items():
         standard(name, source)
-    prop(symbols['TLV1117LV33'], 'Datasheet')[2] = 'https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf'
-    prop(symbols['TLV1117LV33'], 'Description')[2] = 'TLV1117LV33DCYR; 1A ceramic-stable 3.3V LDO; pin-compatible symbol'
+    prop(symbols['AP2114H'], 'Datasheet')[2] = 'https://www.diodes.com/assets/Datasheets/AP2114.pdf'
+    prop(symbols['AP2114H'], 'Description')[2] = 'AP2114H-3.3TRG1; 1A CMOS LDO; H pinout 1 GND, 2 OUT, 3 IN; ceramic Cout >=4.7uF'
     for name, source in {
         'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
         'SOT223': 'Package_TO_SOT_SMD:SOT-223-3_TabPin2',
-        'USB_C_GCT4105': 'Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal',
+        'USB_C_SH_2MD073': 'Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal',
         'SOT23_6': 'Package_TO_SOT_SMD:SOT-23-6',
-        'SW_TL3342': 'Button_Switch_SMD:SW_SPST_TL3342',
+        'SW_TS5215A': 'Button_Switch_SMD:SW_SPST_TL3342',
         'R0805': 'Resistor_SMD:R_0805_2012Metric',
         'R1206': 'Resistor_SMD:R_1206_3216Metric',
         'C0805': 'Capacitor_SMD:C_0805_2012Metric',
         'C1210': 'Capacitor_SMD:C_1210_3225Metric',
+        'C1812': 'Capacitor_SMD:C_1812_4532Metric',
         'CP8': 'Capacitor_THT:CP_Radial_D8.0mm_P3.50mm',
         'CP10': 'Capacitor_THT:CP_Radial_D10.0mm_P5.00mm',
         'SMA': 'Diode_SMD:D_SMA', 'SMB': 'Diode_SMD:D_SMB',
@@ -145,8 +146,8 @@ def setup_libraries():
         'TSOT26': 'Package_TO_SOT_SMD:TSOT-23-6',
         'TSSOP16': 'Package_SO:TSSOP-16_4.4x5mm_P0.65mm',
         'SOIC8': 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
-        'L_SRN6028': 'Inductor_SMD:L_Bourns-SRN6028',
-        'MAX22088_T2444_4C': 'Package_DFN_QFN:TQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm',
+        'L_MNR6028': 'Inductor_SMD:L_Bourns-SRN6028',
+        'CA_IF42088_QFN24': 'Package_DFN_QFN:TQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm',
         'JST_EH_2': 'Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical',
         'JST_EH_3': 'Connector_JST:JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical',
         'JST_EH_5': 'Connector_JST:JST_EH_B5B-EH-A_1x05_P2.50mm_Vertical',
@@ -169,7 +170,10 @@ def setup_libraries():
             if float(start[2]) < -6.0: start[2] = A('-6.0')
             if float(end[2]) < -6.0: end[2] = A('-6.0')
 
-    maxpins = {
+    # Stocked packages: use each manufacturer's drawing, not catalog similarity.
+    from lcsc_bom import configure_footprints
+    configure_footprints(footprints)
+    hbspins = {
         1: ('DOUT', 'open_collector'), 2: ('DIN', 'input'), 3: ('RST', 'input'),
         4: ('CAPN', 'passive'), 5: ('HNA', 'passive'), 6: ('NC', 'no_connect'),
         7: ('BIO', 'bidirectional'), 8: ('HN', 'power_in'), 9: ('GND', 'power_in'),
@@ -177,20 +181,21 @@ def setup_libraries():
         13: ('NC', 'no_connect'), 14: ('HPA', 'passive'), 15: ('CAPP', 'passive'),
         16: ('GND', 'power_in'), 17: ('VCC', 'power_out'), 18: ('VRAW', 'power_out'),
         19: ('EN', 'input'), 20: ('HPEN', 'input'), 21: ('TVL', 'input'),
-        22: ('TVT', 'input'), 23: ('SRA', 'input'), 24: ('NC', 'no_connect'),
+        22: ('TVT', 'input'), 23: ('SRA', 'input'), 24: ('DTA', 'input'),
         25: ('EP_GND', 'power_in'),
     }
     left = [2, 3, 1, 20, 21, 22, 23, 19, 9, 16, 25, 6, 13, 24]
     right = [10, 8, 18, 17, 11, 7, 12, 15, 14, 4, 5]
-    custom('MAX22088', [(n, *maxpins[n]) for n in left], [(n, *maxpins[n]) for n in right],
-           'MAX22088_T2444_4C', 'https://www.analog.com/media/en/technical-documentation/data-sheets/max22088.pdf',
-           'MAX22088GTG+; exposed pad numbered 25; T2444+4C')
-
-    rect_footprint('TRACO_TMR_0511', [(n, (n-1)*2.54, 0) for n in [1,2,3,5,6,7,8]],
-                   (-2, -3.5, 19.8, 5.6), 'TRACO TMR 0511 regulated 5V 2W; top view; 2023 outline', drill=.8)
-    custom('TMR_0511', [(1,'-VIN','power_in'),(2,'+VIN','power_in'),(3,'REMOTE','input')],
+    custom('CA_IF42088', [(n, *hbspins[n]) for n in left], [(n, *hbspins[n]) for n in right],
+           'CA_IF42088_QFN24', 'https://www.lcsc.com/datasheet/C39673499.pdf',
+           'CA-IF42088; QFN24 4x4mm; DTA pin 24; exposed pad numbered 25 locally')
+    rect_footprint('EVISUN_WRB_S3WR2', [(n, (n-1)*2.54, 0) for n in [1,2,3,5,6,7,8]],
+                   (-2.11,-3.2,19.79,6.0),
+                   'EVISUN WRB0505S-3WR2; 21.9x9.2mm SIP; 5V 600mA; 1.0mm holes', drill=1.0)
+    custom('WRB0505', [(1,'-VIN','power_in'),(2,'+VIN','power_in'),(3,'CTRL','input')],
            [(6,'+VOUT','power_out'),(7,'-VOUT','power_out'),(5,'NC','no_connect'),(8,'NC','no_connect')],
-           'TRACO_TMR_0511', 'https://www.tracopower.com/products/tmr2.pdf', 'TMR 0511; 5V 400mA regulated isolated converter')
+           'EVISUN_WRB_S3WR2', 'https://www.lcsc.com/datasheet/C7500948.pdf',
+           'EVISUN WRB0505S-3WR2; regulated 5V 600mA; minimum load 30mA; CTRL open enables')
 
     from logo_footprint import NAME as LOGO_NAME, make_footprint
     footprints[LOGO_NAME]=make_footprint()
@@ -217,6 +222,10 @@ class Sheet:
         self.items.append(sx(f'(text {json.dumps(text)} (at {x} {y} 0) {effects(size, "(justify left)")} (uuid "{uid(self.name+text+str(x)+str(y))}"))'))
 
     def add(self, ref, symbol, value, fp, nets, x, y, bx, by, angle=0, bom=True):
+        from lcsc_bom import selection
+        selected=selection(ref)
+        if selected:
+            value=selected.get('value',value); fp=selected.get('footprint',fp)
         self.used.add(symbol)
         libsym = symbols[symbol]
         ident = uid(ref)
@@ -227,6 +236,9 @@ class Sheet:
           (property "Footprint" "{'Altherma:'+fp if fp else ''}" (at {x} {y} 0) {effects(1, '(hide yes)')})
           (property "Datasheet" {json.dumps(prop(libsym,'Datasheet')[2])} (at {x} {y} 0) {effects(1, '(hide yes)')})
           (instances (project "altherma" (path "/{uid('controller')}{'/'+self.uuid if self.name!='controller' else ''}" (reference "{ref}") (unit 1)))))''')
+        if selected:
+            from lcsc_bom import annotate
+            annotate(place, selected)
         allpins = []
         for group in children(libsym, 'symbol'):
             allpins.extend(children(group, 'pin'))
@@ -262,15 +274,16 @@ class Sheet:
         if fp:
             parts.append(dict(ref=ref, symbol=symbol, value=value, footprint=fp, nets=nets,
                               x=bx, y=by, angle=angle, uuid=ident, sheet=self.name,
-                              sheet_uuid=self.uuid, datasheet=prop(libsym,'Datasheet')[2]))
+                              sheet_uuid=self.uuid, datasheet=selected['datasheet'] if selected else prop(libsym,'Datasheet')[2],
+                              **({k:selected[k] for k in ['manufacturer','mpn','lcsc','url']} if selected else {})))
 
     def save(self, sheets=()):
         libs = []
         for name in sorted(self.used):
             item=copy.deepcopy(symbols[name]); item[1]='Altherma:'+name; libs.append(item)
         top=sx(f'''(kicad_sch (version 20260306) (generator "eeschema") (uuid "{self.uuid}")
-          (paper "A3") (title_block (title "Altherma ESP32 — {self.title}") (date "2026-11-27")
-          (rev "0.2 DRAFT") (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
+          (paper "A3") (title_block (title "Altherma ESP32 — {self.title}") (date "2026-11-28")
+          (rev "0.3 DRAFT") (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
           (lib_symbols) (embedded_fonts no))''')
         child(top,'lib_symbols').extend(libs)
         top.extend(self.items)
@@ -304,14 +317,14 @@ def make_circuit():
         ('D3',{'1':'P1','2':'BUS_NEG'},91.44,78.74,63,94),
         ('D4',{'1':'P2','2':'BUS_NEG'},132.08,78.74,69,94),
     ]: p.add(ref,'D','SS14','SMA',nets,sx_,sy,bx,by,90)
-    p.add('D5','TVS','SMBJ24A','SMB',{'1':'BUS_POS','2':'BUS_NEG'},177.8,53.34,76,88,90)
+    p.add('D5','TVS','SMBJ16A','SMB',{'1':'BUS_POS','2':'BUS_NEG'},177.8,53.34,76,88,90)
     p.add('R1','R','1R 1% pulse-rated','R1206',{'1':'BUS_POS','2':'HBS_HP'},177.8,78.74,76,94)
-    p.add('U2','MAX22088','MAX22088GTG+','MAX22088_T2444_4C',
+    p.add('U2','CA_IF42088','CA-IF42088','CA_IF42088_QFN24',
           {'1':'P1P2_RX','2':'P1P2_TX','3':'HBS_RST','4':'HBS_CAPN','5':'HBS_HNA',
            '7':'HBS_BIO','8':'BUS_NEG','9':'GND','10':'HBS_HP','11':'HBS_AIO',
            '12':'HBS_TERM','14':'HBS_HPA','15':'HBS_CAPP','16':'GND','17':'HBS_VCC',
            '18':'HBS_VRAW','19':'HBS_VRAW','20':'GND','21':'HBS_TVL','22':'HBS_TVT',
-           '23':'HBS_SRA','25':'GND'},271.78,71.12,84,105)
+           '23':'HBS_SRA','24':'HBS_DTA','25':'GND'},271.78,71.12,84,105)
     passives=[
         ('C1','C','22uF 50V X7R','C1210','P1','HBS_AC_A',33.02,119.38,64,101),
         ('C2','C','22uF 50V X7R','C1210','P1','HBS_AC_A',73.66,119.38,64,107),
@@ -342,26 +355,28 @@ def make_circuit():
     p.add('Q6','NPN','MMBT3904','SOT23',{'1':'HBS_ENABLE_BASE','2':'GND','3':'HBS_RST'},284.48,175.26,105,103)
     p.add('R54','R','1k 1%','R0805',{'1':'P1P2_ENABLE','2':'HBS_ENABLE_BASE'},251.46,175.26,105,107)
     p.add('R55','R','100k 1%','R0805',{'1':'HBS_ENABLE_BASE','2':'GND'},332.74,175.26,109,104,90)
-    p.note('BUS POWER — buck from VRAW; MAX22088 VCC powers the transceiver only',20,196,1.5)
+    p.add('R15','R','180k 1%','R0805',{'1':'HBS_DTA','2':'GND'},233.68,139.7,100,112)
+    p.note('BUS POWER — buck from VRAW; CA-IF42088 VCC powers the transceiver only',20,196,1.5)
     p.add('U3','AP63205','AP63205WU-7','TSOT26',
           {'1':'HBS_5V','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
         ('C11','C','10uF 50V X7R','C1210','HBS_VRAW','GND',119.38,224.79,92,124),
         ('C12','C','100nF 50V','C0805','BUCK_BST','BUCK_SW',160.02,224.79,97,122),
-        ('L1','L','4.7uH SRN6028-4R7M','L_SRN6028','BUCK_SW','HBS_5V',200.66,224.79,103,126),
+        ('L1','L','4.7uH MNR6028T4R7MT','L_MNR6028','BUCK_SW','HBS_5V',200.66,224.79,103,126),
         ('C13','C','22uF 10V X7R','C1210','HBS_5V','GND',241.3,224.79,104,132),
         ('C14','C','22uF 10V X7R','C1210','HBS_5V','GND',281.94,224.79,109,132),
         ('D8','D','SS14','SMA','+5V_SYS','HBS_5V',322.58,224.79,115,130),
     ]: p.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nRST pulls up to HBS_VCC: GPIO3 HIGH enables TX through Q6; LOW or floating disables TX.\nPower budget: VRAW active inductor 200mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
+    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nRST pulls up to HBS_VCC: GPIO3 HIGH enables TX through Q6; LOW or floating disables TX.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)
     p.add('#FLG04','FLAG','PWR_FLAG','',{'1':'HBS_HP'},388.62,224.79,0,0,bom=False)
 
     x.note('X10A — isolated from controller/P1P2 ground across both data and power',20,20,1.8)
     x.note('J2 is the CARRIER connector. Cable maps 1:1 only after confirming the mating-side pin numbering.\nFive-pin X10A convention: 1=5V, 2=Daikin TX, 3=Daikin RX, 4=NC, 5=GND.',20,31)
     x.add('J2','J5','X10A 5-pin EH','JST_EH_5',{'1':'X10A_5V','2':'DAIKIN_TX','3':'DAIKIN_RX','5':'X10A_GND'},50.8,78.74,60,59,90)
-    x.add('U4','TMR_0511','TRACO TMR 0511','TRACO_TMR_0511',
+    x.add('U4','WRB0505','WRB0505S-3WR2','EVISUN_WRB_S3WR2',
           {'1':'X10A_GND','2':'X10A_5V','6':'X10A_ISO_5V','7':'GND'},152.4,78.74,73,57)
+    x.add('R22','R','150R 1% 0.25W','R1206',{'1':'X10A_ISO_5V','2':'GND'},251.46,139.7,100,54.5)
     x.add('D9','D','SS14','SMA',{'1':'+5V_SYS','2':'X10A_ISO_5V'},238.76,78.74,100,60)
     x.add('U5','ISO6721','ISO6721BDR','SOIC8',
           {'1':'X10A_5V','2':'DAIKIN_RX','3':'DAIKIN_TX','4':'X10A_GND',
@@ -374,7 +389,7 @@ def make_circuit():
         ('R20','R','10k 1%','R0805','X10A_5V','DAIKIN_TX',243.84,203.2,78,78),
         ('R21','R','10k 1%','R0805','+3V3','X10A_TX',294.64,203.2,99,72),
     ]: x.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    x.note('ISO6721BDR: default HIGH (UART idle) when the opposite side loses power.\nIts 5V and 3.3V supply domains provide level translation as well as isolation.\nTMR 0511 REMOTE pin is intentionally open (enabled); pins 5 and 8 are NC.\nDiodes D8 and D9 prevent either source from driving the other source.\nActual X10A current allowance must be measured; the converter rating is not the port rating.',270,75,1.2)
+    x.note('ISO6721BDR: default HIGH (UART idle) when the opposite side loses power.\nIts 5V and 3.3V supply domains provide level translation as well as isolation.\nWRB0505S-3WR2 CTRL pin is intentionally open (enabled); pins 5 and 8 are NC.\nDiodes D8 and D9 prevent either source from driving the other source.\nActual X10A current allowance must be measured; the converter rating is not the port rating.',270,75,1.2)
     x.note('ISOLATION: keep copper and test equipment grounds apart across the marked barrier.\nFunctional isolation for the Daikin interfaces; no mains switching is provided on this PCB.',30,249,1.3)
     x.add('#FLG05','FLAG','PWR_FLAG','',{'1':'X10A_5V'},350.52,203.2,0,0,bom=False)
     x.add('#FLG06','FLAG','PWR_FLAG','',{'1':'X10A_GND'},375.92,203.2,0,0,bom=False)
@@ -478,3 +493,5 @@ if __name__ == '__main__':
     setup_libraries()
     if args.controller_only: update_controller()
     else: make_circuit()
+    from lcsc_bom import update_project
+    update_project()

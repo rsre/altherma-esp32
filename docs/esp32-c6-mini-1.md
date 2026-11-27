@@ -1,4 +1,4 @@
-# ESP32-C6-MINI-1 reference — Altherma revision 0.2
+# ESP32-C6-MINI-1 reference — Altherma revision 0.3
 
 U1 is a **soldered ESP32-C6-MINI-1-N4 module** with a PCB antenna and 4 MB
 flash. It replaces the socketed C3 SuperMini. The MINI-1U external-antenna
@@ -16,17 +16,17 @@ header numbers or ESP32 chip-package pins.
   [Official source](https://dl.espressif.com/dl/schematics/esp32-c6-devkitm-1-schematics.pdf).
 - [Espressif hardware schematic checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/schematic-checklist.html)
   and [PCB checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html).
-- [TI TLV1117LV datasheet, local PDF](tlv1117lv.pdf): regulator pinout,
+- [AP2114 manufacturer datasheet, local PDF](lcsc/AP2114.pdf): regulator pinout,
   ceramic-capacitor stability, dropout and thermal requirements.
 - [ST USBLC6-2 datasheet](https://www.st.com/resource/en/datasheet/usblc6-2.pdf):
   SOT23-6 pinout and ESD routing.
-- [GCT USB4105](https://gct.co/connector/usb4105): USB4105-GF-A-060 receptacle;
-  KiCad's USB4105-xx-A land pattern.
+- [SHOU HAN connector drawing, local PDF](lcsc/TYPE-C-16PIN-2MD073.pdf):
+  TYPE-C 16PIN 2MD(073), checked against the USB4105-compatible land pattern.
 
-The new controller circuit follows these references; it is adapted to this
-board's two Daikin supplies and is not a verbatim copy of the DevKit. U7 is a
-TLV1117LV33DCYR rather than the DevKit's SGM2212. This change does not substitute
-the existing MAX22088, isolated converter or UART isolator.
+The controller circuit follows these references; it is adapted to this
+board's two Daikin supplies and is not a verbatim copy of the DevKit. U7 is an
+AP2114H-3.3TRG1 rather than the DevKit's SGM2212. The [LCSC sourcing revision](../hardware/altherma/SOURCING.md) also replaces
+the HBS transceiver and isolated converter; the UART isolator is retained.
 
 ## GPIO assignment
 
@@ -105,3 +105,7 @@ heating under sustained radio traffic and in the intended enclosure; the
 output-tab copper spreader does not establish a continuous-current rating.
 Verify USB inrush/current negotiation and the chosen host supply. KiCad
 ERC/DRC checks establish connectivity and geometry, not these measurements.
+
+Revision 0.2 used TLV1117LV33DCYR and a GCT receptacle. Revision 0.3 uses
+the LCSC selections above; C35 is now 22 µF / 25 V X7R. The GPIO map and
+boot/reset procedure are unchanged.

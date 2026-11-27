@@ -36,6 +36,12 @@ def main():
     for footprint in board.GetFootprints():
         if footprint.GetReference()=='C21':
             footprint.FindPadByNumber('2').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
+        # The C6 perimeter ground lands are small; join them directly to the
+        # plane instead of forcing two thermal spokes between signal traces.
+        if footprint.GetReference()=='U1':
+            for pad in footprint.Pads():
+                if pad.GetNetname()=='GND':
+                    pad.SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
     pcb.ZONE_FILLER(board).Fill(board.Zones())
     pcb.SaveBoard(str(filename),board)
     print('Added separate ground pours; exposed-pad ground vias were placed before routing.')

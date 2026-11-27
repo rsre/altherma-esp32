@@ -90,6 +90,8 @@ def main():
             raise RuntimeError('Cannot load '+part['footprint'])
         fp.SetReference(part['ref']); fp.SetValue(part['value'])
         fp.SetField('Datasheet',part['datasheet'])
+        for field,key in [('Manufacturer','manufacturer'),('MPN','mpn'),('LCSC','lcsc'),('LCSC URL','url')]:
+            if key in part: fp.SetField(field,part[key])
         fp.SetFPID(pcb.LIB_ID('Altherma',part['footprint']))
         path=pcb.KIID_PATH()
         # Path links a board footprint to the exact hierarchical schematic instance.
@@ -107,6 +109,9 @@ def main():
             fp.Reference().SetPosition(v(part['x']+9,part['y']-2.5))
         if part['ref']=='R1':
             fp.Reference().SetPosition(v(part['x']+4,part['y']))
+        for field in fp.GetFields():
+            if field.GetName() in ['Manufacturer','MPN','LCSC','LCSC URL']:
+                field.SetVisible(False)
         fp.Value().SetVisible(False)
         for pad in fp.Pads():
             if pad.GetNumber() in part['nets']:
@@ -144,7 +149,7 @@ def main():
         raw.SetDoNotAllowTracks(False)
 
     text(board,'ALTHERMA / ESP32-C6',133,118,1.8)
-    text(board,'REV 0.2 — ENGINEERING DRAFT',133,121,1)
+    text(board,'REV 0.3 — ENGINEERING DRAFT',133,121,1)
     text(board,'X10A / ISOLATED',65,69,.8)
     text(board,'P1 / P2',58,105,.9)
     text(board,'DAIKIN POWER JP3',117,82,.8)
@@ -164,7 +169,7 @@ def main():
     from logo_footprint import add_logo
     add_logo(board)
     title=board.GetTitleBlock(); title.SetTitle('Altherma ESP32-C6 controller — engineering draft')
-    title.SetRevision('0.2'); title.SetDate('2026-11-27')
+    title.SetRevision('0.3'); title.SetDate('2026-11-28')
     project_path=OUT/'altherma.kicad_pro'
     project=json.loads(project_path.read_text())
     rules=project['board'].setdefault('design_settings',{}).setdefault('rules',{})
@@ -178,7 +183,7 @@ def main():
     project['sheets']=[[uid('controller'),'altherma']]+[
         [child(sheet,'uuid')[1],prop(sheet,'Sheetname')[2]] for sheet in sheets]
     project_path.write_text(json.dumps(project,indent=2)+'\n')
-    primary="(A.NetName == 'X10A_5V' || A.NetName == 'X10A_GND' || A.NetName == 'DAIKIN_TX' || A.NetName == 'DAIKIN_RX' || A.NetName == 'unconnected-(J2-Pin_4-Pad4)' || A.NetName == 'unconnected-(U4-REMOTE-Pad3)')"
+    primary="(A.NetName == 'X10A_5V' || A.NetName == 'X10A_GND' || A.NetName == 'DAIKIN_TX' || A.NetName == 'DAIKIN_RX' || A.NetName == 'unconnected-(J2-Pin_4-Pad4)' || A.NetName == 'unconnected-(U4-CTRL-Pad3)')"
     other=primary.replace('A.NetName','B.NetName')
     (OUT/'altherma.kicad_dru').write_text('(version 1)\n(rule "X10A functional isolation"\n'
         f'  (condition "{primary} && !{other} && B.NetName != \'\'")\n'

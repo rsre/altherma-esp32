@@ -1,4 +1,4 @@
-# Altherma controller hardware — revision 0.2
+# Altherma controller hardware — revision 0.3
 
 Open `altherma.kicad_pro` in **KiCad 10**. The editable schematic has four sheets:
 controller, P1/P2 and bus power, isolated X10A, and external I/O. Symbols and
@@ -17,12 +17,13 @@ enclosure dimensions and final connector placement are not settled.
 ## Review files
 
 - `review/schematic.pdf`: all four sheets.
-- `review/bom.csv`: component values and assigned footprints; passive procurement
-  part numbers and final substitutions still require selection.
+- `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
+- `review/lcsc-bom.csv`: 45 grouped LCSC purchasing lines for 114 fitted references.
+- [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
 - PCB SVG/PNG previews in `review/` show the current routing and placement.
-- `review/footprints/`: SVG drawings of the C6 module, USB connector, MAX22088, TMR 0511 and RS logo footprints.
+- `review/footprints/`: SVG drawings of the C6 module, USB connector, CA-IF42088, WRB and RS logo footprints.
 - `design.json`: input to the board placement script.
 
 KiCad 10.0.8 validation of the routed draft reports **0 ERC violations,
@@ -32,18 +33,20 @@ electrical performance or compatibility with every unit in the family.
 
 ## Circuit
 
-P1/P2 feeds a Schottky bridge and the MAX22088 active inductor. A separate
+P1/P2 feeds a Schottky bridge and the CA-IF42088 active inductor. A separate
 AP63205 buck converts VRAW to 5 V. The transceiver's internal VCC regulator
 supplies its own circuit; it is not the ESP32 power source. The receive signal
 is pulled up to 3.3 V. RST has a pull-up to the transceiver's own supply;
 Q6 pulls it low only when firmware drives GPIO3 high. Its base pull-down keeps
-transmission disabled while the MCU is unpowered or starting. Coupling capacitors are paralleled to allow for DC bias;
+transmission disabled while the MCU is unpowered or starting. R15 = 180 kΩ
+sets the CA-IF42088 DTA termination interval for the 9.6 kbit/s target. Coupling capacitors are paralleled to allow for DC bias;
 their effective capacitance and the 9600-bit/s receive/transmit margins need
 measurement on the actual bus.
 
-X10A feeds a **TRACO TMR 0511** isolated, regulated 5 V converter. An
+X10A feeds an **EVISUN WRB0505S-3WR2** isolated, regulated 5 V / 600 mA converter. An
 **ISO6721BDR** isolates UART signals and translates between X10A's 5 V and
-the controller's 3.3 V. Its default output is high, matching UART idle. Both
+the controller's 3.3 V. Its default output is high, matching UART idle.
+R22 provides the converter's required minimum load: 33 mA / 0.17 W at 5 V. Both
 the power and data paths are isolated; `X10A_GND` must remain separate from
 `GND`. The PCB has a 3 mm functional-isolation clearance rule and copper
 exclusions across the barrier. This is not a mains isolation or mains switching board.
@@ -51,7 +54,7 @@ exclusions across the barrier. This is not a mains isolation or mains switching 
 D8 and D9 combine the two Daikin 5 V sources. JP3 enables that supply through
 D11; USB-C J14 supplies the MCU rail through D10. These diodes prevent reverse
 current into the Daikin supplies or USB VBUS. JP3 may stay fitted with USB
-connected. U7, a TLV1117LV33DCYR, supplies 3.3 V to the soldered
+connected. U7, an AP2114H-3.3TRG1, supplies 3.3 V to the soldered
 ESP32-C6-MINI-1-N4 module and peripherals. The C6 has native USB Serial/JTAG,
 22 Ω data resistors, USBLC6-2SC6 protection, and separate BOOT/RESET buttons.
 See the [C6 reference](../../docs/esp32-c6-mini-1.md) for power and programming.
@@ -100,7 +103,7 @@ and signal-ground requirements before using it.
 |---|---|
 | 0 | P1/P2 transmit |
 | 1 | P1/P2 receive |
-| 3 | P1/P2 enable: high pulls MAX22088 RST low through Q6; low disables transmission |
+| 3 | P1/P2 enable: high pulls CA-IF42088 RST low through Q6; low disables transmission |
 | 18 | X10A transmit |
 | 19 | X10A receive |
 | 6 / 7 | I²C SDA / SCL |
@@ -124,9 +127,9 @@ UART symbols. Firmware protocol support for the exact unit must be confirmed.
 
 ## Power and release checks
 
-The TMR 0511 can produce 5 V / 400 mA, but that is **not** a specification of
-the X10A source. Its input current includes conversion loss. The MAX22088
-active-inductor output has a 200 mA ceiling at VRAW, minus internal current;
+The WRB0505S-3WR2 can produce 5 V / 600 mA, but that is **not** a specification of
+the X10A source. Its input current includes conversion loss. The CA-IF42088
+active-inductor output has a 300 mA ceiling at VRAW, minus internal current;
 this is also not a guarantee of the Daikin bus's available current.
 
 Before fabrication/release, confirm:
@@ -137,7 +140,9 @@ Before fabrication/release, confirm:
 2. Startup, Wi-Fi transmit bursts and brownout behavior on each source and
    during source transitions. Check buck ripple/loop behavior and P1/P2 signal
    integrity with the added load; scope both grounds using suitable isolation.
-3. Effective capacitance of the selected 50 V coupling MLCCs at bus bias,
+3. Rectified bus voltage at or below D5’s 16 V standoff; actual surge clamp
+   voltage below the CA-IF42088’s 28 V limit, including temperature and overshoot.
+   Effective capacitance of the selected 50 V coupling MLCCs at bus bias,
    active-inductor settings, receiver thresholds and transmit margin at 9600 bit/s.
 4. C6 antenna clearance beyond the upper PCB edge, enclosure/cable clearance,
    module soldering and exposed-pad assembly. Verify USB enumeration, actual
@@ -145,7 +150,8 @@ Before fabrication/release, confirm:
    LDO's temperature and voltage margin on each supply. The module requires
    3.3 V; it is not a 5 V SuperMini carrier.
 5. Exact relay and pump specifications, external contact wiring, fault states,
-   sensor cable performance, connector parts and enclosure constraints.
+   sensor cable performance, connector parts and enclosure constraints. Check
+   the USB shell stakes and locating pegs on the intended 1.6 mm PCB stackup.
 6. Buck hot-loop/feedback layout, final trace widths and ground returns, EMC,
    and manufacturer review of the QFN exposed-pad paste and via treatment.
    The draft uses four 0.3 mm exposed-pad ground vias; specify suitable filling
@@ -155,10 +161,12 @@ No Gerbers or manufacturing release are generated while these items are open.
 
 ## Libraries and provenance
 
-The TMR 0511 footprint and MAX22088/TMR symbols are project definitions.
+The EVISUN WRB footprint and CA-IF42088/WRB symbols are project definitions.
 The C6 footprint uses the standard 53-pad land pattern with only its off-board
-silkscreen clipped; the antenna keepout is preserved. The TLV1117LV33 symbol
-uses the pin-compatible LD1117 drawing, with its own TI datasheet.
+silkscreen clipped; the antenna keepout is preserved. The AP2114H symbol
+uses the pin-compatible LD1117 drawing, with its own manufacturer datasheet.
+The CA QFN, MNR inductor and SHOU HAN switch/USB lands are checked against
+manufacturer drawings; the new coupling capacitors use standard 1812 lands.
 Other footprints/symbols are derived from the installed
 KiCad 10 libraries, preserving their geometry and standard 3D-model references.
 See the [KiCad library license](https://www.kicad.org/libraries/license/).
@@ -185,14 +193,10 @@ Checked references:
   USB circuit are adapted from Espressif's reference, with new diode power OR.
   Old [C3 SuperMini documentation](../../docs/esp32-c3/esp32-c3-supermini-pinout.md)
   is retained only as historical reference.
-- [MAX22088 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/max22088.pdf),
-  pin table and active-inductor application; [package 21-0139](https://mds.analog.com/api/public/content/tqfn_21-0139.pdf),
-  T2444+4C row: 4 × 4 mm body, 0.5 mm pitch, 2.6 × 2.6 mm exposed pad.
+- [LCSC sourcing notes and manufacturer PDFs](SOURCING.md): CA-IF42088,
+  EVISUN WRB0505S-3WR2, AP2114H, the inductor, connectors, switches and passives.
 - [AP63205 datasheet](https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf),
   5 V fixed-output reference circuit.
-- [TMR 2 series manufacturer datasheet](https://www.tracopower.com/products/tmr2.pdf)
-  ([manufacturer-authored copy](https://cdn-reichelt.de/documents/datenblatt/C700/TMR0511_DB.pdf)),
-  November 16, 2023, TMR 0511; 21.8 × 9.1 mm body and 2.54 mm pin grid.
 - [ISO6721](https://www.ti.com/lit/ds/symlink/iso6721.pdf) and
   [TCA9534](https://www.ti.com/lit/ds/symlink/tca9534.pdf) manufacturer datasheets.
 - [ESPAltherma](https://github.com/raomin/ESPAltherma), five-pin X10A convention,
