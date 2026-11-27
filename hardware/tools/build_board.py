@@ -161,6 +161,8 @@ def main():
     text(board,'X10A_GND ISOLATED FROM GND',110,47,.8,pcb.B_SilkS)
     text(board,'VERIFY PINOUTS AND CURRENT BUDGET BEFORE USE',114,60,.8,pcb.Dwgs_User)
     interface_legends(board)
+    from logo_footprint import add_logo
+    add_logo(board)
     title=board.GetTitleBlock(); title.SetTitle('Altherma ESP32-C3 controller — engineering draft')
     title.SetRevision('0.1'); title.SetDate('2026-11-27')
     project_path=OUT/'altherma.kicad_pro'

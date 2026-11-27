@@ -22,7 +22,7 @@ enclosure dimensions and final connector placement are not settled.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
 - PCB SVG/PNG previews in `review/` show the current routing and placement.
-- `review/footprints/`: SVG drawings of the SuperMini, MAX22088 and TMR 0511 footprints.
+- `review/footprints/`: SVG drawings of the SuperMini, MAX22088, TMR 0511 and RS logo footprints.
 - `design.json`: input to the board placement script.
 
 KiCad 10.0.8 validation of the routed draft reports **0 ERC violations,
@@ -153,6 +153,17 @@ project definitions. Other footprints/symbols are derived from the installed
 KiCad 10 libraries, preserving their geometry and standard 3D-model references.
 See the [KiCad library license](https://www.kicad.org/libraries/license/).
 KiCad 10's standard 3D models are optional and are not vendored here.
+
+`Altherma:RS_Logo_12mm_SilkScreen` is generated from [refs/RS.svg](../../refs/RS.svg)
+as filled vector polygons. LOGO1 is placed at (170, 55) mm in the upper-right
+area of the front silkscreen. Its nominal height is 12 mm; the footprint is
+excluded from the BOM and placement exports. The normal design and board
+generators include it. To regenerate just the logo and update its footprint on
+the existing routed PCB, run this with KiCad's Python:
+
+```sh
+python3 hardware/tools/logo_footprint.py --place
+```
 
 Checked references:
 

@@ -191,6 +191,9 @@ def setup_libraries():
            [(6,'+VOUT','power_out'),(7,'-VOUT','power_out'),(5,'NC','no_connect'),(8,'NC','no_connect')],
            'TRACO_TMR_0511', 'https://www.tracopower.com/products/tmr2.pdf', 'TMR 0511; 5V 400mA regulated isolated converter')
 
+    from logo_footprint import NAME as LOGO_NAME, make_footprint
+    footprints[LOGO_NAME]=make_footprint()
+
     LIB.mkdir(exist_ok=True)
     (LIB/'Altherma.pretty').mkdir(exist_ok=True)
     for name, data in footprints.items():
