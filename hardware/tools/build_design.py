@@ -120,9 +120,20 @@ def setup_libraries():
         'J2': 'Connector_Generic:Conn_01x02', 'J3': 'Connector_Generic:Conn_01x03',
         'J4': 'Connector_Generic:Conn_01x04', 'J5': 'Connector_Generic:Conn_01x05',
         'TP': 'Connector:TestPoint', 'FLAG': 'power:PWR_FLAG',
+        'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
+        'TLV1117LV33': 'Regulator_Linear:LD1117S33TR_SOT223',
+        'USB_C': 'Connector:USB_C_Receptacle_USB2.0_16P',
+        'USB_ESD': 'Power_Protection:USBLC6-2SC6', 'SW': 'Switch:SW_Push',
     }.items():
         standard(name, source)
+    prop(symbols['TLV1117LV33'], 'Datasheet')[2] = 'https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf'
+    prop(symbols['TLV1117LV33'], 'Description')[2] = 'TLV1117LV33DCYR; 1A ceramic-stable 3.3V LDO; pin-compatible symbol'
     for name, source in {
+        'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
+        'SOT223': 'Package_TO_SOT_SMD:SOT-223-3_TabPin2',
+        'USB_C_GCT4105': 'Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal',
+        'SOT23_6': 'Package_TO_SOT_SMD:SOT-23-6',
+        'SW_TL3342': 'Button_Switch_SMD:SW_SPST_TL3342',
         'R0805': 'Resistor_SMD:R_0805_2012Metric',
         'R1206': 'Resistor_SMD:R_1206_3216Metric',
         'C0805': 'Capacitor_SMD:C_0805_2012Metric',
@@ -146,6 +157,18 @@ def setup_libraries():
     }.items():
         copy_footprint(name, source)
 
+    # Edge-mounted MINI-1: antenna overhangs the carrier's upper edge.
+    # Keep full Fab/courtyard/antenna exclusion; clip only off-board silkscreen.
+    module = footprints['ESP32_C6_MINI_1']
+    for line in list(children(module, 'fp_line')):
+        if child(line, 'layer')[1] != 'F.SilkS': continue
+        start, end = child(line, 'start'), child(line, 'end')
+        if float(start[2]) < -6.0 and float(end[2]) < -6.0:
+            module.remove(line)
+        else:
+            if float(start[2]) < -6.0: start[2] = A('-6.0')
+            if float(end[2]) < -6.0: end[2] = A('-6.0')
+
     maxpins = {
         1: ('DOUT', 'open_collector'), 2: ('DIN', 'input'), 3: ('RST', 'input'),
         4: ('CAPN', 'passive'), 5: ('HNA', 'passive'), 6: ('NC', 'no_connect'),
@@ -162,28 +185,6 @@ def setup_libraries():
     custom('MAX22088', [(n, *maxpins[n]) for n in left], [(n, *maxpins[n]) for n in right],
            'MAX22088_T2444_4C', 'https://www.analog.com/media/en/technical-documentation/data-sheets/max22088.pdf',
            'MAX22088GTG+; exposed pad numbered 25; T2444+4C')
-
-    # Component-side view, USB at the top: 5V is at top RIGHT.
-    # Numbers are a project convention, clockwise from 5V, not chip pin numbers.
-    pinmap = ['5V', 'GND', '3V3', 'GPIO4', 'GPIO3', 'GPIO2', 'GPIO1', 'GPIO0',
-              'GPIO21', 'GPIO20', 'GPIO10', 'GPIO9', 'GPIO8', 'GPIO7', 'GPIO6', 'GPIO5']
-    modulepads = [(i+1, 7.62 if i < 8 else -7.62, round((i if i < 8 else 15-i)*2.54, 2)) for i in range(16)]
-    fp = rect_footprint('ESP32_C3_SuperMini', modulepads, (-9, -1.5, 9, 21.02),
-                       'SuperMini socket carrier; component-side view; USB top; 5V top right; verify actual module')
-    for x in [-7.62, 7.62]:
-        fp.append(sx(f'''(fp_line (start {x} -1.5) (end {-3.8 if x<0 else 3.8} -1.5)
-          (stroke (width 0.12) (type solid)) (layer "F.SilkS"))'''))
-    fp.append(sx(f'''(fp_text user "USB" (at 0 -3) (layer "F.SilkS") {effects()})'''))
-    fp.append(sx(f'''(fp_text user "ANTENNA / NO COPPER" (at 0 19.5) (layer "Dwgs.User") {effects(.7)})'''))
-    # Antenna exclusion includes space around the ceramic antenna at the lower end.
-    fp.append(sx('''(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (hatch edge 0.5)
-      (connect_pads (clearance 0)) (min_thickness 0.25)
-      (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints not_allowed))
-      (polygon (pts (xy -5 17) (xy 5 17) (xy 5 25) (xy -5 25))))'''))
-    custom('ESP32_C3_SuperMini', [(i+1, name, 'power_in' if i in [0,1] else 'power_out' if i==2 else 'bidirectional') for i,name in enumerate(pinmap[:8])],
-           [(i+9, name, 'bidirectional') for i,name in enumerate(pinmap[8:])],
-           'ESP32_C3_SuperMini', 'https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html',
-           'Socketed SuperMini; project pad numbers; component-side USB top and 5V top right')
 
     rect_footprint('TRACO_TMR_0511', [(n, (n-1)*2.54, 0) for n in [1,2,3,5,6,7,8]],
                    (-2, -3.5, 19.8, 5.6), 'TRACO TMR 0511 regulated 5V 2W; top view; 2023 outline', drill=.8)
@@ -269,7 +270,7 @@ class Sheet:
             item=copy.deepcopy(symbols[name]); item[1]='Altherma:'+name; libs.append(item)
         top=sx(f'''(kicad_sch (version 20260306) (generator "eeschema") (uuid "{self.uuid}")
           (paper "A3") (title_block (title "Altherma ESP32 — {self.title}") (date "2026-11-27")
-          (rev "0.1 DRAFT") (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
+          (rev "0.2 DRAFT") (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
           (lib_symbols) (embedded_fonts no))''')
         child(top,'lib_symbols').extend(libs)
         top.extend(self.items)
@@ -291,30 +292,8 @@ def make_circuit():
     x=Sheet('x10a','Isolated X10A UART and power',3)
     o=Sheet('io','Relay controls, PWM and temperature sensors',4)
 
-    c.note('CONTROLLER — socketed ESP32-C3 SuperMini',25,20,2)
-    c.note('GPIO2 / GPIO8 / GPIO9 reserved for boot. GPIO21 kept free (ROM UART TX).\nUSB flashing: OPEN JP3 before attaching a powered USB cable.',25,32)
-    c.add('U1','ESP32_C3_SuperMini','ESP32-C3 SuperMini','ESP32_C3_SuperMini',
-          {'1':'MODULE_5V','2':'GND','3':'+3V3','4':'X10A_TX','5':'P1P2_ENABLE',
-           '7':'P1P2_RX','8':'P1P2_TX','10':'ONEWIRE','11':'PUMP_PWM',
-           '14':'I2C_SCL','15':'I2C_SDA','16':'X10A_RX'},80.01,83.82,108,97)
-    c.add('JP3','J2','OPEN FOR USB FLASHING','Header2',{'1':'+5V_SYS','2':'MODULE_5V'},40.64,152.4,119,78,90)
-    c.add('C30','CP','470uF 10V low ESR','CP8',{'1':'+5V_SYS','2':'GND'},91.44,152.4,116,88)
-    c.add('C31','C','100nF 16V','C0805',{'1':'+3V3','2':'GND'},132.08,152.4,99,88)
-    c.add('C32','C','10uF 10V','C0805',{'1':'+3V3','2':'GND'},172.72,152.4,103,88)
-    c.note('RELAY EXPANDER — address 0x20',215,20,2)
-    c.add('U6','TCA9534','TCA9534PWR','TSSOP16',
-          {'1':'GND','2':'GND','3':'GND','4':'RELAY_1','5':'RELAY_2','6':'RELAY_3','7':'RELAY_4',
-           '8':'GND','9':'IO_SPARE4','10':'IO_SPARE5','11':'IO_SPARE6','12':'IO_SPARE7',
-           '14':'I2C_SCL','15':'I2C_SDA','16':'+3V3'},281.94,78.74,123,112)
-    c.add('R30','R','4.7k 1%','R0805',{'1':'+3V3','2':'I2C_SDA'},223.52,152.4,118,106)
-    c.add('R31','R','4.7k 1%','R0805',{'1':'+3V3','2':'I2C_SCL'},264.16,152.4,118,110)
-    c.add('C33','C','100nF 16V','C0805',{'1':'+3V3','2':'GND'},304.8,152.4,123,105)
-    c.add('J13','J4','SPARE EXPANDER I/O','Header4',{'1':'IO_SPARE4','2':'IO_SPARE5','3':'IO_SPARE6','4':'IO_SPARE7'},358.14,78.74,143,98)
-    c.note('Firmware: write output register 0x01 = 0x00 BEFORE setting configuration 0x03 = 0xF0.\nP0..P3 high energizes an external active-low relay module through its NPN sink.\nExpander outputs retain their state if the MCU alone resets; firmware must handle this.',213,185)
-    for i,(net,bx,by) in enumerate([('GND',109,86),('+3V3',96,92),('+5V_SYS',116,82),('P1P2_RX',88,100)]):
-        c.add(f'TP{i+1}','TP',net,'TP1',{'1':net},35.56+i*45.72,190.5,bx,by,bom=False)
-    for i,net in enumerate(['MODULE_5V','+5V_SYS']):
-        c.add(f'#FLG0{i+1}','FLAG','PWR_FLAG','',{'1':net},350.52+i*25.4,152.4,0,0,bom=False)
+    from c6_controller import populate
+    populate(c)
 
     p.note('P1/P2 — polarity-independent bridge; bus-referenced controller ground',20,17,1.8)
     p.note('9600 bit/s HBS target. Thresholds and coupling require validation on the actual Daikin model.\nX10A ground is isolated on sheet 3. This board does not provide mains isolation.',20,27)
@@ -428,7 +407,7 @@ def make_circuit():
 
     # Review placement has generous working room; enclosure is intentionally TBD.
     placement = {
-        'U1':(120,90),'U2':(88,107.5),'U6':(145,108),'J13':(160,95),
+        'U2':(88,107.5),'U6':(145,108),'J13':(160,95),
         'J1':(56,100),'D1':(65,90),'D2':(73,90),'D3':(65,99),'D4':(73,99),
         'D5':(82,90),'R1':(82,96),'C1':(64,107),'C2':(64,114),'C3':(71,107),'C4':(71,114),
         'R2':(78,104),'R3':(78,110),'D6':(65,122),'D7':(74,122),
@@ -438,9 +417,8 @@ def make_circuit():
         'R10':(99,99),'R11':(99,103),'R12':(99,107),
         'U3':(101,126),'C11':(95,124),'C12':(100,121),'L1':(108,126),
         'C13':(106,133),'C14':(113,133),'D8':(120,131),
-        'JP3':(120,78),'C30':(131,81),'C31':(105,85),'C32':(109,81),
         'R30':(137,103),'R31':(137,107),'C33':(145,101),
-        'TP1':(138,88),'TP2':(104,81),'TP3':(129,75),'TP4':(103,99),
+        'TP1':(138,88),'TP2':(104,81),'TP3':(115,86),'TP4':(103,99),
         'J3':(144,75),'J4':(160,75),'J5':(176,75),'R61':(146,84),'R62':(160,84),'R63':(176,84),'R60':(140,85),
         'Q5':(175,125),'R52':(169,122),'R53':(175,119),'J12':(180,112),'J11':(178,145),
     }
@@ -460,10 +438,43 @@ def make_circuit():
         writer=csv.DictWriter(f,fieldnames=['Reference','Value','Footprint','Datasheet'])
         writer.writeheader()
         for part in parts:
+            if part['ref'].startswith('TP'): continue
             writer.writerow(dict(Reference=part['ref'],Value=part['value'],Footprint='Altherma:'+part['footprint'],Datasheet=part['datasheet']))
     print(f'Generated {len(parts)} placed components, {len(symbols)} symbols and {len(footprints)} footprints.')
 
 
+def update_controller():
+    """Replace the controller sheet while retaining edited peripheral sheets."""
+    original = parse((OUT/'altherma.kicad_sch').read_text())
+    peripheral_parts = [p for p in json.loads((OUT/'design.json').read_text())
+                        if p['sheet'] != 'controller']
+    from c6_controller import populate
+    from schematic_layout import apply_layout
+    c = Sheet('controller', 'Controller and GPIO expansion', 1)
+    populate(c)
+    apply_layout(c, symbols)
+    c.save()
+    updated = parse((OUT/'altherma.kicad_sch').read_text())
+    updated.extend(copy.deepcopy(children(original, 'sheet')))
+    (OUT/'altherma.kicad_sch').write_text(dump(updated)+'\n')
+    combined = peripheral_parts + parts
+    (OUT/'design.json').write_text(json.dumps(combined, indent=2)+'\n')
+    with (OUT/'review/bom.csv').open('w') as f:
+        writer=csv.DictWriter(f,fieldnames=['Reference','Value','Footprint','Datasheet'],
+                              lineterminator='\n')
+        writer.writeheader()
+        for part in combined:
+            if part['ref'].startswith('TP'): continue
+            writer.writerow(dict(Reference=part['ref'], Value=part['value'],
+                Footprint='Altherma:'+part['footprint'], Datasheet=part['datasheet']))
+
+
 if __name__ == '__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--controller-only', action='store_true',
+        help='Keep existing peripheral sheets and their board placement data')
+    args=parser.parse_args()
     setup_libraries()
-    make_circuit()
+    if args.controller_only: update_controller()
+    else: make_circuit()

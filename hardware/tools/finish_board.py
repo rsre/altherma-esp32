@@ -23,10 +23,19 @@ def main():
     ground=board.FindNet('GND')
     primary=board.FindNet('X10A_GND')
     mainpoly=[(50.5,85.5),(90.8,85.5),(90.8,45.5),(184.5,45.5),(184.5,179.5),(50.5,179.5)]
-    primarypoly=[(50.5,45.5),(79.5,45.5),(79.5,70.5),(84,70.5),(84,81.5),(50.5,81.5)]
+    primarypoly=[(50.5,45.5),(79.5,45.5),(79.5,70.5),(84.8,70.5),(84.8,81.5),(50.5,81.5)]
     for layer in [pcb.F_Cu,pcb.B_Cu]:
         polygon_zone(board,mainpoly,layer,ground)
         polygon_zone(board,primarypoly,layer,primary)
+    # Copper spreader on the LDO's +3V3 output tab, above the ground pours.
+    sink=polygon_zone(board,[(127.5,81),(136,81),(136,90),(127.5,90)],
+                      pcb.F_Cu,board.FindNet('+3V3'))
+    sink.SetAssignedPriority(1); sink.SetPadConnection(pcb.ZONE_CONNECTION_FULL)
+    # C21 lies beside the isolation exclusion; use a solid primary-ground
+    # connection rather than leaving a single narrow thermal spoke.
+    for footprint in board.GetFootprints():
+        if footprint.GetReference()=='C21':
+            footprint.FindPadByNumber('2').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
     pcb.ZONE_FILLER(board).Fill(board.Zones())
     pcb.SaveBoard(str(filename),board)
     print('Added separate ground pours; exposed-pad ground vias were placed before routing.')

@@ -2,3 +2,9 @@
 (rule "X10A functional isolation"
   (condition "(A.NetName == 'X10A_5V' || A.NetName == 'X10A_GND' || A.NetName == 'DAIKIN_TX' || A.NetName == 'DAIKIN_RX' || A.NetName == 'unconnected-(J2-Pin_4-Pad4)' || A.NetName == 'unconnected-(U4-REMOTE-Pad3)') && !(B.NetName == 'X10A_5V' || B.NetName == 'X10A_GND' || B.NetName == 'DAIKIN_TX' || B.NetName == 'DAIKIN_RX' || B.NetName == 'unconnected-(J2-Pin_4-Pad4)' || B.NetName == 'unconnected-(U4-REMOTE-Pad3)') && B.NetName != ''")
   (constraint clearance (min 3.0)))
+(rule "General hole clearance"
+  (condition "!(A.memberOfFootprint('J14') && B.memberOfFootprint('J14'))")
+  (constraint hole_clearance (min 0.25)))
+(rule "USB connector alignment holes"
+  (condition "A.memberOfFootprint('J14') && B.memberOfFootprint('J14')")
+  (constraint hole_clearance (min 0.15)))

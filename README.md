@@ -4,13 +4,15 @@
 
 The KiCad 10 project, local symbol/footprint libraries, schematic PDF, BOM and
 PCB review files are in [hardware/altherma](hardware/altherma/README.md).
-Revision 0.1 is an engineering draft for the D6V7/D9W7 family, using an
-ESP32-C3 SuperMini, simultaneous isolated X10A and P1/P2, four external relay
+Revision 0.2 is an engineering draft for the D6V7/D9W7 family, using an
+ESP32-C6-MINI-1-N4 module, simultaneous isolated X10A and P1/P2, four external relay
 controls, a separate pump PWM output, and three DS18B20 connections.
+The [C6 pinout and programming reference](docs/esp32-c6-mini-1.md) documents
+the module pads, GPIO assignments and power circuit.
 
 ## Features
 
-- ESP32 C3 for control.
+- ESP32-C6-MINI-1 for control, with USB-C programming and onboard 3.3 V regulation.
 - Uses [Analog Devices MAX22088](https://www.analog.com/en/products/max22088.html).
 - Connects also on port X10A for extra information.
 
@@ -29,8 +31,14 @@ controls, a separate pump PWM output, and three DS18B20 connections.
 ### P1P2
 
 - [Greg Davill Daikin ESP32 WiFi controller](https://gregdavill.com/posts/daikin-esp-001/)
+- [gregdavill/daikin-esp](https://github.com/gregdavill/daikin-esp)
+  - Replacements:
+    - ESP32-C3-MINI-1 -> ESP32-C6-MINI-1
+    - 2x CA-IS3720s -> 1x CA-IS3721 (or CA-IS3722)
+    - MAX22088 -> [CA-IF42088](https://www.lcsc.com/product-detail/C39673499.html)
 - [budulinek/arduino-altherma-controller](https://github.com/budulinek/arduino-altherma-controller)
 - [Arnold-n/P1P2MQTT](https://github.com/Arnold-n/P1P2MQTT)
+- [rothn/P1P2Adapter](https://github.com/rothn/P1P2Adapter)
 
 ### X10A
 

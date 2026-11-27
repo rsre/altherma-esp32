@@ -169,53 +169,8 @@ class Layout:
 
 
 def controller(l):
-    l.note('ESP32-C3 SUPERMINI — controller and power',25.4,20.32,2)
-    l.note('Open JP3 before connecting powered USB. GPIO2/8/9 reserved for boot; GPIO21 unused.',25.4,31.75)
-    l.place('U1',99.06,83.82)
-    l.place('JP3',45.72,55.88,mirror='y')
-    l.place('C30',25.4,71.12)
-    l.join('JP3.1','C30.1',(50.8,45.72),(25.4,45.72))
-    l.join('JP3.2','U1.1',(60.96,58.42),(60.96,l.p('U1.1')[1]))
-    # U1 power pin is above its GPIO bank; use its actual pin coordinate.
-    l.place('C31',50.8,111.76); l.place('C32',71.12,111.76)
-    l.join('C31.1','C32.1')
-    l.join('U1.3','C32.1',(55.88,l.p('U1.3')[1]),(55.88,101.6),(71.12,101.6))
-    l.join('C31.2','C32.2',(50.8,129.54),(71.12,129.54))
-    l.join('U1.2','C30.2',(66.04,l.p('U1.2')[1]),(66.04,91.44),(25.4,91.44))
-    l.join('C30.2','C31.2',(25.4,129.54),(50.8,129.54))
-    l.tag('+3V3',50.8,107.95); l.tag('GND',25.4,129.54)
-    l.tag('+5V_SYS',25.4,45.72)
-    l.tag('MODULE_5V',60.96,68.58)
-    l.place('#FLG01',60.96,63.5); l.join('#FLG01.1','JP3.2',(60.96,58.42))
-    l.place('#FLG02',25.4,45.72)
-    l.place('TP1',25.4,139.7); l.join('TP1.1','C31.2',(25.4,129.54),(50.8,129.54))
-    l.place('TP2',50.8,101.6); l.join('TP2.1','C31.1')
-    l.place('TP3',25.4,39.37); l.join('TP3.1','C30.1',(25.4,45.72))
-    l.place('TP4',132.08,157.48)
-    l.note('P1/P2 and X10A signal ports continue on sheets 2 and 3.',25.4,171.45)
-
-    l.note('RELAY EXPANDER — TCA9534 at I2C address 0x20',215.9,20.32,2)
-    l.place('U6',281.94,88.9)
-    l.place('R30',238.76,60.96); l.place('R31',254,60.96)
-    l.place('C33',317.5,60.96)
-    l.wire('+3V3',(238.76,45.72),(317.5,45.72))
-    for pin in ['R30.1','R31.1','C33.1','U6.16']:
-        p=l.p(pin); l.wire('+3V3',p,(p[0],45.72))
-    l.join('R31.2','U6.14',(254,78.74))
-    l.join('R30.2','U6.15',(238.76,81.28))
-    l.join('U1.14','U6.14',(190.5,87.63),(190.5,78.74))
-    l.join('U1.15','U6.15',(195.58,90.17),(195.58,81.28))
-    l.tag('I2C_SCL',254,78.74); l.tag('I2C_SDA',238.76,81.28)
-    l.tag('+3V3',238.76,45.72)
-    for pin in ['U6.1','U6.2','U6.3']:
-        p=l.p(pin); l.wire('GND',p,(264.16,p[1]),(264.16,121.92))
-    l.wire('GND',(264.16,121.92),(317.5,121.92))
-    for pin in ['U6.8','C33.2']:
-        p=l.p(pin); l.wire('GND',p,(p[0],121.92))
-    l.tag('GND',264.16,121.92)
-    l.place('J13',365.76,91.44)
-    for i in range(4): l.join(f'U6.{9+i}',f'J13.{1+i}')
-    l.note('Write output register 0x01 = 0x00 before configuration 0x03 = 0xF0.\nP0..P3 high energizes the external active-low relay modules.\nThe expander retains its outputs if only the MCU resets.',215.9,149.86)
+    from c6_controller import layout
+    layout(l)
 
 
 def relay_channel(l,ox,index):

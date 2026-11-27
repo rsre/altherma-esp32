@@ -2,7 +2,7 @@
   (version 20260206)
   (generator "pcbnew")
   (layer "F.Cu")
-  (descr "RS logo from refs/RS.svg; 12mm nominal height; filled front silkscreen")
+  (descr "RS logo from extra/RS.svg; 12mm nominal height; filled front silkscreen")
   (tags "logo RS silkscreen")
   (property "Reference" "REF**"
     (at 0 -7 0)

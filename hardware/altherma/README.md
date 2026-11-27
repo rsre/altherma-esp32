@@ -1,4 +1,4 @@
-# Altherma controller hardware — revision 0.1
+# Altherma controller hardware — revision 0.2
 
 Open `altherma.kicad_pro` in **KiCad 10**. The editable schematic has four sheets:
 controller, P1/P2 and bus power, isolated X10A, and external I/O. Symbols and
@@ -22,7 +22,7 @@ enclosure dimensions and final connector placement are not settled.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
 - PCB SVG/PNG previews in `review/` show the current routing and placement.
-- `review/footprints/`: SVG drawings of the SuperMini, MAX22088, TMR 0511 and RS logo footprints.
+- `review/footprints/`: SVG drawings of the C6 module, USB connector, MAX22088, TMR 0511 and RS logo footprints.
 - `design.json`: input to the board placement script.
 
 KiCad 10.0.8 validation of the routed draft reports **0 ERC violations,
@@ -48,10 +48,13 @@ the power and data paths are isolated; `X10A_GND` must remain separate from
 `GND`. The PCB has a 3 mm functional-isolation clearance rule and copper
 exclusions across the barrier. This is not a mains isolation or mains switching board.
 
-D8 and D9 combine the two 5 V sources and block reverse current into the
-other source. **Open JP3 before plugging in a powered USB cable.** The
-SuperMini's own USB/power arrangement varies between suppliers; the jumper
-disconnects its 5 V header from the carrier supply during flashing.
+D8 and D9 combine the two Daikin 5 V sources. JP3 enables that supply through
+D11; USB-C J14 supplies the MCU rail through D10. These diodes prevent reverse
+current into the Daikin supplies or USB VBUS. JP3 may stay fitted with USB
+connected. U7, a TLV1117LV33DCYR, supplies 3.3 V to the soldered
+ESP32-C6-MINI-1-N4 module and peripherals. The C6 has native USB Serial/JTAG,
+22 Ω data resistors, USBLC6-2SC6 protection, and separate BOOT/RESET buttons.
+See the [C6 reference](../../docs/esp32-c6-mini-1.md) for power and programming.
 
 The TCA9534 at I²C address **0x20** drives four NPN relay-input sinks. External
 relay modules take power from `VRELAY_EXT`, supplied at J11, rather than
@@ -76,7 +79,9 @@ Verify the mating-side numbering before making the X10A harness.
 | J11 | 1 VRELAY_EXT, 2 GND | External relay-module supply, nominal 5 V |
 | J12 | 1 PWM open collector, 2 GND | Pump signal; external pull-up required |
 | J13 | P4, P5, P6, P7 | Spare expander I/O; 3.3 V logic |
-| JP3 | 1 +5V_SYS, 2 MODULE_5V | Fit a shunt for Daikin-powered operation; open for USB |
+| JP3 | 1 +5V_SYS, 2 DAIKIN_5V_FEED | Fit a shunt for Daikin power; diode-isolated from USB |
+| J14 | USB-C | Native USB Serial/JTAG and USB power |
+| J15 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART0 recovery; 3.3 V logic adapter |
 
 J7–J10 are **logic connections to separately powered relay modules**. They
 are not dry contacts, coil drivers or mains terminals. Use active-low module
@@ -96,13 +101,15 @@ and signal-ground requirements before using it.
 | 0 | P1/P2 transmit |
 | 1 | P1/P2 receive |
 | 3 | P1/P2 enable: high pulls MAX22088 RST low through Q6; low disables transmission |
-| 4 | X10A transmit |
-| 5 | X10A receive |
+| 18 | X10A transmit |
+| 19 | X10A receive |
 | 6 / 7 | I²C SDA / SCL |
-| 10 | Pump PWM |
+| 21 | Pump PWM |
 | 20 | DS18B20 1-Wire |
-| 2 / 8 / 9 | Reserved strapping pins; no external loads |
-| 21 | Unused; avoids exposing ROM UART TX activity to a control output |
+| 4 / 5 / 15 | Reserved strapping pins; no application loads |
+| 8 / 9 | Boot pull-ups; GPIO9 has the BOOT button |
+| 12 / 13 | Native USB D− / D+ |
+| 16 / 17 | UART0 TX / RX recovery header |
 
 The expander powers up as inputs; 100 kΩ base pull-downs keep relay sinks off.
 Initialize its output register **0x01 to 0x00**, then its configuration register
@@ -132,11 +139,11 @@ Before fabrication/release, confirm:
    integrity with the added load; scope both grounds using suitable isolation.
 3. Effective capacitance of the selected 50 V coupling MLCCs at bus bias,
    active-inductor settings, receiver thresholds and transmit margin at 9600 bit/s.
-4. Physical fit and top-view pin mapping of the actual SuperMini. The vendor's
-   pinout image is a bottom view; with USB at the top on the component side,
-   **5 V is the upper-right header pin**. Carrier pad numbers are a project
-   convention, clockwise from that pin. Socket height must clear the module's
-   underside, and the antenna keepout must remain clear.
+4. C6 antenna clearance beyond the upper PCB edge, enclosure/cable clearance,
+   module soldering and exposed-pad assembly. Verify USB enumeration, actual
+   stackup/90 Ω differential impedance, current draw and inrush. Check the
+   LDO's temperature and voltage margin on each supply. The module requires
+   3.3 V; it is not a 5 V SuperMini carrier.
 5. Exact relay and pump specifications, external contact wiring, fault states,
    sensor cable performance, connector parts and enclosure constraints.
 6. Buck hot-loop/feedback layout, final trace widths and ground returns, EMC,
@@ -148,13 +155,18 @@ No Gerbers or manufacturing release are generated while these items are open.
 
 ## Libraries and provenance
 
-The SuperMini and TMR 0511 footprints and MAX22088/SuperMini/TMR symbols are
-project definitions. Other footprints/symbols are derived from the installed
+The TMR 0511 footprint and MAX22088/TMR symbols are project definitions.
+The C6 footprint uses the standard 53-pad land pattern with only its off-board
+silkscreen clipped; the antenna keepout is preserved. The TLV1117LV33 symbol
+uses the pin-compatible LD1117 drawing, with its own TI datasheet.
+Other footprints/symbols are derived from the installed
 KiCad 10 libraries, preserving their geometry and standard 3D-model references.
 See the [KiCad library license](https://www.kicad.org/libraries/license/).
-KiCad 10's standard 3D models are optional and are not vendored here.
+KiCad 10's standard 3D models are optional and are not vendored here. The
+installed model set lacks the C6 module model, so the PNG preview shows its
+land pattern; the footprint's standard model reference remains assigned.
 
-`Altherma:RS_Logo_12mm_SilkScreen` is generated from [refs/RS.svg](../../refs/RS.svg)
+`Altherma:RS_Logo_12mm_SilkScreen` is generated from [extra/RS.svg](../../extra/RS.svg)
 as filled vector polygons. LOGO1 is placed at (170, 55) mm in the upper-right
 area of the front silkscreen. Its nominal height is 12 mm; the footprint is
 excluded from the BOM and placement exports. The normal design and board
@@ -167,10 +179,12 @@ python3 hardware/tools/logo_footprint.py --place
 
 Checked references:
 
-- [SuperMini manufacturer documentation](https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html),
-  including its component-side dimension drawing and bottom-side pinout.
-  A [local pinout reference](../../docs/esp32-c3-supermini-pinout.md) includes
-  both viewing orientations and the carrier pad numbering.
+- [ESP32-C6 reference and module pin map](../../docs/esp32-c6-mini-1.md),
+  including local copies of Espressif's module datasheet and DevKitM-1 schematic,
+  and the regulator datasheet. The controller reset/boot, decoupling and native
+  USB circuit are adapted from Espressif's reference, with new diode power OR.
+  Old [C3 SuperMini documentation](../../docs/esp32-c3/esp32-c3-supermini-pinout.md)
+  is retained only as historical reference.
 - [MAX22088 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/max22088.pdf),
   pin table and active-inductor application; [package 21-0139](https://mds.analog.com/api/public/content/tqfn_21-0139.pdf),
   T2444+4C row: 4 × 4 mm body, 0.5 mm pitch, 2.6 × 2.6 mm exposed pad.
@@ -191,10 +205,15 @@ The KiCad files are ordinary editable sources. **Do not regenerate over manual
 edits:** both build scripts replace their corresponding deliverables.
 
 ```sh
-python3 hardware/tools/build_design.py
+python3 hardware/tools/build_design.py --controller-only
 # Use a Python interpreter with KiCad's pcbnew module available:
 python3 hardware/tools/build_board.py
 ```
+
+`--controller-only` preserves the edited P1/P2, X10A and I/O sheets. Omitting
+it regenerates all four sheets from the recipes and discards manual layouts.
+`c6_controller.py` defines the controller; `c6_routing.py` pre-routes USB and
+the main regulator connections before general routing.
 
 `KICAD_SHARE` can override the installed symbol/footprint root; `KICAD_CLI`
 can select the CLI executable. On this Mac, KiCad Python is at

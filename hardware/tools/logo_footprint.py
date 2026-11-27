@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert refs/RS.svg to a filled front-silkscreen footprint.
+"""Convert extra/RS.svg to a filled front-silkscreen footprint.
 
 Run with ordinary Python to generate the library footprint. Add --place using
 KiCad's Python to update LOGO1 on the existing routed board without rebuilding it.
@@ -17,7 +17,7 @@ from sexpr import Atom as A, dump, parse
 
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'hardware/altherma'
-SOURCE=ROOT/'refs/RS.svg'
+SOURCE=ROOT/'extra/RS.svg'
 NAME='RS_Logo_12mm_SilkScreen'
 HEIGHT=12.0
 POSITION=(170.0,55.0)
@@ -97,7 +97,7 @@ def make_footprint():
     xs=[x for poly in polygons for x,y in poly]; ys=[y for poly in polygons for x,y in poly]
     cx,cy=(min(xs)+max(xs))/2,(min(ys)+max(ys))/2
     footprint=parse(f'''(footprint "{NAME}" (version 20260206) (generator "pcbnew")
-      (layer "F.Cu") (descr "RS logo from refs/RS.svg; 12mm nominal height; filled front silkscreen")
+      (layer "F.Cu") (descr "RS logo from extra/RS.svg; 12mm nominal height; filled front silkscreen")
       (tags "logo RS silkscreen")
       (property "Reference" "REF**" (at 0 -7 0) (layer "F.SilkS") (hide yes)
         (effects (font (size 1 1) (thickness 0.15))))

@@ -54,9 +54,6 @@ def interface_legends(board):
         text(board,'1:3V3 2:DQ 3:G',xx,79.5,.8)
     for xx in [110,130,150,170]:
         text(board,'1:V 2:CTRL 3:G',xx,159,.8)
-    text(board,'5V',131,90,.8)
-    text(board,'GND',131,92.54,.8)
-    text(board,'3V3',131,95.08,.8)
     text(board,'1:+5 2:G',178,153.5,.8)
     text(board,'1:PWM 2:G',178,116,.8)
 
@@ -117,7 +114,7 @@ def main():
         board.Add(fp)
     # Put the QFN exposed-pad vias in place BEFORE routing, so that signals
     # cannot run into them on the bottom layer.
-    for x,y in [(87.4,106.9),(88.6,106.9),(87.4,108.1),(88.6,108.1)]:
+    for x,y in [(87.4,106.9),(88.6,106.9),(87.4,108.1),(88.6,108.1)]+[(120+x,51.2+y) for x in [-.9875,.9875] for y in [-.9875,.9875]]:
         via=pcb.PCB_VIA(board); via.SetPosition(v(x,y)); via.SetViaType(pcb.VIATYPE_THROUGH)
         via.SetWidth(pcb.FromMM(.6)); via.SetDrill(pcb.FromMM(.3))
         via.SetLayerPair(pcb.F_Cu,pcb.B_Cu); via.SetNet(nets['GND']); board.Add(via)
@@ -146,12 +143,15 @@ def main():
         raw=polygon_zone(board,[(55,86),(75,86),(75,118),(55,118)],layer,keepout=True)
         raw.SetDoNotAllowTracks(False)
 
-    text(board,'ALTHERMA / ESP32-C3',126,53,1.8)
-    text(board,'REV 0.1 — ENGINEERING DRAFT',125,56,1)
+    text(board,'ALTHERMA / ESP32-C6',133,118,1.8)
+    text(board,'REV 0.2 — ENGINEERING DRAFT',133,121,1)
     text(board,'X10A / ISOLATED',65,69,.8)
     text(board,'P1 / P2',58,105,.9)
-    text(board,'OPEN JP3 FOR USB',120,73,.8)
-    text(board,'TEMP IN',144,66,.8); text(board,'TEMP OUT',160,66,.8)
+    text(board,'DAIKIN POWER JP3',117,82,.8)
+    text(board,'RESET',108,70,.8); text(board,'BOOT',124,73,.8)
+    text(board,'USB',153,62,.8)
+    text(board,'UART0',136,66,.8)
+    text(board,'TEMP IN',144,66,.8); text(board,'TEMP OUT',164,65,.8)
     text(board,'ROOM',176,66,.8)
     text(board,'PWM / GND',176,104,.8)
     text(board,'RELAY SUPPLY',175,137,.8)
@@ -163,23 +163,34 @@ def main():
     interface_legends(board)
     from logo_footprint import add_logo
     add_logo(board)
-    title=board.GetTitleBlock(); title.SetTitle('Altherma ESP32-C3 controller — engineering draft')
-    title.SetRevision('0.1'); title.SetDate('2026-11-27')
+    title=board.GetTitleBlock(); title.SetTitle('Altherma ESP32-C6 controller — engineering draft')
+    title.SetRevision('0.2'); title.SetDate('2026-11-27')
     project_path=OUT/'altherma.kicad_pro'
     project=json.loads(project_path.read_text())
     rules=project['board'].setdefault('design_settings',{}).setdefault('rules',{})
     rules.update(min_clearance=.15,min_track_width=.15,min_connection=.15,
                  min_copper_edge_clearance=.5,min_through_hole_diameter=.3,
-                 min_hole_clearance=.25,min_via_diameter=.6)
+                 min_hole_clearance=.15,min_via_diameter=.6)
     project['net_settings']['classes'][0].update(clearance=.15,track_width=.2)
     project['schematic']['top_level_sheets']=[{'filename':'altherma.kicad_sch','name':'altherma','uuid':uid('controller')}]
-    project['sheets']=[[uid('controller'),'altherma']]
+    from sexpr import parse, children, child, prop
+    sheets=children(parse((OUT/'altherma.kicad_sch').read_text()), 'sheet')
+    project['sheets']=[[uid('controller'),'altherma']]+[
+        [child(sheet,'uuid')[1],prop(sheet,'Sheetname')[2]] for sheet in sheets]
     project_path.write_text(json.dumps(project,indent=2)+'\n')
     primary="(A.NetName == 'X10A_5V' || A.NetName == 'X10A_GND' || A.NetName == 'DAIKIN_TX' || A.NetName == 'DAIKIN_RX' || A.NetName == 'unconnected-(J2-Pin_4-Pad4)' || A.NetName == 'unconnected-(U4-REMOTE-Pad3)')"
     other=primary.replace('A.NetName','B.NetName')
     (OUT/'altherma.kicad_dru').write_text('(version 1)\n(rule "X10A functional isolation"\n'
         f'  (condition "{primary} && !{other} && B.NetName != \'\'")\n'
-        '  (constraint clearance (min 3.0)))\n')
+        '  (constraint clearance (min 3.0)))\n'
+        '(rule "General hole clearance"\n'
+        '  (condition "!(A.memberOfFootprint(\'J14\') && B.memberOfFootprint(\'J14\'))")\n'
+        '  (constraint hole_clearance (min 0.25)))\n'
+        '(rule "USB connector alignment holes"\n'
+        '  (condition "A.memberOfFootprint(\'J14\') && B.memberOfFootprint(\'J14\')")\n'
+        '  (constraint hole_clearance (min 0.15)))\n')
+    from c6_routing import preroute
+    preroute(board)
     pcb.SaveBoard(str(OUT/'altherma.kicad_pcb'),board)
     # Re-load the board with its project rules for the routing export.
     board=pcb.LoadBoard(str(OUT/'altherma.kicad_pcb'))

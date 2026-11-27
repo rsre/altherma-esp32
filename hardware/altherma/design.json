@@ -1,264 +1,5 @@
 [
   {
-    "ref": "U1",
-    "symbol": "ESP32_C3_SuperMini",
-    "value": "ESP32-C3 SuperMini",
-    "footprint": "ESP32_C3_SuperMini",
-    "nets": {
-      "1": "MODULE_5V",
-      "2": "GND",
-      "3": "+3V3",
-      "4": "X10A_TX",
-      "5": "P1P2_ENABLE",
-      "7": "P1P2_RX",
-      "8": "P1P2_TX",
-      "10": "ONEWIRE",
-      "11": "PUMP_PWM",
-      "14": "I2C_SCL",
-      "15": "I2C_SDA",
-      "16": "X10A_RX"
-    },
-    "x": 120,
-    "y": 90,
-    "angle": 0,
-    "uuid": "7495af4c-5102-591d-bc22-0d5daf8b9e51",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": "https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html"
-  },
-  {
-    "ref": "JP3",
-    "symbol": "J2",
-    "value": "OPEN FOR USB FLASHING",
-    "footprint": "Header2",
-    "nets": {
-      "1": "+5V_SYS",
-      "2": "MODULE_5V"
-    },
-    "x": 120,
-    "y": 78,
-    "angle": 90,
-    "uuid": "0845257f-f5af-52ee-adfb-b8d93f054859",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "C30",
-    "symbol": "CP",
-    "value": "470uF 10V low ESR",
-    "footprint": "CP8",
-    "nets": {
-      "1": "+5V_SYS",
-      "2": "GND"
-    },
-    "x": 131,
-    "y": 81,
-    "angle": 0,
-    "uuid": "b220d342-0f15-547b-9673-f629cf21a178",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "C31",
-    "symbol": "C",
-    "value": "100nF 16V",
-    "footprint": "C0805",
-    "nets": {
-      "1": "+3V3",
-      "2": "GND"
-    },
-    "x": 105,
-    "y": 85,
-    "angle": 0,
-    "uuid": "bdb7ecc1-e90b-52a3-9123-6d13df7a8581",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "C32",
-    "symbol": "C",
-    "value": "10uF 10V",
-    "footprint": "C0805",
-    "nets": {
-      "1": "+3V3",
-      "2": "GND"
-    },
-    "x": 109,
-    "y": 81,
-    "angle": 0,
-    "uuid": "7f790d7e-3d3c-595f-b4b0-220d2862571c",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "U6",
-    "symbol": "TCA9534",
-    "value": "TCA9534PWR",
-    "footprint": "TSSOP16",
-    "nets": {
-      "1": "GND",
-      "2": "GND",
-      "3": "GND",
-      "4": "RELAY_1",
-      "5": "RELAY_2",
-      "6": "RELAY_3",
-      "7": "RELAY_4",
-      "8": "GND",
-      "9": "IO_SPARE4",
-      "10": "IO_SPARE5",
-      "11": "IO_SPARE6",
-      "12": "IO_SPARE7",
-      "14": "I2C_SCL",
-      "15": "I2C_SDA",
-      "16": "+3V3"
-    },
-    "x": 145,
-    "y": 108,
-    "angle": 0,
-    "uuid": "371f0a95-ae2e-5531-961d-dfceeca4e00a",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": "http://www.ti.com/lit/ds/symlink/tca9534.pdf"
-  },
-  {
-    "ref": "R30",
-    "symbol": "R",
-    "value": "4.7k 1%",
-    "footprint": "R0805",
-    "nets": {
-      "1": "+3V3",
-      "2": "I2C_SDA"
-    },
-    "x": 137,
-    "y": 103,
-    "angle": 0,
-    "uuid": "b81297cf-1cf3-57b0-894c-52870cc5bae0",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "R31",
-    "symbol": "R",
-    "value": "4.7k 1%",
-    "footprint": "R0805",
-    "nets": {
-      "1": "+3V3",
-      "2": "I2C_SCL"
-    },
-    "x": 137,
-    "y": 107,
-    "angle": 0,
-    "uuid": "405ff614-ed84-5729-83a4-7be92380f351",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "C33",
-    "symbol": "C",
-    "value": "100nF 16V",
-    "footprint": "C0805",
-    "nets": {
-      "1": "+3V3",
-      "2": "GND"
-    },
-    "x": 145,
-    "y": 101,
-    "angle": 0,
-    "uuid": "e4fdc8d0-93df-5e41-b0b6-46dc95ba52ed",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "J13",
-    "symbol": "J4",
-    "value": "SPARE EXPANDER I/O",
-    "footprint": "Header4",
-    "nets": {
-      "1": "IO_SPARE4",
-      "2": "IO_SPARE5",
-      "3": "IO_SPARE6",
-      "4": "IO_SPARE7"
-    },
-    "x": 160,
-    "y": 95,
-    "angle": 0,
-    "uuid": "66f290e5-46e6-5fda-ba8c-40f55a1078c7",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "TP1",
-    "symbol": "TP",
-    "value": "GND",
-    "footprint": "TP1",
-    "nets": {
-      "1": "GND"
-    },
-    "x": 138,
-    "y": 88,
-    "angle": 0,
-    "uuid": "fefac00a-97dc-5681-a05a-e0b9112481bf",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "TP2",
-    "symbol": "TP",
-    "value": "+3V3",
-    "footprint": "TP1",
-    "nets": {
-      "1": "+3V3"
-    },
-    "x": 104,
-    "y": 81,
-    "angle": 0,
-    "uuid": "ae16fa45-3a30-59e2-a1e4-1aebc7601268",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "TP3",
-    "symbol": "TP",
-    "value": "+5V_SYS",
-    "footprint": "TP1",
-    "nets": {
-      "1": "+5V_SYS"
-    },
-    "x": 129,
-    "y": 75,
-    "angle": 0,
-    "uuid": "de1e95a0-a35e-5538-b879-cbc2747ad533",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "TP4",
-    "symbol": "TP",
-    "value": "P1P2_RX",
-    "footprint": "TP1",
-    "nets": {
-      "1": "P1P2_RX"
-    },
-    "x": 103,
-    "y": 99,
-    "angle": 0,
-    "uuid": "41640c40-069a-5abd-a150-200c019a9498",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
     "ref": "J1",
     "symbol": "J2",
     "value": "P1 / P2",
@@ -1714,6 +1455,635 @@
     "uuid": "182f5130-40f9-5780-9be4-66f68d64fba2",
     "sheet": "io",
     "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "U1",
+    "symbol": "ESP32_C6_MINI_1",
+    "value": "ESP32-C6-MINI-1-N4",
+    "footprint": "ESP32_C6_MINI_1",
+    "nets": {
+      "1": "GND",
+      "2": "GND",
+      "11": "GND",
+      "14": "GND",
+      "36": "GND",
+      "37": "GND",
+      "38": "GND",
+      "39": "GND",
+      "40": "GND",
+      "41": "GND",
+      "42": "GND",
+      "43": "GND",
+      "44": "GND",
+      "45": "GND",
+      "46": "GND",
+      "47": "GND",
+      "48": "GND",
+      "49": "GND",
+      "50": "GND",
+      "51": "GND",
+      "52": "GND",
+      "53": "GND",
+      "3": "+3V3",
+      "6": "P1P2_ENABLE",
+      "8": "ESP_EN",
+      "12": "P1P2_TX",
+      "13": "P1P2_RX",
+      "15": "I2C_SDA",
+      "16": "I2C_SCL",
+      "17": "ESP_USB_DM",
+      "18": "ESP_USB_DP",
+      "22": "BOOT_IO8",
+      "23": "BOOT_IO9",
+      "24": "X10A_TX",
+      "25": "X10A_RX",
+      "26": "ONEWIRE",
+      "27": "PUMP_PWM",
+      "30": "UART0_RX",
+      "31": "UART0_TX"
+    },
+    "x": 120,
+    "y": 51.2,
+    "angle": 0,
+    "uuid": "7495af4c-5102-591d-bc22-0d5daf8b9e51",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": "https://www.espressif.com/sites/default/files/documentation/esp32-c6-mini-1_mini-1u_datasheet_en.pdf"
+  },
+  {
+    "ref": "JP3",
+    "symbol": "J2",
+    "value": "DAIKIN POWER ENABLE",
+    "footprint": "Header2",
+    "nets": {
+      "1": "+5V_SYS",
+      "2": "DAIKIN_5V_FEED"
+    },
+    "x": 119,
+    "y": 78,
+    "angle": 90,
+    "uuid": "0845257f-f5af-52ee-adfb-b8d93f054859",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "D10",
+    "symbol": "D",
+    "value": "SS14",
+    "footprint": "SMA",
+    "nets": {
+      "1": "+5V_MCU",
+      "2": "USB_VBUS"
+    },
+    "x": 156,
+    "y": 64,
+    "angle": 90,
+    "uuid": "438b2680-4931-51d3-becd-8eda572168f1",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "D11",
+    "symbol": "D",
+    "value": "SS14",
+    "footprint": "SMA",
+    "nets": {
+      "1": "+5V_MCU",
+      "2": "DAIKIN_5V_FEED"
+    },
+    "x": 130,
+    "y": 74,
+    "angle": 90,
+    "uuid": "337e9673-f35f-5c22-9262-ca11ae64ef15",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "U7",
+    "symbol": "TLV1117LV33",
+    "value": "TLV1117LV33DCYR",
+    "footprint": "SOT223",
+    "nets": {
+      "1": "GND",
+      "2": "+3V3",
+      "3": "+5V_MCU"
+    },
+    "x": 130,
+    "y": 86,
+    "angle": 0,
+    "uuid": "f2578609-3da0-5405-9379-ddc82916f672",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf"
+  },
+  {
+    "ref": "C30",
+    "symbol": "CP",
+    "value": "470uF 10V low ESR",
+    "footprint": "CP8",
+    "nets": {
+      "1": "+5V_SYS",
+      "2": "GND"
+    },
+    "x": 131,
+    "y": 97,
+    "angle": 0,
+    "uuid": "b220d342-0f15-547b-9673-f629cf21a178",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "C31",
+    "symbol": "C",
+    "value": "100nF 16V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "x": 111.1,
+    "y": 49,
+    "angle": 0,
+    "uuid": "bdb7ecc1-e90b-52a3-9123-6d13df7a8581",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "C32",
+    "symbol": "C",
+    "value": "10uF 10V X7R",
+    "footprint": "C0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "x": 111.1,
+    "y": 52,
+    "angle": 0,
+    "uuid": "7f790d7e-3d3c-595f-b4b0-220d2862571c",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "C34",
+    "symbol": "C",
+    "value": "4.7uF 10V X7R",
+    "footprint": "C0805",
+    "nets": {
+      "1": "+5V_MCU",
+      "2": "GND"
+    },
+    "x": 126.5,
+    "y": 92,
+    "angle": 0,
+    "uuid": "ad5a2932-73d8-527e-abc9-6009e07a043b",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "C35",
+    "symbol": "C",
+    "value": "10uF 10V X7R",
+    "footprint": "C0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "x": 122,
+    "y": 86,
+    "angle": 0,
+    "uuid": "3ecf5483-c5b5-5044-bdc5-11d89f3b8c4b",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "C36",
+    "symbol": "C",
+    "value": "1uF 10V X7R",
+    "footprint": "C0805",
+    "nets": {
+      "1": "ESP_EN",
+      "2": "GND"
+    },
+    "x": 111.1,
+    "y": 55,
+    "angle": 0,
+    "uuid": "ff19bff5-4111-5577-aa18-46745f4d6fc7",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "R32",
+    "symbol": "R",
+    "value": "10k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "ESP_EN"
+    },
+    "x": 107,
+    "y": 58.5,
+    "angle": 0,
+    "uuid": "4adf1f04-3457-5a6c-944e-aa592923fc19",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "R33",
+    "symbol": "R",
+    "value": "10k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "BOOT_IO8"
+    },
+    "x": 125,
+    "y": 60,
+    "angle": 0,
+    "uuid": "cbca7a86-6cf9-596d-930e-b8029dd37329",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "R34",
+    "symbol": "R",
+    "value": "10k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "BOOT_IO9"
+    },
+    "x": 129,
+    "y": 60,
+    "angle": 0,
+    "uuid": "ce06934b-5f12-5283-87a6-196ccbaa09d2",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "SW1",
+    "symbol": "SW",
+    "value": "RESET",
+    "footprint": "SW_TL3342",
+    "nets": {
+      "1": "ESP_EN",
+      "2": "GND"
+    },
+    "x": 108,
+    "y": 65,
+    "angle": 0,
+    "uuid": "232ba02e-b092-5e07-be9f-6251ebe4333e",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "SW2",
+    "symbol": "SW",
+    "value": "BOOT",
+    "footprint": "SW_TL3342",
+    "nets": {
+      "1": "BOOT_IO9",
+      "2": "GND"
+    },
+    "x": 124,
+    "y": 68,
+    "angle": 0,
+    "uuid": "6f5d0862-de33-5446-b7b6-f7edf2c4fb99",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "J14",
+    "symbol": "USB_C",
+    "value": "USB4105-GF-A-060",
+    "footprint": "USB_C_GCT4105",
+    "nets": {
+      "A1": "GND",
+      "A12": "GND",
+      "B1": "GND",
+      "B12": "GND",
+      "SH": "GND",
+      "A4": "USB_VBUS",
+      "A9": "USB_VBUS",
+      "B4": "USB_VBUS",
+      "B9": "USB_VBUS",
+      "A5": "USB_CC1",
+      "B5": "USB_CC2",
+      "A6": "USB_DP",
+      "B6": "USB_DP",
+      "A7": "USB_DM",
+      "B7": "USB_DM"
+    },
+    "x": 151,
+    "y": 48.5,
+    "angle": 180,
+    "uuid": "ab1b299f-f2e5-50f1-9e35-a33836309082",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+  },
+  {
+    "ref": "U8",
+    "symbol": "USB_ESD",
+    "value": "USBLC6-2SC6",
+    "footprint": "SOT23_6",
+    "nets": {
+      "1": "USB_DM",
+      "6": "USB_DM",
+      "3": "USB_DP",
+      "4": "USB_DP",
+      "2": "GND",
+      "5": "USB_VBUS"
+    },
+    "x": 151,
+    "y": 57.5,
+    "angle": 270,
+    "uuid": "63de04ce-a743-5fd1-b46f-71d7c1b52fc7",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+  },
+  {
+    "ref": "C37",
+    "symbol": "C",
+    "value": "100nF 16V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "USB_VBUS",
+      "2": "GND"
+    },
+    "x": 155,
+    "y": 59,
+    "angle": 0,
+    "uuid": "739d6dea-0174-5f44-b239-c9054623ce86",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "R35",
+    "symbol": "R",
+    "value": "5.1k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "USB_CC1",
+      "2": "GND"
+    },
+    "x": 157,
+    "y": 56,
+    "angle": 0,
+    "uuid": "a3b5d9d8-6cba-5ccb-902d-c4851de8052a",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "R36",
+    "symbol": "R",
+    "value": "5.1k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "USB_CC2",
+      "2": "GND"
+    },
+    "x": 161,
+    "y": 56,
+    "angle": 0,
+    "uuid": "37523129-6ef6-5c43-9b9e-54892ff5dce6",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "R37",
+    "symbol": "R",
+    "value": "22R 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "ESP_USB_DM",
+      "2": "USB_DM"
+    },
+    "x": 117.6,
+    "y": 59,
+    "angle": 270,
+    "uuid": "c4099cec-2505-5cb2-9cbb-932d008e8c9a",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "R38",
+    "symbol": "R",
+    "value": "22R 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "ESP_USB_DP",
+      "2": "USB_DP"
+    },
+    "x": 120.6,
+    "y": 59,
+    "angle": 270,
+    "uuid": "bd0fbca4-06bc-5730-a33d-aa7b2448d071",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "J15",
+    "symbol": "J4",
+    "value": "UART0 RECOVERY 3V3 LOGIC",
+    "footprint": "Header4",
+    "nets": {
+      "1": "GND",
+      "2": "UART0_TX",
+      "3": "UART0_RX",
+      "4": "+3V3"
+    },
+    "x": 136,
+    "y": 70,
+    "angle": 0,
+    "uuid": "3a26cc71-4342-56a4-bb3b-d0c70f274668",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "U6",
+    "symbol": "TCA9534",
+    "value": "TCA9534PWR",
+    "footprint": "TSSOP16",
+    "nets": {
+      "1": "GND",
+      "2": "GND",
+      "3": "GND",
+      "4": "RELAY_1",
+      "5": "RELAY_2",
+      "6": "RELAY_3",
+      "7": "RELAY_4",
+      "8": "GND",
+      "9": "IO_SPARE4",
+      "10": "IO_SPARE5",
+      "11": "IO_SPARE6",
+      "12": "IO_SPARE7",
+      "14": "I2C_SCL",
+      "15": "I2C_SDA",
+      "16": "+3V3"
+    },
+    "x": 145,
+    "y": 108,
+    "angle": 0,
+    "uuid": "371f0a95-ae2e-5531-961d-dfceeca4e00a",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": "http://www.ti.com/lit/ds/symlink/tca9534.pdf"
+  },
+  {
+    "ref": "R30",
+    "symbol": "R",
+    "value": "4.7k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "I2C_SDA"
+    },
+    "x": 137,
+    "y": 103,
+    "angle": 0,
+    "uuid": "b81297cf-1cf3-57b0-894c-52870cc5bae0",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "R31",
+    "symbol": "R",
+    "value": "4.7k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "I2C_SCL"
+    },
+    "x": 137,
+    "y": 107,
+    "angle": 0,
+    "uuid": "405ff614-ed84-5729-83a4-7be92380f351",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "C33",
+    "symbol": "C",
+    "value": "100nF 16V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "x": 145,
+    "y": 101,
+    "angle": 0,
+    "uuid": "e4fdc8d0-93df-5e41-b0b6-46dc95ba52ed",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "J13",
+    "symbol": "J4",
+    "value": "SPARE EXPANDER I/O",
+    "footprint": "Header4",
+    "nets": {
+      "1": "IO_SPARE4",
+      "2": "IO_SPARE5",
+      "3": "IO_SPARE6",
+      "4": "IO_SPARE7"
+    },
+    "x": 160,
+    "y": 95,
+    "angle": 0,
+    "uuid": "66f290e5-46e6-5fda-ba8c-40f55a1078c7",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "TP1",
+    "symbol": "TP",
+    "value": "GND",
+    "footprint": "TP1",
+    "nets": {
+      "1": "GND"
+    },
+    "x": 138,
+    "y": 88,
+    "angle": 0,
+    "uuid": "fefac00a-97dc-5681-a05a-e0b9112481bf",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "TP2",
+    "symbol": "TP",
+    "value": "+3V3",
+    "footprint": "TP1",
+    "nets": {
+      "1": "+3V3"
+    },
+    "x": 104,
+    "y": 81,
+    "angle": 0,
+    "uuid": "ae16fa45-3a30-59e2-a1e4-1aebc7601268",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "TP3",
+    "symbol": "TP",
+    "value": "+5V_SYS",
+    "footprint": "TP1",
+    "nets": {
+      "1": "+5V_SYS"
+    },
+    "x": 115,
+    "y": 86,
+    "angle": 0,
+    "uuid": "de1e95a0-a35e-5538-b879-cbc2747ad533",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "TP4",
+    "symbol": "TP",
+    "value": "P1P2_RX",
+    "footprint": "TP1",
+    "nets": {
+      "1": "P1P2_RX"
+    },
+    "x": 103,
+    "y": 99,
+    "angle": 0,
+    "uuid": "41640c40-069a-5abd-a150-200c019a9498",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
     "datasheet": ""
   }
 ]

@@ -144,7 +144,7 @@
         "min_connection": 0.15,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.25,
+        "min_hole_clearance": 0.15,
         "min_hole_to_hole": 0.25,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
@@ -674,16 +674,16 @@
       "altherma"
     ],
     [
+      "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+      "Relay controls, PWM and temperature sensors"
+    ],
+    [
       "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
       "P1/P2 transceiver and bus power"
     ],
     [
       "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
       "Isolated X10A UART and power"
-    ],
-    [
-      "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-      "Relay controls, PWM and temperature sensors"
     ]
   ],
   "text_variables": {},

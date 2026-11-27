@@ -1,5 +1,8 @@
 # ESP32-C3 SuperMini pinout
 
+Historical reference for revision 0.1. Revision 0.2 uses the soldered
+[ESP32-C6-MINI-1 module](../esp32-c6-mini-1.md); this pinout does not apply.
+
 ## Component-side view
 
 Hold the board with its components facing you and the USB-C connector at the

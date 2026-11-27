@@ -3456,7 +3456,7 @@
 	)
 	(wire
 		(pts
-			(xy 358.14 106.68) (xy 372.11 106.68)
+			(xy 358.14 106.68) (xy 363.22 106.68)
 		)
 		(stroke
 			(width 0)
@@ -3473,16 +3473,6 @@
 			(type default)
 		)
 		(uuid "885b24ec-8433-5f15-be2c-dfd476fd3570")
-	)
-	(wire
-		(pts
-			(xy 71.12 172.72) (xy 78.74 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "88f5830e-ab7c-4b92-8e26-6b5a1b43d659")
 	)
 	(wire
 		(pts
@@ -3773,16 +3763,6 @@
 			(type default)
 		)
 		(uuid "b3509e15-50c1-5197-9354-4d9e3e266f90")
-	)
-	(wire
-		(pts
-			(xy 364.49 124.46) (xy 373.38 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b362317b-e2fd-4bc2-8fd9-804359c4cbf6")
 	)
 	(wire
 		(pts
@@ -4324,7 +4304,7 @@
 	)
 	(global_label "HBS_DAMP"
 		(shape input)
-		(at 372.11 106.68 0)
+		(at 339.09 106.68 0)
 		(effects
 			(font
 				(size 0.9 0.9)
@@ -4333,7 +4313,7 @@
 		)
 		(uuid "16515aa7-140e-5dee-b1b7-d01983120080")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 372.11 106.68 0)
+			(at 339.09 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5358,7 +5338,7 @@
 	)
 	(global_label "HBS_HNA"
 		(shape input)
-		(at 372.11 124.46 0)
+		(at 364.49 124.46 0)
 		(effects
 			(font
 				(size 0.9 0.9)
@@ -5367,7 +5347,7 @@
 		)
 		(uuid "fa0cf97b-8d3b-56a4-bf19-db70a45468dc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 372.11 124.46 0)
+			(at 364.49 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
