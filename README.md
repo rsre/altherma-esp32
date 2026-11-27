@@ -11,8 +11,6 @@ controls, a separate pump PWM output, and three DS18B20 connections.
 ## Features
 
 - ESP32 C3 for control.
-    https://es.aliexpress.com/item/1005007785809540.html
-    https://es.aliexpress.com/item/1005009157602185.html
 - Uses [Analog Devices MAX22088](https://www.analog.com/en/products/max22088.html).
 - Connects also on port X10A for extra information.
 

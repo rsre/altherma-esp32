@@ -169,6 +169,8 @@ Checked references:
 
 - [SuperMini manufacturer documentation](https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html),
   including its component-side dimension drawing and bottom-side pinout.
+  A [local pinout reference](../../docs/esp32-c3-supermini-pinout.md) includes
+  both viewing orientations and the carrier pad numbering.
 - [MAX22088 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/max22088.pdf),
   pin table and active-inductor application; [package 21-0139](https://mds.analog.com/api/public/content/tqfn_21-0139.pdf),
   T2444+4C row: 4 × 4 mm body, 0.5 mm pitch, 2.6 × 2.6 mm exposed pad.
