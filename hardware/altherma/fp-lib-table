@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "Altherma") (type "KiCad") (uri "${KIPRJMOD}/lib/Altherma.pretty") (options "") (descr "Project-local footprints")))

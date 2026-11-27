@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Import an optional routing session and add ground pours and EP vias.
+
+Run with KiCad's Python after build_board.py and routing. This edits the PCB.
+Always run KiCad DRC, zone refill and schematic parity afterwards.
+"""
+import argparse
+from pathlib import Path
+import pcbnew as pcb
+from build_board import OUT, polygon_zone, v
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--session',type=Path)
+    args=parser.parse_args()
+    filename=OUT/'altherma.kicad_pcb'
+    board=pcb.LoadBoard(str(filename))
+    if args.session and not pcb.ImportSpecctraSES(board,str(args.session.resolve())):
+        raise RuntimeError('Routing session import failed')
+    if any(not z.GetIsRuleArea() for z in board.Zones()):
+        raise RuntimeError('Board already has pours; do not add them twice')
+    ground=board.FindNet('GND')
+    primary=board.FindNet('X10A_GND')
+    mainpoly=[(50.5,85.5),(90.8,85.5),(90.8,45.5),(184.5,45.5),(184.5,179.5),(50.5,179.5)]
+    primarypoly=[(50.5,45.5),(79.5,45.5),(79.5,70.5),(84,70.5),(84,81.5),(50.5,81.5)]
+    for layer in [pcb.F_Cu,pcb.B_Cu]:
+        polygon_zone(board,mainpoly,layer,ground)
+        polygon_zone(board,primarypoly,layer,primary)
+    pcb.ZONE_FILLER(board).Fill(board.Zones())
+    pcb.SaveBoard(str(filename),board)
+    print('Added separate ground pours; exposed-pad ground vias were placed before routing.')
+
+
+if __name__=='__main__':
+    main()

@@ -1,5 +1,13 @@
 # Altherma ESP32 control
 
+## Hardware design
+
+The KiCad 10 project, local symbol/footprint libraries, schematic PDF, BOM and
+PCB review files are in [hardware/altherma](hardware/altherma/README.md).
+Revision 0.1 is an engineering draft for the D6V7/D9W7 family, using an
+ESP32-C3 SuperMini, simultaneous isolated X10A and P1/P2, four external relay
+controls, a separate pump PWM output, and three DS18B20 connections.
+
 ## Features
 
 - ESP32 C3 for control.

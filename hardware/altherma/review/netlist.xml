@@ -1,0 +1,3326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/Users/ricardo/Documents/GitHub/altherma-esp32/hardware/altherma/altherma.kicad_sch</source>
+    <date>2026-11-27T17:22:53</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Altherma ESP32 — Controller and GPIO expansion</title>
+        <company/>
+        <rev>0.1 DRAFT</rev>
+        <date>2026-11-27</date>
+        <source>altherma.kicad_sch</source>
+        <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/">
+      <title_block>
+        <title>Altherma ESP32 — P1/P2 transceiver and bus power</title>
+        <company/>
+        <rev>0.1 DRAFT</rev>
+        <date>2026-11-27</date>
+        <source>p1p2.kicad_sch</source>
+        <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/Isolated X10A UART and power/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/">
+      <title_block>
+        <title>Altherma ESP32 — Isolated X10A UART and power</title>
+        <company/>
+        <rev>0.1 DRAFT</rev>
+        <date>2026-11-27</date>
+        <source>x10a.kicad_sch</source>
+        <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/">
+      <title_block>
+        <title>Altherma ESP32 — Relay controls, PWM and temperature sensors</title>
+        <company/>
+        <rev>0.1 DRAFT</rev>
+        <date>2026-11-27</date>
+        <source>io.kicad_sch</source>
+        <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C30">
+      <value>470uF 10V low ESR</value>
+      <footprint>Altherma:CP8</footprint>
+      <fields>
+        <field name="Footprint">Altherma:CP8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="CP" description="Polarized capacitor"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b220d342-0f15-547b-9673-f629cf21a178</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C31">
+      <value>100nF 16V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bdb7ecc1-e90b-52a3-9123-6d13df7a8581</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C32">
+      <value>10uF 10V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7f790d7e-3d3c-595f-b4b0-220d2862571c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C33">
+      <value>100nF 16V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4fdc8d0-93df-5e41-b0b6-46dc95ba52ed</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J13">
+      <value>SPARE EXPANDER I/O</value>
+      <footprint>Altherma:Header4</footprint>
+      <fields>
+        <field name="Footprint">Altherma:Header4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J4" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>66f290e5-46e6-5fda-ba8c-40f55a1078c7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP3">
+      <value>OPEN FOR USB FLASHING</value>
+      <footprint>Altherma:Header2</footprint>
+      <fields>
+        <field name="Footprint">Altherma:Header2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J2" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0845257f-f5af-52ee-adfb-b8d93f054859</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R30">
+      <value>4.7k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b81297cf-1cf3-57b0-894c-52870cc5bae0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R31">
+      <value>4.7k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>405ff614-ed84-5729-83a4-7be92380f351</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>GND</value>
+      <footprint>Altherma:TP1</footprint>
+      <fields>
+        <field name="Footprint">Altherma:TP1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TP" description="test point"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fefac00a-97dc-5681-a05a-e0b9112481bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>+3V3</value>
+      <footprint>Altherma:TP1</footprint>
+      <fields>
+        <field name="Footprint">Altherma:TP1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TP" description="test point"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae16fa45-3a30-59e2-a1e4-1aebc7601268</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>+5V_SYS</value>
+      <footprint>Altherma:TP1</footprint>
+      <fields>
+        <field name="Footprint">Altherma:TP1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TP" description="test point"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de1e95a0-a35e-5538-b879-cbc2747ad533</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>P1P2_RX</value>
+      <footprint>Altherma:TP1</footprint>
+      <fields>
+        <field name="Footprint">Altherma:TP1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TP" description="test point"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>41640c40-069a-5abd-a150-200c019a9498</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>ESP32-C3 SuperMini</value>
+      <footprint>Altherma:ESP32_C3_SuperMini</footprint>
+      <datasheet>https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:ESP32_C3_SuperMini</field>
+        <field name="Datasheet">https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="ESP32_C3_SuperMini" description="Socketed SuperMini; project pad numbers; component-side USB top and 5V top right"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7495af4c-5102-591d-bc22-0d5daf8b9e51</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U6">
+      <value>TCA9534PWR</value>
+      <footprint>Altherma:TSSOP16</footprint>
+      <datasheet>http://www.ti.com/lit/ds/symlink/tca9534.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:TSSOP16</field>
+        <field name="Datasheet">http://www.ti.com/lit/ds/symlink/tca9534.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TCA9534" description="8-bit I/O Expander, I2C / SMBus interface, interrupt output, fixed address bits 0b0100xxx, TSSOP-16 / SOIC-16"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="Texas-Instruments Port-Expander TCA9534DWR TCA9534DWT TCA9534PWR"/>
+      <property name="ki_fp_filters" value="TSSOP*4.4x5mm?P0.65mm* *SOIC*7.5x10.3mm?P1.27mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>371f0a95-ae2e-5531-961d-dfceeca4e00a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="13"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="16"/>
+            <pin num="8"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C1">
+      <value>22uF 50V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>b183dbed-a722-5606-9ecb-28a02cece2d1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>22uF 50V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>e5a55bc4-9a7b-5e98-b343-f32152d63438</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>22uF 50V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>eb89eee2-10d9-53c6-94a5-53f185195592</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>22uF 50V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>6fa24ed0-8c2f-51b5-bd82-0764f89ec6e7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>100nF 50V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>a4d7fa3a-6cd0-58b4-8e5b-add873d81f00</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100nF 50V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>74f44ec7-f74e-5e04-a270-61d728eebfd2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>1uF 50V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>d2d1ad44-0e89-523c-a367-6e4f1047fb47</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>330uF 35V low ESR</value>
+      <footprint>Altherma:CP10</footprint>
+      <fields>
+        <field name="Footprint">Altherma:CP10</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="CP" description="Polarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>46ffa898-c30d-5e4b-bd2d-1acb3ad18a7c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>1uF 16V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>1f710983-fdb5-596f-bdd5-e92b3184bba0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>10uF 16V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>aa45f972-0e91-58fe-8088-8cf192484a3f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>10uF 50V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>3df8d0b2-6e0c-551d-9303-eb10aa3db947</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>100nF 50V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>da9e9a1c-2876-5981-aff0-0ad437bb7541</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>22uF 10V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>55d144ed-7407-5c83-9cef-67f31aa26754</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>22uF 10V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>bf29df91-c748-5a2d-adbf-0457d804ce27</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>SS14</value>
+      <footprint>Altherma:SMA</footprint>
+      <fields>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="D" description="Schottky diode"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>23dace27-ccd6-5a56-baff-bbdb31f46522</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>SS14</value>
+      <footprint>Altherma:SMA</footprint>
+      <fields>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="D" description="Schottky diode"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>6bd1c097-285e-5254-8cba-d2c957c695a4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>SS14</value>
+      <footprint>Altherma:SMA</footprint>
+      <fields>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="D" description="Schottky diode"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>52479762-4608-56a0-8463-d8d3e89d622c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D4">
+      <value>SS14</value>
+      <footprint>Altherma:SMA</footprint>
+      <fields>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="D" description="Schottky diode"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>dc64a5e9-d486-5f85-b22a-ea2553515453</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D5">
+      <value>SMBJ24A</value>
+      <footprint>Altherma:SMB</footprint>
+      <fields>
+        <field name="Footprint">Altherma:SMB</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TVS" description="Bidirectional transient-voltage-suppression diode"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>e1729fb7-f184-595e-b58a-a440c1023481</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D6">
+      <value>SMAJ5.0A</value>
+      <footprint>Altherma:SMA</footprint>
+      <fields>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TVS" description="Bidirectional transient-voltage-suppression diode"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>7804d36d-ff32-520d-a03a-3abe25e9edd4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D7">
+      <value>SMAJ5.0A</value>
+      <footprint>Altherma:SMA</footprint>
+      <fields>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TVS" description="Bidirectional transient-voltage-suppression diode"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>73c5bbc7-9750-5386-ac7e-3f62524e6479</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D8">
+      <value>SS14</value>
+      <footprint>Altherma:SMA</footprint>
+      <fields>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="D" description="Schottky diode"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>5a60671d-d3cd-5c50-808a-7dc5703d7e2e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>P1 / P2</value>
+      <footprint>Altherma:JST_EH_2</footprint>
+      <fields>
+        <field name="Footprint">Altherma:JST_EH_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J2" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>a56527ef-2b45-5fb5-b965-d6b4e575fff0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>4.7uH SRN6028-4R7M</value>
+      <footprint>Altherma:L_SRN6028</footprint>
+      <fields>
+        <field name="Footprint">Altherma:L_SRN6028</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="L" description="Inductor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>4d7e05d6-b140-5300-841c-e3af27123a39</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q6">
+      <value>MMBT3904</value>
+      <footprint>Altherma:SOT23</footprint>
+      <datasheet>https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:SOT23</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="NPN" description="0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>c43b2d9b-1203-59c5-908c-9dac7a52fa89</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>1R 1% pulse-rated</value>
+      <footprint>Altherma:R1206</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R1206</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>633ebb72-062e-5505-b4d1-4370d75ad925</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>4.7R 1% pulse-rated</value>
+      <footprint>Altherma:R1206</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R1206</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>67f1e3b0-7ec9-53e0-a674-fe6ecf76234e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>4.7R 1% pulse-rated</value>
+      <footprint>Altherma:R1206</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R1206</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>30e69835-bcdc-5044-a2bb-018c1aa2e428</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>180k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>1d23aee3-9ee0-54cf-870f-1eb724022c25</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>62k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>bf9d6ad4-7365-5927-8aae-9b55fb145701</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>27k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>a57d20d1-0928-51cd-b07c-e6bf7fbe6316</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>4.3k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>9bae9af3-bf86-572f-aa73-a9e9dde511c0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>20k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>d390fb0f-faf8-5330-9f47-e17e3957bca5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>82R 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>98ab5c93-eaf4-572e-bf26-d1c44dd7d101</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>4.7k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>400c3633-e051-5f97-afdf-ebd981f5a87b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>93f7e3d9-bc62-514d-83fc-e65b0df35936</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>a0150cad-881f-5b95-a456-dd5c4ead4252</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R54">
+      <value>1k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>88225efb-8259-53cb-85f7-106d6eba4528</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R55">
+      <value>100k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>fda52a56-2700-50c2-8c1e-c2cb2c89b551</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>MAX22088GTG+</value>
+      <footprint>Altherma:MAX22088_T2444_4C</footprint>
+      <datasheet>https://www.analog.com/media/en/technical-documentation/data-sheets/max22088.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:MAX22088_T2444_4C</field>
+        <field name="Datasheet">https://www.analog.com/media/en/technical-documentation/data-sheets/max22088.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="MAX22088" description="MAX22088GTG+; exposed pad numbered 25; T2444+4C"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>561ebfdf-087f-5acb-956d-f495621d18f5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="19"/>
+            <pin num="9"/>
+            <pin num="16"/>
+            <pin num="25"/>
+            <pin num="6"/>
+            <pin num="13"/>
+            <pin num="24"/>
+            <pin num="10"/>
+            <pin num="8"/>
+            <pin num="18"/>
+            <pin num="17"/>
+            <pin num="11"/>
+            <pin num="7"/>
+            <pin num="12"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>AP63205WU-7</value>
+      <footprint>Altherma:TSOT26</footprint>
+      <datasheet>https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:TSOT26</field>
+        <field name="Datasheet">https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="AP63205" description="2A, 1.1MHz Buck DC/DC Converter, fixed 5.0V output voltage, TSOT-23-6"/>
+      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
+      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="ki_keywords" value="2A Buck DC/DC"/>
+      <property name="ki_fp_filters" value="TSOT?23*"/>
+      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
+      <tstamps>39a6f2aa-b842-5d3b-a9a9-5c82d6574a95</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C20">
+      <value>10uF 16V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Isolated X10A UART and power"/>
+      <property name="Sheetfile" value="x10a.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Isolated X10A UART and power/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
+      <tstamps>fa6e8084-8cc3-5a25-992d-c1ee1209b36d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C21">
+      <value>100nF 16V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Isolated X10A UART and power"/>
+      <property name="Sheetfile" value="x10a.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Isolated X10A UART and power/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
+      <tstamps>bc6192b4-f1e9-518d-977c-4b5f59c8da08</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C22">
+      <value>10uF 16V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Isolated X10A UART and power"/>
+      <property name="Sheetfile" value="x10a.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Isolated X10A UART and power/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
+      <tstamps>3f425fb5-4bbd-5891-8faa-cb9ae82ac409</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C23">
+      <value>100nF 16V</value>
+      <footprint>Altherma:C0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Isolated X10A UART and power"/>
+      <property name="Sheetfile" value="x10a.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Isolated X10A UART and power/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
+      <tstamps>22a9d058-27c3-5c5f-825b-6c24b575cb0b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D9">
+      <value>SS14</value>
+      <footprint>Altherma:SMA</footprint>
+      <fields>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="D" description="Schottky diode"/>
+      <property name="Sheetname" value="Isolated X10A UART and power"/>
+      <property name="Sheetfile" value="x10a.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Isolated X10A UART and power/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
+      <tstamps>20ab7b4c-1278-5e7a-a400-abac820d732b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>X10A 5-pin EH</value>
+      <footprint>Altherma:JST_EH_5</footprint>
+      <fields>
+        <field name="Footprint">Altherma:JST_EH_5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J5" description="Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="Isolated X10A UART and power"/>
+      <property name="Sheetfile" value="x10a.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Isolated X10A UART and power/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
+      <tstamps>253c212c-ee0e-5476-8699-4073b9b0a7af</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R20">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Isolated X10A UART and power"/>
+      <property name="Sheetfile" value="x10a.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Isolated X10A UART and power/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
+      <tstamps>8a446d03-1cd0-56d9-99c0-02d0170ef1a6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R21">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Isolated X10A UART and power"/>
+      <property name="Sheetfile" value="x10a.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Isolated X10A UART and power/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
+      <tstamps>f7a525e0-7c98-5e83-a5c5-3ac325247268</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>TRACO TMR 0511</value>
+      <footprint>Altherma:TRACO_TMR_0511</footprint>
+      <datasheet>https://www.tracopower.com/products/tmr2.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:TRACO_TMR_0511</field>
+        <field name="Datasheet">https://www.tracopower.com/products/tmr2.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TMR_0511" description="TMR 0511; 5V 400mA regulated isolated converter"/>
+      <property name="Sheetname" value="Isolated X10A UART and power"/>
+      <property name="Sheetfile" value="x10a.kicad_sch"/>
+      <sheetpath names="/Isolated X10A UART and power/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
+      <tstamps>cf8b2d7a-9640-52b1-bfa9-6cb63c0ad9e5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>ISO6721BDR</value>
+      <footprint>Altherma:SOIC8</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/iso6721r.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:SOIC8</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/iso6721r.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="ISO6721" description="Low Power Dual-Channel 1/1 Digital Isolator, 50Mbps 11ns, Fail-Safe High, SOIC-8 (150mil)"/>
+      <property name="Sheetname" value="Isolated X10A UART and power"/>
+      <property name="Sheetfile" value="x10a.kicad_sch"/>
+      <property name="ki_keywords" value="2Ch Dual Digital Isolator 50Mbps"/>
+      <property name="ki_fp_filters" value="*SOIC*3.9x4.9mm*P1.27mm*"/>
+      <sheetpath names="/Isolated X10A UART and power/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
+      <tstamps>596bbcf7-b89a-529b-b9ec-b1f769acec13</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>Tank input</value>
+      <footprint>Altherma:JST_EH_3</footprint>
+      <fields>
+        <field name="Footprint">Altherma:JST_EH_3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J3" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>945540b7-dc65-5e83-a984-749ef94acc90</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>Tank output</value>
+      <footprint>Altherma:JST_EH_3</footprint>
+      <fields>
+        <field name="Footprint">Altherma:JST_EH_3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J3" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>94b0a24c-3a5e-5a2f-8f80-99e233085571</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>Room</value>
+      <footprint>Altherma:JST_EH_3</footprint>
+      <fields>
+        <field name="Footprint">Altherma:JST_EH_3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J3" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>799e3317-7649-57f6-a3ef-97bf7d1b35e0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>J1 thermostat</value>
+      <footprint>Altherma:JST_EH_3</footprint>
+      <fields>
+        <field name="Footprint">Altherma:JST_EH_3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J3" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>4b6802e8-5ae5-51e8-a343-e82cdaaa6c98</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J8">
+      <value>SG1</value>
+      <footprint>Altherma:JST_EH_3</footprint>
+      <fields>
+        <field name="Footprint">Altherma:JST_EH_3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J3" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>153a3426-66d2-506a-b39c-fdb72ef2a1ab</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J9">
+      <value>SG2</value>
+      <footprint>Altherma:JST_EH_3</footprint>
+      <fields>
+        <field name="Footprint">Altherma:JST_EH_3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J3" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>b7a17bd2-56ca-5294-9cd3-4481dc8441be</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J10">
+      <value>Relay 4 / pump</value>
+      <footprint>Altherma:JST_EH_3</footprint>
+      <fields>
+        <field name="Footprint">Altherma:JST_EH_3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J3" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>20091a15-a61b-5b93-919b-b3f085cc3d26</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J11">
+      <value>EXTERNAL RELAY SUPPLY</value>
+      <footprint>Altherma:JST_EH_2</footprint>
+      <fields>
+        <field name="Footprint">Altherma:JST_EH_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J2" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>3f6a5708-79e7-595d-8b67-2889f08afa0b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J12">
+      <value>PUMP PWM / GND</value>
+      <footprint>Altherma:JST_EH_2</footprint>
+      <fields>
+        <field name="Footprint">Altherma:JST_EH_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J2" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>b9a911b2-bac6-54cd-8c5c-c700f6b4e460</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q1">
+      <value>MMBT3904</value>
+      <footprint>Altherma:SOT23</footprint>
+      <datasheet>https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:SOT23</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="NPN" description="0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>920cfdea-66cf-53e1-bce2-eb8a187b5bf1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q2">
+      <value>MMBT3904</value>
+      <footprint>Altherma:SOT23</footprint>
+      <datasheet>https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:SOT23</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="NPN" description="0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>1a2250f1-9494-5ed6-b375-3c9413df4e2b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q3">
+      <value>MMBT3904</value>
+      <footprint>Altherma:SOT23</footprint>
+      <datasheet>https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:SOT23</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="NPN" description="0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>8ce6eb12-f83d-5786-8f2c-42ec2addbc79</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q4">
+      <value>MMBT3904</value>
+      <footprint>Altherma:SOT23</footprint>
+      <datasheet>https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:SOT23</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="NPN" description="0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>7eaffb52-d3b6-5ac1-87e0-76c79376b36f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q5">
+      <value>MMBT3904</value>
+      <footprint>Altherma:SOT23</footprint>
+      <datasheet>https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Altherma:SOT23</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="NPN" description="0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>39a43d0f-b01f-539e-bfe8-92ee535095dd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R40">
+      <value>1k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>44b5b5ce-d477-5a9e-8c3c-5ce1452bee77</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R41">
+      <value>100k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>57860611-3075-5e42-8d7b-408cc28016fa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R42">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>15b8b665-f737-50fc-be61-abac60f9ccb8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R43">
+      <value>1k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>bafba47b-fca5-572f-a767-b8d5cbc75bf3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R44">
+      <value>100k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>c9f419ff-f0a6-52ce-8cf0-a13ddb219075</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R45">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>7013dfca-3474-5373-8ad5-bf14d1b9cf6f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R46">
+      <value>1k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>7aec780f-e154-5466-bd5f-e06038c32515</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R47">
+      <value>100k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>7fed46cf-f162-50d9-ad62-9b02d346b3b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R48">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>cf534e14-f7a8-5e2d-8b91-4a9d3cd29b3e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R49">
+      <value>1k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>5c582db8-a129-5c2f-b9ed-45920c642300</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R50">
+      <value>100k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>e2ed3b18-b9d4-5682-865e-4b52506a66e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R51">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>9224cc65-cfe1-577f-9aef-407201332e24</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R52">
+      <value>1k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>68aa748b-857d-56fe-a0a9-3e1404f98c07</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R53">
+      <value>100k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>6ae1feb0-f724-5216-9b81-ee185abd4ef5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R60">
+      <value>4.7k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>182f5130-40f9-5780-9be4-66f68d64fba2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R61">
+      <value>100R 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>f6d1784d-ba6b-5714-b261-8847464311e4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R62">
+      <value>100R 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>8534dc6c-e1e5-5f02-944e-b9f28be26578</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R63">
+      <value>100R 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <fields>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Relay controls, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Relay controls, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>d6acecc0-0f97-5e4a-8bde-ca5f74b71ec3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Altherma" part="AP63205">
+      <description>2A, 1.1MHz Buck DC/DC Converter, fixed 5.0V output voltage, TSOT-23-6</description>
+      <docs>https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf</docs>
+      <footprints>
+        <fp>TSOT?23*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AP63205WU</field>
+        <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-6</field>
+        <field name="Datasheet">https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf</field>
+        <field name="Description">2A, 1.1MHz Buck DC/DC Converter, fixed 5.0V output voltage, TSOT-23-6</field>
+      </fields>
+      <pins>
+        <pin num="1" name="FB" type="input"/>
+        <pin num="2" name="EN" type="input"/>
+        <pin num="3" name="IN" type="power_in"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="SW" type="output"/>
+        <pin num="6" name="BST" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="CP">
+      <description>Polarized capacitor</description>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="D">
+      <description>Schottky diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Schottky</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Schottky diode</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="ESP32_C3_SuperMini">
+      <description>Socketed SuperMini; project pad numbers; component-side USB top and 5V top right</description>
+      <docs>https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32_C3_SuperMini</field>
+        <field name="Footprint">Altherma:ESP32_C3_SuperMini</field>
+        <field name="Datasheet">https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html</field>
+        <field name="Description">Socketed SuperMini; project pad numbers; component-side USB top and 5V top right</field>
+      </fields>
+      <pins>
+        <pin num="1" name="5V" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="3V3" type="power_out"/>
+        <pin num="4" name="GPIO4" type="bidirectional"/>
+        <pin num="5" name="GPIO3" type="bidirectional"/>
+        <pin num="6" name="GPIO2" type="bidirectional"/>
+        <pin num="7" name="GPIO1" type="bidirectional"/>
+        <pin num="8" name="GPIO0" type="bidirectional"/>
+        <pin num="9" name="GPIO21" type="bidirectional"/>
+        <pin num="10" name="GPIO20" type="bidirectional"/>
+        <pin num="11" name="GPIO10" type="bidirectional"/>
+        <pin num="12" name="GPIO9" type="bidirectional"/>
+        <pin num="13" name="GPIO8" type="bidirectional"/>
+        <pin num="14" name="GPIO7" type="bidirectional"/>
+        <pin num="15" name="GPIO6" type="bidirectional"/>
+        <pin num="16" name="GPIO5" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="ISO6721">
+      <description>Low Power Dual-Channel 1/1 Digital Isolator, 50Mbps 11ns, Fail-Safe High, SOIC-8 (150mil)</description>
+      <docs>https://www.ti.com/lit/ds/symlink/iso6721r.pdf</docs>
+      <footprints>
+        <fp>*SOIC*3.9x4.9mm*P1.27mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ISO6721BD</field>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/iso6721r.pdf</field>
+        <field name="Description">Low Power Dual-Channel 1/1 Digital Isolator, 50Mbps 11ns, Fail-Safe High, SOIC-8 (150mil)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC1" type="power_in"/>
+        <pin num="2" name="OUTA" type="output"/>
+        <pin num="3" name="INB" type="input"/>
+        <pin num="4" name="GND1" type="power_in"/>
+        <pin num="5" name="GND2" type="power_in"/>
+        <pin num="6" name="OUTB" type="output"/>
+        <pin num="7" name="INA" type="input"/>
+        <pin num="8" name="VCC2" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="J2">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="J3">
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x03</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="J4">
+      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="J5">
+      <description>Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x05</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="L">
+      <description>Inductor</description>
+      <footprints>
+        <fp>Choke_*</fp>
+        <fp>*Coil*</fp>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Inductor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="MAX22088">
+      <description>MAX22088GTG+; exposed pad numbered 25; T2444+4C</description>
+      <docs>https://www.analog.com/media/en/technical-documentation/data-sheets/max22088.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MAX22088</field>
+        <field name="Footprint">Altherma:MAX22088_T2444_4C</field>
+        <field name="Datasheet">https://www.analog.com/media/en/technical-documentation/data-sheets/max22088.pdf</field>
+        <field name="Description">MAX22088GTG+; exposed pad numbered 25; T2444+4C</field>
+      </fields>
+      <pins>
+        <pin num="1" name="DOUT" type="open_collector"/>
+        <pin num="2" name="DIN" type="input"/>
+        <pin num="3" name="RST" type="input"/>
+        <pin num="4" name="CAPN" type="passive"/>
+        <pin num="5" name="HNA" type="passive"/>
+        <pin num="6" name="NC" type="no_connect"/>
+        <pin num="7" name="BIO" type="bidirectional"/>
+        <pin num="8" name="HN" type="power_in"/>
+        <pin num="9" name="GND" type="power_in"/>
+        <pin num="10" name="HP" type="power_in"/>
+        <pin num="11" name="AIO" type="bidirectional"/>
+        <pin num="12" name="TERM" type="passive"/>
+        <pin num="13" name="NC" type="no_connect"/>
+        <pin num="14" name="HPA" type="passive"/>
+        <pin num="15" name="CAPP" type="passive"/>
+        <pin num="16" name="GND" type="power_in"/>
+        <pin num="17" name="VCC" type="power_out"/>
+        <pin num="18" name="VRAW" type="power_out"/>
+        <pin num="19" name="EN" type="input"/>
+        <pin num="20" name="HPEN" type="input"/>
+        <pin num="21" name="TVL" type="input"/>
+        <pin num="22" name="TVT" type="input"/>
+        <pin num="23" name="SRA" type="input"/>
+        <pin num="24" name="NC" type="no_connect"/>
+        <pin num="25" name="EP_GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="NPN">
+      <description>0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23</description>
+      <docs>https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</docs>
+      <footprints>
+        <fp>SOT?23*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">MMBT3904</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</field>
+        <field name="Description">0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23</field>
+        <field name="Sim.Device">NPN</field>
+        <field name="Sim.Pins">1=B 2=E 3=C</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="TCA9534">
+      <description>8-bit I/O Expander, I2C / SMBus interface, interrupt output, fixed address bits 0b0100xxx, TSSOP-16 / SOIC-16</description>
+      <docs>http://www.ti.com/lit/ds/symlink/tca9534.pdf</docs>
+      <footprints>
+        <fp>TSSOP*4.4x5mm?P0.65mm*</fp>
+        <fp>*SOIC*7.5x10.3mm?P1.27mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TCA9534</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">http://www.ti.com/lit/ds/symlink/tca9534.pdf</field>
+        <field name="Description">8-bit I/O Expander, I2C / SMBus interface, interrupt output, fixed address bits 0b0100xxx, TSSOP-16 / SOIC-16</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A0" type="input"/>
+        <pin num="2" name="A1" type="input"/>
+        <pin num="3" name="A2" type="input"/>
+        <pin num="4" name="P0" type="bidirectional"/>
+        <pin num="5" name="P1" type="bidirectional"/>
+        <pin num="6" name="P2" type="bidirectional"/>
+        <pin num="7" name="P3" type="bidirectional"/>
+        <pin num="8" name="GND" type="power_in"/>
+        <pin num="9" name="P4" type="bidirectional"/>
+        <pin num="10" name="P5" type="bidirectional"/>
+        <pin num="11" name="P6" type="bidirectional"/>
+        <pin num="12" name="P7" type="bidirectional"/>
+        <pin num="13" name="~{INT}" type="open_collector"/>
+        <pin num="14" name="SCL" type="input"/>
+        <pin num="15" name="SDA" type="bidirectional"/>
+        <pin num="16" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="TMR_0511">
+      <description>TMR 0511; 5V 400mA regulated isolated converter</description>
+      <docs>https://www.tracopower.com/products/tmr2.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TMR_0511</field>
+        <field name="Footprint">Altherma:TRACO_TMR_0511</field>
+        <field name="Datasheet">https://www.tracopower.com/products/tmr2.pdf</field>
+        <field name="Description">TMR 0511; 5V 400mA regulated isolated converter</field>
+      </fields>
+      <pins>
+        <pin num="1" name="-VIN" type="power_in"/>
+        <pin num="2" name="+VIN" type="power_in"/>
+        <pin num="3" name="REMOTE" type="input"/>
+        <pin num="5" name="NC" type="no_connect"/>
+        <pin num="6" name="+VOUT" type="power_out"/>
+        <pin num="7" name="-VOUT" type="power_out"/>
+        <pin num="8" name="NC" type="no_connect"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="TP">
+      <description>test point</description>
+      <footprints>
+        <fp>Pin*</fp>
+        <fp>Test*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TestPoint</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">test point</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="TVS">
+      <description>Bidirectional transient-voltage-suppression diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_TVS</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Bidirectional transient-voltage-suppression diode</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A1" type="passive"/>
+        <pin num="2" name="A2" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Altherma">
+      <uri>${KIPRJMOD}/lib/Altherma.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Default">
+      <node ref="C23" pin="1" pintype="passive"/>
+      <node ref="C31" pin="1" pintype="passive"/>
+      <node ref="C32" pin="1" pintype="passive"/>
+      <node ref="C33" pin="1" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+      <node ref="R30" pin="1" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="R60" pin="1" pintype="passive"/>
+      <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="3V3_3" pintype="power_out"/>
+      <node ref="U5" pin="8" pinfunction="VCC2_8" pintype="power_in"/>
+      <node ref="U6" pin="16" pinfunction="VDD_16" pintype="power_in"/>
+    </net>
+    <net code="2" name="+5V_SYS" class="Default">
+      <node ref="C30" pin="1" pintype="passive"/>
+      <node ref="D8" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D9" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="JP3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="3" name="BASE_1" class="Default">
+      <node ref="Q1" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R40" pin="2" pintype="passive"/>
+      <node ref="R41" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="BASE_2" class="Default">
+      <node ref="Q2" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R43" pin="2" pintype="passive"/>
+      <node ref="R44" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="BASE_3" class="Default">
+      <node ref="Q3" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R46" pin="2" pintype="passive"/>
+      <node ref="R47" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="BASE_4" class="Default">
+      <node ref="Q4" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R49" pin="2" pintype="passive"/>
+      <node ref="R50" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="BUCK_BST" class="Default">
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="BST_6" pintype="passive"/>
+    </net>
+    <net code="8" name="BUCK_SW" class="Default">
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="SW_5" pintype="output"/>
+    </net>
+    <net code="9" name="BUS_NEG" class="Default">
+      <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D5" pin="2" pinfunction="A2_2" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="HN_8" pintype="power_in"/>
+    </net>
+    <net code="10" name="BUS_POS" class="Default">
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D5" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="11" name="CTRL_1" class="Default">
+      <node ref="J7" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R42" pin="2" pintype="passive"/>
+    </net>
+    <net code="12" name="CTRL_2" class="Default">
+      <node ref="J8" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R45" pin="2" pintype="passive"/>
+    </net>
+    <net code="13" name="CTRL_3" class="Default">
+      <node ref="J9" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="Q3" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R48" pin="2" pintype="passive"/>
+    </net>
+    <net code="14" name="CTRL_4" class="Default">
+      <node ref="J10" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="Q4" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R51" pin="2" pintype="passive"/>
+    </net>
+    <net code="15" name="DAIKIN_RX" class="Default">
+      <node ref="J2" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="U5" pin="2" pinfunction="OUTA_2" pintype="output"/>
+    </net>
+    <net code="16" name="DAIKIN_TX" class="Default">
+      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="INB_3" pintype="input"/>
+    </net>
+    <net code="17" name="GND" class="Default">
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C22" pin="2" pintype="passive"/>
+      <node ref="C23" pin="2" pintype="passive"/>
+      <node ref="C30" pin="2" pintype="passive"/>
+      <node ref="C31" pin="2" pintype="passive"/>
+      <node ref="C32" pin="2" pintype="passive"/>
+      <node ref="C33" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="D6" pin="2" pinfunction="A2_2" pintype="passive"/>
+      <node ref="D7" pin="2" pinfunction="A2_2" pintype="passive"/>
+      <node ref="J10" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J11" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J12" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J3" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J4" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J5" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J7" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J8" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J9" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q3" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q4" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q5" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q6" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R41" pin="2" pintype="passive"/>
+      <node ref="R44" pin="2" pintype="passive"/>
+      <node ref="R47" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R50" pin="2" pintype="passive"/>
+      <node ref="R53" pin="2" pintype="passive"/>
+      <node ref="R55" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U2" pin="16" pinfunction="GND_16" pintype="power_in"/>
+      <node ref="U2" pin="20" pinfunction="HPEN_20" pintype="input"/>
+      <node ref="U2" pin="25" pinfunction="EP_GND_25" pintype="power_in"/>
+      <node ref="U2" pin="9" pinfunction="GND_9" pintype="power_in"/>
+      <node ref="U3" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U4" pin="7" pinfunction="-VOUT_7" pintype="power_out"/>
+      <node ref="U5" pin="5" pinfunction="GND2_5" pintype="power_in"/>
+      <node ref="U6" pin="1" pinfunction="A0_1" pintype="input"/>
+      <node ref="U6" pin="2" pinfunction="A1_2" pintype="input"/>
+      <node ref="U6" pin="3" pinfunction="A2_3" pintype="input"/>
+      <node ref="U6" pin="8" pinfunction="GND_8" pintype="power_in"/>
+    </net>
+    <net code="18" name="HBS_5V" class="Default">
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="D8" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="FB_1" pintype="input"/>
+    </net>
+    <net code="19" name="HBS_AC_A" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="D6" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="20" name="HBS_AC_B" class="Default">
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="D7" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+    </net>
+    <net code="21" name="HBS_AIO" class="Default">
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="U2" pin="11" pinfunction="AIO_11" pintype="bidirectional"/>
+    </net>
+    <net code="22" name="HBS_BIO" class="Default">
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="BIO_7" pintype="bidirectional"/>
+    </net>
+    <net code="23" name="HBS_CAPN" class="Default">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="CAPN_4" pintype="passive"/>
+    </net>
+    <net code="24" name="HBS_CAPP" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="U2" pin="15" pinfunction="CAPP_15" pintype="passive"/>
+    </net>
+    <net code="25" name="HBS_DAMP" class="Default">
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="26" name="HBS_ENABLE_BASE" class="Default">
+      <node ref="Q6" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R54" pin="2" pintype="passive"/>
+      <node ref="R55" pin="1" pintype="passive"/>
+    </net>
+    <net code="27" name="HBS_HNA" class="Default">
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="HNA_5" pintype="passive"/>
+    </net>
+    <net code="28" name="HBS_HP" class="Default">
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="U2" pin="10" pinfunction="HP_10" pintype="power_in"/>
+    </net>
+    <net code="29" name="HBS_HPA" class="Default">
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="U2" pin="14" pinfunction="HPA_14" pintype="passive"/>
+    </net>
+    <net code="30" name="HBS_RST" class="Default">
+      <node ref="Q6" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="RST_3" pintype="input"/>
+    </net>
+    <net code="31" name="HBS_SRA" class="Default">
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U2" pin="23" pinfunction="SRA_23" pintype="input"/>
+    </net>
+    <net code="32" name="HBS_TERM" class="Default">
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U2" pin="12" pinfunction="TERM_12" pintype="passive"/>
+    </net>
+    <net code="33" name="HBS_TVL" class="Default">
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U2" pin="21" pinfunction="TVL_21" pintype="input"/>
+    </net>
+    <net code="34" name="HBS_TVT" class="Default">
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U2" pin="22" pinfunction="TVT_22" pintype="input"/>
+    </net>
+    <net code="35" name="HBS_VCC" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="17" pinfunction="VCC_17" pintype="power_out"/>
+    </net>
+    <net code="36" name="HBS_VRAW" class="Default">
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="U2" pin="18" pinfunction="VRAW_18" pintype="power_out"/>
+      <node ref="U2" pin="19" pinfunction="EN_19" pintype="input"/>
+      <node ref="U3" pin="2" pinfunction="EN_2" pintype="input"/>
+      <node ref="U3" pin="3" pinfunction="IN_3" pintype="power_in"/>
+    </net>
+    <net code="37" name="I2C_SCL" class="Default">
+      <node ref="R31" pin="2" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="GPIO7_14" pintype="bidirectional"/>
+      <node ref="U6" pin="14" pinfunction="SCL_14" pintype="input"/>
+    </net>
+    <net code="38" name="I2C_SDA" class="Default">
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="GPIO6_15" pintype="bidirectional"/>
+      <node ref="U6" pin="15" pinfunction="SDA_15" pintype="bidirectional"/>
+    </net>
+    <net code="39" name="IO_SPARE4" class="Default">
+      <node ref="J13" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="U6" pin="9" pinfunction="P4_9" pintype="bidirectional"/>
+    </net>
+    <net code="40" name="IO_SPARE5" class="Default">
+      <node ref="J13" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="U6" pin="10" pinfunction="P5_10" pintype="bidirectional"/>
+    </net>
+    <net code="41" name="IO_SPARE6" class="Default">
+      <node ref="J13" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="U6" pin="11" pinfunction="P6_11" pintype="bidirectional"/>
+    </net>
+    <net code="42" name="IO_SPARE7" class="Default">
+      <node ref="J13" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="U6" pin="12" pinfunction="P7_12" pintype="bidirectional"/>
+    </net>
+    <net code="43" name="MODULE_5V" class="Default">
+      <node ref="JP3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="5V_1" pintype="power_in"/>
+    </net>
+    <net code="44" name="ONEWIRE" class="Default">
+      <node ref="R60" pin="2" pintype="passive"/>
+      <node ref="R61" pin="1" pintype="passive"/>
+      <node ref="R62" pin="1" pintype="passive"/>
+      <node ref="R63" pin="1" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="GPIO20_10" pintype="bidirectional"/>
+    </net>
+    <net code="45" name="P1" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="46" name="P1P2_ENABLE" class="Default">
+      <node ref="R54" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="GPIO3_5" pintype="bidirectional"/>
+    </net>
+    <net code="47" name="P1P2_RX" class="Default">
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="GPIO1_7" pintype="bidirectional"/>
+      <node ref="U2" pin="1" pinfunction="DOUT_1" pintype="open_collector"/>
+    </net>
+    <net code="48" name="P1P2_TX" class="Default">
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="GPIO0_8" pintype="bidirectional"/>
+      <node ref="U2" pin="2" pinfunction="DIN_2" pintype="input"/>
+    </net>
+    <net code="49" name="P2" class="Default">
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+    </net>
+    <net code="50" name="PUMP_PWM" class="Default">
+      <node ref="R52" pin="1" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="GPIO10_11" pintype="bidirectional"/>
+    </net>
+    <net code="51" name="PWM_BASE" class="Default">
+      <node ref="Q5" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R52" pin="2" pintype="passive"/>
+      <node ref="R53" pin="1" pintype="passive"/>
+    </net>
+    <net code="52" name="PWM_OC" class="Default">
+      <node ref="J12" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="Q5" pin="3" pinfunction="C_3" pintype="passive"/>
+    </net>
+    <net code="53" name="RELAY_1" class="Default">
+      <node ref="R40" pin="1" pintype="passive"/>
+      <node ref="U6" pin="4" pinfunction="P0_4" pintype="bidirectional"/>
+    </net>
+    <net code="54" name="RELAY_2" class="Default">
+      <node ref="R43" pin="1" pintype="passive"/>
+      <node ref="U6" pin="5" pinfunction="P1_5" pintype="bidirectional"/>
+    </net>
+    <net code="55" name="RELAY_3" class="Default">
+      <node ref="R46" pin="1" pintype="passive"/>
+      <node ref="U6" pin="6" pinfunction="P2_6" pintype="bidirectional"/>
+    </net>
+    <net code="56" name="RELAY_4" class="Default">
+      <node ref="R49" pin="1" pintype="passive"/>
+      <node ref="U6" pin="7" pinfunction="P3_7" pintype="bidirectional"/>
+    </net>
+    <net code="57" name="TEMP_DQ1" class="Default">
+      <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="R61" pin="2" pintype="passive"/>
+    </net>
+    <net code="58" name="TEMP_DQ2" class="Default">
+      <node ref="J4" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="R62" pin="2" pintype="passive"/>
+    </net>
+    <net code="59" name="TEMP_DQ3" class="Default">
+      <node ref="J5" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="R63" pin="2" pintype="passive"/>
+    </net>
+    <net code="60" name="VRELAY_EXT" class="Default">
+      <node ref="J10" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J11" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J7" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J8" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J9" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="R42" pin="1" pintype="passive"/>
+      <node ref="R45" pin="1" pintype="passive"/>
+      <node ref="R48" pin="1" pintype="passive"/>
+      <node ref="R51" pin="1" pintype="passive"/>
+    </net>
+    <net code="61" name="X10A_5V" class="Default">
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="+VIN_2" pintype="power_in"/>
+      <node ref="U5" pin="1" pinfunction="VCC1_1" pintype="power_in"/>
+    </net>
+    <net code="62" name="X10A_GND" class="Default">
+      <node ref="C20" pin="2" pintype="passive"/>
+      <node ref="C21" pin="2" pintype="passive"/>
+      <node ref="J2" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="-VIN_1" pintype="power_in"/>
+      <node ref="U5" pin="4" pinfunction="GND1_4" pintype="power_in"/>
+    </net>
+    <net code="63" name="X10A_ISO_5V" class="Default">
+      <node ref="C22" pin="1" pintype="passive"/>
+      <node ref="D9" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="+VOUT_6" pintype="power_out"/>
+    </net>
+    <net code="64" name="X10A_RX" class="Default">
+      <node ref="U1" pin="16" pinfunction="GPIO5_16" pintype="bidirectional"/>
+      <node ref="U5" pin="6" pinfunction="OUTB_6" pintype="output"/>
+    </net>
+    <net code="65" name="X10A_TX" class="Default">
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="GPIO4_4" pintype="bidirectional"/>
+      <node ref="U5" pin="7" pinfunction="INA_7" pintype="input"/>
+    </net>
+    <net code="66" name="unconnected-(J2-Pin_4-Pad4)" class="Default">
+      <node ref="J2" pin="4" pinfunction="Pin_4_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U1-GPIO2-Pad6)" class="Default">
+      <node ref="U1" pin="6" pinfunction="GPIO2_6" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U1-GPIO8-Pad13)" class="Default">
+      <node ref="U1" pin="13" pinfunction="GPIO8_13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U1-GPIO9-Pad12)" class="Default">
+      <node ref="U1" pin="12" pinfunction="GPIO9_12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U1-GPIO21-Pad9)" class="Default">
+      <node ref="U1" pin="9" pinfunction="GPIO21_9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U2-NC-Pad6)" class="Default">
+      <node ref="U2" pin="6" pinfunction="NC_6" pintype="no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U2-NC-Pad13)" class="Default">
+      <node ref="U2" pin="13" pinfunction="NC_13" pintype="no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U2-NC-Pad24)" class="Default">
+      <node ref="U2" pin="24" pinfunction="NC_24" pintype="no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U4-NC-Pad5)" class="Default">
+      <node ref="U4" pin="5" pinfunction="NC_5" pintype="no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U4-NC-Pad8)" class="Default">
+      <node ref="U4" pin="8" pinfunction="NC_8" pintype="no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(U4-REMOTE-Pad3)" class="Default">
+      <node ref="U4" pin="3" pinfunction="REMOTE_3" pintype="input+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(U6-~{INT}-Pad13)" class="Default">
+      <node ref="U6" pin="13" pinfunction="~{INT}_13" pintype="open_collector+no_connect"/>
+    </net>
+  </nets>
+</export>

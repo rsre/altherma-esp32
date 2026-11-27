@@ -1,0 +1,1719 @@
+[
+  {
+    "ref": "U1",
+    "symbol": "ESP32_C3_SuperMini",
+    "value": "ESP32-C3 SuperMini",
+    "footprint": "ESP32_C3_SuperMini",
+    "nets": {
+      "1": "MODULE_5V",
+      "2": "GND",
+      "3": "+3V3",
+      "4": "X10A_TX",
+      "5": "P1P2_ENABLE",
+      "7": "P1P2_RX",
+      "8": "P1P2_TX",
+      "10": "ONEWIRE",
+      "11": "PUMP_PWM",
+      "14": "I2C_SCL",
+      "15": "I2C_SDA",
+      "16": "X10A_RX"
+    },
+    "x": 120,
+    "y": 90,
+    "angle": 0,
+    "uuid": "7495af4c-5102-591d-bc22-0d5daf8b9e51",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": "https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html"
+  },
+  {
+    "ref": "JP3",
+    "symbol": "J2",
+    "value": "OPEN FOR USB FLASHING",
+    "footprint": "Header2",
+    "nets": {
+      "1": "+5V_SYS",
+      "2": "MODULE_5V"
+    },
+    "x": 120,
+    "y": 78,
+    "angle": 90,
+    "uuid": "0845257f-f5af-52ee-adfb-b8d93f054859",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "C30",
+    "symbol": "CP",
+    "value": "470uF 10V low ESR",
+    "footprint": "CP8",
+    "nets": {
+      "1": "+5V_SYS",
+      "2": "GND"
+    },
+    "x": 131,
+    "y": 81,
+    "angle": 0,
+    "uuid": "b220d342-0f15-547b-9673-f629cf21a178",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "C31",
+    "symbol": "C",
+    "value": "100nF 16V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "x": 105,
+    "y": 85,
+    "angle": 0,
+    "uuid": "bdb7ecc1-e90b-52a3-9123-6d13df7a8581",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "C32",
+    "symbol": "C",
+    "value": "10uF 10V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "x": 109,
+    "y": 81,
+    "angle": 0,
+    "uuid": "7f790d7e-3d3c-595f-b4b0-220d2862571c",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "U6",
+    "symbol": "TCA9534",
+    "value": "TCA9534PWR",
+    "footprint": "TSSOP16",
+    "nets": {
+      "1": "GND",
+      "2": "GND",
+      "3": "GND",
+      "4": "RELAY_1",
+      "5": "RELAY_2",
+      "6": "RELAY_3",
+      "7": "RELAY_4",
+      "8": "GND",
+      "9": "IO_SPARE4",
+      "10": "IO_SPARE5",
+      "11": "IO_SPARE6",
+      "12": "IO_SPARE7",
+      "14": "I2C_SCL",
+      "15": "I2C_SDA",
+      "16": "+3V3"
+    },
+    "x": 145,
+    "y": 108,
+    "angle": 0,
+    "uuid": "371f0a95-ae2e-5531-961d-dfceeca4e00a",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": "http://www.ti.com/lit/ds/symlink/tca9534.pdf"
+  },
+  {
+    "ref": "R30",
+    "symbol": "R",
+    "value": "4.7k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "I2C_SDA"
+    },
+    "x": 137,
+    "y": 103,
+    "angle": 0,
+    "uuid": "b81297cf-1cf3-57b0-894c-52870cc5bae0",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "R31",
+    "symbol": "R",
+    "value": "4.7k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "I2C_SCL"
+    },
+    "x": 137,
+    "y": 107,
+    "angle": 0,
+    "uuid": "405ff614-ed84-5729-83a4-7be92380f351",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "C33",
+    "symbol": "C",
+    "value": "100nF 16V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "x": 145,
+    "y": 101,
+    "angle": 0,
+    "uuid": "e4fdc8d0-93df-5e41-b0b6-46dc95ba52ed",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "J13",
+    "symbol": "J4",
+    "value": "SPARE EXPANDER I/O",
+    "footprint": "Header4",
+    "nets": {
+      "1": "IO_SPARE4",
+      "2": "IO_SPARE5",
+      "3": "IO_SPARE6",
+      "4": "IO_SPARE7"
+    },
+    "x": 160,
+    "y": 95,
+    "angle": 0,
+    "uuid": "66f290e5-46e6-5fda-ba8c-40f55a1078c7",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "TP1",
+    "symbol": "TP",
+    "value": "GND",
+    "footprint": "TP1",
+    "nets": {
+      "1": "GND"
+    },
+    "x": 138,
+    "y": 88,
+    "angle": 0,
+    "uuid": "fefac00a-97dc-5681-a05a-e0b9112481bf",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "TP2",
+    "symbol": "TP",
+    "value": "+3V3",
+    "footprint": "TP1",
+    "nets": {
+      "1": "+3V3"
+    },
+    "x": 104,
+    "y": 81,
+    "angle": 0,
+    "uuid": "ae16fa45-3a30-59e2-a1e4-1aebc7601268",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "TP3",
+    "symbol": "TP",
+    "value": "+5V_SYS",
+    "footprint": "TP1",
+    "nets": {
+      "1": "+5V_SYS"
+    },
+    "x": 129,
+    "y": 75,
+    "angle": 0,
+    "uuid": "de1e95a0-a35e-5538-b879-cbc2747ad533",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "TP4",
+    "symbol": "TP",
+    "value": "P1P2_RX",
+    "footprint": "TP1",
+    "nets": {
+      "1": "P1P2_RX"
+    },
+    "x": 103,
+    "y": 99,
+    "angle": 0,
+    "uuid": "41640c40-069a-5abd-a150-200c019a9498",
+    "sheet": "controller",
+    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
+    "datasheet": ""
+  },
+  {
+    "ref": "J1",
+    "symbol": "J2",
+    "value": "P1 / P2",
+    "footprint": "JST_EH_2",
+    "nets": {
+      "1": "P1",
+      "2": "P2"
+    },
+    "x": 56,
+    "y": 100,
+    "angle": 90,
+    "uuid": "a56527ef-2b45-5fb5-b965-d6b4e575fff0",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "D1",
+    "symbol": "D",
+    "value": "SS14",
+    "footprint": "SMA",
+    "nets": {
+      "1": "BUS_POS",
+      "2": "P1"
+    },
+    "x": 65,
+    "y": 90,
+    "angle": 90,
+    "uuid": "23dace27-ccd6-5a56-baff-bbdb31f46522",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "D2",
+    "symbol": "D",
+    "value": "SS14",
+    "footprint": "SMA",
+    "nets": {
+      "1": "BUS_POS",
+      "2": "P2"
+    },
+    "x": 73,
+    "y": 90,
+    "angle": 90,
+    "uuid": "6bd1c097-285e-5254-8cba-d2c957c695a4",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "D3",
+    "symbol": "D",
+    "value": "SS14",
+    "footprint": "SMA",
+    "nets": {
+      "1": "P1",
+      "2": "BUS_NEG"
+    },
+    "x": 65,
+    "y": 99,
+    "angle": 90,
+    "uuid": "52479762-4608-56a0-8463-d8d3e89d622c",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "D4",
+    "symbol": "D",
+    "value": "SS14",
+    "footprint": "SMA",
+    "nets": {
+      "1": "P2",
+      "2": "BUS_NEG"
+    },
+    "x": 73,
+    "y": 99,
+    "angle": 90,
+    "uuid": "dc64a5e9-d486-5f85-b22a-ea2553515453",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "D5",
+    "symbol": "TVS",
+    "value": "SMBJ24A",
+    "footprint": "SMB",
+    "nets": {
+      "1": "BUS_POS",
+      "2": "BUS_NEG"
+    },
+    "x": 82,
+    "y": 90,
+    "angle": 90,
+    "uuid": "e1729fb7-f184-595e-b58a-a440c1023481",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R1",
+    "symbol": "R",
+    "value": "1R 1% pulse-rated",
+    "footprint": "R1206",
+    "nets": {
+      "1": "BUS_POS",
+      "2": "HBS_HP"
+    },
+    "x": 82,
+    "y": 96,
+    "angle": 0,
+    "uuid": "633ebb72-062e-5505-b4d1-4370d75ad925",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "U2",
+    "symbol": "MAX22088",
+    "value": "MAX22088GTG+",
+    "footprint": "MAX22088_T2444_4C",
+    "nets": {
+      "1": "P1P2_RX",
+      "2": "P1P2_TX",
+      "3": "HBS_RST",
+      "4": "HBS_CAPN",
+      "5": "HBS_HNA",
+      "7": "HBS_BIO",
+      "8": "BUS_NEG",
+      "9": "GND",
+      "10": "HBS_HP",
+      "11": "HBS_AIO",
+      "12": "HBS_TERM",
+      "14": "HBS_HPA",
+      "15": "HBS_CAPP",
+      "16": "GND",
+      "17": "HBS_VCC",
+      "18": "HBS_VRAW",
+      "19": "HBS_VRAW",
+      "20": "GND",
+      "21": "HBS_TVL",
+      "22": "HBS_TVT",
+      "23": "HBS_SRA",
+      "25": "GND"
+    },
+    "x": 88,
+    "y": 107.5,
+    "angle": 0,
+    "uuid": "561ebfdf-087f-5acb-956d-f495621d18f5",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/max22088.pdf"
+  },
+  {
+    "ref": "C1",
+    "symbol": "C",
+    "value": "22uF 50V X7R",
+    "footprint": "C1210",
+    "nets": {
+      "1": "P1",
+      "2": "HBS_AC_A"
+    },
+    "x": 64,
+    "y": 107,
+    "angle": 0,
+    "uuid": "b183dbed-a722-5606-9ecb-28a02cece2d1",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C2",
+    "symbol": "C",
+    "value": "22uF 50V X7R",
+    "footprint": "C1210",
+    "nets": {
+      "1": "P1",
+      "2": "HBS_AC_A"
+    },
+    "x": 64,
+    "y": 114,
+    "angle": 0,
+    "uuid": "e5a55bc4-9a7b-5e98-b343-f32152d63438",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C3",
+    "symbol": "C",
+    "value": "22uF 50V X7R",
+    "footprint": "C1210",
+    "nets": {
+      "1": "P2",
+      "2": "HBS_AC_B"
+    },
+    "x": 71,
+    "y": 107,
+    "angle": 0,
+    "uuid": "eb89eee2-10d9-53c6-94a5-53f185195592",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C4",
+    "symbol": "C",
+    "value": "22uF 50V X7R",
+    "footprint": "C1210",
+    "nets": {
+      "1": "P2",
+      "2": "HBS_AC_B"
+    },
+    "x": 71,
+    "y": 114,
+    "angle": 0,
+    "uuid": "6fa24ed0-8c2f-51b5-bd82-0764f89ec6e7",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R2",
+    "symbol": "R",
+    "value": "4.7R 1% pulse-rated",
+    "footprint": "R1206",
+    "nets": {
+      "1": "HBS_AC_A",
+      "2": "HBS_AIO"
+    },
+    "x": 78,
+    "y": 104,
+    "angle": 0,
+    "uuid": "67f1e3b0-7ec9-53e0-a674-fe6ecf76234e",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R3",
+    "symbol": "R",
+    "value": "4.7R 1% pulse-rated",
+    "footprint": "R1206",
+    "nets": {
+      "1": "HBS_AC_B",
+      "2": "HBS_BIO"
+    },
+    "x": 78,
+    "y": 110,
+    "angle": 0,
+    "uuid": "30e69835-bcdc-5044-a2bb-018c1aa2e428",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "D6",
+    "symbol": "TVS",
+    "value": "SMAJ5.0A",
+    "footprint": "SMA",
+    "nets": {
+      "1": "HBS_AC_A",
+      "2": "GND"
+    },
+    "x": 65,
+    "y": 122,
+    "angle": 0,
+    "uuid": "7804d36d-ff32-520d-a03a-3abe25e9edd4",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "D7",
+    "symbol": "TVS",
+    "value": "SMAJ5.0A",
+    "footprint": "SMA",
+    "nets": {
+      "1": "HBS_AC_B",
+      "2": "GND"
+    },
+    "x": 74,
+    "y": 122,
+    "angle": 0,
+    "uuid": "73c5bbc7-9750-5386-ac7e-3f62524e6479",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C5",
+    "symbol": "C",
+    "value": "100nF 50V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "HBS_CAPP",
+      "2": "HBS_HPA"
+    },
+    "x": 94,
+    "y": 109,
+    "angle": 0,
+    "uuid": "a4d7fa3a-6cd0-58b4-8e5b-add873d81f00",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C6",
+    "symbol": "C",
+    "value": "100nF 50V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "HBS_CAPN",
+      "2": "HBS_HNA"
+    },
+    "x": 86,
+    "y": 112,
+    "angle": 0,
+    "uuid": "74f44ec7-f74e-5e04-a270-61d728eebfd2",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C7",
+    "symbol": "C",
+    "value": "1uF 50V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "HBS_CAPP",
+      "2": "HBS_DAMP"
+    },
+    "x": 94,
+    "y": 113,
+    "angle": 0,
+    "uuid": "d2d1ad44-0e89-523c-a367-6e4f1047fb47",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R4",
+    "symbol": "R",
+    "value": "180k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "HBS_DAMP",
+      "2": "HBS_HPA"
+    },
+    "x": 94,
+    "y": 117,
+    "angle": 0,
+    "uuid": "1d23aee3-9ee0-54cf-870f-1eb724022c25",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C8",
+    "symbol": "CP",
+    "value": "330uF 35V low ESR",
+    "footprint": "CP10",
+    "nets": {
+      "1": "HBS_VRAW",
+      "2": "GND"
+    },
+    "x": 85,
+    "y": 130,
+    "angle": 0,
+    "uuid": "46ffa898-c30d-5e4b-bd2d-1acb3ad18a7c",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C9",
+    "symbol": "C",
+    "value": "1uF 16V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "HBS_VCC",
+      "2": "GND"
+    },
+    "x": 94,
+    "y": 103,
+    "angle": 0,
+    "uuid": "1f710983-fdb5-596f-bdd5-e92b3184bba0",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C10",
+    "symbol": "C",
+    "value": "10uF 16V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "HBS_VCC",
+      "2": "GND"
+    },
+    "x": 94,
+    "y": 99,
+    "angle": 0,
+    "uuid": "aa45f972-0e91-58fe-8088-8cf192484a3f",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R5",
+    "symbol": "R",
+    "value": "62k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "HBS_SRA",
+      "2": "GND"
+    },
+    "x": 86,
+    "y": 116,
+    "angle": 0,
+    "uuid": "bf9d6ad4-7365-5927-8aae-9b55fb145701",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R6",
+    "symbol": "R",
+    "value": "27k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "HBS_VCC",
+      "2": "HBS_TVL"
+    },
+    "x": 82.5,
+    "y": 101,
+    "angle": 0,
+    "uuid": "a57d20d1-0928-51cd-b07c-e6bf7fbe6316",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R7",
+    "symbol": "R",
+    "value": "4.3k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "HBS_TVL",
+      "2": "HBS_TVT"
+    },
+    "x": 82.5,
+    "y": 105,
+    "angle": 0,
+    "uuid": "9bae9af3-bf86-572f-aa73-a9e9dde511c0",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R8",
+    "symbol": "R",
+    "value": "20k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "HBS_TVT",
+      "2": "GND"
+    },
+    "x": 82.5,
+    "y": 109,
+    "angle": 0,
+    "uuid": "d390fb0f-faf8-5330-9f47-e17e3957bca5",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R9",
+    "symbol": "R",
+    "value": "82R 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "HBS_TERM",
+      "2": "HBS_BIO"
+    },
+    "x": 94,
+    "y": 106,
+    "angle": 0,
+    "uuid": "98ab5c93-eaf4-572e-bf26-d1c44dd7d101",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R10",
+    "symbol": "R",
+    "value": "4.7k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "P1P2_RX"
+    },
+    "x": 99,
+    "y": 99,
+    "angle": 0,
+    "uuid": "400c3633-e051-5f97-afdf-ebd981f5a87b",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R11",
+    "symbol": "R",
+    "value": "10k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "HBS_VCC",
+      "2": "HBS_RST"
+    },
+    "x": 99,
+    "y": 103,
+    "angle": 0,
+    "uuid": "93f7e3d9-bc62-514d-83fc-e65b0df35936",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R12",
+    "symbol": "R",
+    "value": "10k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "P1P2_TX"
+    },
+    "x": 99,
+    "y": 107,
+    "angle": 0,
+    "uuid": "a0150cad-881f-5b95-a456-dd5c4ead4252",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "Q6",
+    "symbol": "NPN",
+    "value": "MMBT3904",
+    "footprint": "SOT23",
+    "nets": {
+      "1": "HBS_ENABLE_BASE",
+      "2": "GND",
+      "3": "HBS_RST"
+    },
+    "x": 105,
+    "y": 103,
+    "angle": 0,
+    "uuid": "c43b2d9b-1203-59c5-908c-9dac7a52fa89",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+  },
+  {
+    "ref": "R54",
+    "symbol": "R",
+    "value": "1k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "P1P2_ENABLE",
+      "2": "HBS_ENABLE_BASE"
+    },
+    "x": 105,
+    "y": 107,
+    "angle": 0,
+    "uuid": "88225efb-8259-53cb-85f7-106d6eba4528",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "R55",
+    "symbol": "R",
+    "value": "100k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "HBS_ENABLE_BASE",
+      "2": "GND"
+    },
+    "x": 109,
+    "y": 104,
+    "angle": 90,
+    "uuid": "fda52a56-2700-50c2-8c1e-c2cb2c89b551",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "U3",
+    "symbol": "AP63205",
+    "value": "AP63205WU-7",
+    "footprint": "TSOT26",
+    "nets": {
+      "1": "HBS_5V",
+      "2": "HBS_VRAW",
+      "3": "HBS_VRAW",
+      "4": "GND",
+      "5": "BUCK_SW",
+      "6": "BUCK_BST"
+    },
+    "x": 101,
+    "y": 126,
+    "angle": 0,
+    "uuid": "39a6f2aa-b842-5d3b-a9a9-5c82d6574a95",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+  },
+  {
+    "ref": "C11",
+    "symbol": "C",
+    "value": "10uF 50V X7R",
+    "footprint": "C1210",
+    "nets": {
+      "1": "HBS_VRAW",
+      "2": "GND"
+    },
+    "x": 95,
+    "y": 124,
+    "angle": 0,
+    "uuid": "3df8d0b2-6e0c-551d-9303-eb10aa3db947",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C12",
+    "symbol": "C",
+    "value": "100nF 50V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "BUCK_BST",
+      "2": "BUCK_SW"
+    },
+    "x": 100,
+    "y": 121,
+    "angle": 0,
+    "uuid": "da9e9a1c-2876-5981-aff0-0ad437bb7541",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "L1",
+    "symbol": "L",
+    "value": "4.7uH SRN6028-4R7M",
+    "footprint": "L_SRN6028",
+    "nets": {
+      "1": "BUCK_SW",
+      "2": "HBS_5V"
+    },
+    "x": 108,
+    "y": 126,
+    "angle": 0,
+    "uuid": "4d7e05d6-b140-5300-841c-e3af27123a39",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C13",
+    "symbol": "C",
+    "value": "22uF 10V X7R",
+    "footprint": "C1210",
+    "nets": {
+      "1": "HBS_5V",
+      "2": "GND"
+    },
+    "x": 106,
+    "y": 133,
+    "angle": 0,
+    "uuid": "55d144ed-7407-5c83-9cef-67f31aa26754",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "C14",
+    "symbol": "C",
+    "value": "22uF 10V X7R",
+    "footprint": "C1210",
+    "nets": {
+      "1": "HBS_5V",
+      "2": "GND"
+    },
+    "x": 113,
+    "y": 133,
+    "angle": 0,
+    "uuid": "bf29df91-c748-5a2d-adbf-0457d804ce27",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "D8",
+    "symbol": "D",
+    "value": "SS14",
+    "footprint": "SMA",
+    "nets": {
+      "1": "+5V_SYS",
+      "2": "HBS_5V"
+    },
+    "x": 120,
+    "y": 131,
+    "angle": 0,
+    "uuid": "5a60671d-d3cd-5c50-808a-7dc5703d7e2e",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": ""
+  },
+  {
+    "ref": "J2",
+    "symbol": "J5",
+    "value": "X10A 5-pin EH",
+    "footprint": "JST_EH_5",
+    "nets": {
+      "1": "X10A_5V",
+      "2": "DAIKIN_TX",
+      "3": "DAIKIN_RX",
+      "5": "X10A_GND"
+    },
+    "x": 60,
+    "y": 59,
+    "angle": 90,
+    "uuid": "253c212c-ee0e-5476-8699-4073b9b0a7af",
+    "sheet": "x10a",
+    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
+    "datasheet": ""
+  },
+  {
+    "ref": "U4",
+    "symbol": "TMR_0511",
+    "value": "TRACO TMR 0511",
+    "footprint": "TRACO_TMR_0511",
+    "nets": {
+      "1": "X10A_GND",
+      "2": "X10A_5V",
+      "6": "X10A_ISO_5V",
+      "7": "GND"
+    },
+    "x": 73,
+    "y": 57,
+    "angle": 0,
+    "uuid": "cf8b2d7a-9640-52b1-bfa9-6cb63c0ad9e5",
+    "sheet": "x10a",
+    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
+    "datasheet": "https://www.tracopower.com/products/tmr2.pdf"
+  },
+  {
+    "ref": "D9",
+    "symbol": "D",
+    "value": "SS14",
+    "footprint": "SMA",
+    "nets": {
+      "1": "+5V_SYS",
+      "2": "X10A_ISO_5V"
+    },
+    "x": 100,
+    "y": 60,
+    "angle": 0,
+    "uuid": "20ab7b4c-1278-5e7a-a400-abac820d732b",
+    "sheet": "x10a",
+    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
+    "datasheet": ""
+  },
+  {
+    "ref": "U5",
+    "symbol": "ISO6721",
+    "value": "ISO6721BDR",
+    "footprint": "SOIC8",
+    "nets": {
+      "1": "X10A_5V",
+      "2": "DAIKIN_RX",
+      "3": "DAIKIN_TX",
+      "4": "X10A_GND",
+      "5": "GND",
+      "6": "X10A_RX",
+      "7": "X10A_TX",
+      "8": "+3V3"
+    },
+    "x": 89,
+    "y": 76,
+    "angle": 0,
+    "uuid": "596bbcf7-b89a-529b-b9ec-b1f769acec13",
+    "sheet": "x10a",
+    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/iso6721r.pdf"
+  },
+  {
+    "ref": "C20",
+    "symbol": "C",
+    "value": "10uF 16V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "X10A_5V",
+      "2": "X10A_GND"
+    },
+    "x": 68,
+    "y": 62,
+    "angle": 0,
+    "uuid": "fa6e8084-8cc3-5a25-992d-c1ee1209b36d",
+    "sheet": "x10a",
+    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
+    "datasheet": ""
+  },
+  {
+    "ref": "C21",
+    "symbol": "C",
+    "value": "100nF 16V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "X10A_5V",
+      "2": "X10A_GND"
+    },
+    "x": 83,
+    "y": 76,
+    "angle": 0,
+    "uuid": "bc6192b4-f1e9-518d-977c-4b5f59c8da08",
+    "sheet": "x10a",
+    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
+    "datasheet": ""
+  },
+  {
+    "ref": "C22",
+    "symbol": "C",
+    "value": "10uF 16V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "X10A_ISO_5V",
+      "2": "GND"
+    },
+    "x": 95,
+    "y": 64,
+    "angle": 0,
+    "uuid": "3f425fb5-4bbd-5891-8faa-cb9ae82ac409",
+    "sheet": "x10a",
+    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
+    "datasheet": ""
+  },
+  {
+    "ref": "C23",
+    "symbol": "C",
+    "value": "100nF 16V",
+    "footprint": "C0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "x": 95,
+    "y": 76,
+    "angle": 0,
+    "uuid": "22a9d058-27c3-5c5f-825b-6c24b575cb0b",
+    "sheet": "x10a",
+    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
+    "datasheet": ""
+  },
+  {
+    "ref": "R20",
+    "symbol": "R",
+    "value": "10k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "X10A_5V",
+      "2": "DAIKIN_TX"
+    },
+    "x": 78,
+    "y": 78,
+    "angle": 0,
+    "uuid": "8a446d03-1cd0-56d9-99c0-02d0170ef1a6",
+    "sheet": "x10a",
+    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
+    "datasheet": ""
+  },
+  {
+    "ref": "R21",
+    "symbol": "R",
+    "value": "10k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "X10A_TX"
+    },
+    "x": 99,
+    "y": 72,
+    "angle": 0,
+    "uuid": "f7a525e0-7c98-5e83-a5c5-3ac325247268",
+    "sheet": "x10a",
+    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
+    "datasheet": ""
+  },
+  {
+    "ref": "Q1",
+    "symbol": "NPN",
+    "value": "MMBT3904",
+    "footprint": "SOT23",
+    "nets": {
+      "1": "BASE_1",
+      "2": "GND",
+      "3": "CTRL_1"
+    },
+    "x": 112,
+    "y": 150,
+    "angle": 0,
+    "uuid": "920cfdea-66cf-53e1-bce2-eb8a187b5bf1",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+  },
+  {
+    "ref": "R40",
+    "symbol": "R",
+    "value": "1k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "RELAY_1",
+      "2": "BASE_1"
+    },
+    "x": 108,
+    "y": 144,
+    "angle": 0,
+    "uuid": "44b5b5ce-d477-5a9e-8c3c-5ce1452bee77",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R41",
+    "symbol": "R",
+    "value": "100k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "BASE_1",
+      "2": "GND"
+    },
+    "x": 113,
+    "y": 143,
+    "angle": 0,
+    "uuid": "57860611-3075-5e42-8d7b-408cc28016fa",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R42",
+    "symbol": "R",
+    "value": "10k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "CTRL_1"
+    },
+    "x": 116,
+    "y": 150,
+    "angle": 0,
+    "uuid": "15b8b665-f737-50fc-be61-abac60f9ccb8",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "J7",
+    "symbol": "J3",
+    "value": "J1 thermostat",
+    "footprint": "JST_EH_3",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "CTRL_1",
+      "3": "GND"
+    },
+    "x": 110,
+    "y": 168,
+    "angle": 90,
+    "uuid": "4b6802e8-5ae5-51e8-a343-e82cdaaa6c98",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "Q2",
+    "symbol": "NPN",
+    "value": "MMBT3904",
+    "footprint": "SOT23",
+    "nets": {
+      "1": "BASE_2",
+      "2": "GND",
+      "3": "CTRL_2"
+    },
+    "x": 132,
+    "y": 150,
+    "angle": 0,
+    "uuid": "1a2250f1-9494-5ed6-b375-3c9413df4e2b",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+  },
+  {
+    "ref": "R43",
+    "symbol": "R",
+    "value": "1k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "RELAY_2",
+      "2": "BASE_2"
+    },
+    "x": 128,
+    "y": 144,
+    "angle": 0,
+    "uuid": "bafba47b-fca5-572f-a767-b8d5cbc75bf3",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R44",
+    "symbol": "R",
+    "value": "100k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "BASE_2",
+      "2": "GND"
+    },
+    "x": 133,
+    "y": 143,
+    "angle": 0,
+    "uuid": "c9f419ff-f0a6-52ce-8cf0-a13ddb219075",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R45",
+    "symbol": "R",
+    "value": "10k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "CTRL_2"
+    },
+    "x": 136,
+    "y": 150,
+    "angle": 0,
+    "uuid": "7013dfca-3474-5373-8ad5-bf14d1b9cf6f",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "J8",
+    "symbol": "J3",
+    "value": "SG1",
+    "footprint": "JST_EH_3",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "CTRL_2",
+      "3": "GND"
+    },
+    "x": 130,
+    "y": 168,
+    "angle": 90,
+    "uuid": "153a3426-66d2-506a-b39c-fdb72ef2a1ab",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "Q3",
+    "symbol": "NPN",
+    "value": "MMBT3904",
+    "footprint": "SOT23",
+    "nets": {
+      "1": "BASE_3",
+      "2": "GND",
+      "3": "CTRL_3"
+    },
+    "x": 152,
+    "y": 150,
+    "angle": 0,
+    "uuid": "8ce6eb12-f83d-5786-8f2c-42ec2addbc79",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+  },
+  {
+    "ref": "R46",
+    "symbol": "R",
+    "value": "1k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "RELAY_3",
+      "2": "BASE_3"
+    },
+    "x": 148,
+    "y": 144,
+    "angle": 0,
+    "uuid": "7aec780f-e154-5466-bd5f-e06038c32515",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R47",
+    "symbol": "R",
+    "value": "100k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "BASE_3",
+      "2": "GND"
+    },
+    "x": 153,
+    "y": 143,
+    "angle": 0,
+    "uuid": "7fed46cf-f162-50d9-ad62-9b02d346b3b0",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R48",
+    "symbol": "R",
+    "value": "10k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "CTRL_3"
+    },
+    "x": 156,
+    "y": 150,
+    "angle": 0,
+    "uuid": "cf534e14-f7a8-5e2d-8b91-4a9d3cd29b3e",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "J9",
+    "symbol": "J3",
+    "value": "SG2",
+    "footprint": "JST_EH_3",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "CTRL_3",
+      "3": "GND"
+    },
+    "x": 150,
+    "y": 168,
+    "angle": 90,
+    "uuid": "b7a17bd2-56ca-5294-9cd3-4481dc8441be",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "Q4",
+    "symbol": "NPN",
+    "value": "MMBT3904",
+    "footprint": "SOT23",
+    "nets": {
+      "1": "BASE_4",
+      "2": "GND",
+      "3": "CTRL_4"
+    },
+    "x": 172,
+    "y": 150,
+    "angle": 0,
+    "uuid": "7eaffb52-d3b6-5ac1-87e0-76c79376b36f",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+  },
+  {
+    "ref": "R49",
+    "symbol": "R",
+    "value": "1k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "RELAY_4",
+      "2": "BASE_4"
+    },
+    "x": 168,
+    "y": 144,
+    "angle": 0,
+    "uuid": "5c582db8-a129-5c2f-b9ed-45920c642300",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R50",
+    "symbol": "R",
+    "value": "100k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "BASE_4",
+      "2": "GND"
+    },
+    "x": 173,
+    "y": 143,
+    "angle": 0,
+    "uuid": "e2ed3b18-b9d4-5682-865e-4b52506a66e1",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R51",
+    "symbol": "R",
+    "value": "10k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "CTRL_4"
+    },
+    "x": 176,
+    "y": 150,
+    "angle": 0,
+    "uuid": "9224cc65-cfe1-577f-9aef-407201332e24",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "J10",
+    "symbol": "J3",
+    "value": "Relay 4 / pump",
+    "footprint": "JST_EH_3",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "CTRL_4",
+      "3": "GND"
+    },
+    "x": 170,
+    "y": 168,
+    "angle": 90,
+    "uuid": "20091a15-a61b-5b93-919b-b3f085cc3d26",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "J11",
+    "symbol": "J2",
+    "value": "EXTERNAL RELAY SUPPLY",
+    "footprint": "JST_EH_2",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "GND"
+    },
+    "x": 178,
+    "y": 145,
+    "angle": 90,
+    "uuid": "3f6a5708-79e7-595d-8b67-2889f08afa0b",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "Q5",
+    "symbol": "NPN",
+    "value": "MMBT3904",
+    "footprint": "SOT23",
+    "nets": {
+      "1": "PWM_BASE",
+      "2": "GND",
+      "3": "PWM_OC"
+    },
+    "x": 175,
+    "y": 125,
+    "angle": 0,
+    "uuid": "39a43d0f-b01f-539e-bfe8-92ee535095dd",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+  },
+  {
+    "ref": "R52",
+    "symbol": "R",
+    "value": "1k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "PUMP_PWM",
+      "2": "PWM_BASE"
+    },
+    "x": 169,
+    "y": 122,
+    "angle": 0,
+    "uuid": "68aa748b-857d-56fe-a0a9-3e1404f98c07",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R53",
+    "symbol": "R",
+    "value": "100k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "PWM_BASE",
+      "2": "GND"
+    },
+    "x": 175,
+    "y": 119,
+    "angle": 0,
+    "uuid": "6ae1feb0-f724-5216-9b81-ee185abd4ef5",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "J12",
+    "symbol": "J2",
+    "value": "PUMP PWM / GND",
+    "footprint": "JST_EH_2",
+    "nets": {
+      "1": "PWM_OC",
+      "2": "GND"
+    },
+    "x": 180,
+    "y": 112,
+    "angle": 90,
+    "uuid": "b9a911b2-bac6-54cd-8c5c-c700f6b4e460",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "J3",
+    "symbol": "J3",
+    "value": "Tank input",
+    "footprint": "JST_EH_3",
+    "nets": {
+      "1": "+3V3",
+      "2": "TEMP_DQ1",
+      "3": "GND"
+    },
+    "x": 144,
+    "y": 75,
+    "angle": 90,
+    "uuid": "945540b7-dc65-5e83-a984-749ef94acc90",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R61",
+    "symbol": "R",
+    "value": "100R 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "ONEWIRE",
+      "2": "TEMP_DQ1"
+    },
+    "x": 146,
+    "y": 84,
+    "angle": 0,
+    "uuid": "f6d1784d-ba6b-5714-b261-8847464311e4",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "J4",
+    "symbol": "J3",
+    "value": "Tank output",
+    "footprint": "JST_EH_3",
+    "nets": {
+      "1": "+3V3",
+      "2": "TEMP_DQ2",
+      "3": "GND"
+    },
+    "x": 160,
+    "y": 75,
+    "angle": 90,
+    "uuid": "94b0a24c-3a5e-5a2f-8f80-99e233085571",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R62",
+    "symbol": "R",
+    "value": "100R 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "ONEWIRE",
+      "2": "TEMP_DQ2"
+    },
+    "x": 160,
+    "y": 84,
+    "angle": 0,
+    "uuid": "8534dc6c-e1e5-5f02-944e-b9f28be26578",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "J5",
+    "symbol": "J3",
+    "value": "Room",
+    "footprint": "JST_EH_3",
+    "nets": {
+      "1": "+3V3",
+      "2": "TEMP_DQ3",
+      "3": "GND"
+    },
+    "x": 176,
+    "y": 75,
+    "angle": 90,
+    "uuid": "799e3317-7649-57f6-a3ef-97bf7d1b35e0",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R63",
+    "symbol": "R",
+    "value": "100R 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "ONEWIRE",
+      "2": "TEMP_DQ3"
+    },
+    "x": 176,
+    "y": 84,
+    "angle": 0,
+    "uuid": "d6acecc0-0f97-5e4a-8bde-ca5f74b71ec3",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  },
+  {
+    "ref": "R60",
+    "symbol": "R",
+    "value": "4.7k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "ONEWIRE"
+    },
+    "x": 140,
+    "y": 85,
+    "angle": 0,
+    "uuid": "182f5130-40f9-5780-9be4-66f68d64fba2",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": ""
+  }
+]
