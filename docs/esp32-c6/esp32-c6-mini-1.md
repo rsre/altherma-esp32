@@ -1,8 +1,7 @@
-# ESP32-C6-MINI-1 reference — Altherma revision 0.6
+# ESP32-C6-MINI-1 reference
 
 U1 is a **soldered ESP32-C6-MINI-1-N4 module** with a PCB antenna and 4 MB
-flash. It replaces the socketed C3 SuperMini. The MINI-1U external-antenna
-variant and SuperMini development boards are not the specified assembly.
+flash.
 All pin numbers below are physical **module pads**, not development-board
 header numbers or ESP32 chip-package pins.
 
@@ -25,12 +24,10 @@ header numbers or ESP32 chip-package pins.
 
 The controller circuit follows these references; it is adapted to this
 board's P1/P2 and USB supplies and is not a verbatim copy of the DevKit. U7 is an
-AP2114H-3.3TRG1 rather than the DevKit's SGM2212. The [LCSC sourcing revision](../hardware/altherma/SOURCING.md) also replaces
-the HBS transceiver and power regulator. Revision 0.4 removes the X10A
-power converter while retaining the UART isolator and USB power.
+AP2114H-3.3TRG1 rather than the DevKit's SGM2212. The [LCSC sourcing](../hardware/altherma/SOURCING.md) also replaces the HBS transceiver and power regulator.
 
 - [ADuM3160 manufacturer datasheet, local LCSC PDF](lcsc/ADuM3160-LCSC.pdf),
-  [official English revision](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM3160.pdf): pinout, full-speed termination and local 3.3 V supplies.
+  [official English datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM3160.pdf): pinout, full-speed termination and local 3.3 V supplies.
 - [LM393LV](lcsc/LM393LV.pdf), [AP2112](lcsc/AP2112.pdf),
   [TPS2552](lcsc/TPS2552.pdf), [TPS3808](lcsc/TPS3808.pdf),
   [SN74LVC1G126](lcsc/SN74LVC1G126.pdf) and [WRB0505S-3WR2](lcsc/WRB0505S-3WR2-EVISUN.pdf):
@@ -39,7 +36,7 @@ power converter while retaining the UART isolator and USB power.
 ## GPIO assignment
 
 | Module pad | ESP32-C6 function | Altherma net / use |
-|---|---|---|
+| --- | --- | --- |
 | 3 | 3V3 | +3V3 input; **never 5 V** |
 | 8 | EN | ESP_EN; 10 kΩ pull-up, 1 µF delay, SW1 reset |
 | 12 | GPIO0 | P1P2_TX |
@@ -61,10 +58,6 @@ power converter while retaining the UART isolator and USB power.
 | 9, 10, 20 | GPIO4, GPIO5, GPIO15 | Reserved strapping pins; no application load |
 | 1, 2, 11, 14, 36–53 | GND, including exposed pad 49 | All connected to GND |
 | 4, 7, 21, 32–35 | NC | Leave unconnected |
-
-The previous C3 X10A GPIO4/5 and pump GPIO10 assignments must change in
-firmware. C6-MINI-1 does not expose GPIO10. GPIO12/13 are reserved for USB,
-and GPIO16/17 for recovery; neither UART0 signal controls a relay or pump.
 
 ## Power and programming
 
@@ -118,18 +111,4 @@ Three ground domains and 3 mm functional-isolation rules/exclusions are
 present; the board has no certified mains isolation rating.
 
 Espressif recommends a 3.3 V source capable of at least 500 mA. U7 is rated
-1 A, but Daikin-port capacity is still unverified and may limit the complete
-system. Check rail startup and Wi-Fi bursts on P1/P2 and USB. Measure LDO
-heating under sustained radio traffic and in the intended enclosure; the
-output-tab copper spreader does not establish a continuous-current rating.
-Verify USB input current/inrush, Type-C current qualification and the chosen source. KiCad
-ERC/DRC checks establish connectivity and geometry, not these measurements.
-
-Revision 0.2 used TLV1117LV33DCYR and a GCT receptacle. Revision 0.3 uses
-the LCSC selections above; C35 is now 22 µF / 25 V X7R. Revision 0.4 uses
-P1/P2 or USB for controller power, with X10A retained for isolated UART
-data only. Revision 0.5 isolates both USB data and USB power; qualified USB
-power has a 550 mA total 3.3 V load budget. The GPIO map and boot/reset procedure are unchanged.
-
-Revision 0.6 corrects the edited USB schematic fanout, adds the supervised USB
-power-enable interlock and increases the transceiver VCC reservoir C10 to 22 µF.
+1 A.
