@@ -1,4 +1,4 @@
-# ESP32-C6-MINI-1 reference — Altherma revision 0.5
+# ESP32-C6-MINI-1 reference — Altherma revision 0.6
 
 U1 is a **soldered ESP32-C6-MINI-1-N4 module** with a PCB antenna and 4 MB
 flash. It replaces the socketed C3 SuperMini. The MINI-1U external-antenna
@@ -32,7 +32,8 @@ power converter while retaining the UART isolator and USB power.
 - [ADuM3160 manufacturer datasheet, local LCSC PDF](lcsc/ADuM3160-LCSC.pdf),
   [official English revision](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM3160.pdf): pinout, full-speed termination and local 3.3 V supplies.
 - [LM393LV](lcsc/LM393LV.pdf), [AP2112](lcsc/AP2112.pdf),
-  [TPS2552](lcsc/TPS2552.pdf) and [WRB0505S-3WR2](lcsc/WRB0505S-3WR2-EVISUN.pdf):
+  [TPS2552](lcsc/TPS2552.pdf), [TPS3808](lcsc/TPS3808.pdf),
+  [SN74LVC1G126](lcsc/SN74LVC1G126.pdf) and [WRB0505S-3WR2](lcsc/WRB0505S-3WR2-EVISUN.pdf):
   USB power qualification, current limit, regulation and package drawings.
 
 ## GPIO assignment
@@ -83,7 +84,8 @@ J15 UART0, sensors and relay controls remain controller/P1/P2-referenced.
 - **J14:** native USB Serial/JTAG through ADuM3160 at 12 Mbit/s. No USB-UART
   bridge is used. Both sides of the isolator use their local 3.3 V supply.
 - **USB-only power:** requires Type-C ≥1.5 A advertisement and ≥4.75 V loaded
-  VBUS. Qualification is automatic and independent of firmware. Default-current
+  VBUS. Qualification is automatic and independent of firmware. The U13/U14 interlock
+  blocks converter startup until VBUS is valid and the reference settles. Default-current
   USB/USB-A ports carry isolated data when P1/P2 supplies the controller, with
   the USB converter disabled. See [USB circuit and power budget](../hardware/altherma/README.md).
 - **USB-only operation:** the ESP32 can be flashed and run; the unpowered
@@ -128,3 +130,6 @@ the LCSC selections above; C35 is now 22 µF / 25 V X7R. Revision 0.4 uses
 P1/P2 or USB for controller power, with X10A retained for isolated UART
 data only. Revision 0.5 isolates both USB data and USB power; qualified USB
 power has a 550 mA total 3.3 V load budget. The GPIO map and boot/reset procedure are unchanged.
+
+Revision 0.6 corrects the edited USB schematic fanout, adds the supervised USB
+power-enable interlock and increases the transceiver VCC reservoir C10 to 22 µF.

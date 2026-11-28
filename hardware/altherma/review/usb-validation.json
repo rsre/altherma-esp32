@@ -4,14 +4,32 @@
       "U4",
       "U9"
     ],
-    "fitted_references": 133,
-    "purchasing_lines": 51
+    "fitted_references": 145,
+    "purchasing_lines": 53
   },
   "cc_threshold": {
     "nominal_volts": 0.66,
     "minimum_volts": 0.624842,
     "maximum_volts": 0.696216,
     "assumptions": "host 3.3V +/-2%; resistors +/-1% plus 100ppm/C over 65C; comparator +/-4mV and conservative +/-50nA bias bound; validate on bench"
+  },
+  "startup_interlock": {
+    "minimum_release_delay_ms": 12,
+    "maximum_default_current_reference_settle_ms": 3.65,
+    "minimum_vbus_falling_threshold_volts": 3.963,
+    "maximum_vbus_rising_threshold_volts": 4.556,
+    "minimum_supervisor_supply_rise_us_per_volt": 107.291,
+    "minimum_ready_high_volts": 2.145,
+    "maximum_early_ready_volts": 0.687,
+    "behavior": "OE low: buffer high impedance and R77 disables U12; OE high: comparator continuously qualifies CC current",
+    "limitations": "Analytical bounds use the documented host-rail error, >=4.75V loaded VBUS and >=60% effective C49 capacitance; verify on bench"
+  },
+  "p1p2_protection": {
+    "checked": true,
+    "series_limit_ohms": 4.7,
+    "vcc_bulk_nominal_uF": 22,
+    "topology": "5V standoff TVS on AC coupling nodes, followed by series limiting into transceiver internal rail clamps; CA-IF42088 section 11.1",
+    "limitations": "Topology and component checks do not establish a surge test rating or pin voltage under arbitrary waveforms"
   },
   "negative_control": {
     "passed": true,

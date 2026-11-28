@@ -47,6 +47,11 @@ def main():
             # The sensor connector sits beside the long 3V3 feed; a solid
             # join keeps its bottom ground land attached to the main plane.
             footprint.FindPadByNumber('3').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
+        if footprint.GetReference()=='U4':
+            # Keep the converter's high-current ground returns solid. Narrow
+            # thermal islands can otherwise be cut off by nearby routing.
+            for number in ['1','7']:
+                footprint.FindPadByNumber(number).SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
         # The C6 perimeter ground lands are small; join them directly to the
         # plane instead of forcing two thermal spokes between signal traces.
         if footprint.GetReference()=='U1':

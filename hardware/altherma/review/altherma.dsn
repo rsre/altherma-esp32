@@ -24,38 +24,38 @@
       (path pcb 0  185000 -180000  50000 -180000  50000 -45000  185000 -45000
             185000 -180000)
     )
-    (keepout "" (polygon F.Cu 0  87800 -70000  90200 -70000  90200 -82000  87800 -82000
-            87800 -70000))
-    (via_keepout "" (polygon F.Cu 0  55000 -86000  75000 -86000  75000 -118000  55000 -118000
-            55000 -86000))
-    (keepout "" (polygon F.Cu 0  92300 -45000  95300 -45000  95300 -108500  92300 -108500
-            92300 -45000))
-    (keepout "" (polygon F.Cu 0  109500 -45000  112500 -45000  112500 -108500  109500 -108500
-            109500 -45000))
-    (keepout "" (polygon F.Cu 0  80000 -67000  90200 -67000  90200 -70000  80000 -70000
-            80000 -67000))
-    (keepout "" (polygon F.Cu 0  80000 -45000  83000 -45000  83000 -67000  80000 -67000
-            80000 -45000))
     (keepout "" (polygon F.Cu 0  92300 -105500  112500 -105500  112500 -108500  92300 -108500
             92300 -105500))
+    (keepout "" (polygon F.Cu 0  92300 -45000  95300 -45000  95300 -108500  92300 -108500
+            92300 -45000))
+    (keepout "" (polygon F.Cu 0  80000 -67000  90200 -67000  90200 -70000  80000 -70000
+            80000 -67000))
+    (keepout "" (polygon F.Cu 0  87800 -70000  90200 -70000  90200 -82000  87800 -82000
+            87800 -70000))
+    (keepout "" (polygon F.Cu 0  80000 -45000  83000 -45000  83000 -67000  80000 -67000
+            80000 -45000))
     (keepout "" (polygon F.Cu 0  50000 -82000  90200 -82000  90200 -85000  50000 -85000
             50000 -82000))
-    (keepout "" (polygon B.Cu 0  109500 -45000  112500 -45000  112500 -108500  109500 -108500
+    (keepout "" (polygon F.Cu 0  109500 -45000  112500 -45000  112500 -108500  109500 -108500
             109500 -45000))
-    (via_keepout "" (polygon B.Cu 0  55000 -86000  75000 -86000  75000 -118000  55000 -118000
+    (via_keepout "" (polygon F.Cu 0  55000 -86000  75000 -86000  75000 -118000  55000 -118000
             55000 -86000))
-    (keepout "" (polygon B.Cu 0  80000 -67000  90200 -67000  90200 -70000  80000 -70000
-            80000 -67000))
-    (keepout "" (polygon B.Cu 0  87800 -70000  90200 -70000  90200 -82000  87800 -82000
-            87800 -70000))
     (keepout "" (polygon B.Cu 0  50000 -82000  90200 -82000  90200 -85000  50000 -85000
             50000 -82000))
-    (keepout "" (polygon B.Cu 0  80000 -45000  83000 -45000  83000 -67000  80000 -67000
-            80000 -45000))
+    (via_keepout "" (polygon B.Cu 0  55000 -86000  75000 -86000  75000 -118000  55000 -118000
+            55000 -86000))
     (keepout "" (polygon B.Cu 0  92300 -105500  112500 -105500  112500 -108500  92300 -108500
             92300 -105500))
+    (keepout "" (polygon B.Cu 0  80000 -67000  90200 -67000  90200 -70000  80000 -70000
+            80000 -67000))
     (keepout "" (polygon B.Cu 0  92300 -45000  95300 -45000  95300 -108500  92300 -108500
             92300 -45000))
+    (keepout "" (polygon B.Cu 0  87800 -70000  90200 -70000  90200 -82000  87800 -82000
+            87800 -70000))
+    (keepout "" (polygon B.Cu 0  80000 -45000  83000 -45000  83000 -67000  80000 -67000
+            80000 -45000))
+    (keepout "" (polygon B.Cu 0  109500 -45000  112500 -45000  112500 -108500  109500 -108500
+            109500 -45000))
     (via "Via[0-1]_600:300_um")
     (rule
       (width 200)
@@ -64,26 +64,38 @@
     )
   )
   (placement
+    (component M3
+      (place H1 54000 -49000 front 0 (PN M3))
+      (place H2 181000 -49000 front 0 (PN M3))
+      (place H4 181000 -176000 front 0 (PN M3))
+      (place H3 54000 -176000 front 0 (PN M3))
+    )
     (component Altherma:Header2
       (place JP3 129000 -78000 front 90 (PN "DAIKIN POWER ENABLE"))
     )
     (component Altherma:R0805
+      (place R84 97000 -95500 front 0 (PN "10k 1%"))
       (place R83 121000 -78500 front 0 (PN "24R 1%"))
       (place R42 116000 -150000 front 0 (PN "10k 1%"))
       (place R60 140000 -85000 front 0 (PN "4.7k 1%"))
       (place R4 94000 -117000 front 0 (PN "180k 1%"))
+      (place R78 97000 -77500 front 0 (PN "1k 1%"))
       (place R73 107000 -85000 front 0 (PN "10k 1%"))
       (place R80 102000 -73000 front 0 (PN "24R 1%"))
+      (place R76 97000 -73500 front 0 (PN "100k 1%"))
       (place R15 103000 -112000 front 0 (PN "180k 1%"))
+      (place R86 107000 -83000 front 0 (PN "10k 1%"))
       (place R36 105000 -56000 front 0 (PN "5.1k 1%"))
       (place R10 142000 -94000 front 0 (PN "4.7k 1%"))
       (place R31 137000 -107000 front 0 (PN "4.7k 1%"))
       (place R81 102000 -76500 front 0 (PN "24R 1%"))
       (place R40 108000 -144000 front 0 (PN "1k 1%"))
       (place R32 142000 -58500 front 0 (PN "10k 1%"))
+      (place R77 107000 -77500 front 0 (PN "10k 1%"))
       (place R41 113000 -143000 front 0 (PN "100k 1%"))
       (place R82 121000 -75000 front 0 (PN "24R 1%"))
       (place R49 168000 -144000 front 0 (PN "1k 1%"))
+      (place R85 97000 -100000 front 0 (PN "20k 1%"))
       (place R52 169000 -122000 front 0 (PN "1k 1%"))
       (place R53 175000 -119000 front 0 (PN "100k 1%"))
       (place R72 97000 -98000 front 0 (PN "10k 1%"))
@@ -99,6 +111,7 @@
       (place R11 142000 -98000 front 0 (PN "10k 1%"))
       (place R9 98000 -109500 front 0 (PN "82R 1%"))
       (place R7 82500 -105000 front 0 (PN "4.3k 1%"))
+      (place R87 97000 -91000 front 0 (PN "20k 1%"))
       (place R12 137000 -111000 front 0 (PN "10k 1%"))
       (place R35 97000 -55500 front 0 (PN "5.1k 1%"))
       (place R6 82500 -101000 front 0 (PN "27k 1%"))
@@ -112,6 +125,7 @@
       (place R8 82500 -109000 front 0 (PN "20k 1%"))
       (place R63 176000 -84000 front 0 (PN "100R 1%"))
       (place R50 173000 -143000 front 0 (PN "100k 1%"))
+      (place R75 97000 -71500 front 0 (PN "100k 1%"))
       (place R61 146000 -84000 front 0 (PN "100R 1%"))
       (place R21 90400 -112500 front 0 (PN "10k 1%"))
       (place R71 97000 -93000 front 0 (PN "20k 1%"))
@@ -135,6 +149,7 @@
     )
     (component Altherma:C0805
       (place C9 89500 -117000 front 0 (PN "1uF 50V X7R"))
+      (place C50 107000 -88200 front 0 (PN "100nF 50V X7R"))
       (place C48 97000 -102000 front 0 (PN "100nF 50V X7R"))
       (place C47 120000 -66000 front 0 (PN "100nF 50V X7R"))
       (place C37 107000 -59500 front 0 (PN "100nF 50V X7R"))
@@ -142,18 +157,18 @@
       (place C32 139000 -51000 front 0 (PN "10uF 16V X7R"))
       (place C40 97000 -60500 front 0 (PN "4.7uF 25V X7R"))
       (place C5 94000 -109000 front 0 (PN "100nF 50V X7R"))
-      (place C10 99000 -115000 front 0 (PN "10uF 16V X7R"))
       (place C34 126500 -92000 front 0 (PN "4.7uF 25V X7R"))
       (place C43 97000 -80000 front 0 (PN "100nF 50V X7R"))
       (place C21 83000 -76000 front 0 (PN "100nF 50V X7R"))
       (place C31 139000 -47500 front 0 (PN "100nF 50V X7R"))
-      (place C44 103000 -91000 front 0 (PN "10uF 16V X7R"))
+      (place C44 107000 -90800 front 0 (PN "10uF 16V X7R"))
+      (place C49 102400 -63000 front 0 (PN "1uF 50V X7R"))
       (place C46 106000 -62000 front 0 (PN "100nF 50V X7R"))
       (place C7 94000 -113000 front 0 (PN "1uF 50V X7R"))
       (place C12 100000 -121000 front 0 (PN "100nF 50V X7R"))
       (place C41 97000 -68500 front 0 (PN "4.7uF 25V X7R"))
       (place C33 145000 -101000 front 0 (PN "100nF 50V X7R"))
-      (place C42 107000 -90000 front 0 (PN "100nF 50V X7R"))
+      (place C42 107000 -81000 front 0 (PN "100nF 50V X7R"))
       (place C20 68000 -62000 front 0 (PN "10uF 16V X7R"))
       (place C36 139000 -54500 front 0 (PN "1uF 50V X7R"))
     )
@@ -177,6 +192,7 @@
     )
     (component Altherma:SOT23_5
       (place U11 96800 -65000 front 0 (PN "AP2112K-3.3TRG1"))
+      (place U14 103000 -89800 front 0 (PN SN74LVC1G126DBVR))
     )
     (component Altherma:SOIC16W
       (place U9 111500 -70000 front 0 (PN "ADUM3160BRWZ-RL"))
@@ -186,6 +202,7 @@
       (place C11 95000 -124000 front 0 (PN "10uF 50V X7R"))
       (place C35 122000 -86000 front 0 (PN "22uF 25V X7R"))
       (place C13 106000 -133000 front 0 (PN "22uF 25V X7R"))
+      (place C10 99000 -115000 front 0 (PN "22uF 25V X7R"))
       (place C14 113000 -133000 front 0 (PN "22uF 25V X7R"))
     )
     (component Altherma:R1206
@@ -199,6 +216,7 @@
     )
     (component Altherma:TSOT26
       (place U3 101000 -126000 front 0 (PN "AP63205WU-7"))
+      (place U13 103000 -67000 front 0 (PN TPS3808G09DBVR))
       (place U12 103000 -80000 front 0 (PN TPS2552DBVR))
     )
     (component Altherma:Header4
@@ -221,12 +239,6 @@
     )
     (component Altherma:L_MNR6028
       (place L1 108000 -126000 front 0 (PN "4.7uH MNR6028T4R7MT"))
-    )
-    (component M3
-      (place H1 54000 -49000 front 0 (PN M3))
-      (place H4 181000 -176000 front 0 (PN M3))
-      (place H2 181000 -49000 front 0 (PN M3))
-      (place H3 54000 -176000 front 0 (PN M3))
     )
     (component Altherma:CA_IF42088_QFN24
       (place U2 88000 -107500 front 0 (PN "CA-IF42088"))
@@ -278,6 +290,40 @@
     )
   )
   (library
+    (image M3
+      (outline (polygon signal 0  372.747 3427.32  741.112 3366.93  1100.8 3267.06  1447.58 3128.89
+            1777.39 2954.03  2086.35 2744.55  2370.86 2502.89  2627.57 2231.88
+            2853.48 1934.71  3045.93 1614.85  3202.67 1276.06  3321.86 922.312
+            3402.11 557.752  3442.47 186.613  3445 0  3442.47 -186.612  3402.11 -557.751
+            3321.86 -922.311  3202.67 -1276.06  3045.93 -1614.85  2853.48 -1934.71
+            2627.57 -2231.88  2370.86 -2502.89  2086.35 -2744.55  1777.39 -2954.03
+            1447.58 -3128.89  1100.8 -3267.06  741.112 -3366.93  372.747 -3427.32
+            0 -3447.53  -372.748 -3427.32  -741.113 -3366.93  -1100.8 -3267.06
+            -1447.58 -3128.89  -1777.39 -2954.03  -2086.35 -2744.55  -2370.86 -2502.89
+            -2627.57 -2231.88  -2853.48 -1934.71  -3045.93 -1614.85  -3202.67 -1276.06
+            -3321.86 -922.311  -3402.11 -557.751  -3442.47 -186.641  -3442.47 186.642
+            -3402.11 557.752  -3321.86 922.312  -3202.67 1276.06  -3045.93 1614.85
+            -2853.48 1934.71  -2627.57 2231.88  -2370.86 2502.89  -2086.35 2744.55
+            -1777.39 2954.03  -1447.58 3128.89  -1100.8 3267.06  -741.113 3366.93
+            -372.748 3427.32  0 3447.53))
+      (outline (path signal 150  3200 0  3180.58 -352.026  3122.55 -699.779  3026.61 -1039.04
+            2893.94 -1365.68  2726.14 -1675.75  2525.25 -1965.48  2293.7 -2231.35
+            2034.32 -2470.13  1750.23 -2678.93  1444.91 -2855.21  1122.04 -2996.84
+            785.554 -3102.08  439.531 -3169.67  88.174 -3198.78  -264.254 -3189.07
+            -613.474 -3140.64  -955.247 -3054.1  -1285.42 -2930.47  -1600 -2771.28
+            -1895.15 -2578.45  -2167.3 -2354.32  -2413.14 -2101.61  -2629.69 -1823.39
+            -2814.32 -1523.03  -2964.78 -1204.19  -3079.26 -870.731  -3156.36 -526.703
+            -3195.14 -176.281  -3195.14 176.281  -3156.36 526.703  -3079.26 870.731
+            -2964.78 1204.19  -2814.32 1523.03  -2629.69 1823.39  -2413.14 2101.61
+            -2167.3 2354.32  -1895.15 2578.45  -1600 2771.28  -1285.42 2930.47
+            -955.247 3054.1  -613.474 3140.64  -264.254 3189.07  88.174 3198.78
+            439.531 3169.67  785.554 3102.08  1122.04 2996.84  1444.91 2855.21
+            1750.23 2678.93  2034.32 2470.13  2293.7 2231.35  2525.25 1965.48
+            2726.14 1675.75  2893.94 1365.68  3026.61 1039.04  3122.55 699.779
+            3180.58 352.026  3200 0))
+      (keepout "" (circle F.Cu 3700))
+      (keepout "" (circle B.Cu 3700))
+    )
     (image Altherma:Header2
       (outline (polygon signal 0  -1765 -4315  -1765 1765  1765 1765  1765 -4315))
       (outline (path signal 120  -1380 1380  0 1380))
@@ -877,40 +923,6 @@
       (outline (path signal 100  3300 -3100  -3300 -3100))
       (pin Rect[T]Pad_1700.000000x5700.000000_um 1 -2250 0)
       (pin Rect[T]Pad_1700.000000x5700.000000_um 2 2250 0)
-    )
-    (image M3
-      (outline (polygon signal 0  372.747 3427.32  741.112 3366.93  1100.8 3267.06  1447.58 3128.89
-            1777.39 2954.03  2086.35 2744.55  2370.86 2502.89  2627.57 2231.88
-            2853.48 1934.71  3045.93 1614.85  3202.67 1276.06  3321.86 922.312
-            3402.11 557.752  3442.47 186.613  3445 0  3442.47 -186.612  3402.11 -557.751
-            3321.86 -922.311  3202.67 -1276.06  3045.93 -1614.85  2853.48 -1934.71
-            2627.57 -2231.88  2370.86 -2502.89  2086.35 -2744.55  1777.39 -2954.03
-            1447.58 -3128.89  1100.8 -3267.06  741.112 -3366.93  372.747 -3427.32
-            0 -3447.53  -372.748 -3427.32  -741.113 -3366.93  -1100.8 -3267.06
-            -1447.58 -3128.89  -1777.39 -2954.03  -2086.35 -2744.55  -2370.86 -2502.89
-            -2627.57 -2231.88  -2853.48 -1934.71  -3045.93 -1614.85  -3202.67 -1276.06
-            -3321.86 -922.311  -3402.11 -557.751  -3442.47 -186.641  -3442.47 186.642
-            -3402.11 557.752  -3321.86 922.312  -3202.67 1276.06  -3045.93 1614.85
-            -2853.48 1934.71  -2627.57 2231.88  -2370.86 2502.89  -2086.35 2744.55
-            -1777.39 2954.03  -1447.58 3128.89  -1100.8 3267.06  -741.113 3366.93
-            -372.748 3427.32  0 3447.53))
-      (outline (path signal 150  3200 0  3180.58 -352.026  3122.55 -699.779  3026.61 -1039.04
-            2893.94 -1365.68  2726.14 -1675.75  2525.25 -1965.48  2293.7 -2231.35
-            2034.32 -2470.13  1750.23 -2678.93  1444.91 -2855.21  1122.04 -2996.84
-            785.554 -3102.08  439.531 -3169.67  88.174 -3198.78  -264.254 -3189.07
-            -613.474 -3140.64  -955.247 -3054.1  -1285.42 -2930.47  -1600 -2771.28
-            -1895.15 -2578.45  -2167.3 -2354.32  -2413.14 -2101.61  -2629.69 -1823.39
-            -2814.32 -1523.03  -2964.78 -1204.19  -3079.26 -870.731  -3156.36 -526.703
-            -3195.14 -176.281  -3195.14 176.281  -3156.36 526.703  -3079.26 870.731
-            -2964.78 1204.19  -2814.32 1523.03  -2629.69 1823.39  -2413.14 2101.61
-            -2167.3 2354.32  -1895.15 2578.45  -1600 2771.28  -1285.42 2930.47
-            -955.247 3054.1  -613.474 3140.64  -264.254 3189.07  88.174 3198.78
-            439.531 3169.67  785.554 3102.08  1122.04 2996.84  1444.91 2855.21
-            1750.23 2678.93  2034.32 2470.13  2293.7 2231.35  2525.25 1965.48
-            2726.14 1675.75  2893.94 1365.68  3026.61 1039.04  3122.55 699.779
-            3180.58 352.026  3200 0))
-      (keepout "" (circle F.Cu 3700))
-      (keepout "" (circle B.Cu 3700))
     )
     (image Altherma:CA_IF42088_QFN24
       (outline (polygon signal 0  1675 2245  2245 2245  2245 1675  2325 1675  2325 -1675
@@ -1708,6 +1720,14 @@
     (net DAIKIN_5V_FEED
       (pins JP3-2 D11-2)
     )
+    (net USB_H_READY_PD
+      (pins R84-1 R76-2)
+    )
+    (net USB_H_GND
+      (pins R84-2 C50-2 U11-2 U9-2 U9-8 R86-2 C48-2 R36-2 U8-2 R72-2 R74-2 C37-2 C40-2
+        U13-2 R35-2 J14-A1 J14-A12 J14-B1 J14-B12 J14-SH J14-SH@1 J14-SH@2 J14-SH@3
+        C43-2 C44-2 C49-2 U4-1 C46-2 U12-2 C41-2 U14-3 U10-4 C42-2)
+    )
     (net USB_ISO_DP
       (pins R83-1 U9-10)
     )
@@ -1750,18 +1770,24 @@
     (net HBS_HPA
       (pins R4-2 U2-14 C5-2)
     )
+    (net USB_H_VBUS
+      (pins R78-1 U11-1 U11-3 R77-1 U8-5 R85-1 C37-1 C40-1 J14-A4 J14-A9 J14-B4 J14-B9
+        C43-1 U12-1 U10-8 C42-1)
+    )
+    (net USB_H_SUP_VDD
+      (pins R78-2 U13-3 U13-6 C49-1 R75-1)
+    )
     (net HBS_VCC
       (pins C9-1 U2-17 R11-1 R6-1 C10-1)
+    )
+    (net USB_H_3V3
+      (pins C50-1 R73-1 U11-5 U9-1 U9-3 U9-4 U9-5 R70-1 C46-1 C41-1 U14-5)
     )
     (net CTRL_4
       (pins J10-2 Q4-3 R51-2)
     )
-    (net USB_H_VBUS
-      (pins R73-1 U11-1 U11-3 U8-5 C37-1 C40-1 J14-A4 J14-A9 J14-B4 J14-B9 C43-1 U12-1
-        U10-8 C42-1)
-    )
-    (net USB_H_EN_N
-      (pins R73-2 U12-3 U10-1 U10-7)
+    (net USB_H_CC_OK_N
+      (pins R73-2 U14-2 U10-1 U10-7)
     )
     (net USB_H_DM
       (pins R80-1 U8-1 U8-6 J14-A7 J14-B7)
@@ -1771,6 +1797,9 @@
     )
     (net ESP_EN
       (pins SW1-1 SW1-1@1 R32-2 U1-8 C36-1)
+    )
+    (net USB_H_READY
+      (pins R76-1 U13-1 U14-1 R75-2)
     )
     (net BUS_POS
       (pins D1-1 R1-1 D2-1 D5-1)
@@ -1793,16 +1822,8 @@
     (net X10A_GND
       (pins J2-5 U5-4 C21-2 C20-2)
     )
-    (net USB_H_GND
-      (pins U11-2 U9-2 U9-8 C48-2 R36-2 U8-2 R72-2 R74-2 C37-2 C40-2 R35-2 J14-A1
-        J14-A12 J14-B1 J14-B12 J14-SH J14-SH@1 J14-SH@2 J14-SH@3 C43-2 C44-2 U4-1
-        C46-2 U12-2 C41-2 U10-4 C42-2)
-    )
     (net "unconnected-(U11-NC-Pad4)"
       (pins U11-4)
-    )
-    (net USB_H_3V3
-      (pins U11-5 U9-1 U9-3 U9-4 U9-5 R70-1 C46-1 C41-1)
     )
     (net USB_H_UP_DP
       (pins U9-7 R81-2)
@@ -1821,6 +1842,9 @@
     )
     (net HBS_BIO
       (pins R3-2 U2-7 R9-2)
+    )
+    (net USB_H_SUP_SENSE
+      (pins R86-1 U13-5 R87-2)
     )
     (net +5V_MCU
       (pins D11-1 D10-1 C34-1 U7-3)
@@ -1936,6 +1960,9 @@
     (net HBS_SRA
       (pins U2-23 R5-1)
     )
+    (net USB_H_EN_N
+      (pins R77-2 U12-3 U14-4)
+    )
     (net USB_CTRL_DM
       (pins R82-2 R37-2)
     )
@@ -1947,6 +1974,9 @@
     )
     (net BASE_4
       (pins R49-2 Q4-1 R50-1)
+    )
+    (net USB_H_SUP_MID
+      (pins R85-2 R87-1)
     )
     (net HBS_AC_A
       (pins R2-1 D6-1 C1-2 C2-2)
@@ -2038,6 +2068,9 @@
     (net TEMP_DQ1
       (pins J3-2 R61-2)
     )
+    (net "unconnected-(U13-CT-Pad4)"
+      (pins U13-4)
+    )
     (net USB_H_CC1
       (pins R35-1 J14-A5 U10-2)
     )
@@ -2062,7 +2095,7 @@
     (net "unconnected-(U12-FAULT_N-Pad4)"
       (pins U12-4)
     )
-    (class kicad_default +3V3 +5V_SYS BASE_1 BASE_2 BASE_3 BASE_4 BOOT_IO8 BOOT_IO9 BUCK_BST BUCK_SW BUS_NEG BUS_POS CTRL_1 CTRL_2 CTRL_3 CTRL_4 DAIKIN_5V_FEED DAIKIN_RX DAIKIN_TX ESP_EN ESP_USB_DM ESP_USB_DP GND HBS_AC_A HBS_AC_B HBS_AIO HBS_BIO HBS_CAPN HBS_CAPP HBS_DAMP HBS_DTA HBS_ENABLE_BASE HBS_HNA HBS_HP HBS_HPA HBS_RST HBS_SRA HBS_TERM HBS_TVL HBS_TVT HBS_VCC HBS_VRAW I2C_SCL I2C_SDA IO_SPARE4 IO_SPARE5 IO_SPARE6 IO_SPARE7 ONEWIRE P1 P1P2_ENABLE P1P2_RX P1P2_TX P2 PUMP_PWM PWM_BASE PWM_OC RELAY_1 RELAY_2 RELAY_3 RELAY_4 TEMP_DQ1 TEMP_DQ2 TEMP_DQ3 UART0_RX UART0_TX USB_CTRL_DM USB_CTRL_DP USB_H_3V3 USB_H_CC1 USB_H_CC2 USB_H_CC_REF USB_H_DM USB_H_DP USB_H_EN_N USB_H_GND USB_H_ILIM USB_H_REF_MID USB_H_UP_DM USB_H_UP_DP USB_ISO_DM USB_ISO_DP VRELAY_EXT X10A_5V X10A_GND X10A_RX X10A_TX "unconnected-(J14-SBU1-PadA8)" "unconnected-(J14-SBU2-PadB8)" "unconnected-(J2-Pin_4-Pad4)" "unconnected-(U1-IO14-Pad19)" "unconnected-(U1-IO15-Pad20)" "unconnected-(U1-IO2-Pad5)" "unconnected-(U1-IO22-Pad28)" "unconnected-(U1-IO23-Pad29)" "unconnected-(U1-IO4-Pad9)" "unconnected-(U1-IO5-Pad10)" "unconnected-(U1-NC-Pad21)" "unconnected-(U1-NC-Pad32)" "unconnected-(U1-NC-Pad33)" "unconnected-(U1-NC-Pad34)" "unconnected-(U1-NC-Pad35)" "unconnected-(U1-NC-Pad4)" "unconnected-(U1-NC-Pad7)" "unconnected-(U11-NC-Pad4)" "unconnected-(U12-FAULT_N-Pad4)" "unconnected-(U2-NC-Pad13)" "unconnected-(U2-NC-Pad6)" "unconnected-(U4-CTRL-Pad3)" "unconnected-(U4-NC-Pad5)" "unconnected-(U4-NC-Pad8)" "unconnected-(U6-~{INT}-Pad13)"
+    (class kicad_default +3V3 +5V_SYS BASE_1 BASE_2 BASE_3 BASE_4 BOOT_IO8 BOOT_IO9 BUCK_BST BUCK_SW BUS_NEG BUS_POS CTRL_1 CTRL_2 CTRL_3 CTRL_4 DAIKIN_5V_FEED DAIKIN_RX DAIKIN_TX ESP_EN ESP_USB_DM ESP_USB_DP GND HBS_AC_A HBS_AC_B HBS_AIO HBS_BIO HBS_CAPN HBS_CAPP HBS_DAMP HBS_DTA HBS_ENABLE_BASE HBS_HNA HBS_HP HBS_HPA HBS_RST HBS_SRA HBS_TERM HBS_TVL HBS_TVT HBS_VCC HBS_VRAW I2C_SCL I2C_SDA IO_SPARE4 IO_SPARE5 IO_SPARE6 IO_SPARE7 ONEWIRE P1 P1P2_ENABLE P1P2_RX P1P2_TX P2 PUMP_PWM PWM_BASE PWM_OC RELAY_1 RELAY_2 RELAY_3 RELAY_4 TEMP_DQ1 TEMP_DQ2 TEMP_DQ3 UART0_RX UART0_TX USB_CTRL_DM USB_CTRL_DP USB_H_3V3 USB_H_CC1 USB_H_CC2 USB_H_CC_OK_N USB_H_CC_REF USB_H_DM USB_H_DP USB_H_EN_N USB_H_GND USB_H_ILIM USB_H_READY USB_H_READY_PD USB_H_REF_MID USB_H_SUP_MID USB_H_SUP_SENSE USB_H_SUP_VDD USB_H_UP_DM USB_H_UP_DP USB_ISO_DM USB_ISO_DP VRELAY_EXT X10A_5V X10A_GND X10A_RX X10A_TX "unconnected-(J14-SBU1-PadA8)" "unconnected-(J14-SBU2-PadB8)" "unconnected-(J2-Pin_4-Pad4)" "unconnected-(U1-IO14-Pad19)" "unconnected-(U1-IO15-Pad20)" "unconnected-(U1-IO2-Pad5)" "unconnected-(U1-IO22-Pad28)" "unconnected-(U1-IO23-Pad29)" "unconnected-(U1-IO4-Pad9)" "unconnected-(U1-IO5-Pad10)" "unconnected-(U1-NC-Pad21)" "unconnected-(U1-NC-Pad32)" "unconnected-(U1-NC-Pad33)" "unconnected-(U1-NC-Pad34)" "unconnected-(U1-NC-Pad35)" "unconnected-(U1-NC-Pad4)" "unconnected-(U1-NC-Pad7)" "unconnected-(U11-NC-Pad4)" "unconnected-(U12-FAULT_N-Pad4)" "unconnected-(U13-CT-Pad4)" "unconnected-(U2-NC-Pad13)" "unconnected-(U2-NC-Pad6)" "unconnected-(U4-CTRL-Pad3)" "unconnected-(U4-NC-Pad5)" "unconnected-(U4-NC-Pad8)" "unconnected-(U6-~{INT}-Pad13)"
   (circuit
     (use_via "Via[0-1]_600:300_um"))
   (rule
@@ -2076,20 +2109,21 @@
     (clearance 150)))
   )
   (wiring
-    (wire (path F.Cu 800  120550 -86000  120550 -88800)(net +3V3)(type fix))
-    (wire (path F.Cu 250  136800 -47500  138050 -47500)(net +3V3)(type fix))
     (wire (path F.Cu 800  125000 -88800  125000 -86000)(net +3V3)(type fix))
+    (wire (path F.Cu 800  120550 -86000  119000 -86000)(net +3V3)(type fix))
+    (wire (path F.Cu 250  136800 -47500  138050 -47500)(net +3V3)(type fix))
     (wire (path F.Cu 800  126850 -86000  133150 -86000)(net +3V3)(type fix))
+    (wire (path F.Cu 250  123800 -48800  123100 -48800)(net +3V3)(type fix))
+    (wire (path F.Cu 800  120550 -86000  120550 -88800  125000 -88800)(net +3V3)(type fix))
     (wire (path F.Cu 800  125000 -86000  126850 -86000)(net +3V3)(type fix))
     (wire (path F.Cu 250  138050 -47500  138050 -51000)(net +3V3)(type fix))
-    (wire (path F.Cu 800  120550 -88800  125000 -88800)(net +3V3)(type fix))
-    (wire (path F.Cu 800  120550 -86000  119000 -86000)(net +3V3)(type fix))
-    (wire (path F.Cu 250  123800 -48800  123100 -48800)(net +3V3)(type fix))
     (wire (path B.Cu 800  136000 -48800  123800 -48800)(net +3V3)(type fix))
-    (wire (path B.Cu 400  136000 -48800  136800 -48800  136800 -47500)(net +3V3)(type fix))
     (wire (path B.Cu 800  119000 -86000  136000 -86000  136000 -48800)(net +3V3)(type fix))
+    (wire (path B.Cu 400  136800 -48800  136800 -47500)(net +3V3)(type fix))
+    (wire (path B.Cu 400  136000 -48800  136800 -48800)(net +3V3)(type fix))
     (wire (path F.Cu 650  125550 -92000  125550 -89600  126850 -88300)(net +5V_MCU)(type fix))
-    (wire (path F.Cu 200  128200 -56100  128200 -56800  126600 -58087.5)(net ESP_USB_DM)(type fix))
+    (wire (path F.Cu 200  128200 -56800  126600 -58087.5)(net ESP_USB_DM)(type fix))
+    (wire (path F.Cu 200  128200 -56100  128200 -56800)(net ESP_USB_DM)(type fix))
     (wire (path F.Cu 200  129000 -56100  129000 -57487.5  129600 -58087.5)(net ESP_USB_DP)(type fix))
     (wire (path F.Cu 200  126600 -60600  126600 -59912.5)(net USB_CTRL_DM)(type fix))
     (wire (path F.Cu 200  121912 -75000  123500 -75000)(net USB_CTRL_DM)(type fix))
@@ -2097,74 +2131,74 @@
     (wire (path B.Cu 200  123500 -75000  123500 -62000  124500 -61000  126600 -61000)(net USB_CTRL_DM)(type fix))
     (wire (path F.Cu 200  129600 -60600  129600 -59912.5)(net USB_CTRL_DP)(type fix))
     (wire (path F.Cu 200  121912 -78500  124260 -78500)(net USB_CTRL_DP)(type fix))
-    (wire (path B.Cu 200  123860 -62149.1  124649 -61360)(net USB_CTRL_DP)(type fix))
     (wire (path B.Cu 200  129600 -61360  129600 -60600)(net USB_CTRL_DP)(type fix))
-    (wire (path B.Cu 200  124260 -78500  124260 -74600)(net USB_CTRL_DP)(type fix))
-    (wire (path B.Cu 200  123860 -74200  123860 -62149.1)(net USB_CTRL_DP)(type fix))
+    (wire (path B.Cu 200  123860 -62149.1  124649 -61360)(net USB_CTRL_DP)(type fix))
+    (wire (path B.Cu 200  124260 -78500  124260 -74600  123860 -74200)(net USB_CTRL_DP)(type fix))
     (wire (path B.Cu 200  124649 -61360  129600 -61360)(net USB_CTRL_DP)(type fix))
-    (wire (path B.Cu 200  124260 -74600  123860 -74200)(net USB_CTRL_DP)(type fix))
-    (wire (path F.Cu 200  100000 -71912.5  101088 -73000)(net USB_H_DM)(type fix))
+    (wire (path B.Cu 200  123860 -74200  123860 -62149.1)(net USB_CTRL_DP)(type fix))
+    (wire (path F.Cu 200  100750 -53000  100450 -53300  100450 -54400)(net USB_H_DM)(type fix))
     (wire (path F.Cu 200  101950 -59200  100000 -61150)(net USB_H_DM)(type fix))
     (wire (path F.Cu 200  101950 -56362.5  101950 -58637.5)(net USB_H_DM)(type fix))
-    (wire (path F.Cu 200  101950 -55900  101950 -56362.5)(net USB_H_DM)(type fix))
-    (wire (path F.Cu 200  102350 -53500  102350 -54500)(net USB_H_DM)(type fix))
     (wire (path F.Cu 200  100750 -52180  100750 -53000)(net USB_H_DM)(type fix))
     (wire (path F.Cu 200  101750 -52900  102350 -53500)(net USB_H_DM)(type fix))
-    (wire (path F.Cu 200  101950 -58637.5  101950 -59200)(net USB_H_DM)(type fix))
-    (wire (path F.Cu 200  100450 -53300  100450 -54400)(net USB_H_DM)(type fix))
-    (wire (path F.Cu 200  102350 -54500  101950 -54900)(net USB_H_DM)(type fix))
-    (wire (path F.Cu 200  100750 -53000  100450 -53300)(net USB_H_DM)(type fix))
-    (wire (path F.Cu 200  100000 -61150  100000 -71912.5)(net USB_H_DM)(type fix))
     (wire (path F.Cu 200  101950 -54900  101950 -56362.5)(net USB_H_DM)(type fix))
+    (wire (path F.Cu 200  101950 -58637.5  101950 -59200)(net USB_H_DM)(type fix))
+    (wire (path F.Cu 200  100000 -71912.5  101088 -73000)(net USB_H_DM)(type fix))
+    (wire (path F.Cu 200  101950 -55900  101950 -56362.5)(net USB_H_DM)(type fix))
+    (wire (path F.Cu 200  102350 -53500  102350 -54500)(net USB_H_DM)(type fix))
+    (wire (path F.Cu 200  100000 -61150  100000 -71912.5)(net USB_H_DM)(type fix))
     (wire (path F.Cu 200  101750 -52180  101750 -52900)(net USB_H_DM)(type fix))
+    (wire (path F.Cu 200  102350 -54500  101950 -54900)(net USB_H_DM)(type fix))
     (wire (path B.Cu 200  100450 -54400  101950 -55900)(net USB_H_DM)(type fix))
     (wire (path F.Cu 200  100250 -52180  100250 -53000)(net USB_H_DP)(type fix))
-    (wire (path F.Cu 200  101250 -52180  101250 -53300)(net USB_H_DP)(type fix))
-    (wire (path F.Cu 200  100250 -53000  99850 -53400)(net USB_H_DP)(type fix))
     (wire (path F.Cu 200  101250 -53300  101550 -53600)(net USB_H_DP)(type fix))
-    (wire (path F.Cu 200  100050 -59500  99640 -59910)(net USB_H_DP)(type fix))
     (wire (path F.Cu 200  100050 -55350  100050 -56362.5)(net USB_H_DP)(type fix))
-    (wire (path F.Cu 200  100050 -58637.5  100050 -59500)(net USB_H_DP)(type fix))
-    (wire (path F.Cu 200  100050 -56362.5  100050 -58637.5)(net USB_H_DP)(type fix))
-    (wire (path F.Cu 200  99640 -59910  99640 -75052.5)(net USB_H_DP)(type fix))
-    (wire (path F.Cu 200  99650 -54400  100050 -55200  100050 -56362.5)(net USB_H_DP)(type fix))
+    (wire (path F.Cu 200  101250 -52180  101250 -53300)(net USB_H_DP)(type fix))
     (wire (path F.Cu 200  99640 -75052.5  101088 -76500)(net USB_H_DP)(type fix))
+    (wire (path F.Cu 200  99650 -54400  100050 -55200)(net USB_H_DP)(type fix))
+    (wire (path F.Cu 200  100050 -58637.5  100050 -59500)(net USB_H_DP)(type fix))
+    (wire (path F.Cu 200  100250 -53000  99850 -53400)(net USB_H_DP)(type fix))
+    (wire (path F.Cu 200  100050 -56362.5  100050 -58637.5)(net USB_H_DP)(type fix))
+    (wire (path F.Cu 200  100050 -55200  100050 -56362.5)(net USB_H_DP)(type fix))
+    (wire (path F.Cu 200  100050 -59500  99640 -59910  99640 -75052.5)(net USB_H_DP)(type fix))
     (wire (path F.Cu 200  99850 -53400  99650 -54400)(net USB_H_DP)(type fix))
     (wire (path B.Cu 200  101550 -53600  99400 -53600)(net USB_H_DP)(type fix))
     (wire (path B.Cu 200  99400 -54700  100050 -55350)(net USB_H_DP)(type fix))
     (wire (path B.Cu 200  99400 -53600  99400 -54700)(net USB_H_DP)(type fix))
-    (wire (path F.Cu 200  102912 -73000  104008 -71905  106100 -71905)(net USB_H_UP_DM)(type fix))
+    (wire (path F.Cu 200  104008 -71905  106100 -71905)(net USB_H_UP_DM)(type fix))
+    (wire (path F.Cu 200  102912 -73000  104008 -71905)(net USB_H_UP_DM)(type fix))
     (wire (path F.Cu 200  104200 -75212.5  104200 -73175  106100 -73175)(net USB_H_UP_DP)(type fix))
     (wire (path F.Cu 200  102912 -76500  104200 -75212.5)(net USB_H_UP_DP)(type fix))
     (wire (path F.Cu 650  101862 -77950  101862 -79050)(net USB_H_VBUS)(type fix))
     (wire (path F.Cu 650  103400 -52180  103400 -53300)(net USB_H_VBUS)(type fix))
-    (wire (path B.Cu 650  103400 -53300  104800 -54700  104800 -75012.5  101862 -77950)(net USB_H_VBUS)(type fix))
+    (wire (path B.Cu 650  104800 -75012.5  101862 -77950)(net USB_H_VBUS)(type fix))
+    (wire (path B.Cu 650  104800 -54700  104800 -75012.5)(net USB_H_VBUS)(type fix))
+    (wire (path B.Cu 650  103400 -53300  104800 -54700)(net USB_H_VBUS)(type fix))
     (wire (path F.Cu 200  118600 -71905  120088 -73392.5  120088 -75000)(net USB_ISO_DM)(type fix))
     (wire (path F.Cu 200  116900 -71905  118600 -71905)(net USB_ISO_DM)(type fix))
-    (wire (path F.Cu 200  119200 -74175  119200 -77612.5)(net USB_ISO_DP)(type fix))
+    (wire (path F.Cu 200  119200 -74175  119200 -77612.5  120088 -78500)(net USB_ISO_DP)(type fix))
     (wire (path F.Cu 200  118200 -73175  119200 -74175)(net USB_ISO_DP)(type fix))
     (wire (path F.Cu 200  116900 -73175  118200 -73175)(net USB_ISO_DP)(type fix))
-    (wire (path F.Cu 200  119200 -77612.5  120088 -78500)(net USB_ISO_DP)(type fix))
-    (via "Via[0-1]_600:300_um"  123800 -48800 (net +3V3)(type fix))
     (via "Via[0-1]_600:300_um"  136800 -47500 (net +3V3)(type fix))
     (via "Via[0-1]_600:300_um"  119000 -86000 (net +3V3)(type fix))
-    (via "Via[0-1]_600:300_um"  88600 -108100 (net GND)(type route))
+    (via "Via[0-1]_600:300_um"  123800 -48800 (net +3V3)(type fix))
     (via "Via[0-1]_600:300_um"  128012 -50212.5 (net GND)(type route))
     (via "Via[0-1]_600:300_um"  129988 -50212.5 (net GND)(type route))
-    (via "Via[0-1]_600:300_um"  88600 -106900 (net GND)(type route))
-    (via "Via[0-1]_600:300_um"  129988 -52187.5 (net GND)(type route))
     (via "Via[0-1]_600:300_um"  128012 -52187.5 (net GND)(type route))
+    (via "Via[0-1]_600:300_um"  88600 -106900 (net GND)(type route))
     (via "Via[0-1]_600:300_um"  87400 -106900 (net GND)(type route))
+    (via "Via[0-1]_600:300_um"  129988 -52187.5 (net GND)(type route))
     (via "Via[0-1]_600:300_um"  87400 -108100 (net GND)(type route))
+    (via "Via[0-1]_600:300_um"  88600 -108100 (net GND)(type route))
     (via "Via[0-1]_600:300_um"  123500 -75000 (net USB_CTRL_DM)(type fix))
     (via "Via[0-1]_600:300_um"  126600 -60600 (net USB_CTRL_DM)(type fix))
     (via "Via[0-1]_600:300_um"  129600 -60600 (net USB_CTRL_DP)(type fix))
     (via "Via[0-1]_600:300_um"  124260 -78500 (net USB_CTRL_DP)(type fix))
     (via "Via[0-1]_600:300_um"  101950 -55900 (net USB_H_DM)(type fix))
     (via "Via[0-1]_600:300_um"  100450 -54400 (net USB_H_DM)(type fix))
-    (via "Via[0-1]_600:300_um"  101550 -53600 (net USB_H_DP)(type fix))
     (via "Via[0-1]_600:300_um"  100050 -55350 (net USB_H_DP)(type fix))
-    (via "Via[0-1]_600:300_um"  101862 -77950 (net USB_H_VBUS)(type fix))
+    (via "Via[0-1]_600:300_um"  101550 -53600 (net USB_H_DP)(type fix))
     (via "Via[0-1]_600:300_um"  103400 -53300 (net USB_H_VBUS)(type fix))
+    (via "Via[0-1]_600:300_um"  101862 -77950 (net USB_H_VBUS)(type fix))
   )
 )

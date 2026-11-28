@@ -17,11 +17,39 @@ def setup_symbols(custom,rect):
     custom('TPS2552',[(1,'IN','power_in'),(3,'EN_N','input'),(2,'GND','power_in')],
         [(6,'OUT','power_out'),(5,'ILIM','passive'),(4,'FAULT_N','open_collector')],
         'SOT23_6','https://www.ti.com/lit/ds/symlink/tps2552.pdf','TPS2552DBVR; active-low enable; 22.1k ILIM approx 1.17A; current limited soft-start')
+    custom('TPS3808G09',[(6,'VDD','power_in'),(5,'SENSE','input'),(3,'MR_N','input'),(2,'GND','power_in')],
+        [(1,'RESET_N','open_collector'),(4,'CT','passive')],
+        'SOT23_6','https://www.ti.com/lit/ds/symlink/tps3808.pdf',
+        'TPS3808G09DBVR; 0.84V nominal sense threshold; external VBUS divider; CT open gives 12/20/28ms reset release delay')
+    custom('LVC1G126',[(2,'A','input'),(1,'OE','input'),(5,'VCC','power_in'),(3,'GND','power_in')],
+        [(4,'Y','tri_state')],'SOT23_5','https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf',
+        'SN74LVC1G126DBVR; active-high OE; low OE forces output high impedance; Ioff partial-power-down protection')
     rect('EVISUN_WRB_S3WR2',[(n,(n-1)*2.54,0) for n in [1,2,3,5,6,7,8]],
          (-2.11,-3.2,19.79,6),'EVISUN WRB0505S-3WR2; 21.9x9.2mm; regulated 5V600mA; 1mm holes',drill=1)
     custom('WRB0505',[(1,'-VIN','power_in'),(2,'+VIN','power_in'),(3,'CTRL','input')],
         [(6,'+VOUT','power_out'),(7,'-VOUT','power_out'),(5,'NC','no_connect'),(8,'NC','no_connect')],
         'EVISUN_WRB_S3WR2','https://www.lcsc.com/datasheet/C7500948.pdf','Regulated isolated 5V600mA; CTRL open enables; minimum output load 30mA')
+
+
+def populate_interlock(u):
+    """Valid USB input voltage and reset delay must precede USB power enable."""
+    u.add('U13','TPS3808G09','TPS3808G09DBVR','SOT23_6',
+        {'1':'USB_H_READY','2':'USB_H_GND','3':'USB_H_SUP_VDD','5':'USB_H_SUP_SENSE','6':'USB_H_SUP_VDD'},0,0,103,67)
+    u.add('U14','LVC1G126','SN74LVC1G126DBVR','SOT23_5',
+        {'1':'USB_H_READY','2':'USB_H_CC_OK_N','3':'USB_H_GND','4':'USB_H_EN_N','5':'USB_H_3V3'},0,0,103,89.8)
+    for ref,value,a,b,x,y in [
+        ('R75','100k 1%','USB_H_SUP_VDD','USB_H_READY',97,71.5),
+        ('R76','100k 1%','USB_H_READY','USB_H_READY_PD',97,73.5),
+        ('R84','10k 1%','USB_H_READY_PD','USB_H_GND',97,95.5),
+        ('R77','10k 1%','USB_H_VBUS','USB_H_EN_N',107,77.5),
+        ('R78','1k 1%','USB_H_VBUS','USB_H_SUP_VDD',97,77.5),
+        ('R85','20k 1%','USB_H_VBUS','USB_H_SUP_MID',97,100),
+        ('R87','20k 1%','USB_H_SUP_MID','USB_H_SUP_SENSE',97,91),
+        ('R86','10k 1%','USB_H_SUP_SENSE','USB_H_GND',107,83)]:
+        u.add(ref,'R',value,'R0805',{'1':a,'2':b},0,0,x,y)
+    u.add('C49','C','1uF 50V X7R','C0805',{'1':'USB_H_SUP_VDD','2':'USB_H_GND'},0,0,102.4,63)
+    u.add('C50','C','100nF 50V X7R','C0805',{'1':'USB_H_3V3','2':'USB_H_GND'},0,0,107,88.2)
+    u.add('#FLG10','FLAG','PWR_FLAG','',{'1':'USB_H_SUP_VDD'},0,0,0,0,bom=False)
 
 
 def populate(u):
@@ -38,7 +66,7 @@ def populate(u):
         {'1':'USB_H_3V3','2':'USB_H_GND','3':'USB_H_3V3','4':'USB_H_3V3','5':'USB_H_3V3',
          '6':'USB_H_UP_DM','7':'USB_H_UP_DP','8':'USB_H_GND','9':'GND','10':'USB_ISO_DP','11':'USB_ISO_DM',
          '12':'+3V3','13':'+3V3','14':'+3V3','15':'GND','16':'+3V3'},111.5,70)
-    add('U10','LM393LV','LM393LVDR','SOIC8',{'1':'USB_H_EN_N','7':'USB_H_EN_N','2':'USB_H_CC1','3':'USB_H_CC_REF',
+    add('U10','LM393LV','LM393LVDR','SOIC8',{'1':'USB_H_CC_OK_N','7':'USB_H_CC_OK_N','2':'USB_H_CC1','3':'USB_H_CC_REF',
         '6':'USB_H_CC2','5':'USB_H_CC_REF','8':'USB_H_VBUS','4':'USB_H_GND'},101,85)
     add('U11','AP2112K','AP2112K-3.3TRG1','SOT23_5',{'1':'USB_H_VBUS','2':'USB_H_GND','3':'USB_H_VBUS','5':'USB_H_3V3'},96,64)
     add('U12','TPS2552','TPS2552DBVR','SOT23_6',{'1':'USB_H_VBUS','2':'USB_H_GND','3':'USB_H_EN_N','5':'USB_H_ILIM','6':'USB_H_SW5V'},99,78)
@@ -47,7 +75,7 @@ def populate(u):
         ('R70','USB_H_3V3','USB_H_REF_MID','20k 1%','R0805',96,89),
         ('R71','USB_H_REF_MID','USB_H_CC_REF','20k 1%','R0805',96,93),
         ('R72','USB_H_CC_REF','USB_H_GND','10k 1%','R0805',96,98),
-        ('R73','USB_H_VBUS','USB_H_EN_N','10k 1%','R0805',105,81),
+        ('R73','USB_H_3V3','USB_H_CC_OK_N','10k 1%','R0805',105,81),
         ('R74','USB_H_ILIM','USB_H_GND','22.1k 1%','R0805',95.5,75.5),
         ('R79','USB_ISO_5V','GND','150R 1% 0.25W','R1206',123,106),
         ('R80','USB_H_DM','USB_H_UP_DM','24R 1%','R0805',102,73),
@@ -68,6 +96,36 @@ def populate(u):
         add(ref,'C',value,fp,{'1':a,'2':b},x,y)
     add('#FLG08','FLAG','PWR_FLAG','',{'1':'USB_H_VBUS'},0,0,bom=False)
     add('#FLG09','FLAG','PWR_FLAG','',{'1':'USB_H_GND'},0,0,bom=False)
+    populate_interlock(u)
+
+
+def layout_interlock(l):
+    l.place('U13',160.02,203.2);l.place('U14',223.52,203.2)
+    l.place('R75',190.5,186.69);l.place('R76',190.5,213.36);l.place('R84',190.5,226.06);l.place('R77',261.62,190.5)
+    l.place('R78',104.14,194.31)
+    l.place('R85',76.2,181.61);l.place('R87',76.2,194.31);l.place('R86',76.2,209.55)
+    l.join('R85.2','R87.1');l.join('R87.2','R86.1')
+    l.join('R87.2','U13.5',(76.2,201.93))
+    l.wire('USB_H_GND',l.p('R86.2'),(76.2,218.44));l.tag('USB_H_GND',76.2,218.44,180)
+    l.place('C49',124.46,208.28);l.place('C50',284.48,208.28)
+    flag=l.place('#FLG10',134.62,199.39)
+    from sexpr import child,prop,parse
+    for name in ['Reference','Value']:child(prop(flag,name),'effects').append(parse('(hide yes)'))
+    l.join('U13.6','U13.3',(134.62,l.p('U13.6')[1]),(134.62,l.p('U13.3')[1]))
+    l.join('C49.1','U13.6',(124.46,l.p('U13.6')[1]))
+    l.join('R78.2','C49.1',(104.14,l.p('U13.6')[1]),(124.46,l.p('U13.6')[1]))
+    l.join('C49.2','U13.2',(124.46,219.71),(134.62,219.71),(134.62,l.p('U13.2')[1]))
+    y=l.p('U13.1')[1]
+    l.join('U13.1','U14.1',(190.5,y),(190.5,l.p('U14.1')[1]))
+    l.join('R75.2','U13.1',(190.5,y))
+    l.join('R76.1','U13.1',(190.5,y))
+    l.join('R76.2','R84.1')
+    l.tag('USB_H_READY_PD',190.5,219.71,180)
+    l.wire('USB_H_GND',l.p('R84.2'),(190.5,234.95));l.tag('USB_H_GND',190.5,234.95,180)
+    l.join('U14.4','R77.2',(261.62,l.p('U14.4')[1]))
+    for pin,y in [('1',199.39),('2',217.17)]:
+        l.wire(l.net('C50.'+pin),l.p('C50.'+pin),(284.48,y));l.tag(l.net('C50.'+pin),284.48,y,180)
+    l.note('STARTUP INTERLOCK: U13 qualifies VBUS at 4.20V nominal, then waits >=12ms. R78/C49 slow supervisor VDD.\nU14 OE pull-down and R77 inhibit U4 until the reference settles, including slow ramps. R75 returns to filtered VDD.',20.32,281.94,1.0)
 
 
 def layout(l):
@@ -98,7 +156,7 @@ def layout(l):
     l.join('U9.10','R83.1',(256.54,l.p('U9.10')[1]),(256.54,86.36))
     for ref,x,y in [('R35',55.88,45.72),('R36',76.2,45.72),('C37',104.14,45.72),('C46',175.26,45.72),('C47',266.7,45.72)]:l.place(ref,x,y)
     l.note('U9: VBUS/VDD tied to each local 3.3V supply; SPU/SPD HIGH selects 12Mbps. PDEN and PIN HIGH.',20.32,106.68,1.1)
-    l.note('TYPE-C CURRENT QUALIFICATION — either CC > 0.66V enables USB power; data remains independent',20.32,119.38,1.4)
+    l.note('TYPE-C CURRENT QUALIFICATION — CC > 0.66V plus supervisor READY permits USB power',20.32,119.38,1.4)
     l.place('U10',81.28,161.29);l.place('R70',30.48,138.43);l.place('R71',30.48,151.13);l.place('R72',30.48,177.8);l.place('C48',45.72,182.88)
     l.join('R70.2','R71.1');l.join('R71.2','R72.1')
     l.join('R71.2','U10.3',(30.48,157.48),(55.88,157.48))
@@ -109,7 +167,8 @@ def layout(l):
     l.join('U10.1','U10.7',(111.76,l.p('U10.1')[1]),(111.76,l.p('U10.7')[1]))
     l.join('R73.2','U10.1',(111.76,l.p('U10.1')[1]))
     l.place('U12',162.56,161.29);l.place('R74',203.2,167.64)
-    l.join('U10.7','U12.3',(127,l.p('U10.7')[1]),(127,l.p('U12.3')[1]))
+    # The supervisor-controlled buffer, rather than the comparator itself,
+    # drives EN_N. A low reference during startup cannot enable the converter.
     l.join('U12.5','R74.1',(203.2,l.p('U12.5')[1]))
     l.place('U4',264.16,161.29)
     l.join('U12.6','U4.2',(226.06,l.p('U12.6')[1]),(226.06,l.p('U4.2')[1]))
@@ -127,7 +186,8 @@ def layout(l):
     l.join('U11.2','C40.2',(81.28,261.62),(40.64,261.62))
     l.place('C42',162.56,238.76);l.place('C43',187.96,238.76)
     l.place('#FLG08',20.32,220.98);l.place('#FLG09',20.32,261.62)
-    l.note('USB power: Type-C source advertising >=1.5A; no PD voltage request. TPS2552 limits converter input to about 1.17A.\nR79 supplies the 30mA minimum converter load. CTRL open enables U4. Check startup at >=4.75V loaded connector voltage.\nDefault-current/USB-A ports: data works with P1/P2 power; isolated converter remains off.',218.44,224.79,1.05)
+    layout_interlock(l)
+    l.note('USB power: Type-C source advertising >=1.5A; no PD voltage request. U13/U14 hold startup disabled; TPS2552 limits input to about 1.17A.\nR79 supplies the 30mA minimum converter load. CTRL open enables U4. Check startup at >=4.75V loaded connector voltage.\nDefault-current/USB-A ports: data works with P1/P2 power; isolated converter remains off.',218.44,224.79,1.05)
 
 
 def adjust_placement(parts):
@@ -141,8 +201,8 @@ def adjust_placement(parts):
         'C9':(89.5,117),'C10':(99,115),'C23':(91.2,81),'R21':(90.4,112.5),
         'TP2':(137,93),'TP4':(136,115),
         'U4':(102,96),'U11':(96.8,65),'U12':(103,80),
-        'C40':(97,60.5),'C41':(97,68.5),'C42':(107,90),'C43':(97,80),
-        'C44':(103,91),'C45':(126,100),'C46':(106,62),'C48':(97,102),
+        'C40':(97,60.5),'C41':(97,68.5),'C42':(107,81),'C43':(97,80),
+        'C44':(107,90.8),'C45':(126,100),'C46':(106,62),'C48':(97,102),
         'R35':(97,55.5),'R70':(97,89),'R71':(97,93),'R72':(97,98),'R73':(107,85),'R74':(97,75.5),'R79':(124,107.5)}
     for p in parts:
         if p['ref'] in positions:p['x'],p['y']=positions[p['ref']]

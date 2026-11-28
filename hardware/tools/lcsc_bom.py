@@ -131,7 +131,7 @@ def update_project():
                 if depth==0:end=k+1;break
         text=text[:i]+dump(replacement)+text[end:]
         text=text.replace('2026-11-27','2026-11-28')
-        text=re.sub(r'0\.[1234] DRAFT','0.5 DRAFT',text)
+        text=re.sub(r'0\.[12345] DRAFT','0.6 DRAFT',text)
         path.write_text(text)
     parts=json.loads((OUT/'design.json').read_text())
     for part in parts:

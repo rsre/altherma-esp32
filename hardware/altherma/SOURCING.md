@@ -1,7 +1,7 @@
-# LCSC sourcing — revision 0.5
+# LCSC sourcing — revision 0.6
 
-All **133 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **51 purchasing lines**. The selections
+All **145 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **53 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
@@ -57,7 +57,7 @@ effects and layout overshoot against the 28 V limit. The tabulated TVS value
 alone does not establish protection for every surge waveform. A higher bus
 voltage requires redesigning the input protection, not refitting SMBJ24A.
 
-Revision 0.5 retains P1/P2 controller power and isolated X10A data. The former
+Revision 0.6 retains P1/P2 controller power and isolated X10A data. The former
 X10A converter reference **U4 is now a USB-powered converter**, and R79 is its
 minimum load. U9 ADuM3160BRWZ-RL ([C284149](https://www.lcsc.com/product-detail/C284149.html))
 isolates USB data; it does not transfer power internally despite some distributor
@@ -73,6 +73,17 @@ power-on reset; LM393 and LM393B are not approved substitutions. U11 AP2112K-3.3
 logic and the threshold divider. U12 TPS2552DBVR ([C46506](https://www.lcsc.com/product-detail/C46506.html))
 has **active-low enable** and a 22.1 kΩ ILIM resistor (nominal ~1.17 A). TPS2553
 has the opposite enable polarity and must not be fitted.
+
+Revision 0.6 adds U13 TPS3808G09DBVR ([C24584](https://www.lcsc.com/product-detail/C24584.html))
+and U14 SN74LVC1G126DBVR ([C7834](https://www.lcsc.com/product-detail/C7834.html)).
+The supervisor monitors VBUS at 4.20 V nominal through a 40 kΩ / 10 kΩ
+divider and releases its reset after at least 12 ms.
+This also covers slow input ramps.
+The active-high-OE buffer isolates the CC decision from the power switch during
+startup. R75 = 100 kΩ pulls READY to the filtered supervisor supply; R76 + R84
+provide 110 kΩ to ground. R78 = 1 kΩ / C49 = 1 µF slow that supply's rise and
+R77 = 10 kΩ holds the switch disabled when U14 is high impedance. These parts
+retain continuous current-advertisement monitoring; no host-side MCU is used.
 
 The 20 kΩ + 20 kΩ / 10 kΩ divider sets 0.66 V nominal. The engineering
 corner check assumes host 3.3 V within ±2%, 1% resistors plus 100 ppm/°C drift
@@ -98,8 +109,13 @@ heating and voltage margin under the intended enclosure conditions.
 
 R1 uses Vishay's pulse-withstanding 0.75 W CRCW1206-HP series; R2/R3 use the
 0.5 W UNI-ROYAL PS06 anti-surge series. Their selection does not certify the
-whole board against a surge standard. Capacitor voltage ratings are preserved
-or increased. Coupling-capacitor effective capacitance at bus bias, buck
+whole board against a surge standard. D6/D7 remain SMAJ5.0A on the AC
+coupling nodes, followed by R2/R3 and the transceiver's internal rail clamps,
+as described in Chipanalog section 11.1. A direct comparison between the
+TVS clamp and the pin absolute maximum does not describe this topology.
+C10 grows to the existing 22 µF / 25 V 1210 selection used for C35, giving
+more capacitance margin for absorbing residual surge current at VCC.
+Capacitor voltage ratings are preserved or increased. Coupling-capacitor effective capacitance at bus bias, buck
 stability and thermal behavior remain bench release checks.
 
 ## Parts outside the fitted PCB BOM
@@ -116,9 +132,10 @@ pump are external assemblies. They are not implied by the PCB order list.
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
 AP2114, USB connector, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
-USB isolation references also include ADuM3160, LM393LV, AP2112, TPS2552 and
+USB isolation references also include ADuM3160, LM393LV, AP2112, TPS2552,
+TPS3808, SN74LVC1G126 and
 the EVISUN WRB package/power specification. The WRB is fitted only in the USB
-power path in revision 0.5.
+power path in revision 0.6.
 LCSC part pages and datasheet URLs for every other selected line are in the
 manifest. This design uses these manufacturer documents for electrical and
 package compatibility, rather than a distributor's similarity score.

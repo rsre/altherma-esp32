@@ -46,7 +46,7 @@ class Layout:
             direction=round(math.degrees(math.atan2(ss*dx+cc*dy,cc*dx-ss*dy)))%360
             self.pins[ref+'.'+number]=(pos,direction,record['nets'].get(number))
         top=min(self.pins[ref+'.'+child(p,'number')[1]][0][1] for p in pins)
-        if len(pins)>5:
+        if len(pins)>5 or record['symbol']=='LVC1G126':
             fields=[('Reference',x,top-6.35),('Value',x,top-3.81)]
         elif record['symbol'] in ['R','C','CP','L'] and angle in [90,270]:
             fields=[('Reference',x,y-5.08),('Value',x,y-2.54)]

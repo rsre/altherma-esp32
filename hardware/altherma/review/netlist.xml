@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>/Users/ricardo/Documents/GitHub/altherma-esp32/hardware/altherma/altherma.kicad_sch</source>
-    <date>2026-11-28T09:54:55</date>
+    <date>2026-11-28T11:43:29</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>Altherma ESP32 — Controller and GPIO expansion</title>
         <company/>
-        <rev>0.5 DRAFT</rev>
+        <rev>0.6 DRAFT</rev>
         <date>2026-11-28</date>
         <source>altherma.kicad_sch</source>
         <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
@@ -26,7 +26,7 @@
       <title_block>
         <title>Altherma ESP32 — P1/P2 transceiver and bus power</title>
         <company/>
-        <rev>0.5 DRAFT</rev>
+        <rev>0.6 DRAFT</rev>
         <date>2026-11-28</date>
         <source>p1p2.kicad_sch</source>
         <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
@@ -44,7 +44,7 @@
       <title_block>
         <title>Altherma ESP32 — Isolated X10A UART</title>
         <company/>
-        <rev>0.5 DRAFT</rev>
+        <rev>0.6 DRAFT</rev>
         <date>2026-11-28</date>
         <source>x10a.kicad_sch</source>
         <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
@@ -62,7 +62,7 @@
       <title_block>
         <title>Altherma ESP32 — Relay controls, PWM and temperature sensors</title>
         <company/>
-        <rev>0.5 DRAFT</rev>
+        <rev>0.6 DRAFT</rev>
         <date>2026-11-28</date>
         <source>io.kicad_sch</source>
         <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
@@ -80,7 +80,7 @@
       <title_block>
         <title>Altherma ESP32 — Isolated USB data and power</title>
         <company/>
-        <rev>0.5 DRAFT</rev>
+        <rev>0.6 DRAFT</rev>
         <date>2026-11-28</date>
         <source>usb.kicad_sch</source>
         <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
@@ -1350,23 +1350,23 @@
       </units>
     </comp>
     <comp ref="C10">
-      <value>10uF 16V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156</datasheet>
+      <value>22uF 25V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
       <fields>
-        <field name="Manufacturer">Taiyo Yuden</field>
-        <field name="MPN">EMK212BB7106KG-T</field>
-        <field name="LCSC">C2182156</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2182156.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics</field>
+        <field name="MPN">CL32B226KAJNNNE</field>
+        <field name="LCSC">C309062</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C309062.html</field>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Taiyo Yuden"/>
-      <property name="MPN" value="EMK212BB7106KG-T"/>
-      <property name="LCSC" value="C2182156"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2182156.html"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
+      <property name="MPN" value="CL32B226KAJNNNE"/>
+      <property name="LCSC" value="C309062"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C309062.html"/>
       <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
       <property name="Sheetfile" value="p1p2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -4069,6 +4069,72 @@
         </unit>
       </units>
     </comp>
+    <comp ref="C49">
+      <value>1uF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</datasheet>
+      <fields>
+        <field name="Manufacturer">muRata</field>
+        <field name="MPN">GCM21BR71H105KA03L</field>
+        <field name="LCSC">C126592</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C126592.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="muRata"/>
+      <property name="MPN" value="GCM21BR71H105KA03L"/>
+      <property name="LCSC" value="C126592"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C126592.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>cd6ea60c-8b2b-56af-9c2d-c2aa44b41749</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C50">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>1f887cae-32b6-580d-8bb6-328b532a2e84</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="J14">
       <value>TYPE-C 16PIN 2MD(073)</value>
       <footprint>Altherma:USB_C_SH_2MD073</footprint>
@@ -4348,6 +4414,138 @@
         </unit>
       </units>
     </comp>
+    <comp ref="R75">
+      <value>100k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
+        <field name="LCSC">C149504</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C149504.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
+      <property name="LCSC" value="C149504"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C149504.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>f4ed7067-adb7-5a15-be8f-1f241db72c7e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R76">
+      <value>100k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
+        <field name="LCSC">C149504</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C149504.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
+      <property name="LCSC" value="C149504"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C149504.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>236b4e80-c784-5f1d-a531-9a0dd682e616</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R77">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17414.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17414.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>56e22317-50ab-521d-8eba-2cece6f5e7c2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R78">
+      <value>1k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17513</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
+        <field name="LCSC">C17513</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17513.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17513</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
+      <property name="LCSC" value="C17513"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17513.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>1eed157e-f036-513e-8eba-d3076212192b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="R79">
       <value>150R 1% 0.25W</value>
       <footprint>Altherma:R1206</footprint>
@@ -4504,6 +4702,138 @@
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
       <tstamps>0df024d2-8b3f-5c0f-ac9c-723adef1e17a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R84">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17414.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17414.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>0d6a92a7-69eb-5df5-904a-950eddd009db</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R85">
+      <value>20k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F2002T5E</field>
+        <field name="LCSC">C4328</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C4328.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F2002T5E"/>
+      <property name="LCSC" value="C4328"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C4328.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>66888b6f-6e46-5dca-ac47-83ff33cb749f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R86">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17414.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17414.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>31be790d-a8fa-5cdb-bb3c-b1ceeab53122</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R87">
+      <value>20k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F2002T5E</field>
+        <field name="LCSC">C4328</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C4328.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F2002T5E"/>
+      <property name="LCSC" value="C4328"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C4328.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>9f4180d3-dfb8-5d8c-9687-4f679bb2cbec</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4734,6 +5064,75 @@
             <pin num="2"/>
             <pin num="6"/>
             <pin num="5"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U13">
+      <value>TPS3808G09DBVR</value>
+      <footprint>Altherma:SOT23_6</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps3808.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">TI</field>
+        <field name="MPN">TPS3808G09DBVR</field>
+        <field name="LCSC">C24584</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C24584.html</field>
+        <field name="Footprint">Altherma:SOT23_6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3808.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TPS3808G09" description="TPS3808G09DBVR; 0.84V nominal sense threshold; external VBUS divider; CT open gives 12/20/28ms reset release delay"/>
+      <property name="Manufacturer" value="TI"/>
+      <property name="MPN" value="TPS3808G09DBVR"/>
+      <property name="LCSC" value="C24584"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C24584.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>9550d4ed-a897-50cf-b55a-669edfbe94a1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U14">
+      <value>SN74LVC1G126DBVR</value>
+      <footprint>Altherma:SOT23_5</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">TI</field>
+        <field name="MPN">SN74LVC1G126DBVR</field>
+        <field name="LCSC">C7834</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C7834.html</field>
+        <field name="Footprint">Altherma:SOT23_5</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="LVC1G126" description="SN74LVC1G126DBVR; active-high OE; low OE forces output high impedance; Ioff partial-power-down protection"/>
+      <property name="Manufacturer" value="TI"/>
+      <property name="MPN" value="SN74LVC1G126DBVR"/>
+      <property name="LCSC" value="C7834"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C7834.html"/>
+      <property name="Sheetname" value="Isolated USB data and power"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <sheetpath names="/Isolated USB data and power/" tstamps="/3da63447-dc2f-5188-9556-b93bb979d254/"/>
+      <tstamps>e8154174-a9e3-5d85-bb01-316e944c35b8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="5"/>
+            <pin num="3"/>
             <pin num="4"/>
           </pins>
         </unit>
@@ -5132,6 +5531,24 @@
         <pin num="8" name="VCC" type="power_in"/>
       </pins>
     </libpart>
+    <libpart lib="Altherma" part="LVC1G126">
+      <description>SN74LVC1G126DBVR; active-high OE; low OE forces output high impedance; Ioff partial-power-down protection</description>
+      <docs>https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LVC1G126</field>
+        <field name="Footprint">Altherma:SOT23_5</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf</field>
+        <field name="Description">SN74LVC1G126DBVR; active-high OE; low OE forces output high impedance; Ioff partial-power-down protection</field>
+      </fields>
+      <pins>
+        <pin num="1" name="OE" type="input"/>
+        <pin num="2" name="A" type="input"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="Y" type="tri_state"/>
+        <pin num="5" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
     <libpart lib="Altherma" part="NPN">
       <description>0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23</description>
       <docs>https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf</docs>
@@ -5251,6 +5668,25 @@
         <pin num="4" name="FAULT_N" type="open_collector"/>
         <pin num="5" name="ILIM" type="passive"/>
         <pin num="6" name="OUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="TPS3808G09">
+      <description>TPS3808G09DBVR; 0.84V nominal sense threshold; external VBUS divider; CT open gives 12/20/28ms reset release delay</description>
+      <docs>https://www.ti.com/lit/ds/symlink/tps3808.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS3808G09</field>
+        <field name="Footprint">Altherma:SOT23_6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3808.pdf</field>
+        <field name="Description">TPS3808G09DBVR; 0.84V nominal sense threshold; external VBUS divider; CT open gives 12/20/28ms reset release delay</field>
+      </fields>
+      <pins>
+        <pin num="1" name="RESET_N" type="open_collector"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="MR_N" type="input"/>
+        <pin num="4" name="CT" type="passive"/>
+        <pin num="5" name="SENSE" type="input"/>
+        <pin num="6" name="VDD" type="power_in"/>
       </pins>
     </libpart>
     <libpart lib="Altherma" part="TVS">
@@ -5798,8 +6234,11 @@
     <net code="70" name="USB_H_3V3" class="Default">
       <node ref="C41" pin="1" pintype="passive"/>
       <node ref="C46" pin="1" pintype="passive"/>
+      <node ref="C50" pin="1" pintype="passive"/>
       <node ref="R70" pin="1" pintype="passive"/>
+      <node ref="R73" pin="1" pintype="passive"/>
       <node ref="U11" pin="5" pinfunction="VOUT_5" pintype="power_out"/>
+      <node ref="U14" pin="5" pinfunction="VCC_5" pintype="power_in"/>
       <node ref="U9" pin="1" pinfunction="VBUS1_1" pintype="power_in"/>
       <node ref="U9" pin="3" pinfunction="VDD1_3" pintype="power_in"/>
       <node ref="U9" pin="4" pinfunction="PDEN_4" pintype="input"/>
@@ -5815,34 +6254,39 @@
       <node ref="R36" pin="1" pintype="passive"/>
       <node ref="U10" pin="6" pinfunction="IN2-_6" pintype="input"/>
     </net>
-    <net code="73" name="USB_H_CC_REF" class="Default">
+    <net code="73" name="USB_H_CC_OK_N" class="Default">
+      <node ref="R73" pin="2" pintype="passive"/>
+      <node ref="U10" pin="1" pinfunction="OUT1_1" pintype="open_collector"/>
+      <node ref="U10" pin="7" pinfunction="OUT2_7" pintype="open_collector"/>
+      <node ref="U14" pin="2" pinfunction="A_2" pintype="input"/>
+    </net>
+    <net code="74" name="USB_H_CC_REF" class="Default">
       <node ref="C48" pin="1" pintype="passive"/>
       <node ref="R71" pin="2" pintype="passive"/>
       <node ref="R72" pin="1" pintype="passive"/>
       <node ref="U10" pin="3" pinfunction="IN1+_3" pintype="input"/>
       <node ref="U10" pin="5" pinfunction="IN2+_5" pintype="input"/>
     </net>
-    <net code="74" name="USB_H_DM" class="Default">
+    <net code="75" name="USB_H_DM" class="Default">
       <node ref="J14" pin="A7" pinfunction="D-_A7" pintype="bidirectional"/>
       <node ref="J14" pin="B7" pinfunction="D-_B7" pintype="bidirectional"/>
       <node ref="R80" pin="1" pintype="passive"/>
       <node ref="U8" pin="1" pinfunction="I/O1_1" pintype="passive"/>
       <node ref="U8" pin="6" pinfunction="I/O1_6" pintype="passive"/>
     </net>
-    <net code="75" name="USB_H_DP" class="Default">
+    <net code="76" name="USB_H_DP" class="Default">
       <node ref="J14" pin="A6" pinfunction="D+_A6" pintype="bidirectional"/>
       <node ref="J14" pin="B6" pinfunction="D+_B6" pintype="bidirectional"/>
       <node ref="R81" pin="1" pintype="passive"/>
       <node ref="U8" pin="3" pinfunction="I/O2_3" pintype="passive"/>
       <node ref="U8" pin="4" pinfunction="I/O2_4" pintype="passive"/>
     </net>
-    <net code="76" name="USB_H_EN_N" class="Default">
-      <node ref="R73" pin="2" pintype="passive"/>
-      <node ref="U10" pin="1" pinfunction="OUT1_1" pintype="open_collector"/>
-      <node ref="U10" pin="7" pinfunction="OUT2_7" pintype="open_collector"/>
+    <net code="77" name="USB_H_EN_N" class="Default">
+      <node ref="R77" pin="2" pintype="passive"/>
       <node ref="U12" pin="3" pinfunction="EN_N_3" pintype="input"/>
+      <node ref="U14" pin="4" pinfunction="Y_4" pintype="tri_state"/>
     </net>
-    <net code="77" name="USB_H_GND" class="Default">
+    <net code="78" name="USB_H_GND" class="Default">
       <node ref="C37" pin="2" pintype="passive"/>
       <node ref="C40" pin="2" pintype="passive"/>
       <node ref="C41" pin="2" pintype="passive"/>
@@ -5851,6 +6295,8 @@
       <node ref="C44" pin="2" pintype="passive"/>
       <node ref="C46" pin="2" pintype="passive"/>
       <node ref="C48" pin="2" pintype="passive"/>
+      <node ref="C49" pin="2" pintype="passive"/>
+      <node ref="C50" pin="2" pintype="passive"/>
       <node ref="J14" pin="A1" pinfunction="GND_A1" pintype="passive"/>
       <node ref="J14" pin="A12" pinfunction="GND_A12" pintype="passive"/>
       <node ref="J14" pin="B1" pinfunction="GND_B1" pintype="passive"/>
@@ -5860,36 +6306,66 @@
       <node ref="R36" pin="2" pintype="passive"/>
       <node ref="R72" pin="2" pintype="passive"/>
       <node ref="R74" pin="2" pintype="passive"/>
+      <node ref="R84" pin="2" pintype="passive"/>
+      <node ref="R86" pin="2" pintype="passive"/>
       <node ref="U10" pin="4" pinfunction="GND_4" pintype="power_in"/>
       <node ref="U11" pin="2" pinfunction="GND_2" pintype="power_in"/>
       <node ref="U12" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U13" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U14" pin="3" pinfunction="GND_3" pintype="power_in"/>
       <node ref="U4" pin="1" pinfunction="-VIN_1" pintype="power_in"/>
       <node ref="U8" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="U9" pin="2" pinfunction="GND1_2" pintype="power_in"/>
       <node ref="U9" pin="8" pinfunction="GND1_8" pintype="power_in"/>
     </net>
-    <net code="78" name="USB_H_ILIM" class="Default">
+    <net code="79" name="USB_H_ILIM" class="Default">
       <node ref="R74" pin="1" pintype="passive"/>
       <node ref="U12" pin="5" pinfunction="ILIM_5" pintype="passive"/>
     </net>
-    <net code="79" name="USB_H_REF_MID" class="Default">
+    <net code="80" name="USB_H_READY" class="Default">
+      <node ref="R75" pin="2" pintype="passive"/>
+      <node ref="R76" pin="1" pintype="passive"/>
+      <node ref="U13" pin="1" pinfunction="RESET_N_1" pintype="open_collector"/>
+      <node ref="U14" pin="1" pinfunction="OE_1" pintype="input"/>
+    </net>
+    <net code="81" name="USB_H_READY_PD" class="Default">
+      <node ref="R76" pin="2" pintype="passive"/>
+      <node ref="R84" pin="1" pintype="passive"/>
+    </net>
+    <net code="82" name="USB_H_REF_MID" class="Default">
       <node ref="R70" pin="2" pintype="passive"/>
       <node ref="R71" pin="1" pintype="passive"/>
     </net>
-    <net code="80" name="USB_H_SW5V" class="USB_Power">
+    <net code="83" name="USB_H_SUP_MID" class="Default">
+      <node ref="R85" pin="2" pintype="passive"/>
+      <node ref="R87" pin="1" pintype="passive"/>
+    </net>
+    <net code="84" name="USB_H_SUP_SENSE" class="Default">
+      <node ref="R86" pin="1" pintype="passive"/>
+      <node ref="R87" pin="2" pintype="passive"/>
+      <node ref="U13" pin="5" pinfunction="SENSE_5" pintype="input"/>
+    </net>
+    <net code="85" name="USB_H_SUP_VDD" class="Default">
+      <node ref="C49" pin="1" pintype="passive"/>
+      <node ref="R75" pin="1" pintype="passive"/>
+      <node ref="R78" pin="2" pintype="passive"/>
+      <node ref="U13" pin="3" pinfunction="MR_N_3" pintype="input"/>
+      <node ref="U13" pin="6" pinfunction="VDD_6" pintype="power_in"/>
+    </net>
+    <net code="86" name="USB_H_SW5V" class="USB_Power">
       <node ref="C44" pin="1" pintype="passive"/>
       <node ref="U12" pin="6" pinfunction="OUT_6" pintype="power_out"/>
       <node ref="U4" pin="2" pinfunction="+VIN_2" pintype="power_in"/>
     </net>
-    <net code="81" name="USB_H_UP_DM" class="Default">
+    <net code="87" name="USB_H_UP_DM" class="Default">
       <node ref="R80" pin="2" pintype="passive"/>
       <node ref="U9" pin="6" pinfunction="UD-_6" pintype="bidirectional"/>
     </net>
-    <net code="82" name="USB_H_UP_DP" class="Default">
+    <net code="88" name="USB_H_UP_DP" class="Default">
       <node ref="R81" pin="2" pintype="passive"/>
       <node ref="U9" pin="7" pinfunction="UD+_7" pintype="bidirectional"/>
     </net>
-    <net code="83" name="USB_H_VBUS" class="USB_Power">
+    <net code="89" name="USB_H_VBUS" class="USB_Power">
       <node ref="C37" pin="1" pintype="passive"/>
       <node ref="C40" pin="1" pintype="passive"/>
       <node ref="C42" pin="1" pintype="passive"/>
@@ -5898,28 +6374,30 @@
       <node ref="J14" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
       <node ref="J14" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
       <node ref="J14" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
-      <node ref="R73" pin="1" pintype="passive"/>
+      <node ref="R77" pin="1" pintype="passive"/>
+      <node ref="R78" pin="1" pintype="passive"/>
+      <node ref="R85" pin="1" pintype="passive"/>
       <node ref="U10" pin="8" pinfunction="VCC_8" pintype="power_in"/>
       <node ref="U11" pin="1" pinfunction="VIN_1" pintype="power_in"/>
       <node ref="U11" pin="3" pinfunction="EN_3" pintype="input"/>
       <node ref="U12" pin="1" pinfunction="IN_1" pintype="power_in"/>
       <node ref="U8" pin="5" pinfunction="VBUS_5" pintype="passive"/>
     </net>
-    <net code="84" name="USB_ISO_5V" class="USB_Power">
+    <net code="90" name="USB_ISO_5V" class="USB_Power">
       <node ref="C45" pin="1" pintype="passive"/>
       <node ref="D10" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R79" pin="1" pintype="passive"/>
       <node ref="U4" pin="6" pinfunction="+VOUT_6" pintype="power_out"/>
     </net>
-    <net code="85" name="USB_ISO_DM" class="Default">
+    <net code="91" name="USB_ISO_DM" class="Default">
       <node ref="R82" pin="1" pintype="passive"/>
       <node ref="U9" pin="11" pinfunction="DD-_11" pintype="bidirectional"/>
     </net>
-    <net code="86" name="USB_ISO_DP" class="Default">
+    <net code="92" name="USB_ISO_DP" class="Default">
       <node ref="R83" pin="1" pintype="passive"/>
       <node ref="U9" pin="10" pinfunction="DD+_10" pintype="bidirectional"/>
     </net>
-    <net code="87" name="VRELAY_EXT" class="Default">
+    <net code="93" name="VRELAY_EXT" class="Default">
       <node ref="J10" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J11" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J7" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
@@ -5930,102 +6408,105 @@
       <node ref="R48" pin="1" pintype="passive"/>
       <node ref="R51" pin="1" pintype="passive"/>
     </net>
-    <net code="88" name="X10A_5V" class="Default">
+    <net code="94" name="X10A_5V" class="Default">
       <node ref="C20" pin="1" pintype="passive"/>
       <node ref="C21" pin="1" pintype="passive"/>
       <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="R20" pin="1" pintype="passive"/>
       <node ref="U5" pin="1" pinfunction="VCC1_1" pintype="power_in"/>
     </net>
-    <net code="89" name="X10A_GND" class="Default">
+    <net code="95" name="X10A_GND" class="Default">
       <node ref="C20" pin="2" pintype="passive"/>
       <node ref="C21" pin="2" pintype="passive"/>
       <node ref="J2" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="U5" pin="4" pinfunction="GND1_4" pintype="power_in"/>
     </net>
-    <net code="90" name="X10A_RX" class="Default">
+    <net code="96" name="X10A_RX" class="Default">
       <node ref="U1" pin="25" pinfunction="IO19_25" pintype="bidirectional"/>
       <node ref="U5" pin="6" pinfunction="OUTB_6" pintype="output"/>
     </net>
-    <net code="91" name="X10A_TX" class="Default">
+    <net code="97" name="X10A_TX" class="Default">
       <node ref="R21" pin="2" pintype="passive"/>
       <node ref="U1" pin="24" pinfunction="IO18_24" pintype="bidirectional"/>
       <node ref="U5" pin="7" pinfunction="INA_7" pintype="input"/>
     </net>
-    <net code="92" name="unconnected-(J2-Pin_4-Pad4)" class="Default">
+    <net code="98" name="unconnected-(J2-Pin_4-Pad4)" class="Default">
       <node ref="J2" pin="4" pinfunction="Pin_4_4" pintype="passive+no_connect"/>
     </net>
-    <net code="93" name="unconnected-(J14-SBU1-PadA8)" class="Default">
+    <net code="99" name="unconnected-(J14-SBU1-PadA8)" class="Default">
       <node ref="J14" pin="A8" pinfunction="SBU1_A8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="94" name="unconnected-(J14-SBU2-PadB8)" class="Default">
+    <net code="100" name="unconnected-(J14-SBU2-PadB8)" class="Default">
       <node ref="J14" pin="B8" pinfunction="SBU2_B8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="95" name="unconnected-(U1-IO2-Pad5)" class="Default">
+    <net code="101" name="unconnected-(U1-IO2-Pad5)" class="Default">
       <node ref="U1" pin="5" pinfunction="IO2_5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="96" name="unconnected-(U1-IO4-Pad9)" class="Default">
+    <net code="102" name="unconnected-(U1-IO4-Pad9)" class="Default">
       <node ref="U1" pin="9" pinfunction="IO4_9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="97" name="unconnected-(U1-IO5-Pad10)" class="Default">
+    <net code="103" name="unconnected-(U1-IO5-Pad10)" class="Default">
       <node ref="U1" pin="10" pinfunction="IO5_10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="98" name="unconnected-(U1-IO14-Pad19)" class="Default">
+    <net code="104" name="unconnected-(U1-IO14-Pad19)" class="Default">
       <node ref="U1" pin="19" pinfunction="IO14_19" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="99" name="unconnected-(U1-IO15-Pad20)" class="Default">
+    <net code="105" name="unconnected-(U1-IO15-Pad20)" class="Default">
       <node ref="U1" pin="20" pinfunction="IO15_20" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="100" name="unconnected-(U1-IO22-Pad28)" class="Default">
+    <net code="106" name="unconnected-(U1-IO22-Pad28)" class="Default">
       <node ref="U1" pin="28" pinfunction="IO22_28" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="101" name="unconnected-(U1-IO23-Pad29)" class="Default">
+    <net code="107" name="unconnected-(U1-IO23-Pad29)" class="Default">
       <node ref="U1" pin="29" pinfunction="IO23_29" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="102" name="unconnected-(U1-NC-Pad4)" class="Default">
+    <net code="108" name="unconnected-(U1-NC-Pad4)" class="Default">
       <node ref="U1" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
-    <net code="103" name="unconnected-(U1-NC-Pad7)" class="Default">
+    <net code="109" name="unconnected-(U1-NC-Pad7)" class="Default">
       <node ref="U1" pin="7" pinfunction="NC_7" pintype="no_connect"/>
     </net>
-    <net code="104" name="unconnected-(U1-NC-Pad21)" class="Default">
+    <net code="110" name="unconnected-(U1-NC-Pad21)" class="Default">
       <node ref="U1" pin="21" pinfunction="NC_21" pintype="no_connect"/>
     </net>
-    <net code="105" name="unconnected-(U1-NC-Pad32)" class="Default">
+    <net code="111" name="unconnected-(U1-NC-Pad32)" class="Default">
       <node ref="U1" pin="32" pinfunction="NC_32" pintype="no_connect"/>
     </net>
-    <net code="106" name="unconnected-(U1-NC-Pad33)" class="Default">
+    <net code="112" name="unconnected-(U1-NC-Pad33)" class="Default">
       <node ref="U1" pin="33" pinfunction="NC_33" pintype="no_connect"/>
     </net>
-    <net code="107" name="unconnected-(U1-NC-Pad34)" class="Default">
+    <net code="113" name="unconnected-(U1-NC-Pad34)" class="Default">
       <node ref="U1" pin="34" pinfunction="NC_34" pintype="no_connect"/>
     </net>
-    <net code="108" name="unconnected-(U1-NC-Pad35)" class="Default">
+    <net code="114" name="unconnected-(U1-NC-Pad35)" class="Default">
       <node ref="U1" pin="35" pinfunction="NC_35" pintype="no_connect"/>
     </net>
-    <net code="109" name="unconnected-(U2-NC-Pad6)" class="Default">
+    <net code="115" name="unconnected-(U2-NC-Pad6)" class="Default">
       <node ref="U2" pin="6" pinfunction="NC_6" pintype="no_connect"/>
     </net>
-    <net code="110" name="unconnected-(U2-NC-Pad13)" class="Default">
+    <net code="116" name="unconnected-(U2-NC-Pad13)" class="Default">
       <node ref="U2" pin="13" pinfunction="NC_13" pintype="no_connect"/>
     </net>
-    <net code="111" name="unconnected-(U4-CTRL-Pad3)" class="Default">
+    <net code="117" name="unconnected-(U4-CTRL-Pad3)" class="Default">
       <node ref="U4" pin="3" pinfunction="CTRL_3" pintype="input+no_connect"/>
     </net>
-    <net code="112" name="unconnected-(U4-NC-Pad5)" class="Default">
+    <net code="118" name="unconnected-(U4-NC-Pad5)" class="Default">
       <node ref="U4" pin="5" pinfunction="NC_5" pintype="no_connect"/>
     </net>
-    <net code="113" name="unconnected-(U4-NC-Pad8)" class="Default">
+    <net code="119" name="unconnected-(U4-NC-Pad8)" class="Default">
       <node ref="U4" pin="8" pinfunction="NC_8" pintype="no_connect"/>
     </net>
-    <net code="114" name="unconnected-(U6-~{INT}-Pad13)" class="Default">
+    <net code="120" name="unconnected-(U6-~{INT}-Pad13)" class="Default">
       <node ref="U6" pin="13" pinfunction="~{INT}_13" pintype="open_collector+no_connect"/>
     </net>
-    <net code="115" name="unconnected-(U11-NC-Pad4)" class="Default">
+    <net code="121" name="unconnected-(U11-NC-Pad4)" class="Default">
       <node ref="U11" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
-    <net code="116" name="unconnected-(U12-FAULT_N-Pad4)" class="Default">
+    <net code="122" name="unconnected-(U12-FAULT_N-Pad4)" class="Default">
       <node ref="U12" pin="4" pinfunction="FAULT_N_4" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="123" name="unconnected-(U13-CT-Pad4)" class="Default">
+      <node ref="U13" pin="4" pinfunction="CT_4" pintype="passive+no_connect"/>
     </net>
   </nets>
 </export>

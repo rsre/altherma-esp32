@@ -1,4 +1,4 @@
-# Altherma controller hardware — revision 0.5
+# Altherma controller hardware — revision 0.6
 
 Open `altherma.kicad_pro` in **KiCad 10**. The editable schematic has five sheets:
 controller, P1/P2 and bus power, isolated X10A, external I/O and isolated USB. Symbols and
@@ -18,12 +18,12 @@ enclosure dimensions and final connector placement are not settled.
 
 - `review/schematic.pdf`: all five sheets.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 51 grouped LCSC purchasing lines for 133 fitted references.
+- `review/lcsc-bom.csv`: 53 grouped LCSC purchasing lines for 145 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
 - `review/usb-validation.json`: actual isolation connectivity, CC-threshold
-  corners and a deliberately failing 1.8 mm clearance control.
+  corners, startup interlock bounds, P1/P2 protection connectivity and a deliberately failing 1.8 mm clearance control.
 - PCB SVG/PNG previews in `review/` show the current routing and placement.
 - `review/footprints/`: SVG drawings of the C6 module, USB connector, CA-IF42088, USB isolation/power packages and RS logo footprints.
 - `design.json`: input to the board placement script.
@@ -44,6 +44,15 @@ transmission disabled while the MCU is unpowered or starting. R15 = 180 kΩ
 sets the CA-IF42088 DTA termination interval for the 9.6 kbit/s target. Coupling capacitors are paralleled to allow for DC bias;
 their effective capacitance and the 9600-bit/s receive/transmit margins need
 measurement on the actual bus.
+
+D6/D7 are on the **AC coupling nodes**, ahead of R2/R3, rather than directly
+on the IC pins. Chipanalog section 11.1 specifies TVS protection with series
+4.7 Ω resistors and residual-current steering through the IC's internal
+rail clamps. The earlier comparison of TVS clamp voltage directly with the
+pin limit omitted that current-limiting stage. The topology is retained;
+C10 is increased to **22 µF / 25 V in 1210** to leave effective-capacitance
+margin for the VCC reservoir. Surge waveform, residual current and VCC
+overshoot still require measurement.
 
 X10A is an **isolated UART data interface**. J2 pin 1 supplies the Daikin
 side of **ISO6721BDR**, its decoupling and RX pull-up only. The controller
@@ -78,13 +87,29 @@ at the loaded USB connector** to leave power-switch/trace-drop margin.
 
 U10 LM393LV continuously compares both CC voltages with a nominal **0.66 V**
 reference from U11's host-side 3.3 V supply. Either CC exceeding the threshold
-pulls `USB_H_EN_N` low and enables U12 TPS2552. Its 22.1 kΩ ILIM resistor sets
+pulls `USB_H_CC_OK_N` low. U14 passes that signal to U12 TPS2552 only after the startup
+interlock releases. U12's 22.1 kΩ ILIM resistor sets
 approximately **1.17 A** input current limiting and controlled startup. The
 USB power nets use a 0.65 mm routing class, with local pad neck-downs. The
-comparator's power-on reset leaves its outputs high impedance; R73 holds the
-switch disabled during that state. No MCU firmware is needed for qualification.
+startup interlock uses U13 TPS3808G09 and U14 SN74LVC1G126. R77 pulls the
+switch enable high while U14 is disabled. R73 now pulls the comparator output
+to host 3.3 V. No MCU firmware is needed for qualification.
 C40/C41 are 4.7 µF / 25 V parts to retain capacitance margin for U11.
 This is a 5 V sink with passive Rd resistors; it does not request a PD voltage.
+
+U13 senses VBUS through R85 + R87 (20 kΩ each) and R86 (10 kΩ),
+with a 4.20 V nominal threshold. CT is left open for a 12–28 ms release delay. U14 has active-high output enable and a ground
+pull-down. Its output stays high impedance before release, leaving R77 to
+disable U12. R78 = 1 kΩ and C49 = 1 µF slow U13's supply rise; R75 pulls READY
+to that filtered supply, with R76 + R84 pulling it down. This holds READY low
+during early power-up, including before the supervisor can assert RESET.
+The analytical check bounds reference settling at 3.65 ms, supply rise at
+≥107 µs/V (15 µs/V required), early READY below 0.8 V and released READY above
+2.0 V. These bounds use the documented rail, capacitor and leakage assumptions.
+The bounded VBUS thresholds are ≥3.963 V falling and ≤4.556 V rising,
+including tolerance, hysteresis and sense loading. This leaves the host LDO
+regulated before the 12 ms interval begins, even on a slow input ramp.
+Verify power-up, brownout and source-current changes on hardware.
 
 - **Type-C source advertising 1.5 A or 3 A:** isolated USB power and data.
 - **USB-A/default-current source:** isolated USB data while P1/P2 powers the board;
@@ -181,13 +206,14 @@ Before fabrication/release, confirm:
 2. Startup, Wi-Fi transmit bursts and brownout behavior on P1/P2 and USB,
    including hot-plug/source handover, converter startup and removal of the
    CC current advertisement. Verify default-current ports leave U4 disabled,
-   including the first milliseconds while U11 and the C48 reference settle;
-   comparator POR alone does not establish a qualification delay. Check buck ripple/loop behavior and P1/P2 signal
+   including startup, when U13/U14 must block enable until the C48 reference
+   has settled. Check that the interlock reasserts below the supervisor threshold. Check buck ripple/loop behavior and P1/P2 signal
    integrity with the added load; scope both grounds using suitable isolation.
 3. Rectified bus voltage at or below D5’s 16 V standoff; actual surge clamp
    voltage below the CA-IF42088’s 28 V limit, including temperature and overshoot.
-   Review D6/D7 protection: the fitted SMAJ5.0A's 9.2 V tabulated clamp exceeds
-   the AIO/BIO pin limit of VCC + 0.3 V. This remains a release issue.
+   Verify D6/D7, R2/R3 and the internal clamps as a complete protection path,
+   including residual current and VCC overshoot. Confirm C10 retains at least
+   10 µF effective capacitance at operating bias.
    Effective capacitance of the selected 50 V coupling MLCCs at bus bias,
    active-inductor settings, receiver thresholds and transmit margin at 9600 bit/s.
 4. C6 antenna clearance beyond the upper PCB edge, enclosure/cable clearance,
@@ -209,7 +235,7 @@ No Gerbers or manufacturing release are generated while these items are open.
 
 ## Libraries and provenance
 
-The CA-IF42088, ADuM3160, LM393LV, TPS2552 and WRB symbols are project
+The CA-IF42088, ADuM3160, LM393LV, TPS2552, TPS3808, LVC1G126 and WRB symbols are project
 definitions with physical pin numbering from manufacturer datasheets. The
 WRB footprint follows its manufacturer drawing; SOIC16W and SOT23-5 use
 standard KiCad lands.
@@ -247,7 +273,8 @@ Checked references:
   Old [C3 SuperMini documentation](../../docs/esp32-c3/esp32-c3-supermini-pinout.md)
   is retained only as historical reference.
 - [LCSC sourcing notes and manufacturer PDFs](SOURCING.md): CA-IF42088,
-  AP2114H, ADuM3160, WRB0505S-3WR2, LM393LV, AP2112, TPS2552, the inductor,
+  AP2114H, ADuM3160, WRB0505S-3WR2, LM393LV, AP2112, TPS2552,
+  TPS3808, SN74LVC1G126, the inductor,
   connectors, switches and passives.
 - [AP63205 datasheet](https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf),
   5 V fixed-output reference circuit.
@@ -292,7 +319,8 @@ kicad-cli pcb drc hardware/altherma/altherma.kicad_pcb \
 Review all regenerated geometry and repeat the electrical/layout checks.
 
 USB validation can be repeated after exporting the KiCad XML netlist. The
-negative control uses a temporary board and leaves the design unchanged:
+negative control uses a temporary board and leaves the design unchanged. It also
+checks USB pair separation, the startup interlock, and the P1/P2 protection path:
 
 ```sh
 # Use KiCad's Python for the temporary-board DRC control:

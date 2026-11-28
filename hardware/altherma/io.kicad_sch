@@ -7,7 +7,7 @@
 	(title_block
 		(title "Altherma ESP32 — Relay controls, PWM and temperature sensors")
 		(date "2026-11-28")
-		(rev "0.5 DRAFT")
+		(rev "0.6 DRAFT")
 		(comment 1 "Engineering prototype — verify on bench before connecting to heat pump")
 	)
 	(lib_symbols
@@ -2752,6 +2752,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "JST"
+    (at 187.96 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "B3B-EH-A(LF)(SN)"
+    (at 187.96 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C160259"
+    (at 187.96 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
+    (at 187.96 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "7febd6ea-7346-5b4c-b236-a10561d7bfaf"))
   (pin "2"
@@ -2762,31 +2794,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "J8")
-        (unit 1))))
-  (property "Manufacturer" "JST"
-    (at 187.96 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "B3B-EH-A(LF)(SN)"
-    (at 187.96 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C160259"
-    (at 187.96 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
-    (at 187.96 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 73.66 68.58 0)
@@ -2837,6 +2845,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 73.66 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1002T5E"
+    (at 73.66 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17414"
+    (at 73.66 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17414.html"
+    (at 73.66 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "e7a1266f-b754-5fa0-bec6-01ec90c2606f"))
   (pin "2"
@@ -2845,31 +2885,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R42")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 73.66 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1002T5E"
-    (at 73.66 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17414"
-    (at 73.66 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17414.html"
-    (at 73.66 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 241.3 200.66 0)
@@ -2920,6 +2936,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 241.3 200.66 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F4701T5E"
+    (at 241.3 200.66 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17673"
+    (at 241.3 200.66 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17673.html"
+    (at 241.3 200.66 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "a001e942-38b7-5c4e-bbfc-6d1287194d4a"))
   (pin "2"
@@ -2928,31 +2976,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R60")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 241.3 200.66 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F4701T5E"
-    (at 241.3 200.66 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17673"
-    (at 241.3 200.66 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17673.html"
-    (at 241.3 200.66 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:NPN")
   (at 152.4 99.06 0)
@@ -3003,6 +3027,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "Nexperia"
+    (at 152.4 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "PMBT3904,215"
+    (at 152.4 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C8667"
+    (at 152.4 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C8667.html"
+    (at 152.4 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "29320801-0f6d-5ae8-9d55-577c49eda7ad"))
   (pin "2"
@@ -3013,31 +3069,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "Q2")
-        (unit 1))))
-  (property "Manufacturer" "Nexperia"
-    (at 152.4 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "PMBT3904,215"
-    (at 152.4 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C8667"
-    (at 152.4 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C8667.html"
-    (at 152.4 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:J3")
   (at 375.92 81.28 0)
@@ -3088,6 +3120,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "JST"
+    (at 375.92 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "B3B-EH-A(LF)(SN)"
+    (at 375.92 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C160259"
+    (at 375.92 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
+    (at 375.92 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "7f2ba779-3770-527b-b795-c273a28304b2"))
   (pin "2"
@@ -3098,31 +3162,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "J10")
-        (unit 1))))
-  (property "Manufacturer" "JST"
-    (at 375.92 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "B3B-EH-A(LF)(SN)"
-    (at 375.92 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C160259"
-    (at 375.92 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
-    (at 375.92 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:NPN")
   (at 160.02 208.28 0)
@@ -3173,6 +3213,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "Nexperia"
+    (at 160.02 208.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "PMBT3904,215"
+    (at 160.02 208.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C8667"
+    (at 160.02 208.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C8667.html"
+    (at 160.02 208.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "a50674f6-8768-5031-82cb-0a1016797975"))
   (pin "2"
@@ -3183,31 +3255,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "Q5")
-        (unit 1))))
-  (property "Manufacturer" "Nexperia"
-    (at 160.02 208.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "PMBT3904,215"
-    (at 160.02 208.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C8667"
-    (at 160.02 208.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C8667.html"
-    (at 160.02 208.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:J2")
   (at 72.39 190.5 0)
@@ -3258,6 +3306,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "JST"
+    (at 72.39 190.5 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "B2B-EH-A(LF)(SN)"
+    (at 72.39 190.5 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C160262"
+    (at 72.39 190.5 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160262.html"
+    (at 72.39 190.5 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "10f866a2-f355-53bb-bf03-ced69a772bdc"))
   (pin "2"
@@ -3266,31 +3346,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "J11")
-        (unit 1))))
-  (property "Manufacturer" "JST"
-    (at 72.39 190.5 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "B2B-EH-A(LF)(SN)"
-    (at 72.39 190.5 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C160262"
-    (at 72.39 190.5 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160262.html"
-    (at 72.39 190.5 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 35.56 99.06 90)
@@ -3339,6 +3395,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 35.56 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1001T5E"
+    (at 35.56 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17513"
+    (at 35.56 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17513.html"
+    (at 35.56 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "37c33a57-ab22-56d6-aeb0-b00b6f626d62"))
   (pin "2"
@@ -3347,31 +3435,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R40")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 35.56 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1001T5E"
-    (at 35.56 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17513"
-    (at 35.56 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17513.html"
-    (at 35.56 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:J3")
   (at 93.98 81.28 0)
@@ -3422,6 +3486,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "JST"
+    (at 93.98 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "B3B-EH-A(LF)(SN)"
+    (at 93.98 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C160259"
+    (at 93.98 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
+    (at 93.98 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "9c933dcc-9eef-50e6-b954-4feb094bfe4c"))
   (pin "2"
@@ -3432,31 +3528,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "J7")
-        (unit 1))))
-  (property "Manufacturer" "JST"
-    (at 93.98 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "B3B-EH-A(LF)(SN)"
-    (at 93.98 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C160259"
-    (at 93.98 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
-    (at 93.98 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 48.26 116.84 0)
@@ -3507,6 +3579,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 48.26 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1003T5E"
+    (at 48.26 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C149504"
+    (at 48.26 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
+    (at 48.26 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "50528f60-73f7-5b3d-992a-73da4af9ea04"))
   (pin "2"
@@ -3515,31 +3619,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R41")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 48.26 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1003T5E"
-    (at 48.26 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C149504"
-    (at 48.26 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
-    (at 48.26 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 317.5 99.06 90)
@@ -3588,6 +3668,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 317.5 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1001T5E"
+    (at 317.5 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17513"
+    (at 317.5 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17513.html"
+    (at 317.5 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "36ef0c55-fab6-510c-829c-4bd68e2435f6"))
   (pin "2"
@@ -3596,31 +3708,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R49")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 317.5 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1001T5E"
-    (at 317.5 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17513"
-    (at 317.5 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17513.html"
-    (at 317.5 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 139.7 208.28 90)
@@ -3669,6 +3757,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 139.7 208.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1001T5E"
+    (at 139.7 208.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17513"
+    (at 139.7 208.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17513.html"
+    (at 139.7 208.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "aecdfba6-423c-5195-8e9e-59ae7f9d0d01"))
   (pin "2"
@@ -3677,31 +3797,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R52")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 139.7 208.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1001T5E"
-    (at 139.7 208.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17513"
-    (at 139.7 208.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17513.html"
-    (at 139.7 208.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 147.32 219.71 0)
@@ -3752,6 +3848,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 147.32 219.71 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1003T5E"
+    (at 147.32 219.71 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C149504"
+    (at 147.32 219.71 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
+    (at 147.32 219.71 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "dc35bfc2-bb3b-5c9d-a269-27a1fc8c58be"))
   (pin "2"
@@ -3760,31 +3888,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R53")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 147.32 219.71 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1003T5E"
-    (at 147.32 219.71 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C149504"
-    (at 147.32 219.71 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
-    (at 147.32 219.71 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 167.64 68.58 0)
@@ -3835,6 +3939,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 167.64 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1002T5E"
+    (at 167.64 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17414"
+    (at 167.64 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17414.html"
+    (at 167.64 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "2f857937-ea3f-50c4-9d43-9b20cca80b93"))
   (pin "2"
@@ -3843,31 +3979,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R45")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 167.64 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1002T5E"
-    (at 167.64 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17414"
-    (at 167.64 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17414.html"
-    (at 167.64 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:J3")
   (at 388.62 213.36 0)
@@ -3918,6 +4030,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "JST"
+    (at 388.62 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "B3B-EH-A(LF)(SN)"
+    (at 388.62 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C160259"
+    (at 388.62 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
+    (at 388.62 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "aa94d17f-f9c8-5178-87c0-08b7763160f0"))
   (pin "2"
@@ -3928,31 +4072,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "J5")
-        (unit 1))))
-  (property "Manufacturer" "JST"
-    (at 388.62 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "B3B-EH-A(LF)(SN)"
-    (at 388.62 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C160259"
-    (at 388.62 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
-    (at 388.62 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 223.52 99.06 90)
@@ -4001,6 +4121,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 223.52 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1001T5E"
+    (at 223.52 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17513"
+    (at 223.52 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17513.html"
+    (at 223.52 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "dd41a247-519f-5385-b0d0-c4f52f986a08"))
   (pin "2"
@@ -4009,31 +4161,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R46")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 223.52 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1001T5E"
-    (at 223.52 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17513"
-    (at 223.52 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17513.html"
-    (at 223.52 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:NPN")
   (at 340.36 99.06 0)
@@ -4084,6 +4212,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "Nexperia"
+    (at 340.36 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "PMBT3904,215"
+    (at 340.36 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C8667"
+    (at 340.36 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C8667.html"
+    (at 340.36 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "c4519ece-d657-53f5-ae96-598c99779fc7"))
   (pin "2"
@@ -4094,31 +4254,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "Q4")
-        (unit 1))))
-  (property "Manufacturer" "Nexperia"
-    (at 340.36 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "PMBT3904,215"
-    (at 340.36 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C8667"
-    (at 340.36 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C8667.html"
-    (at 340.36 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 236.22 116.84 0)
@@ -4169,6 +4305,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 236.22 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1003T5E"
+    (at 236.22 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C149504"
+    (at 236.22 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
+    (at 236.22 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "6f0b80e6-2e02-5eed-b6d9-ad45b07a8c63"))
   (pin "2"
@@ -4177,31 +4345,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R47")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 236.22 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1003T5E"
-    (at 236.22 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C149504"
-    (at 236.22 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
-    (at 236.22 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 309.88 213.36 90)
@@ -4250,6 +4394,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 309.88 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1000T5E"
+    (at 309.88 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17408"
+    (at 309.88 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17408.html"
+    (at 309.88 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "c56f3b0a-58c2-5029-93df-b94aa121c629"))
   (pin "2"
@@ -4258,31 +4434,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R62")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 309.88 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1000T5E"
-    (at 309.88 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17408"
-    (at 309.88 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17408.html"
-    (at 309.88 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:NPN")
   (at 246.38 99.06 0)
@@ -4333,6 +4485,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "Nexperia"
+    (at 246.38 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "PMBT3904,215"
+    (at 246.38 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C8667"
+    (at 246.38 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C8667.html"
+    (at 246.38 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "3c312ec0-e6cd-5122-879f-6c88443a0626"))
   (pin "2"
@@ -4343,31 +4527,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "Q3")
-        (unit 1))))
-  (property "Manufacturer" "Nexperia"
-    (at 246.38 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "PMBT3904,215"
-    (at 246.38 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C8667"
-    (at 246.38 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C8667.html"
-    (at 246.38 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:NPN")
   (at 58.42 99.06 0)
@@ -4418,6 +4578,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "Nexperia"
+    (at 58.42 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "PMBT3904,215"
+    (at 58.42 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C8667"
+    (at 58.42 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C8667.html"
+    (at 58.42 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "93197093-c44d-5c3d-a3d9-ab2148d06f8b"))
   (pin "2"
@@ -4428,31 +4620,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "Q1")
-        (unit 1))))
-  (property "Manufacturer" "Nexperia"
-    (at 58.42 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "PMBT3904,215"
-    (at 58.42 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C8667"
-    (at 58.42 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C8667.html"
-    (at 58.42 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 355.6 68.58 0)
@@ -4503,6 +4671,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 355.6 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1002T5E"
+    (at 355.6 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17414"
+    (at 355.6 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17414.html"
+    (at 355.6 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "4190e03c-6649-5ff7-8fdc-932a434e9c5f"))
   (pin "2"
@@ -4511,31 +4711,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R51")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 355.6 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1002T5E"
-    (at 355.6 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17414"
-    (at 355.6 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17414.html"
-    (at 355.6 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:J3")
   (at 276.86 213.36 0)
@@ -4586,6 +4762,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "JST"
+    (at 276.86 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "B3B-EH-A(LF)(SN)"
+    (at 276.86 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C160259"
+    (at 276.86 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
+    (at 276.86 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "4b65cb46-29f7-5fe0-8a0f-b66a1d2fecfe"))
   (pin "2"
@@ -4596,31 +4804,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "J3")
-        (unit 1))))
-  (property "Manufacturer" "JST"
-    (at 276.86 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "B3B-EH-A(LF)(SN)"
-    (at 276.86 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C160259"
-    (at 276.86 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
-    (at 276.86 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:J3")
   (at 332.74 213.36 0)
@@ -4671,6 +4855,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "JST"
+    (at 332.74 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "B3B-EH-A(LF)(SN)"
+    (at 332.74 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C160259"
+    (at 332.74 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
+    (at 332.74 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "208b20ad-e252-5bfe-8f45-759e932fbd00"))
   (pin "2"
@@ -4681,31 +4897,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "J4")
-        (unit 1))))
-  (property "Manufacturer" "JST"
-    (at 332.74 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "B3B-EH-A(LF)(SN)"
-    (at 332.74 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C160259"
-    (at 332.74 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
-    (at 332.74 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:J3")
   (at 281.94 81.28 0)
@@ -4756,6 +4948,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "JST"
+    (at 281.94 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "B3B-EH-A(LF)(SN)"
+    (at 281.94 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C160259"
+    (at 281.94 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
+    (at 281.94 81.28 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "74d01911-4170-5144-b972-f1ac5ebdc3af"))
   (pin "2"
@@ -4766,31 +4990,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "J9")
-        (unit 1))))
-  (property "Manufacturer" "JST"
-    (at 281.94 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "B3B-EH-A(LF)(SN)"
-    (at 281.94 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C160259"
-    (at 281.94 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
-    (at 281.94 81.28 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:J2")
   (at 182.88 195.58 0)
@@ -4841,6 +5041,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "JST"
+    (at 182.88 195.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "B2B-EH-A(LF)(SN)"
+    (at 182.88 195.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C160262"
+    (at 182.88 195.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160262.html"
+    (at 182.88 195.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "c9f0b186-0068-5278-864b-4baa9d434587"))
   (pin "2"
@@ -4849,31 +5081,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "J12")
-        (unit 1))))
-  (property "Manufacturer" "JST"
-    (at 182.88 195.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "B2B-EH-A(LF)(SN)"
-    (at 182.88 195.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C160262"
-    (at 182.88 195.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160262.html"
-    (at 182.88 195.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 129.54 99.06 90)
@@ -4922,6 +5130,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 129.54 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1001T5E"
+    (at 129.54 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17513"
+    (at 129.54 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17513.html"
+    (at 129.54 99.06 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "eb9c5c6f-f829-54fd-9130-9b9c4cd4f51c"))
   (pin "2"
@@ -4930,31 +5170,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R43")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 129.54 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1001T5E"
-    (at 129.54 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17513"
-    (at 129.54 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17513.html"
-    (at 129.54 99.06 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 142.24 116.84 0)
@@ -5005,6 +5221,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 142.24 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1003T5E"
+    (at 142.24 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C149504"
+    (at 142.24 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
+    (at 142.24 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "2e667808-6f9a-50b0-9e26-146e61bb510c"))
   (pin "2"
@@ -5013,31 +5261,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R44")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 142.24 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1003T5E"
-    (at 142.24 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C149504"
-    (at 142.24 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
-    (at 142.24 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 261.62 68.58 0)
@@ -5088,6 +5312,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 261.62 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1002T5E"
+    (at 261.62 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17414"
+    (at 261.62 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17414.html"
+    (at 261.62 68.58 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "9e6fe16f-d024-58ad-90f2-97704855c08f"))
   (pin "2"
@@ -5096,31 +5352,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R48")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 261.62 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1002T5E"
-    (at 261.62 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17414"
-    (at 261.62 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17414.html"
-    (at 261.62 68.58 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 365.76 213.36 90)
@@ -5169,6 +5401,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 365.76 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1000T5E"
+    (at 365.76 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17408"
+    (at 365.76 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17408.html"
+    (at 365.76 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "0ed22a61-7e00-5946-b2c5-997f75a63747"))
   (pin "2"
@@ -5177,31 +5441,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R63")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 365.76 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1000T5E"
-    (at 365.76 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17408"
-    (at 365.76 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17408.html"
-    (at 365.76 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 330.2 116.84 0)
@@ -5252,6 +5492,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 330.2 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1003T5E"
+    (at 330.2 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C149504"
+    (at 330.2 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
+    (at 330.2 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "ed1ab965-3c62-530e-b085-1b2761940d84"))
   (pin "2"
@@ -5260,31 +5532,7 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R50")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 330.2 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1003T5E"
-    (at 330.2 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C149504"
-    (at 330.2 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
-    (at 330.2 116.84 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 	(symbol
   (lib_id "Altherma:R")
   (at 254 213.36 90)
@@ -5333,6 +5581,38 @@
     (effects
       (font
         (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 254 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1000T5E"
+    (at 254 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17408"
+    (at 254 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17408.html"
+    (at 254 213.36 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
   (pin "1"
     (uuid "d1e5908f-4dc1-5629-9cc7-2a7ff02ac289"))
   (pin "2"
@@ -5341,29 +5621,5 @@
     (project "altherma"
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
         (reference "R61")
-        (unit 1))))
-  (property "Manufacturer" "UNI-ROYAL"
-    (at 254 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "0805W8F1000T5E"
-    (at 254 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C17408"
-    (at 254 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17408.html"
-    (at 254 213.36 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+        (unit 1)))))
 )

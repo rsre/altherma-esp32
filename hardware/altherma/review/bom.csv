@@ -21,7 +21,7 @@ C7,1uF 50V X7R,Altherma:C0805,muRata,GCM21BR71H105KA03L,C126592,https://www.lcsc
 R4,180k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1803T5E,C17501,https://www.lcsc.com/product-detail/C17501.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501
 C8,330uF 35V low ESR,Altherma:CP10,Rubycon,35ZLH330MEFC10X12.5,C75177,https://www.lcsc.com/product-detail/C75177.html,https://datasheet.lcsc.com/datasheet/pdf/17ccbf5356ca99ece6c03375e1292f63.pdf?productCode=C75177
 C9,1uF 50V X7R,Altherma:C0805,muRata,GCM21BR71H105KA03L,C126592,https://www.lcsc.com/product-detail/C126592.html,https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592
-C10,10uF 16V X7R,Altherma:C0805,Taiyo Yuden,EMK212BB7106KG-T,C2182156,https://www.lcsc.com/product-detail/C2182156.html,https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156
+C10,22uF 25V X7R,Altherma:C1210,Samsung Electro-Mechanics,CL32B226KAJNNNE,C309062,https://www.lcsc.com/product-detail/C309062.html,https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062
 R5,62k 1%,Altherma:R0805,UNI-ROYAL,0805W8F6202T5E,C17783,https://www.lcsc.com/product-detail/C17783.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17783
 R6,27k 1%,Altherma:R0805,UNI-ROYAL,0805W8F2702T5E,C17593,https://www.lcsc.com/product-detail/C17593.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17593
 R7,4.3k 1%,Altherma:R0805,UNI-ROYAL,0805W8F4301T5E,C17667,https://www.lcsc.com/product-detail/C17667.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17667
@@ -132,3 +132,15 @@ C45,22uF 25V X7R,Altherma:C1210,Samsung Electro-Mechanics,CL32B226KAJNNNE,C30906
 C46,100nF 50V X7R,Altherma:C0805,YAGEO,CC0805KRX7R9BB104,C49678,https://www.lcsc.com/product-detail/C49678.html,https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678
 C47,100nF 50V X7R,Altherma:C0805,YAGEO,CC0805KRX7R9BB104,C49678,https://www.lcsc.com/product-detail/C49678.html,https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678
 C48,100nF 50V X7R,Altherma:C0805,YAGEO,CC0805KRX7R9BB104,C49678,https://www.lcsc.com/product-detail/C49678.html,https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678
+U13,TPS3808G09DBVR,Altherma:SOT23_6,TI,TPS3808G09DBVR,C24584,https://www.lcsc.com/product-detail/C24584.html,https://www.ti.com/lit/ds/symlink/tps3808.pdf
+U14,SN74LVC1G126DBVR,Altherma:SOT23_5,TI,SN74LVC1G126DBVR,C7834,https://www.lcsc.com/product-detail/C7834.html,https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf
+R75,100k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1003T5E,C149504,https://www.lcsc.com/product-detail/C149504.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504
+R76,100k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1003T5E,C149504,https://www.lcsc.com/product-detail/C149504.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504
+R84,10k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1002T5E,C17414,https://www.lcsc.com/product-detail/C17414.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414
+R77,10k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1002T5E,C17414,https://www.lcsc.com/product-detail/C17414.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414
+R78,1k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1001T5E,C17513,https://www.lcsc.com/product-detail/C17513.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17513
+R85,20k 1%,Altherma:R0805,UNI-ROYAL,0805W8F2002T5E,C4328,https://www.lcsc.com/product-detail/C4328.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328
+R87,20k 1%,Altherma:R0805,UNI-ROYAL,0805W8F2002T5E,C4328,https://www.lcsc.com/product-detail/C4328.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328
+R86,10k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1002T5E,C17414,https://www.lcsc.com/product-detail/C17414.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414
+C49,1uF 50V X7R,Altherma:C0805,muRata,GCM21BR71H105KA03L,C126592,https://www.lcsc.com/product-detail/C126592.html,https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592
+C50,100nF 50V X7R,Altherma:C0805,YAGEO,CC0805KRX7R9BB104,C49678,https://www.lcsc.com/product-detail/C49678.html,https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678

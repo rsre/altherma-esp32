@@ -281,7 +281,7 @@ class Sheet:
             item=copy.deepcopy(symbols[name]); item[1]='Altherma:'+name; libs.append(item)
         top=sx(f'''(kicad_sch (version 20260306) (generator "eeschema") (uuid "{self.uuid}")
           (paper "A3") (title_block (title "Altherma ESP32 — {self.title}") (date "2026-11-28")
-          (rev "0.5 DRAFT") (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
+          (rev "0.6 DRAFT") (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
           (lib_symbols) (embedded_fonts no))''')
         child(top,'lib_symbols').extend(libs)
         top.extend(self.items)
@@ -341,7 +341,7 @@ def make_circuit():
         ('R4','R','180k 1%','R0805','HBS_DAMP','HBS_HPA',332.74,124.46,90,118),
         ('C8','CP','330uF 35V low ESR','CP10','HBS_VRAW','GND',373.38,124.46,82,122),
         ('C9','C','1uF 16V','C0805','HBS_VCC','GND',210.82,152.4,89,101),
-        ('C10','C','10uF 16V','C0805','HBS_VCC','GND',251.46,152.4,89,97),
+        ('C10','C','22uF 25V X7R','C1210','HBS_VCC','GND',251.46,152.4,89,97),
         ('R5','R','62k 1%','R0805','HBS_SRA','GND',292.1,152.4,83,116),
         ('R6','R','27k 1%','R0805','HBS_VCC','HBS_TVL',332.74,152.4,79,105),
         ('R7','R','4.3k 1%','R0805','HBS_TVL','HBS_TVT',373.38,152.4,79,109),
