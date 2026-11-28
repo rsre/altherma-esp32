@@ -39,7 +39,7 @@ power converter while retaining the UART isolator and USB power.
 ## GPIO assignment
 
 | Module pad | ESP32-C6 function | Altherma net / use |
-|---|---|---|
+| --- | --- | --- |
 | 3 | 3V3 | +3V3 input; **never 5 V** |
 | 8 | EN | ESP_EN; 10 kΩ pull-up, 1 µF delay, SW1 reset |
 | 12 | GPIO0 | P1P2_TX |

@@ -1,17 +1,21 @@
-# Altherma controller hardware — revision 0.6
+# Altherma controller hardware
 
-Open `altherma.kicad_pro` in **KiCad 10**. The editable schematic has five sheets:
-controller, P1/P2 and bus power, isolated X10A, external I/O and isolated USB. Symbols and
-footprints resolve through the project-local `sym-lib-table` and `fp-lib-table`.
+The selected family is **D6V7**.
+
+The editable schematic has five sheets:
+
+- controller
+- P1/P2 and bus power
+- isolated X10A
+- external I/O
+- isolated USB
+
+Symbols and footprints resolve through the project-local `sym-lib-table` and `fp-lib-table`.
 Local circuit blocks use orthogonal wires and junction dots, including the
 bridge, converters, relay drivers, sensor bus and controller-to-expander I²C.
 Named labels retain the existing net names and sheet-to-sheet connections.
-If the previously empty project is already open, reopen it to load the generated files.
 
-This is an **engineering draft**, not a fabrication release. The selected family
-is **D6V7/D9W7**; the complete indoor-unit model/PCB revision, available port
-current, relay-module model and pump electrical specification remain to be
-verified. The 135 × 135 mm review outline deliberately leaves working room;
+The 135 × 135 mm review outline deliberately leaves working room;
 enclosure dimensions and final connector placement are not settled.
 
 ## Review files
@@ -28,8 +32,6 @@ enclosure dimensions and final connector placement are not settled.
 - `review/footprints/`: SVG drawings of the C6 module, USB connector, CA-IF42088, USB isolation/power packages and RS logo footprints.
 - `design.json`: input to the board placement script.
 
-KiCad 10.0.8 validation of the routed draft reports **0 ERC violations,
-0 DRC violations, 0 unconnected items and 0 schematic-parity differences**.
 These checks establish file/connectivity and geometric consistency, not measured
 electrical performance or compatibility with every unit in the family.
 

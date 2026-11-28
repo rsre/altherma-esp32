@@ -1,18 +1,6 @@
 # Altherma ESP32 control
 
-## Hardware design
-
-The KiCad 10 project, local symbol/footprint libraries, schematic PDF, BOM and
-PCB review files are in [hardware/altherma](hardware/altherma/README.md).
-Revision 0.6 is an engineering draft for the D6V7/D9W7 family, using an
-ESP32-C6-MINI-1-N4 module, P1/P2, isolated X10A, isolated USB, four external relay
-controls, a separate pump PWM output, and three DS18B20 connections.
-The [C6 pinout and programming reference](docs/esp32-c6-mini-1.md) documents
-the module pads, GPIO assignments and power circuit.
-Controller power comes from P1/P2 or an isolated USB supply. USB-only power
-requires a Type-C source advertising at least 1.5 A; USB-A/default-current
-ports support data when P1/P2 powers the board. X10A is an isolated data interface;
-its 5 V pin supplies only the Daikin side of the UART isolator.
+Targeting a Daikin D6V7.
 
 ## Features
 
@@ -24,7 +12,7 @@ its 5 V pin supplies only the Daikin side of the UART isolator.
 - 5 pin JST EH 2.5mm connector for X10A.
 - 3 extra connectors for external relays for J1 wired thermostat and SG1 and SG2 contacts for smart grid.
 - 3 extra DS18B20 temperature sensors in case you want to monitor an external inertia tank. (tank input, tank output, room).
-- extra relay or PWM to handle external pump.
+- 1 relay and PWM to handle external pump.
 
 ## Notes
 
