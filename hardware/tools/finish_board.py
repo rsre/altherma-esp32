@@ -22,11 +22,14 @@ def main():
         raise RuntimeError('Board already has pours; do not add them twice')
     ground=board.FindNet('GND')
     primary=board.FindNet('X10A_GND')
-    mainpoly=[(50.5,85.5),(90.8,85.5),(90.8,45.5),(184.5,45.5),(184.5,179.5),(50.5,179.5)]
+    mainpoly=[(50.5,85.5),(92.3,85.5),(92.3,108.5),(113,108.5),
+              (113,45.5),(184.5,45.5),(184.5,179.5),(50.5,179.5)]
     primarypoly=[(50.5,45.5),(79.5,45.5),(79.5,70.5),(84.8,70.5),(84.8,81.5),(50.5,81.5)]
+    usbpoly=[(95.3,45.5),(109.3,45.5),(109.3,103.5),(95.3,103.5)]
     for layer in [pcb.F_Cu,pcb.B_Cu]:
         polygon_zone(board,mainpoly,layer,ground)
         polygon_zone(board,primarypoly,layer,primary)
+        polygon_zone(board,usbpoly,layer,board.FindNet('USB_H_GND'))
     # Copper spreader on the LDO's +3V3 output tab, above the ground pours.
     sink=polygon_zone(board,[(127.5,81),(136,81),(136,90),(127.5,90)],
                       pcb.F_Cu,board.FindNet('+3V3'))
@@ -36,6 +39,14 @@ def main():
     for footprint in board.GetFootprints():
         if footprint.GetReference()=='C21':
             footprint.FindPadByNumber('2').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
+        if footprint.GetReference()=='J2':
+            # Adjacent primary supply/signal pads can leave the bottom
+            # thermal island detached; join the through-hole ground solidly.
+            footprint.FindPadByNumber('5').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
+        if footprint.GetReference()=='J3':
+            # The sensor connector sits beside the long 3V3 feed; a solid
+            # join keeps its bottom ground land attached to the main plane.
+            footprint.FindPadByNumber('3').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
         # The C6 perimeter ground lands are small; join them directly to the
         # plane instead of forcing two thermal spokes between signal traces.
         if footprint.GetReference()=='U1':

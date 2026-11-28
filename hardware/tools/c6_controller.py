@@ -14,30 +14,22 @@ def populate(c):
         c.add(ref,sym,value,fp,nets,0,0,x,y,angle,bom)
     add('U1','ESP32_C6_MINI_1','ESP32-C6-MINI-1-N4','ESP32_C6_MINI_1',pins,120,51.2)
     add('JP3','J2','DAIKIN POWER ENABLE','Header2',{'1':'+5V_SYS','2':'DAIKIN_5V_FEED'},119,78,90)
-    add('D10','D','SS14','SMA',{'1':'+5V_MCU','2':'USB_VBUS'},156,64,90)
+    add('D10','D','SS14','SMA',{'1':'+5V_MCU','2':'USB_ISO_5V'},126,106,90)
     add('D11','D','SS14','SMA',{'1':'+5V_MCU','2':'DAIKIN_5V_FEED'},130,74,90)
     add('U7','AP2114H','AP2114H-3.3TRG1','SOT223',{'1':'GND','2':'+3V3','3':'+5V_MCU'},130,86)
     add('C30','CP','470uF 10V low ESR','CP8',{'1':'+5V_SYS','2':'GND'},131,97)
-    add('C31','C','100nF 16V','C0805',{'1':'+3V3','2':'GND'},111.1,49)
-    add('C32','C','10uF 10V X7R','C0805',{'1':'+3V3','2':'GND'},111.1,52)
+    add('C31','C','100nF 16V','C0805',{'1':'+3V3','2':'GND'},130,47.5)
+    add('C32','C','10uF 10V X7R','C0805',{'1':'+3V3','2':'GND'},130,51)
     add('C34','C','4.7uF 10V X7R','C0805',{'1':'+5V_MCU','2':'GND'},126.5,92)
     add('C35','C','22uF 25V X7R','C1210',{'1':'+3V3','2':'GND'},122,86)
-    add('C36','C','1uF 10V X7R','C0805',{'1':'ESP_EN','2':'GND'},111.1,55)
-    for ref,net,x,y in [('R32','ESP_EN',107,58.5),('R33','BOOT_IO8',125,60),('R34','BOOT_IO9',129,60)]:
+    add('C36','C','1uF 10V X7R','C0805',{'1':'ESP_EN','2':'GND'},130,54.5)
+    for ref,net,x,y in [('R32','ESP_EN',133,58.5),('R33','BOOT_IO8',125,60),('R34','BOOT_IO9',129,60)]:
         add(ref,'R','10k 1%','R0805',{'1':'+3V3','2':net},x,y)
-    add('SW1','SW','RESET','SW_TS5215A',{'1':'ESP_EN','2':'GND'},108,65)
-    add('SW2','SW','BOOT','SW_TS5215A',{'1':'BOOT_IO9','2':'GND'},124,68)
-    usb = {p:'GND' for p in ['A1','A12','B1','B12','SH']}
-    usb.update({p:'USB_VBUS' for p in ['A4','A9','B4','B9']})
-    usb.update({'A5':'USB_CC1','B5':'USB_CC2','A6':'USB_DP','B6':'USB_DP','A7':'USB_DM','B7':'USB_DM'})
-    add('J14','USB_C','TYPE-C 16PIN 2MD(073)','USB_C_SH_2MD073',usb,151,48.5,180)
-    add('U8','USB_ESD','USBLC6-2SC6','SOT23_6',{'1':'USB_DM','6':'USB_DM','3':'USB_DP','4':'USB_DP','2':'GND','5':'USB_VBUS'},151,57.5,270)
-    add('C37','C','100nF 16V','C0805',{'1':'USB_VBUS','2':'GND'},155,59)
-    add('R35','R','5.1k 1%','R0805',{'1':'USB_CC1','2':'GND'},157,56)
-    add('R36','R','5.1k 1%','R0805',{'1':'USB_CC2','2':'GND'},161,56)
-    add('R37','R','22R 1%','R0805',{'1':'ESP_USB_DM','2':'USB_DM'},117.6,59,270)
-    add('R38','R','22R 1%','R0805',{'1':'ESP_USB_DP','2':'USB_DP'},120.6,59,270)
-    add('J15','J4','UART0 RECOVERY 3V3 LOGIC','Header4',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},136,70)
+    add('SW1','SW','RESET','SW_TS5215A',{'1':'ESP_EN','2':'GND'},128,68)
+    add('SW2','SW','BOOT','SW_TS5215A',{'1':'BOOT_IO9','2':'GND'},140,64)
+    add('R37','R','22R 1%','R0805',{'1':'ESP_USB_DM','2':'USB_CTRL_DM'},117.6,59,270)
+    add('R38','R','22R 1%','R0805',{'1':'ESP_USB_DP','2':'USB_CTRL_DP'},120.6,59,270)
+    add('J15','J4','UART0 RECOVERY 3V3 LOGIC','Header4',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},144,85)
     add('U6','TCA9534','TCA9534PWR','TSSOP16',
         {'1':'GND','2':'GND','3':'GND','4':'RELAY_1','5':'RELAY_2','6':'RELAY_3','7':'RELAY_4',
         '8':'GND','9':'IO_SPARE4','10':'IO_SPARE5','11':'IO_SPARE6','12':'IO_SPARE7',
@@ -50,7 +42,6 @@ def populate(c):
         add(f'TP{i+1}','TP',net,'TP1',{'1':net},x,y,bom=False)
     for i,net in enumerate(['+5V_MCU','+5V_SYS']):
         add(f'#FLG0{i+1}','FLAG','PWR_FLAG','',{'1':net},0,0,bom=False)
-    add('#FLG07','FLAG','PWR_FLAG','',{'1':'GND'},0,0,bom=False)
 
 
 def layout(l):
@@ -93,7 +84,7 @@ def layout(l):
     l.place('J13',365.76,91.44)
     for i in range(4): l.join(f'U6.{9+i}',f'J13.{i+1}')
 
-    l.note('POWER — P1/P2 or USB; JP3 disconnects P1/P2; USB cannot feed +5V_SYS',20.32,132.08,1.4)
+    l.note('POWER — P1/P2 or isolated USB; JP3 disconnects P1/P2; USB cannot feed +5V_SYS',20.32,132.08,1.4)
     l.place('JP3',40.64,148.59,mirror='y'); l.place('D11',73.66,151.13,180)
     l.join('JP3.2','D11.2')
     l.place('D10',73.66,163.83,180)
@@ -105,25 +96,10 @@ def layout(l):
     l.place('C30',20.32,175.26); l.join('C30.1','JP3.1',(20.32,148.59))
     l.place('TP3',20.32,148.59)
     l.place('#FLG01',96.52,151.13); l.place('#FLG02',20.32,148.59)
-    l.place('#FLG07',114.3,179.07)
 
-    l.note('NATIVE USB-C — full-speed serial / JTAG',210.82,132.08,1.4)
-    l.place('J14',234.95,163.83); l.place('U8',289.56,163.83)
-    # Reversible receptacle data contacts are joined before ESD protection.
-    for pin in ['J14.A7','J14.B7']:
-        p=l.p(pin); l.wire('USB_DM',p,(269.24,p[1]),(269.24,163.83),l.p('U8.1'))
-    for pin in ['J14.A6','J14.B6']:
-        p=l.p(pin); l.wire('USB_DP',p,(274.32,p[1]),(274.32,166.37),l.p('U8.3'))
-    l.place('R37',317.5,163.83,90); l.place('R38',337.82,177.8,90)
-    # Symbol resistor pin 1 is MCU-side, pin 2 connector-side.
-    l.join('U8.6','R37.2',(307.34,163.83),(307.34,156.21),(321.31,156.21),(321.31,163.83))
-    l.join('U8.4','R38.2',(302.26,166.37),(302.26,187.96),(341.63,187.96),(341.63,177.8))
-    l.place('R35',261.62,144.78); l.place('R36',281.94,144.78)
-    l.join('R35.1','J14.A5',(261.62,139.7),(254,139.7),(254,153.67))
-    l.join('R36.1','J14.B5',(281.94,138.43),(257.81,138.43),(257.81,156.21))
-    l.place('C37',307.34,144.78)
-    l.join('C37.1','U8.5',(307.34,135.89),(289.56,135.89))
-    l.place('J15',378.46,160.02)
+    l.note('ISOLATED USB — data and power on sheet 5; controller remains P1/P2-referenced',210.82,132.08,1.4)
+    l.place('R37',261.62,151.13,90);l.place('R38',261.62,166.37,90)
+    l.place('J15',365.76,151.13)
     l.note('UART0 recovery: GND / TX / RX / 3V3 (reference only). Use a 3.3 V logic adapter.\nWrite expander output 0x01 = 0x00 before direction 0x03 = 0xF0; MCU reset alone retains relay states.',20.32,198.12,1.05)
 
     # Keep regulator and power-flag fields clear of wires and neighbouring parts.

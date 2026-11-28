@@ -1,7 +1,7 @@
-# Altherma controller hardware — revision 0.4
+# Altherma controller hardware — revision 0.5
 
-Open `altherma.kicad_pro` in **KiCad 10**. The editable schematic has four sheets:
-controller, P1/P2 and bus power, isolated X10A, and external I/O. Symbols and
+Open `altherma.kicad_pro` in **KiCad 10**. The editable schematic has five sheets:
+controller, P1/P2 and bus power, isolated X10A, external I/O and isolated USB. Symbols and
 footprints resolve through the project-local `sym-lib-table` and `fp-lib-table`.
 Local circuit blocks use orthogonal wires and junction dots, including the
 bridge, converters, relay drivers, sensor bus and controller-to-expander I²C.
@@ -16,14 +16,16 @@ enclosure dimensions and final connector placement are not settled.
 
 ## Review files
 
-- `review/schematic.pdf`: all four sheets.
+- `review/schematic.pdf`: all five sheets.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 43 grouped LCSC purchasing lines for 109 fitted references.
+- `review/lcsc-bom.csv`: 51 grouped LCSC purchasing lines for 133 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
+- `review/usb-validation.json`: actual isolation connectivity, CC-threshold
+  corners and a deliberately failing 1.8 mm clearance control.
 - PCB SVG/PNG previews in `review/` show the current routing and placement.
-- `review/footprints/`: SVG drawings of the C6 module, USB connector, CA-IF42088 and RS logo footprints.
+- `review/footprints/`: SVG drawings of the C6 module, USB connector, CA-IF42088, USB isolation/power packages and RS logo footprints.
 - `design.json`: input to the board placement script.
 
 KiCad 10.0.8 validation of the routed draft reports **0 ERC violations,
@@ -51,18 +53,49 @@ path connects X10A to the controller supply. The isolator translates between
 `GND`, with a 3 mm functional-isolation rule and copper exclusions. This is
 not a mains isolation or mains switching board.
 
-The AP63205's 5 V output directly supplies `+5V_SYS`; the redundant source-OR
-diode D8 has been removed. JP3 enables the P1/P2 supply through D11; USB-C J14
-supplies `+5V_MCU` through D10. D10/D11 prevent backfeeding USB VBUS or the
-P1/P2-derived rail. JP3 may remain fitted with USB connected; remove it to
-power the controller from USB independently of the P1/P2 supply. U7, an
-AP2114H-3.3TRG1, supplies 3.3 V to the ESP32-C6-MINI-1-N4 and peripherals.
-The C6 has native USB Serial/JTAG, 22 Ω data resistors, USBLC6-2SC6 protection,
-and separate BOOT/RESET buttons. See the [C6 reference](../../docs/esp32-c6-mini-1.md).
+The AP63205's 5 V output directly supplies `+5V_SYS`. JP3 enables the P1/P2
+supply through D11. USB supplies `+5V_MCU` through the **isolated** U4 converter
+and D10. D10/D11 prevent backfeeding either supply. JP3 may remain fitted with
+USB connected; remove it for USB bench power independent of the P1/P2 feed.
+U7 AP2114H-3.3TRG1 supplies 3.3 V to the ESP32-C6-MINI-1-N4 and peripherals.
+The GPIO map, native Serial/JTAG and BOOT/RESET procedure remain unchanged.
+U1 moves to (129, 51.2) mm to preserve its antenna exclusion beside the USB port.
 
-Revision 0.4 removes U4, R22, C22, D8 and D9 from revision 0.3. Reference
-numbers are retained for the remaining parts. The board outline and GPIO
-assignment are unchanged.
+USB data crosses **U9 ADuM3160BRWZ-RL**, configured for 12 Mbit/s full speed.
+Each of its four data pins has a 24 Ω series resistor; the C6 retains its
+22 Ω resistors. USB connector ground/shield, CC resistors, U8 ESD protection,
+U10/U11/U12 and the input side of U4 use `USB_H_GND`. They are separate from
+controller `GND` and `X10A_GND`. U4 and U9 are the only USB barrier-crossing
+components. Board rules and copper exclusions maintain **3 mm functional
+clearance**, with explicit millimetre units and unused connector pins assigned
+to the computer domain. This does not certify a mains isolation rating.
+
+U4 WRB0505S-3WR2 supplies regulated 5 V / 600 mA. R79 = 150 Ω / 0.25 W provides
+its minimum load (about 33 mA / 0.17 W), including when P1/P2 power holds D10 off.
+USB-only operation budgets **550 mA total on 3.3 V**, including sensors and the
+isolator. Converter input voltage must stay at least 4.5 V; require **4.75 V
+at the loaded USB connector** to leave power-switch/trace-drop margin.
+
+U10 LM393LV continuously compares both CC voltages with a nominal **0.66 V**
+reference from U11's host-side 3.3 V supply. Either CC exceeding the threshold
+pulls `USB_H_EN_N` low and enables U12 TPS2552. Its 22.1 kΩ ILIM resistor sets
+approximately **1.17 A** input current limiting and controlled startup. The
+USB power nets use a 0.65 mm routing class, with local pad neck-downs. The
+comparator's power-on reset leaves its outputs high impedance; R73 holds the
+switch disabled during that state. No MCU firmware is needed for qualification.
+C40/C41 are 4.7 µF / 25 V parts to retain capacitance margin for U11.
+This is a 5 V sink with passive Rd resistors; it does not request a PD voltage.
+
+- **Type-C source advertising 1.5 A or 3 A:** isolated USB power and data.
+- **USB-A/default-current source:** isolated USB data while P1/P2 powers the board;
+  the isolated converter stays off. A USB-C connector alone does not imply 1.5 A.
+- **USB without P1/P2:** powers/programs the controller on a qualified source;
+  the P1/P2 transceiver remains unpowered and bus communication is unavailable.
+
+The ESP32, sensors, relay controls and J15 recovery header remain P1/P2-referenced.
+An ordinary USB-UART adapter at J15, grounded test equipment or other external
+wiring can bypass the isolation provided at J14. Use J14 for isolated programming.
+See the [C6 reference](../../docs/esp32-c6-mini-1.md).
 
 The TCA9534 at I²C address **0x20** drives four NPN relay-input sinks. External
 relay modules take power from `VRELAY_EXT`, supplied at J11, rather than
@@ -88,7 +121,7 @@ Verify the mating-side numbering before making the X10A harness.
 | J12 | 1 PWM open collector, 2 GND | Pump signal; external pull-up required |
 | J13 | P4, P5, P6, P7 | Spare expander I/O; 3.3 V logic |
 | JP3 | 1 +5V_SYS, 2 DAIKIN_5V_FEED | Fit a shunt for P1/P2 power; diode-isolated from USB |
-| J14 | USB-C | Native USB Serial/JTAG and USB power |
+| J14 | USB-C | Isolated full-speed Serial/JTAG; isolated power with Type-C ≥1.5 A source |
 | J15 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART0 recovery; 3.3 V logic adapter |
 
 J7–J10 are **logic connections to separately powered relay modules**. They
@@ -135,7 +168,7 @@ UART symbols. Firmware protocol support for the exact unit must be confirmed.
 The CA-IF42088 active-inductor output has a 300 mA ceiling at VRAW,
 minus internal current. This is not a guarantee of the Daikin bus's available
 current. P1/P2 supplies the buck, controller and sensors during normal
-operation. X10A supplies only its own side of the UART isolator. USB can
+operation. X10A supplies only its own side of the UART isolator. Qualified Type-C USB can
 power the controller for programming and bench use; UART communication still
 requires the X10A interface supply to be present. External relay modules
 retain their separate supply at J11.
@@ -146,15 +179,22 @@ Before fabrication/release, confirm:
    available continuous/transient P1/P2 current with the original controller
    still connected, and X10A voltage/current for the isolator only.
 2. Startup, Wi-Fi transmit bursts and brownout behavior on P1/P2 and USB,
-   including hot-plug/source handover. Check buck ripple/loop behavior and P1/P2 signal
+   including hot-plug/source handover, converter startup and removal of the
+   CC current advertisement. Verify default-current ports leave U4 disabled,
+   including the first milliseconds while U11 and the C48 reference settle;
+   comparator POR alone does not establish a qualification delay. Check buck ripple/loop behavior and P1/P2 signal
    integrity with the added load; scope both grounds using suitable isolation.
 3. Rectified bus voltage at or below D5’s 16 V standoff; actual surge clamp
    voltage below the CA-IF42088’s 28 V limit, including temperature and overshoot.
+   Review D6/D7 protection: the fitted SMAJ5.0A's 9.2 V tabulated clamp exceeds
+   the AIO/BIO pin limit of VCC + 0.3 V. This remains a release issue.
    Effective capacitance of the selected 50 V coupling MLCCs at bus bias,
    active-inductor settings, receiver thresholds and transmit margin at 9600 bit/s.
 4. C6 antenna clearance beyond the upper PCB edge, enclosure/cable clearance,
-   module soldering and exposed-pad assembly. Verify USB enumeration, actual
+   module soldering and exposed-pad assembly. Verify USB enumeration through U9, actual
    stackup/90 Ω differential impedance, current draw and inrush. Check the
+   0.66 V CC threshold across source tolerances and temperature, loaded VBUS
+   ≥4.75 V and converter output ≥4.5 V at the maximum intended load. Check the
    LDO's temperature and voltage margin on each supply. The module requires
    3.3 V; it is not a 5 V SuperMini carrier.
 5. Exact relay and pump specifications, external contact wiring, fault states,
@@ -169,7 +209,10 @@ No Gerbers or manufacturing release are generated while these items are open.
 
 ## Libraries and provenance
 
-The CA-IF42088 symbol is a project definition.
+The CA-IF42088, ADuM3160, LM393LV, TPS2552 and WRB symbols are project
+definitions with physical pin numbering from manufacturer datasheets. The
+WRB footprint follows its manufacturer drawing; SOIC16W and SOT23-5 use
+standard KiCad lands.
 The C6 footprint uses the standard 53-pad land pattern with only its off-board
 silkscreen clipped; the antenna keepout is preserved. The AP2114H symbol
 uses the pin-compatible LD1117 drawing, with its own manufacturer datasheet.
@@ -180,7 +223,9 @@ KiCad 10 libraries, preserving their geometry and standard 3D-model references.
 See the [KiCad library license](https://www.kicad.org/libraries/license/).
 KiCad 10's standard 3D models are optional and are not vendored here. The
 installed model set lacks the C6 module model, so the PNG preview shows its
-land pattern; the footprint's standard model reference remains assigned.
+land pattern; the footprint's standard model reference remains assigned. The
+project-local WRB footprint has no 3D model; its body outline and dimensions
+are present on the fabrication/courtyard layers.
 
 `Altherma:RS_Logo_12mm_SilkScreen` is generated from [extra/RS.svg](../../extra/RS.svg)
 as filled vector polygons. LOGO1 is placed at (170, 55) mm in the upper-right
@@ -202,7 +247,8 @@ Checked references:
   Old [C3 SuperMini documentation](../../docs/esp32-c3/esp32-c3-supermini-pinout.md)
   is retained only as historical reference.
 - [LCSC sourcing notes and manufacturer PDFs](SOURCING.md): CA-IF42088,
-  AP2114H, the inductor, connectors, switches and passives.
+  AP2114H, ADuM3160, WRB0505S-3WR2, LM393LV, AP2112, TPS2552, the inductor,
+  connectors, switches and passives.
 - [AP63205 datasheet](https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf),
   5 V fixed-output reference circuit.
 - [ISO6721](https://www.ti.com/lit/ds/symlink/iso6721.pdf) and
@@ -222,9 +268,10 @@ python3 hardware/tools/build_design.py --controller-only
 python3 hardware/tools/build_board.py
 ```
 
-`--controller-only` preserves the edited P1/P2, X10A and I/O sheets. Omitting
-it regenerates all four sheets from the recipes and discards manual layouts.
-`c6_controller.py` defines the controller; `c6_routing.py` pre-routes USB and
+`--controller-only` rebuilds the controller and USB sheets while preserving
+the edited P1/P2, X10A and I/O sheets. Omitting
+it regenerates all five sheets from the recipes and discards manual layouts.
+`c6_controller.py` defines the controller; `usb_isolation.py` defines USB; `c6_routing.py` pre-routes USB and
 the main regulator connections before general routing.
 
 `KICAD_SHARE` can override the installed symbol/footprint root; `KICAD_CLI`
@@ -243,3 +290,17 @@ kicad-cli pcb drc hardware/altherma/altherma.kicad_pcb \
 ```
 
 Review all regenerated geometry and repeat the electrical/layout checks.
+
+USB validation can be repeated after exporting the KiCad XML netlist. The
+negative control uses a temporary board and leaves the design unchanged:
+
+```sh
+# Use KiCad's Python for the temporary-board DRC control:
+python3 hardware/tools/check_usb_isolation.py --negative-control
+```
+
+The clearance values in `altherma.kicad_dru` include explicit `mm` units.
+Do not remove those units: the negative control must report a 3 mm minimum
+against its intentionally inserted 1.8 mm gap. The analog threshold corner
+calculation assumes a measured host 3.3 V error within ±2%; its regulator
+and startup/temperature behavior still require bench validation.

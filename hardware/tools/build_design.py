@@ -122,6 +122,7 @@ def setup_libraries():
         'TP': 'Connector:TestPoint', 'FLAG': 'power:PWR_FLAG',
         'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
         'AP2114H': 'Regulator_Linear:LD1117S33TR_SOT223',
+        'AP2112K': 'Regulator_Linear:AP2112K-3.3',
         'USB_C': 'Connector:USB_C_Receptacle_USB2.0_16P',
         'USB_ESD': 'Power_Protection:USBLC6-2SC6', 'SW': 'Switch:SW_Push',
     }.items():
@@ -133,6 +134,8 @@ def setup_libraries():
         'SOT223': 'Package_TO_SOT_SMD:SOT-223-3_TabPin2',
         'USB_C_SH_2MD073': 'Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal',
         'SOT23_6': 'Package_TO_SOT_SMD:SOT-23-6',
+        'SOT23_5': 'Package_TO_SOT_SMD:SOT-23-5',
+        'SOIC16W': 'Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm',
         'SW_TS5215A': 'Button_Switch_SMD:SW_SPST_TL3342',
         'R0805': 'Resistor_SMD:R_0805_2012Metric',
         'R1206': 'Resistor_SMD:R_1206_3216Metric',
@@ -189,6 +192,8 @@ def setup_libraries():
     custom('CA_IF42088', [(n, *hbspins[n]) for n in left], [(n, *hbspins[n]) for n in right],
            'CA_IF42088_QFN24', 'https://www.lcsc.com/datasheet/C39673499.pdf',
            'CA-IF42088; QFN24 4x4mm; DTA pin 24; exposed pad numbered 25 locally')
+    from usb_isolation import setup_symbols
+    setup_symbols(custom, rect_footprint)
 
     from logo_footprint import NAME as LOGO_NAME, make_footprint
     footprints[LOGO_NAME]=make_footprint()
@@ -276,16 +281,16 @@ class Sheet:
             item=copy.deepcopy(symbols[name]); item[1]='Altherma:'+name; libs.append(item)
         top=sx(f'''(kicad_sch (version 20260306) (generator "eeschema") (uuid "{self.uuid}")
           (paper "A3") (title_block (title "Altherma ESP32 — {self.title}") (date "2026-11-28")
-          (rev "0.4 DRAFT") (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
+          (rev "0.5 DRAFT") (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
           (lib_symbols) (embedded_fonts no))''')
         child(top,'lib_symbols').extend(libs)
         top.extend(self.items)
         for i, sheet in enumerate(sheets):
-            xx=50+i*110
-            top.append(sx(f'''(sheet (at {xx} 215) (size 90 25) (fields_autoplaced)
+            xx=50+(i%3)*110; yy=215+(i//3)*35
+            top.append(sx(f'''(sheet (at {xx} {yy}) (size 90 25) (fields_autoplaced)
               (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid "{sheet.uuid}")
-              (property "Sheetname" "{sheet.title}" (at {xx} 214 0) {effects(1.27, '(justify left)')})
-              (property "Sheetfile" "{sheet.name}.kicad_sch" (at {xx} 241 0) {effects(1, '(justify left)')})
+              (property "Sheetname" "{sheet.title}" (at {xx} {yy-1} 0) {effects(1.27, '(justify left)')})
+              (property "Sheetfile" "{sheet.name}.kicad_sch" (at {xx} {yy+26} 0) {effects(1, '(justify left)')})
               (instances (project "altherma" (path "/{self.uuid}" (page "{i+2}")))))'''))
         if self.name=='controller':
             top.append(sx('(sheet_instances (path "/" (page "1")))'))
@@ -297,6 +302,9 @@ def make_circuit():
     p=Sheet('p1p2','P1/P2 transceiver and bus power',2)
     x=Sheet('x10a','Isolated X10A UART',3)
     o=Sheet('io','Relay controls, PWM and temperature sensors',4)
+    u=Sheet('usb','Isolated USB data and power',5)
+    from usb_isolation import populate as populate_usb
+    populate_usb(u)
 
     from c6_controller import populate
     populate(c)
@@ -416,7 +424,8 @@ def make_circuit():
         'R6':(82.5,101),'R7':(82.5,105),'R8':(82.5,109),
         'C5':(94,109),'C6':(86,112),'C7':(94,113),'R4':(94,117),'C8':(85,130),
         'C9':(94,103),'C10':(94,99),'R5':(86,116),'R9':(94,106),
-        'R10':(99,99),'R11':(99,103),'R12':(99,107),
+        'R10':(120,102),'R11':(120,106),'R12':(120,110),
+        'Q6':(112,112),'R54':(108,116),'R55':(116,115),'R15':(99,114),
         'U3':(101,126),'C11':(95,124),'C12':(100,121),'L1':(108,126),
         'C13':(106,133),'C14':(113,133),
         'R30':(137,103),'R31':(137,107),'C33':(145,101),
@@ -431,10 +440,12 @@ def make_circuit():
     for part in parts:
         if part['ref'] in placement:
             part['x'],part['y']=placement[part['ref']]
+    from usb_isolation import adjust_placement
+    adjust_placement(parts)
     from schematic_layout import apply_layout
-    for sheet in [c,p,x,o]:
+    for sheet in [c,p,x,o,u]:
         apply_layout(sheet, symbols)
-    c.save([p,x,o]); p.save(); x.save(); o.save()
+    c.save([p,x,o,u]); p.save(); x.save(); o.save(); u.save()
     (OUT/'design.json').write_text(json.dumps(parts,indent=2)+'\n')
     with (OUT/'review/bom.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=['Reference','Value','Footprint','Datasheet'])
@@ -455,11 +466,25 @@ def update_controller():
     c = Sheet('controller', 'Controller and GPIO expansion', 1)
     populate(c)
     apply_layout(c, symbols)
-    c.save()
+    from usb_isolation import populate as populate_usb
+    u=Sheet('usb','Isolated USB data and power',5)
+    populate_usb(u); apply_layout(u,symbols); u.save()
+    # Keep the existing peripheral sheets and append USB once.
+    existing=children(original,'sheet')
+    c.save([] if any(prop(s,'Sheetfile')[2]=='usb.kicad_sch' for s in existing) else [u])
     updated = parse((OUT/'altherma.kicad_sch').read_text())
+    for s in children(updated,'sheet'):
+        if prop(s,'Sheetfile')[2]=='usb.kicad_sch':
+            child(s,'at')[1:]=[A('50'),A('250')]
+            child(prop(s,'Sheetname'),'at')[1:3]=[A('50'),A('249')]
+            child(prop(s,'Sheetfile'),'at')[1:3]=[A('50'),A('276')]
+            for instance in children(child(s,'instances'),'project'):
+                for path in children(instance,'path'):child(path,'page')[1]='5'
     updated.extend(copy.deepcopy(children(original, 'sheet')))
     (OUT/'altherma.kicad_sch').write_text(dump(updated)+'\n')
-    combined = peripheral_parts + parts
+    combined = [p for p in peripheral_parts if p['sheet']!='usb'] + parts
+    from usb_isolation import adjust_placement
+    adjust_placement(combined)
     (OUT/'design.json').write_text(json.dumps(combined, indent=2)+'\n')
     with (OUT/'review/bom.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=['Reference','Value','Footprint','Datasheet'],

@@ -1,4 +1,4 @@
-# ESP32-C6-MINI-1 reference — Altherma revision 0.4
+# ESP32-C6-MINI-1 reference — Altherma revision 0.5
 
 U1 is a **soldered ESP32-C6-MINI-1-N4 module** with a PCB antenna and 4 MB
 flash. It replaces the socketed C3 SuperMini. The MINI-1U external-antenna
@@ -28,6 +28,12 @@ board's P1/P2 and USB supplies and is not a verbatim copy of the DevKit. U7 is a
 AP2114H-3.3TRG1 rather than the DevKit's SGM2212. The [LCSC sourcing revision](../hardware/altherma/SOURCING.md) also replaces
 the HBS transceiver and power regulator. Revision 0.4 removes the X10A
 power converter while retaining the UART isolator and USB power.
+
+- [ADuM3160 manufacturer datasheet, local LCSC PDF](lcsc/ADuM3160-LCSC.pdf),
+  [official English revision](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM3160.pdf): pinout, full-speed termination and local 3.3 V supplies.
+- [LM393LV](lcsc/LM393LV.pdf), [AP2112](lcsc/AP2112.pdf),
+  [TPS2552](lcsc/TPS2552.pdf) and [WRB0505S-3WR2](lcsc/WRB0505S-3WR2-EVISUN.pdf):
+  USB power qualification, current limit, regulation and package drawings.
 
 ## GPIO assignment
 
@@ -61,23 +67,27 @@ and GPIO16/17 for recovery; neither UART0 signal controls a relay or pump.
 
 ## Power and programming
 
-The P1/P2-derived AP63205 buck directly supplies +5V_SYS. X10A does not
-feed the controller supply. U4, R22, C22, D8 and D9 have been removed.
-JP3 feeds that rail through D11 to +5V_MCU. J14 VBUS feeds +5V_MCU through D10.
-U7 regulates +5V_MCU to +3V3. The extra diodes prevent USB power reaching
-+5V_SYS or P1/P2 and prevent P1/P2 power reaching USB VBUS.
-C30's 470 µF reservoir stays on +5V_SYS, behind D11 relative to USB.
+The P1/P2-derived AP63205 buck directly supplies +5V_SYS. JP3 feeds that rail
+through D11 to +5V_MCU. U4 converts USB power across an isolation barrier;
+its USB_ISO_5V output feeds +5V_MCU through D10. U7 regulates +5V_MCU to +3V3.
+D10/D11 prevent backfeeding. C30's 470 µF reservoir stays on +5V_SYS, behind
+D11 relative to USB.
 
-Fit JP3 for normal P1/P2-powered operation. It may remain fitted when USB is
-connected; removing it disconnects the P1/P2 feed to the MCU rail for USB
-bench work. Grounds are still connected: USB is **not isolated from P1/P2**.
-The X10A primary remains galvanically isolated from the controller domain.
-J2 pin 1 supplies only that side of U5 and its pull-up/decoupling; it does
-not power the ESP32. USB-powered programming remains available with P1/P2
-disconnected. X10A UART communication requires its interface supply.
+Fit JP3 for normal P1/P2 power. It may remain fitted with USB connected;
+removing it disconnects the P1/P2 supply feed for bench operation. J14 USB
+power and data are now galvanically isolated from controller/P1/P2 ground.
+The connector shield, CC and ESD networks use USB_H_GND; only U4 power and
+U9 data cross to controller ground. X10A retains its separate UART isolation.
+J15 UART0, sensors and relay controls remain controller/P1/P2-referenced.
 
-- **J14** is native USB Serial/JTAG, not a USB-to-UART bridge. CC1/CC2 each
-  have 5.1 kΩ to GND; U8 protects D+/D− and VBUS. The connector shield is GND.
+- **J14:** native USB Serial/JTAG through ADuM3160 at 12 Mbit/s. No USB-UART
+  bridge is used. Both sides of the isolator use their local 3.3 V supply.
+- **USB-only power:** requires Type-C ≥1.5 A advertisement and ≥4.75 V loaded
+  VBUS. Qualification is automatic and independent of firmware. Default-current
+  USB/USB-A ports carry isolated data when P1/P2 supplies the controller, with
+  the USB converter disabled. See [USB circuit and power budget](../hardware/altherma/README.md).
+- **USB-only operation:** the ESP32 can be flashed and run; the unpowered
+  P1/P2 transceiver cannot communicate until bus power is present.
 - **SW1 RESET** pulls EN low. **SW2 BOOT** pulls GPIO9 low; GPIO8 stays high.
   Hold BOOT, tap RESET, then release BOOT to force ROM download mode.
 - **J15**: 1 GND, 2 ESP TX/GPIO16, 3 ESP RX/GPIO17, 4 +3V3 reference.
@@ -92,26 +102,29 @@ disconnected. X10A UART communication requires its interface supply.
 The project-local module footprint comes from KiCad 10's ESP32-C6-MINI-1
 land pattern, including all 53 numbered pads, nine exposed-pad solder lands
 and the antenna exclusion on both copper layers. Only the off-board
-silkscreen outline is clipped. U1 is at (120, 51.2) mm; its antenna overhangs
+silkscreen outline is clipped. U1 is at (129, 51.2) mm; its antenna overhangs
 the upper PCB edge at y = 45 mm. Keep the enclosure, cables and metal clear
 of the antenna too. Ground pours and four ground vias serve the module body.
 
-USB's main run is pre-routed as paired 0.20 mm tracks with a 0.16 mm edge gap,
-with short contact fanouts and crossover vias at the receptacle. This is
-**not a controlled-impedance fabrication specification**: check the actual
-stackup, 90 Ω differential impedance, skew and USB enumeration before release.
-The USB connector's alignment holes require 0.15 mm local copper clearance;
-other holes keep the 0.25 mm rule.
+USB has separate host and controller segments divided by U9. Main paired
+runs use 0.20 mm tracks with a 0.16 mm edge gap, with short fanouts and
+crossover vias. R80–R83 are 24 Ω at the isolator and R37/R38 remain 22 Ω at
+the C6. Verify actual stackup, 90 Ω impedance, skew, both plug orientations,
+ROM flashing, Serial/JTAG enumeration and resets before release. The USB
+alignment holes retain their local 0.15 mm rule; other holes use 0.25 mm.
+Three ground domains and 3 mm functional-isolation rules/exclusions are
+present; the board has no certified mains isolation rating.
 
 Espressif recommends a 3.3 V source capable of at least 500 mA. U7 is rated
 1 A, but Daikin-port capacity is still unverified and may limit the complete
 system. Check rail startup and Wi-Fi bursts on P1/P2 and USB. Measure LDO
 heating under sustained radio traffic and in the intended enclosure; the
 output-tab copper spreader does not establish a continuous-current rating.
-Verify USB inrush/current negotiation and the chosen host supply. KiCad
+Verify USB input current/inrush, Type-C current qualification and the chosen source. KiCad
 ERC/DRC checks establish connectivity and geometry, not these measurements.
 
 Revision 0.2 used TLV1117LV33DCYR and a GCT receptacle. Revision 0.3 uses
 the LCSC selections above; C35 is now 22 µF / 25 V X7R. Revision 0.4 uses
 P1/P2 or USB for controller power, with X10A retained for isolated UART
-data only. The GPIO map and boot/reset procedure are unchanged.
+data only. Revision 0.5 isolates both USB data and USB power; qualified USB
+power has a 550 mA total 3.3 V load budget. The GPIO map and boot/reset procedure are unchanged.

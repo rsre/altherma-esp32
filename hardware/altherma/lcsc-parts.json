@@ -415,7 +415,12 @@
         "C23",
         "C31",
         "C33",
-        "C37"
+        "C37",
+        "C42",
+        "C43",
+        "C46",
+        "C47",
+        "C48"
       ],
       "lcsc": "C49678",
       "manufacturer": "YAGEO",
@@ -497,7 +502,8 @@
       "references": [
         "C10",
         "C20",
-        "C32"
+        "C32",
+        "C44"
       ],
       "lcsc": "C2182156",
       "manufacturer": "Taiyo Yuden",
@@ -546,7 +552,8 @@
       "references": [
         "C13",
         "C14",
-        "C35"
+        "C35",
+        "C45"
       ],
       "lcsc": "C309062",
       "manufacturer": "Samsung Electro-Mechanics",
@@ -603,7 +610,9 @@
     },
     {
       "references": [
-        "C34"
+        "C34",
+        "C40",
+        "C41"
       ],
       "lcsc": "C163186",
       "manufacturer": "Taiyo Yuden",
@@ -787,7 +796,9 @@
     },
     {
       "references": [
-        "R8"
+        "R8",
+        "R70",
+        "R71"
       ],
       "lcsc": "C4328",
       "manufacturer": "UNI-ROYAL",
@@ -878,7 +889,9 @@
         "R42",
         "R45",
         "R48",
-        "R51"
+        "R51",
+        "R72",
+        "R73"
       ],
       "lcsc": "C17414",
       "manufacturer": "UNI-ROYAL",
@@ -1302,6 +1315,257 @@
       "evidence_sha256": "ff8820fd1bd59614d6e372ecdcc6dfeb418db6fcd6f92e0028210c4b0973b930",
       "footprint": "SW_TS5215A",
       "note": "1/2 on top are common; 3/4 on bottom are common. Footprint numbers these two switch poles 1 and 2.",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "references": [
+        "U9"
+      ],
+      "lcsc": "C284149",
+      "manufacturer": "ADI",
+      "mpn": "ADUM3160BRWZ-RL",
+      "package": "SOIC-16-300mil",
+      "url": "https://www.lcsc.com/product-detail/C284149.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/90b94b324bdbd899e4eef96225f4febb.pdf?productCode=C284149",
+      "stock": 7456,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "CMTI(kV/us)": "-",
+        "Features": "USB rate adaptation;USB transparent isolation;Low-Power Consumption;Integrated isolated power supply",
+        "Voltage - Supply": "-",
+        "Operating Temperature": "-",
+        "Isolation Voltage(Vrms)": "2500",
+        "Data Rate(Max)": "12Mbps",
+        "Protocol": "USB 2.0"
+      },
+      "evidence_sha256": "11d32623a14a85548a2580bdae53bb003533537b1fca553f9ddc3812ea53f3d3",
+      "value": "ADUM3160BRWZ-RL",
+      "footprint": "SOIC16W",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-28T00:18:22+00:00"
+    },
+    {
+      "references": [
+        "U4"
+      ],
+      "lcsc": "C7500948",
+      "manufacturer": "EVISUN",
+      "mpn": "WRB0505S-3WR2",
+      "package": "SIP-7",
+      "url": "https://www.lcsc.com/product-detail/C7500948.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/08fd7b83ad91c04d627149051a92544b.pdf?productCode=C7500948",
+      "stock": 42,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "Output Voltage": "5V",
+        "Ripple Noise": "35mVp-p",
+        "Operating Temperature": "-40℃~+85℃",
+        "Voltage - Supply": "4.5V~9V",
+        "Capacitive Load(Max)": "2200uF",
+        "Number of Outputs": "-",
+        "Iout": "600mA",
+        "Height": "9.2mm",
+        "Frequency - Switching": "250kHz",
+        "Isolation Voltage(Vrms)": "1.5kV",
+        "Features": "Short Circuit Protection;Automatic fault recovery",
+        "Conversion Efficiency": "76%",
+        "Output Power": "3W",
+        "Length": "21.9mm",
+        "Width": "11.2mm"
+      },
+      "evidence_sha256": "a0b47ec17dfef5b172a0f04c0f4cc87157503da03fe885dcbf6a2e84a9bc36b9",
+      "value": "WRB0505S-3WR2",
+      "footprint": "EVISUN_WRB_S3WR2",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-28T00:18:22+00:00"
+    },
+    {
+      "references": [
+        "U10"
+      ],
+      "lcsc": "C2866330",
+      "manufacturer": "TI",
+      "mpn": "LM393LVDR",
+      "package": "SOIC-8",
+      "url": "https://www.lcsc.com/product-detail/C2866330.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/42901b1c801563fa937c632b18230203.pdf?productCode=C2866330",
+      "stock": 5050,
+      "minimum_order": 5,
+      "order_multiple": 5,
+      "specifications": {
+        "Number of Channels": "2",
+        "Input Offset Current(Ios)": "1pA",
+        "Output Mode": "CMOS;TTL;LVDS",
+        "Operating Temperature": "-40℃~+125℃",
+        "Dual Supply": "-",
+        "Features": "Fail-safe function;ESD Protection",
+        "Ib - Input Bias Current": "5pA",
+        "Input Offset Voltage Drift(Vos TC)": "1.5uV/℃",
+        "Output Type": "Open-drain",
+        "Propagation Delay(tpd)": "600ns",
+        "Common Mode Rejection Ratio(CMRR)": "65dB",
+        "Input Hysteresis Voltage (Vhys)": "-",
+        "Quiescent Current(Iq)": "25uA",
+        "Vos - Input Offset Voltage": "400uV",
+        "Maximum Power Supply Range (Vdd-Vss)": "-",
+        "Rail to Rail": "Rail-to-rail input",
+        "Input Offset Current Drift (Ios TC)": "-",
+        "Response Time (tr)": "-",
+        "Single Supply": "1.65V~5.5V"
+      },
+      "evidence_sha256": "dc835c339ddc09e1dc3ace25563dc4f75aec4171a615aae2957bf6143dfe6cb7",
+      "value": "LM393LVDR",
+      "footprint": "SOIC8",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-28T00:31:23+00:00"
+    },
+    {
+      "references": [
+        "U11"
+      ],
+      "lcsc": "C51118",
+      "manufacturer": "DIODES",
+      "mpn": "AP2112K-3.3TRG1",
+      "package": "SOT-25-5",
+      "url": "https://www.lcsc.com/product-detail/C51118.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/5b29baebdc4332b382a530ff21092301.pdf?productCode=C51118",
+      "stock": 30855,
+      "minimum_order": 5,
+      "order_multiple": 5,
+      "specifications": {
+        "Output Voltage": "3.3V",
+        "Number of Outputs": "1",
+        "Operating Temperature": "-40℃~+85℃@(Ta)",
+        "Supply Current (Iq)": "55uA",
+        "Output Configuration": "Positive",
+        "Operating Voltage": "6V",
+        "Output Current": "600mA",
+        "Features": "Enable control;Output discharge;Short Circuit Protection;Thermal shutdown;Over Current Protection",
+        "Output Type": "Fixed"
+      },
+      "evidence_sha256": "4772ee930355d0591916db586d9720e4a23ac1888f2581f7827bcc4956b2b867",
+      "value": "AP2112K-3.3TRG1",
+      "footprint": "SOT23_5",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-28T00:18:22+00:00"
+    },
+    {
+      "references": [
+        "U12"
+      ],
+      "lcsc": "C46506",
+      "manufacturer": "TI",
+      "mpn": "TPS2552DBVR",
+      "package": "SOT-23-6",
+      "url": "https://www.lcsc.com/product-detail/C46506.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/3f52aa0e50da4026aed12c215a8c407a.pdf?productCode=C46506",
+      "stock": 8549,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "specifications": {
+        "Operating Temperature": "-40℃~+150℃",
+        "Features": "Overcurrent Protection;Short-Circuit  Protection;Over temperature protection;Reverse voltage protection;Under-voltage lockout;Soft-start;Integrated charge pump;Latch protection",
+        "number of channels": "1",
+        "Control Input Logic": "Active Low",
+        "Maximum Continuous Current": "1.5A",
+        "RDS(on)": "85mΩ",
+        "Operating Voltage": "2.5V~6.5V",
+        "Type": "High Side Switch"
+      },
+      "evidence_sha256": "0db6f99089031a40d18f5fd690edd6da6744257137dc5c97beb7b239268d84b8",
+      "value": "TPS2552DBVR",
+      "footprint": "SOT23_6",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-28T00:18:22+00:00"
+    },
+    {
+      "references": [
+        "R74"
+      ],
+      "lcsc": "C17552",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F2212T5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17552.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17552",
+      "stock": 14200,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "22.1kΩ",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "95ad325ebbef4abbd61c2d8b2018370fe86dfc1845e2fdd453e3dfa200ce649a",
+      "value": "22.1k 1%",
+      "footprint": "R0805",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-28T00:18:22+00:00"
+    },
+    {
+      "references": [
+        "R80",
+        "R81",
+        "R82",
+        "R83"
+      ],
+      "lcsc": "C17576",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F240JT5E",
+      "package": "0805",
+      "url": "https://www.lcsc.com/product-detail/C17576.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17576",
+      "stock": 66400,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "24Ω",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Tolerance": "±1%",
+        "Temperature Coefficient": "±200ppm/℃",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "f1bd914d1bc3bd907cad2b7375b8ca4a7fd082294b566a6092ef5b7009ed9596",
+      "value": "24R 1%",
+      "footprint": "R0805",
+      "lifecycle": "normal",
+      "checked_at": "2026-11-28T00:18:22+00:00"
+    },
+    {
+      "references": [
+        "R79"
+      ],
+      "lcsc": "C965062",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "NQ06W4F1500T5E",
+      "package": "1206",
+      "url": "https://www.lcsc.com/product-detail/C965062.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/d0e2bf20b057685ecbd7986b762e82e9.pdf?productCode=C965062",
+      "stock": 4800,
+      "minimum_order": 50,
+      "order_multiple": 50,
+      "specifications": {
+        "Power(Watts)": "250mW",
+        "Resistance": "150Ω",
+        "Voltage Rating": "200V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "0577293646dcda241bb2f6ab8dcf09cd43788f1e4aa9bdb46ffb40e3b26c752d",
+      "value": "150R 1% 0.25W",
+      "footprint": "R1206",
+      "note": "5V/150ohm =33mA and 0.167W; permanent load for U4 even when D9 is reverse biased.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     }

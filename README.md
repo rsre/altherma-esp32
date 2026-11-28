@@ -4,12 +4,14 @@
 
 The KiCad 10 project, local symbol/footprint libraries, schematic PDF, BOM and
 PCB review files are in [hardware/altherma](hardware/altherma/README.md).
-Revision 0.4 is an engineering draft for the D6V7/D9W7 family, using an
-ESP32-C6-MINI-1-N4 module, simultaneous isolated X10A and P1/P2, four external relay
+Revision 0.5 is an engineering draft for the D6V7/D9W7 family, using an
+ESP32-C6-MINI-1-N4 module, P1/P2, isolated X10A, isolated USB, four external relay
 controls, a separate pump PWM output, and three DS18B20 connections.
 The [C6 pinout and programming reference](docs/esp32-c6-mini-1.md) documents
 the module pads, GPIO assignments and power circuit.
-Controller power comes from P1/P2 or USB. X10A is an isolated data interface;
+Controller power comes from P1/P2 or an isolated USB supply. USB-only power
+requires a Type-C source advertising at least 1.5 A; USB-A/default-current
+ports support data when P1/P2 powers the board. X10A is an isolated data interface;
 its 5 V pin supplies only the Daikin side of the UART isolator.
 
 ## Features

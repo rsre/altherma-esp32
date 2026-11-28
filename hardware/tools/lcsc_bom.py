@@ -93,7 +93,7 @@ def update_project():
     data=catalog(); selections={r:p for p in data['parts'] for r in p['references']}
     library=parse((OUT/'lib/Altherma.kicad_sym').read_text())
     symbols={s[1]:s for s in children(library,'symbol')}
-    for path in [OUT/'altherma.kicad_sch',*[OUT/(s+'.kicad_sch') for s in ['p1p2','x10a','io']]]:
+    for path in [OUT/'altherma.kicad_sch',*[OUT/(s+'.kicad_sch') for s in ['p1p2','x10a','io','usb']]]:
         text=path.read_text(); sch=parse(text)
         used=set()
         for node in children(sch,'symbol'):
@@ -131,7 +131,7 @@ def update_project():
                 if depth==0:end=k+1;break
         text=text[:i]+dump(replacement)+text[end:]
         text=text.replace('2026-11-27','2026-11-28')
-        text=re.sub(r'0\.[123] DRAFT','0.4 DRAFT',text)
+        text=re.sub(r'0\.[1234] DRAFT','0.5 DRAFT',text)
         path.write_text(text)
     parts=json.loads((OUT/'design.json').read_text())
     for part in parts:

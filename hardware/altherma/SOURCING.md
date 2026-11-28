@@ -1,11 +1,11 @@
-# LCSC sourcing — revision 0.4
+# LCSC sourcing — revision 0.5
 
-All **109 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **43 purchasing lines**. The selections
+All **133 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **51 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). New USB selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -57,13 +57,38 @@ effects and layout overshoot against the 28 V limit. The tabulated TVS value
 alone does not establish protection for every surge waveform. A higher bus
 voltage requires redesigning the input protection, not refitting SMBJ24A.
 
-Revision 0.4 removes the X10A power path: U4 isolated converter, R22 minimum
-load, C22 output capacitor and D9 source diode. D8 is also removed; the P1/P2
-buck now feeds `+5V_SYS` directly. USB power, D10/D11 and JP3 remain. J2 pin 1
-powers only the Daikin side of U5 and its pull-up/decoupling. There is no
-power-transfer path from X10A into the controller supply. The former U4 and
-R22 purchasing lines are removed, and the shared capacitor/diode quantities
-are reduced. No new MPNs are introduced by this revision.
+Revision 0.5 retains P1/P2 controller power and isolated X10A data. The former
+X10A converter reference **U4 is now a USB-powered converter**, and R79 is its
+minimum load. U9 ADuM3160BRWZ-RL ([C284149](https://www.lcsc.com/product-detail/C284149.html))
+isolates USB data; it does not transfer power internally despite some distributor
+metadata saying otherwise. U4 WRB0505S-3WR2 ([C7500948](https://www.lcsc.com/product-detail/C7500948.html))
+provides regulated isolated 5 V / 600 mA, with R79 providing at least the 30 mA
+minimum load. R80–R83 are 24 Ω / 1% per ADI's full-speed reference circuit.
+
+U10 LM393LVDR ([C2866330](https://www.lcsc.com/product-detail/C2866330.html)) monitors
+both CC pins with open-drain outputs tied together. The LV variant has specified
+low-voltage operation, ±3 mV offset over temperature and a high-impedance
+power-on reset; LM393 and LM393B are not approved substitutions. U11 AP2112K-3.3TRG1
+([C51118](https://www.lcsc.com/product-detail/C51118.html)) powers host-side USB
+logic and the threshold divider. U12 TPS2552DBVR ([C46506](https://www.lcsc.com/product-detail/C46506.html))
+has **active-low enable** and a 22.1 kΩ ILIM resistor (nominal ~1.17 A). TPS2553
+has the opposite enable polarity and must not be fitted.
+
+The 20 kΩ + 20 kΩ / 10 kΩ divider sets 0.66 V nominal. The engineering
+corner check assumes host 3.3 V within ±2%, 1% resistors plus 100 ppm/°C drift
+over −40…85°C, and conservative comparator error/bias bounds. Qualification
+must remain between default-current CC (up to 0.61 V) and 1.5 A CC (from 0.70 V).
+Validate the assumed regulator error, threshold, source-current changes and
+startup behavior over temperature; this is not a Type-C certification result.
+
+USB-only power requires a source advertising at least 1.5 A and ≥4.75 V at the
+loaded connector. The switched converter must receive ≥4.5 V. Budget 550 mA
+total on the controller's 3.3 V rail; allow ~34 mA for R79 and regulator quiescent
+current within the converter's 600 mA output limit. Nominal input demand is
+about 0.9 A at this load under conservative efficiency assumptions, below the
+switch limit and 1.5 A advertisement. Check actual efficiency, capacitor
+charging, radio bursts and LDO heating. USB-A/default-current ports can carry
+isolated data while P1/P2 powers the controller; U4 remains off.
 
 AP2114**H** uses the existing SOT223 pad assignment. AP2114**HA** has a different
 pinout and must not be fitted. Its output requires at least 4.7 µF effective
@@ -91,8 +116,9 @@ pump are external assemblies. They are not implied by the PCB order list.
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
 AP2114, USB connector, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
-The EVISUN WRB PDF is retained as a historical revision 0.3 reference; the
-converter is absent from the current schematic, PCB and BOM.
+USB isolation references also include ADuM3160, LM393LV, AP2112, TPS2552 and
+the EVISUN WRB package/power specification. The WRB is fitted only in the USB
+power path in revision 0.5.
 LCSC part pages and datasheet URLs for every other selected line are in the
 manifest. This design uses these manufacturer documents for electrical and
 package compatibility, rather than a distributor's similarity score.

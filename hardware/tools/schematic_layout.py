@@ -356,5 +356,6 @@ def p1p2(l):
 
 def apply_layout(sheet,symbols):
     layout=Layout(sheet,symbols)
-    {'controller':controller,'p1p2':p1p2,'x10a':x10a,'io':io}[sheet.name](layout)
+    from usb_isolation import layout as usb
+    {'controller':controller,'p1p2':p1p2,'x10a':x10a,'io':io,'usb':usb}[sheet.name](layout)
     layout.finish()

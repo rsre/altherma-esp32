@@ -1,0 +1,22 @@
+{
+  "connectivity": {
+    "barrier_crossing_components": [
+      "U4",
+      "U9"
+    ],
+    "fitted_references": 133,
+    "purchasing_lines": 51
+  },
+  "cc_threshold": {
+    "nominal_volts": 0.66,
+    "minimum_volts": 0.624842,
+    "maximum_volts": 0.696216,
+    "assumptions": "host 3.3V +/-2%; resistors +/-1% plus 100ppm/C over 65C; comparator +/-4mV and conservative +/-50nA bias bound; validate on bench"
+  },
+  "negative_control": {
+    "passed": true,
+    "required_clearance_mm": 3,
+    "deliberate_clearance_mm": 1.8,
+    "rule_report": "Infracci\u00f3n de margen (regla 'USB functional isolation' margen 3.0000 mm; real 1.8000 mm)"
+  }
+}
