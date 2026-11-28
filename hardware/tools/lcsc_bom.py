@@ -13,7 +13,7 @@ from sexpr import Atom as A, parse, dump, child, children, prop
 
 OUT=Path(__file__).resolve().parents[1]/'altherma'
 MANIFEST=OUT/'lcsc-parts.json'
-TYPE_CHANGES={'U2':'CA_IF42088','U4':'WRB0505','U7':'AP2114H'}
+TYPE_CHANGES={'U2':'CA_IF42088','U7':'AP2114H'}
 
 
 def catalog():
@@ -130,7 +130,8 @@ def update_project():
                 depth-=1
                 if depth==0:end=k+1;break
         text=text[:i]+dump(replacement)+text[end:]
-        text=text.replace('2026-11-27','2026-11-28').replace('0.2 DRAFT','0.3 DRAFT').replace('0.1 DRAFT','0.3 DRAFT')
+        text=text.replace('2026-11-27','2026-11-28')
+        text=re.sub(r'0\.[123] DRAFT','0.4 DRAFT',text)
         path.write_text(text)
     parts=json.loads((OUT/'design.json').read_text())
     for part in parts:

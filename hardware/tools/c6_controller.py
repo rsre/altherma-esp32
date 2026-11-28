@@ -50,6 +50,7 @@ def populate(c):
         add(f'TP{i+1}','TP',net,'TP1',{'1':net},x,y,bom=False)
     for i,net in enumerate(['+5V_MCU','+5V_SYS']):
         add(f'#FLG0{i+1}','FLAG','PWR_FLAG','',{'1':net},0,0,bom=False)
+    add('#FLG07','FLAG','PWR_FLAG','',{'1':'GND'},0,0,bom=False)
 
 
 def layout(l):
@@ -92,7 +93,7 @@ def layout(l):
     l.place('J13',365.76,91.44)
     for i in range(4): l.join(f'U6.{9+i}',f'J13.{i+1}')
 
-    l.note('POWER — diode OR; JP3 enables Daikin supply; USB cannot feed +5V_SYS',20.32,132.08,1.4)
+    l.note('POWER — P1/P2 or USB; JP3 disconnects P1/P2; USB cannot feed +5V_SYS',20.32,132.08,1.4)
     l.place('JP3',40.64,148.59,mirror='y'); l.place('D11',73.66,151.13,180)
     l.join('JP3.2','D11.2')
     l.place('D10',73.66,163.83,180)
@@ -104,6 +105,7 @@ def layout(l):
     l.place('C30',20.32,175.26); l.join('C30.1','JP3.1',(20.32,148.59))
     l.place('TP3',20.32,148.59)
     l.place('#FLG01',96.52,151.13); l.place('#FLG02',20.32,148.59)
+    l.place('#FLG07',114.3,179.07)
 
     l.note('NATIVE USB-C — full-speed serial / JTAG',210.82,132.08,1.4)
     l.place('J14',234.95,163.83); l.place('U8',289.56,163.83)

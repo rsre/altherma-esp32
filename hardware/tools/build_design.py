@@ -189,13 +189,6 @@ def setup_libraries():
     custom('CA_IF42088', [(n, *hbspins[n]) for n in left], [(n, *hbspins[n]) for n in right],
            'CA_IF42088_QFN24', 'https://www.lcsc.com/datasheet/C39673499.pdf',
            'CA-IF42088; QFN24 4x4mm; DTA pin 24; exposed pad numbered 25 locally')
-    rect_footprint('EVISUN_WRB_S3WR2', [(n, (n-1)*2.54, 0) for n in [1,2,3,5,6,7,8]],
-                   (-2.11,-3.2,19.79,6.0),
-                   'EVISUN WRB0505S-3WR2; 21.9x9.2mm SIP; 5V 600mA; 1.0mm holes', drill=1.0)
-    custom('WRB0505', [(1,'-VIN','power_in'),(2,'+VIN','power_in'),(3,'CTRL','input')],
-           [(6,'+VOUT','power_out'),(7,'-VOUT','power_out'),(5,'NC','no_connect'),(8,'NC','no_connect')],
-           'EVISUN_WRB_S3WR2', 'https://www.lcsc.com/datasheet/C7500948.pdf',
-           'EVISUN WRB0505S-3WR2; regulated 5V 600mA; minimum load 30mA; CTRL open enables')
 
     from logo_footprint import NAME as LOGO_NAME, make_footprint
     footprints[LOGO_NAME]=make_footprint()
@@ -283,7 +276,7 @@ class Sheet:
             item=copy.deepcopy(symbols[name]); item[1]='Altherma:'+name; libs.append(item)
         top=sx(f'''(kicad_sch (version 20260306) (generator "eeschema") (uuid "{self.uuid}")
           (paper "A3") (title_block (title "Altherma ESP32 — {self.title}") (date "2026-11-28")
-          (rev "0.3 DRAFT") (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
+          (rev "0.4 DRAFT") (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
           (lib_symbols) (embedded_fonts no))''')
         child(top,'lib_symbols').extend(libs)
         top.extend(self.items)
@@ -302,7 +295,7 @@ class Sheet:
 def make_circuit():
     c=Sheet('controller','Controller and GPIO expansion',1)
     p=Sheet('p1p2','P1/P2 transceiver and bus power',2)
-    x=Sheet('x10a','Isolated X10A UART and power',3)
+    x=Sheet('x10a','Isolated X10A UART',3)
     o=Sheet('io','Relay controls, PWM and temperature sensors',4)
 
     from c6_controller import populate
@@ -358,38 +351,32 @@ def make_circuit():
     p.add('R15','R','180k 1%','R0805',{'1':'HBS_DTA','2':'GND'},233.68,139.7,100,112)
     p.note('BUS POWER — buck from VRAW; CA-IF42088 VCC powers the transceiver only',20,196,1.5)
     p.add('U3','AP63205','AP63205WU-7','TSOT26',
-          {'1':'HBS_5V','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
+          {'1':'+5V_SYS','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
         ('C11','C','10uF 50V X7R','C1210','HBS_VRAW','GND',119.38,224.79,92,124),
         ('C12','C','100nF 50V','C0805','BUCK_BST','BUCK_SW',160.02,224.79,97,122),
-        ('L1','L','4.7uH MNR6028T4R7MT','L_MNR6028','BUCK_SW','HBS_5V',200.66,224.79,103,126),
-        ('C13','C','22uF 10V X7R','C1210','HBS_5V','GND',241.3,224.79,104,132),
-        ('C14','C','22uF 10V X7R','C1210','HBS_5V','GND',281.94,224.79,109,132),
-        ('D8','D','SS14','SMA','+5V_SYS','HBS_5V',322.58,224.79,115,130),
+        ('L1','L','4.7uH MNR6028T4R7MT','L_MNR6028','BUCK_SW','+5V_SYS',200.66,224.79,103,126),
+        ('C13','C','22uF 10V X7R','C1210','+5V_SYS','GND',241.3,224.79,104,132),
+        ('C14','C','22uF 10V X7R','C1210','+5V_SYS','GND',281.94,224.79,109,132),
     ]: p.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
     p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nRST pulls up to HBS_VCC: GPIO3 HIGH enables TX through Q6; LOW or floating disables TX.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)
     p.add('#FLG04','FLAG','PWR_FLAG','',{'1':'HBS_HP'},388.62,224.79,0,0,bom=False)
 
-    x.note('X10A — isolated from controller/P1P2 ground across both data and power',20,20,1.8)
+    x.note('X10A — isolated UART only; controller power comes from P1/P2 or USB',20,20,1.8)
     x.note('J2 is the CARRIER connector. Cable maps 1:1 only after confirming the mating-side pin numbering.\nFive-pin X10A convention: 1=5V, 2=Daikin TX, 3=Daikin RX, 4=NC, 5=GND.',20,31)
     x.add('J2','J5','X10A 5-pin EH','JST_EH_5',{'1':'X10A_5V','2':'DAIKIN_TX','3':'DAIKIN_RX','5':'X10A_GND'},50.8,78.74,60,59,90)
-    x.add('U4','WRB0505','WRB0505S-3WR2','EVISUN_WRB_S3WR2',
-          {'1':'X10A_GND','2':'X10A_5V','6':'X10A_ISO_5V','7':'GND'},152.4,78.74,73,57)
-    x.add('R22','R','150R 1% 0.25W','R1206',{'1':'X10A_ISO_5V','2':'GND'},251.46,139.7,100,54.5)
-    x.add('D9','D','SS14','SMA',{'1':'+5V_SYS','2':'X10A_ISO_5V'},238.76,78.74,100,60)
     x.add('U5','ISO6721','ISO6721BDR','SOIC8',
           {'1':'X10A_5V','2':'DAIKIN_RX','3':'DAIKIN_TX','4':'X10A_GND',
            '5':'GND','6':'X10A_RX','7':'X10A_TX','8':'+3V3'},152.4,152.4,89,76)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
         ('C20','C','10uF 16V','C0805','X10A_5V','X10A_GND',40.64,203.2,68,62),
         ('C21','C','100nF 16V','C0805','X10A_5V','X10A_GND',91.44,203.2,83,76),
-        ('C22','C','10uF 16V','C0805','X10A_ISO_5V','GND',142.24,203.2,95,64),
         ('C23','C','100nF 16V','C0805','+3V3','GND',193.04,203.2,95,76),
         ('R20','R','10k 1%','R0805','X10A_5V','DAIKIN_TX',243.84,203.2,78,78),
         ('R21','R','10k 1%','R0805','+3V3','X10A_TX',294.64,203.2,99,72),
     ]: x.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    x.note('ISO6721BDR: default HIGH (UART idle) when the opposite side loses power.\nIts 5V and 3.3V supply domains provide level translation as well as isolation.\nWRB0505S-3WR2 CTRL pin is intentionally open (enabled); pins 5 and 8 are NC.\nDiodes D8 and D9 prevent either source from driving the other source.\nActual X10A current allowance must be measured; the converter rating is not the port rating.',270,75,1.2)
+    x.note('ISO6721BDR: default HIGH (UART idle) when the opposite side loses power.\nX10A pin 1 supplies only the Daikin-side isolator and its pull-up.\nNo power crosses the isolation barrier to the ESP32 supply.\nThe controller-side isolator uses the P1/P2- or USB-derived 3.3V rail.',270,75,1.2)
     x.note('ISOLATION: keep copper and test equipment grounds apart across the marked barrier.\nFunctional isolation for the Daikin interfaces; no mains switching is provided on this PCB.',30,249,1.3)
     x.add('#FLG05','FLAG','PWR_FLAG','',{'1':'X10A_5V'},350.52,203.2,0,0,bom=False)
     x.add('#FLG06','FLAG','PWR_FLAG','',{'1':'X10A_GND'},375.92,203.2,0,0,bom=False)
@@ -431,7 +418,7 @@ def make_circuit():
         'C9':(94,103),'C10':(94,99),'R5':(86,116),'R9':(94,106),
         'R10':(99,99),'R11':(99,103),'R12':(99,107),
         'U3':(101,126),'C11':(95,124),'C12':(100,121),'L1':(108,126),
-        'C13':(106,133),'C14':(113,133),'D8':(120,131),
+        'C13':(106,133),'C14':(113,133),
         'R30':(137,103),'R31':(137,107),'C33':(145,101),
         'TP1':(138,88),'TP2':(104,81),'TP3':(115,86),'TP4':(103,99),
         'J3':(144,75),'J4':(160,75),'J5':(176,75),'R61':(146,84),'R62':(160,84),'R63':(176,84),'R60':(140,85),

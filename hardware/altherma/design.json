@@ -741,7 +741,7 @@
     "value": "AP63205WU-7",
     "footprint": "TSOT26",
     "nets": {
-      "1": "HBS_5V",
+      "1": "+5V_SYS",
       "2": "HBS_VRAW",
       "3": "HBS_VRAW",
       "4": "GND",
@@ -809,7 +809,7 @@
     "footprint": "L_MNR6028",
     "nets": {
       "1": "BUCK_SW",
-      "2": "HBS_5V"
+      "2": "+5V_SYS"
     },
     "x": 108,
     "y": 126,
@@ -829,7 +829,7 @@
     "value": "22uF 25V X7R",
     "footprint": "C1210",
     "nets": {
-      "1": "HBS_5V",
+      "1": "+5V_SYS",
       "2": "GND"
     },
     "x": 106,
@@ -850,7 +850,7 @@
     "value": "22uF 25V X7R",
     "footprint": "C1210",
     "nets": {
-      "1": "HBS_5V",
+      "1": "+5V_SYS",
       "2": "GND"
     },
     "x": 113,
@@ -864,27 +864,6 @@
     "mpn": "CL32B226KAJNNNE",
     "lcsc": "C309062",
     "url": "https://www.lcsc.com/product-detail/C309062.html"
-  },
-  {
-    "ref": "D8",
-    "symbol": "D",
-    "value": "SS14",
-    "footprint": "SMA",
-    "nets": {
-      "1": "+5V_SYS",
-      "2": "HBS_5V"
-    },
-    "x": 120,
-    "y": 131,
-    "angle": 0,
-    "uuid": "5a60671d-d3cd-5c50-808a-7dc5703d7e2e",
-    "sheet": "p1p2",
-    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480",
-    "manufacturer": "MDD(Microdiode Semiconductor)",
-    "mpn": "SS14",
-    "lcsc": "C2480",
-    "url": "https://www.lcsc.com/product-detail/C2480.html"
   },
   {
     "ref": "J2",
@@ -908,50 +887,6 @@
     "mpn": "B5B-EH-A(LF)(SN)",
     "lcsc": "C160256",
     "url": "https://www.lcsc.com/product-detail/C160256.html"
-  },
-  {
-    "ref": "U4",
-    "symbol": "WRB0505",
-    "value": "WRB0505S-3WR2",
-    "footprint": "EVISUN_WRB_S3WR2",
-    "nets": {
-      "1": "X10A_GND",
-      "2": "X10A_5V",
-      "6": "X10A_ISO_5V",
-      "7": "GND"
-    },
-    "x": 73,
-    "y": 57,
-    "angle": 0,
-    "uuid": "cf8b2d7a-9640-52b1-bfa9-6cb63c0ad9e5",
-    "sheet": "x10a",
-    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/08fd7b83ad91c04d627149051a92544b.pdf?productCode=C7500948",
-    "manufacturer": "EVISUN",
-    "mpn": "WRB0505S-3WR2",
-    "lcsc": "C7500948",
-    "url": "https://www.lcsc.com/product-detail/C7500948.html"
-  },
-  {
-    "ref": "D9",
-    "symbol": "D",
-    "value": "SS14",
-    "footprint": "SMA",
-    "nets": {
-      "1": "+5V_SYS",
-      "2": "X10A_ISO_5V"
-    },
-    "x": 100,
-    "y": 60,
-    "angle": 0,
-    "uuid": "20ab7b4c-1278-5e7a-a400-abac820d732b",
-    "sheet": "x10a",
-    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480",
-    "manufacturer": "MDD(Microdiode Semiconductor)",
-    "mpn": "SS14",
-    "lcsc": "C2480",
-    "url": "https://www.lcsc.com/product-detail/C2480.html"
   },
   {
     "ref": "U5",
@@ -1021,27 +956,6 @@
     "mpn": "CC0805KRX7R9BB104",
     "lcsc": "C49678",
     "url": "https://www.lcsc.com/product-detail/C49678.html"
-  },
-  {
-    "ref": "C22",
-    "symbol": "C",
-    "value": "10uF 16V X7R",
-    "footprint": "C0805",
-    "nets": {
-      "1": "X10A_ISO_5V",
-      "2": "GND"
-    },
-    "x": 95,
-    "y": 64,
-    "angle": 0,
-    "uuid": "3f425fb5-4bbd-5891-8faa-cb9ae82ac409",
-    "sheet": "x10a",
-    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156",
-    "manufacturer": "Taiyo Yuden",
-    "mpn": "EMK212BB7106KG-T",
-    "lcsc": "C2182156",
-    "url": "https://www.lcsc.com/product-detail/C2182156.html"
   },
   {
     "ref": "C23",
@@ -2555,26 +2469,5 @@
     "mpn": "0805W8F1803T5E",
     "lcsc": "C17501",
     "url": "https://www.lcsc.com/product-detail/C17501.html"
-  },
-  {
-    "ref": "R22",
-    "symbol": "R",
-    "value": "150R 1% 0.25W",
-    "footprint": "R1206",
-    "nets": {
-      "1": "X10A_ISO_5V",
-      "2": "GND"
-    },
-    "x": 100,
-    "y": 54.5,
-    "angle": 0,
-    "uuid": "ca196ffa-4fdb-5735-966e-1e41739cf68e",
-    "sheet": "x10a",
-    "sheet_uuid": "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/d0e2bf20b057685ecbd7986b762e82e9.pdf?productCode=C965062",
-    "manufacturer": "UNI-ROYAL",
-    "mpn": "NQ06W4F1500T5E",
-    "lcsc": "C965062",
-    "url": "https://www.lcsc.com/product-detail/C965062.html"
   }
 ]

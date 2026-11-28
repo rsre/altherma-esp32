@@ -7,7 +7,7 @@
   (title_block
     (title "Altherma ESP32 — P1/P2 transceiver and bus power")
     (date "2026-11-28")
-    (rev "0.3 DRAFT")
+    (rev "0.4 DRAFT")
     (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
   (lib_symbols
   (symbol "Altherma:AP63205"
@@ -2109,14 +2109,7 @@
       (width 0)
       (type default))
     (uuid "3d7a45c0-8a1b-4fdb-805a-e8d349c493df"))
-  (wire
-    (pts
-      (xy 293.37 229.87)
-      (xy 298.45 229.87))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "3ef51004-0eba-5261-938b-82d33337acaf"))
+
   (wire
     (pts
       (xy 176.53 170.18)
@@ -2558,13 +2551,13 @@
       (type default))
     (uuid "8eb341ce-ddef-56cc-9516-8240e5d607d7"))
   (wire
-    (pts
-      (xy 250.19 229.87)
-      (xy 285.75 229.87))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "91558a53-dbc2-44f9-ae85-10af924e2a96"))
+  (pts
+    (xy 250.19 229.87)
+    (xy 275.59 229.87))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "91558a53-dbc2-44f9-ae85-10af924e2a96"))
   (wire
     (pts
       (xy 289.56 64.77)
@@ -3389,22 +3382,7 @@
       (effects
         (font
           (size 0.8 0.8)))))
-  (global_label "+5V_SYS"
-    (shape input)
-    (at 298.45 229.87 0)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify left))
-    (uuid "592fda07-d5c9-5390-a23b-9da8bea68279")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 298.45 229.87 180)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 0.8 0.8)))))
+
   (global_label "HBS_HPA"
     (shape input)
     (at 372.11 111.76 0)
@@ -3901,7 +3879,7 @@
       (effects
         (font
           (size 0.8 0.8)))))
-  (global_label "HBS_5V"
+  (global_label "+5V_SYS"
     (shape input)
     (at 250.19 220.98 180)
     (effects
@@ -4985,89 +4963,7 @@
     (effects
       (font
         (size 1 1)))))
-  (symbol
-  (lib_id "Altherma:D")
-  (at 289.56 229.87 180)
-  (unit 1)
-  (body_style 1)
-  (exclude_from_sim no)
-  (in_bom yes)
-  (on_board yes)
-  (in_pos_files yes)
-  (dnp no)
-  (uuid "5a60671d-d3cd-5c50-808a-7dc5703d7e2e")
-  (property "Reference" "D8"
-    (at 289.56 224.79 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))
-      (justify left)))
-  (property "Value" "SS14"
-    (at 289.56 227.33 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))
-      (justify left)))
-  (property "Footprint" "Altherma:SMA"
-    (at 261.62 224.79 0)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))))
-  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480"
-    (at 261.62 224.79 0)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))))
-  (property "Description" ""
-    (at 289.56 229.87 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (pin "1"
-    (uuid "1e6a3a5c-c69f-505b-99f5-e41803bb1731"))
-  (pin "2"
-    (uuid "4d1080fb-96b8-5b24-b5d0-0c7811d53a4e"))
-  (instances
-    (project "altherma"
-      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/73f3f36f-8c64-5959-8665-d4b0d01e21b2"
-        (reference "D8")
-        (unit 1))))
-  (property "Manufacturer" "MDD(Microdiode Semiconductor)"
-    (at 289.56 229.87 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "SS14"
-    (at 289.56 229.87 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C2480"
-    (at 289.56 229.87 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C2480.html"
-    (at 289.56 229.87 0)
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)))))
+
   (symbol
   (lib_id "Altherma:R")
   (at 125.73 57.15 90)

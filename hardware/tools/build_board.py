@@ -136,7 +136,7 @@ def main():
         board.Add(hole)
 
     # Primary X10A domain is bounded on its right and bottom. No copper crosses
-    # this exclusion, except inside the two designated isolating components.
+    # this exclusion, except inside the UART isolator U5.
     barriers=[[(80,45),(83,45),(83,67),(80,67)],
               [(80,67),(90.2,67),(90.2,70),(80,70)],
               [(87.8,70),(90.2,70),(90.2,82),(87.8,82)],
@@ -149,7 +149,8 @@ def main():
         raw.SetDoNotAllowTracks(False)
 
     text(board,'ALTHERMA / ESP32-C6',133,118,1.8)
-    text(board,'REV 0.3 — ENGINEERING DRAFT',133,121,1)
+    text(board,'REV 0.4 — ENGINEERING DRAFT',133,121,1)
+    text(board,'POWER: P1/P2 OR USB',131,125,.9)
     text(board,'X10A / ISOLATED',65,69,.8)
     text(board,'P1 / P2',58,105,.9)
     text(board,'DAIKIN POWER JP3',117,82,.8)
@@ -169,7 +170,7 @@ def main():
     from logo_footprint import add_logo
     add_logo(board)
     title=board.GetTitleBlock(); title.SetTitle('Altherma ESP32-C6 controller — engineering draft')
-    title.SetRevision('0.3'); title.SetDate('2026-11-28')
+    title.SetRevision('0.4'); title.SetDate('2026-11-28')
     project_path=OUT/'altherma.kicad_pro'
     project=json.loads(project_path.read_text())
     rules=project['board'].setdefault('design_settings',{}).setdefault('rules',{})
@@ -183,7 +184,7 @@ def main():
     project['sheets']=[[uid('controller'),'altherma']]+[
         [child(sheet,'uuid')[1],prop(sheet,'Sheetname')[2]] for sheet in sheets]
     project_path.write_text(json.dumps(project,indent=2)+'\n')
-    primary="(A.NetName == 'X10A_5V' || A.NetName == 'X10A_GND' || A.NetName == 'DAIKIN_TX' || A.NetName == 'DAIKIN_RX' || A.NetName == 'unconnected-(J2-Pin_4-Pad4)' || A.NetName == 'unconnected-(U4-CTRL-Pad3)')"
+    primary="(A.NetName == 'X10A_5V' || A.NetName == 'X10A_GND' || A.NetName == 'DAIKIN_TX' || A.NetName == 'DAIKIN_RX' || A.NetName == 'unconnected-(J2-Pin_4-Pad4)')"
     other=primary.replace('A.NetName','B.NetName')
     (OUT/'altherma.kicad_dru').write_text('(version 1)\n(rule "X10A functional isolation"\n'
         f'  (condition "{primary} && !{other} && B.NetName != \'\'")\n'

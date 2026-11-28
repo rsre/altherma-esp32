@@ -6,7 +6,7 @@
   (title_block
     (title "Altherma ESP32 — Controller and GPIO expansion")
     (date "2026-11-28")
-    (rev "0.3 DRAFT")
+    (rev "0.4 DRAFT")
     (comment 1 "Engineering prototype — verify on bench before connecting to heat pump"))
   (lib_symbols
   (symbol "Altherma:AP2114H"
@@ -4077,7 +4077,7 @@
     (effects
       (font
         (size 1 1)))))
-  (text "POWER — diode OR; JP3 enables Daikin supply; USB cannot feed +5V_SYS"
+  (text "POWER — P1/P2 or USB; JP3 disconnects P1/P2; USB cannot feed +5V_SYS"
     (at 20.32 132.08 0)
     (effects
       (font
@@ -7914,7 +7914,7 @@
     (fill
       (color 0 0 0 0))
     (uuid "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15")
-    (property "Sheetname" "Isolated X10A UART and power"
+    (property "Sheetname" "Isolated X10A UART"
       (at 160 214 0)
       (show_name no)
       (do_not_autoplace no)
@@ -7933,4 +7933,44 @@
     (instances
       (project "altherma"
         (path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
-          (page "3"))))))
+          (page "3")))))
+(symbol
+  (lib_id "Altherma:FLAG")
+  (at 114.3 179.07 0)
+  (unit 1)
+  (in_bom no)
+  (on_board no)
+  (dnp no)
+  (uuid "5f50361d-43d7-5722-af60-1aa8385a7897")
+  (property "Reference" "#FLG07"
+    (at 118.3 177.76999999999998 0)
+    (effects
+      (font
+        (size 1.0 1.0)))
+    (hide yes))
+  (property "Value" "PWR_FLAG"
+    (at 118.3 180.37 0)
+    (effects
+      (font
+        (size 1.0 1.0)))
+    (hide yes))
+  (property "Footprint" ""
+    (at 114.3 179.07 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" ""
+    (at 114.3 179.07 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
+        (reference "#FLG07")
+        (unit 1))))
+  (pin "1"
+    (uuid "52216e87-50f4-5e80-890d-3fc9f85c3049")))
+)

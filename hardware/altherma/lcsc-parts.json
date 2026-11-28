@@ -102,43 +102,6 @@
     },
     {
       "references": [
-        "U4"
-      ],
-      "lcsc": "C7500948",
-      "manufacturer": "EVISUN",
-      "mpn": "WRB0505S-3WR2",
-      "package": "SIP-7",
-      "url": "https://www.lcsc.com/product-detail/C7500948.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/08fd7b83ad91c04d627149051a92544b.pdf?productCode=C7500948",
-      "stock": 42,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "specifications": {
-        "Output Voltage": "5V",
-        "Ripple Noise": "35mVp-p",
-        "Operating Temperature": "-40℃~+85℃",
-        "Voltage - Supply": "4.5V~9V",
-        "Capacitive Load(Max)": "2200uF",
-        "Number of Outputs": "-",
-        "Iout": "600mA",
-        "Height": "9.2mm",
-        "Frequency - Switching": "250kHz",
-        "Isolation Voltage(Vrms)": "1.5kV",
-        "Features": "Short Circuit Protection;Automatic fault recovery",
-        "Conversion Efficiency": "76%",
-        "Output Power": "3W",
-        "Length": "21.9mm",
-        "Width": "11.2mm"
-      },
-      "evidence_sha256": "a0b47ec17dfef5b172a0f04c0f4cc87157503da03fe885dcbf6a2e84a9bc36b9",
-      "value": "WRB0505S-3WR2",
-      "footprint": "EVISUN_WRB_S3WR2",
-      "note": "Regulated 5V/600mA; R22 provides at least the 5% minimum load. X10A source current remains unverified.",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
         "U5"
       ],
       "lcsc": "C5216430",
@@ -297,8 +260,6 @@
         "D2",
         "D3",
         "D4",
-        "D8",
-        "D9",
         "D10",
         "D11"
       ],
@@ -536,7 +497,6 @@
       "references": [
         "C10",
         "C20",
-        "C22",
         "C32"
       ],
       "lcsc": "C2182156",
@@ -939,35 +899,6 @@
         "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "37e776f561eff88857619f9492b0214a2398d5531f61e05b413b21c2c28808a7",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
-        "R22"
-      ],
-      "lcsc": "C965062",
-      "manufacturer": "UNI-ROYAL",
-      "mpn": "NQ06W4F1500T5E",
-      "package": "1206",
-      "url": "https://www.lcsc.com/product-detail/C965062.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/d0e2bf20b057685ecbd7986b762e82e9.pdf?productCode=C965062",
-      "stock": 4800,
-      "minimum_order": 50,
-      "order_multiple": 50,
-      "specifications": {
-        "Power(Watts)": "250mW",
-        "Resistance": "150Ω",
-        "Voltage Rating": "200V",
-        "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "±100ppm/℃",
-        "Tolerance": "±1%",
-        "Operating Temperature": "-55℃~+155℃"
-      },
-      "evidence_sha256": "0577293646dcda241bb2f6ab8dcf09cd43788f1e4aa9bdb46ffb40e3b26c752d",
-      "value": "150R 1% 0.25W",
-      "footprint": "R1206",
-      "note": "5V/150ohm =33mA and 0.167W; permanent load for U4 even when D9 is reverse biased.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },

@@ -1,7 +1,7 @@
-# LCSC sourcing — revision 0.3
+# LCSC sourcing — revision 0.4
 
-All **114 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **45 purchasing lines**. The selections
+All **109 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **43 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
@@ -20,7 +20,6 @@ JLCPCB assembly availability or assembly-service eligibility.
 |---|---|---|---|
 | U1 | Espressif ESP32-C6-MINI-1-N4 | [C5736265](https://www.lcsc.com/product-detail/C5736265.html) | C6 module and GPIO map retained |
 | U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | Replaces MAX22088; verified QFN24 land pattern; R15 = 180 kΩ on DTA pin 24 |
-| U4 | EVISUN WRB0505S-3WR2 | [C7500948](https://www.lcsc.com/product-detail/C7500948.html) | Replaces TMR 0511; regulated 5 V / 600 mA; new SIP footprint and R22 minimum load |
 | U7 | Diodes AP2114H-3.3TRG1 | [C150716](https://www.lcsc.com/product-detail/C150716.html) | Low-dropout 3.3 V / 1 A regulator; H pinout 1 GND, 2/tab OUT, 3 IN; C35 increased to 22 µF |
 | D5 | MDD SMBJ16A | [C2993982](https://www.lcsc.com/product-detail/C2993982.html) | Replaces SMBJ24A; 16 V standoff / 26 V tabulated clamp for the CA part’s 28 V absolute maximum |
 | L1 | MetalLions MNR6028T4R7MT | [C18222083](https://www.lcsc.com/product-detail/C18222083.html) | 4.7 µH ±20%, Isat ≥3 A, DCR ≤39 mΩ; manufacturer land dimensions |
@@ -58,19 +57,18 @@ effects and layout overshoot against the 28 V limit. The tabulated TVS value
 alone does not establish protection for every surge waveform. A higher bus
 voltage requires redesigning the input protection, not refitting SMBJ24A.
 
-WRB0505S-3WR2 specifies output regulation over **5–100% load**. R22 = 150 Ω
-provides about **33 mA and 0.17 W** at 5 V, including when D9 blocks current
-from the other source. This extra load, no-load input current and conversion
-loss must be included in the X10A budget. Confirm the resistor temperature
-and input voltage during startup and Wi-Fi bursts. The converter's nominal
-600 mA rating does not establish what the X10A port can supply. CTRL is open
-for normal operation; NC pins 5 and 8 remain unconnected. Unregulated B0505 /
-F0505 modules are not approved alternatives.
+Revision 0.4 removes the X10A power path: U4 isolated converter, R22 minimum
+load, C22 output capacitor and D9 source diode. D8 is also removed; the P1/P2
+buck now feeds `+5V_SYS` directly. USB power, D10/D11 and JP3 remain. J2 pin 1
+powers only the Daikin side of U5 and its pull-up/decoupling. There is no
+power-transfer path from X10A into the controller supply. The former U4 and
+R22 purchasing lines are removed, and the shared capacitor/diode quantities
+are reduced. No new MPNs are introduced by this revision.
 
 AP2114**H** uses the existing SOT223 pad assignment. AP2114**HA** has a different
 pinout and must not be fitted. Its output requires at least 4.7 µF effective
 capacitance; C35 uses 22 µF / 25 V X7R in 1210 to leave bias/tolerance margin.
-The USB/Daikin diode OR and regulator copper spreader remain. Verify LDO
+The USB/P1/P2 diode OR and regulator copper spreader remain. Verify LDO
 heating and voltage margin under the intended enclosure conditions.
 
 R1 uses Vishay's pulse-withstanding 0.75 W CRCW1206-HP series; R2/R3 use the
@@ -83,7 +81,7 @@ stability and thermal behavior remain bench release checks.
 
 JP3 needs one **2.54 mm shunt**, [BOOMELE C5305](https://www.lcsc.com/product-detail/C5305.html),
 in addition to its two-pin header. It is listed as an accessory in the sourcing
-manifest. Fit it for Daikin-powered operation. Test points, mounting holes and
+manifest. Fit it for P1/P2-powered operation. Test points, mounting holes and
 the RS logo are PCB features and do not require component purchases.
 
 Cable housings/crimp contacts, DS18B20 probes, external relay modules and the
@@ -92,7 +90,9 @@ pump are external assemblies. They are not implied by the PCB order list.
 ## Source documents and maintenance
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
-EVISUN WRB, AP2114, USB connector, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
+AP2114, USB connector, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
+The EVISUN WRB PDF is retained as a historical revision 0.3 reference; the
+converter is absent from the current schematic, PCB and BOM.
 LCSC part pages and datasheet URLs for every other selected line are in the
 manifest. This design uses these manufacturer documents for electrical and
 package compatibility, rather than a distributor's similarity score.

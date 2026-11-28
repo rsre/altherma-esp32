@@ -228,22 +228,13 @@ def io(l):
 
 
 def x10a(l):
-    l.note('X10A — isolated power and UART',25.4,20.32,2)
+    l.note('X10A — isolated UART; no controller power feed',25.4,20.32,2)
     l.note('Carrier J2 pin order: +5V / Daikin TX / Daikin RX / NC / X10A GND. Verify the cable mating orientation.',25.4,31.75)
     l.place('J2',40.64,106.68,mirror='y')
-    l.place('R22',355.6,116.84)
-    l.place('U4',180.34,73.66)
     l.place('C20',101.6,66.04)
-    l.place('D9',261.62,69.85,180)
-    l.place('C22',233.68,83.82)
-    l.join('U4.6','D9.2'); l.join('C22.1','U4.6',(233.68,69.85))
-    l.join('C20.1','U4.2',(101.6,55.88),(149.86,55.88),(149.86,l.p('U4.2')[1]))
-    l.join('J2.1','U4.2',(81.28,101.6),(81.28,55.88),(149.86,55.88),(149.86,l.p('U4.2')[1]))
-    l.join('C20.2','U4.1',(101.6,91.44),(137.16,91.44),(137.16,l.p('U4.1')[1]))
+    l.join('J2.1','C20.1',(81.28,101.6),(81.28,55.88),(101.6,55.88))
     l.join('J2.5','C20.2',(71.12,111.76),(71.12,91.44),(101.6,91.44))
-    l.join('C22.2','U4.7',(233.68,101.6),(208.28,101.6),(208.28,l.p('U4.7')[1]))
     l.tag('X10A_5V',101.6,55.88); l.tag('X10A_GND',101.6,91.44)
-    l.tag('GND',208.28,101.6)
     l.place('#FLG05',119.38,55.88); l.join('#FLG05.1','C20.1',(119.38,55.88),(101.6,55.88))
     l.place('#FLG06',119.38,91.44); l.join('#FLG06.1','C20.2',(101.6,91.44))
     l.place('U5',180.34,175.26)
@@ -261,8 +252,8 @@ def x10a(l):
     l.join('C23.2','U5.5',(246.38,200.66),(200.66,200.66),(200.66,177.8))
     l.tag('X10A_5V',111.76,127); l.tag('X10A_GND',111.76,200.66)
     l.tag('+3V3',220.98,127); l.tag('GND',200.66,200.66)
-    l.note('ISOLATION BARRIER\nPower and data cross only through U4 and U5.',276.86,104.14,1.5)
-    l.note('WRB CTRL is open (enabled); pins 5/8 are NC.\nISO6721BDR defaults to HIGH when input power is lost.\nD8/D9 prevent one supply from driving the other.',276.86,142.24)
+    l.note('ISOLATION BARRIER\nOnly UART data crosses through U5.',276.86,104.14,1.5)
+    l.note('X10A pin 1 powers only the Daikin-side isolator and pull-up.\nThe ESP32 is powered from P1/P2 or USB.\nISO6721BDR defaults to HIGH when input power is lost.',276.86,142.24)
     l.note('X10A_GND and GND are separate domains.\nFunctional isolation; no mains switching on this PCB.',25.4,238.76,1.3)
 
 
@@ -346,21 +337,21 @@ def p1p2(l):
     l.note('5V BUCK — powered from VRAW',119.38,208.28,1.5)
     l.place('U3',180.34,232.41); l.place('C11',134.62,237.49)
     l.place('C12',218.44,246.38,90); l.place('L1',248.92,229.87,90)
-    l.place('C13',281.94,237.49); l.place('C14',314.96,237.49); l.place('D8',350.52,229.87,180)
+    l.place('C13',281.94,237.49); l.place('C14',314.96,237.49)
     l.join('C11.1','U3.3',(134.62,229.87))
     l.join('U3.2','U3.3',(157.48,234.95),(157.48,229.87))
     l.join('U3.5','L1.1')
     l.join('U3.6','C12.1',(203.2,232.41),(203.2,246.38))
     l.join('C12.2','U3.5',(233.68,246.38),(233.68,229.87))
-    l.join('L1.2','D8.2')
+    l.join('L1.2','C14.1',(314.96,229.87))
     for pin in ['C13.1','C14.1']:
-        p=l.p(pin); l.wire('HBS_5V',p,(p[0],229.87))
+        p=l.p(pin); l.wire('+5V_SYS',p,(p[0],229.87))
     l.join('U3.1','C13.1',(198.12,234.95),(198.12,248.92),(266.7,248.92),(266.7,229.87),(281.94,229.87))
     l.join('C11.2','U3.4',(134.62,251.46),(180.34,251.46))
     l.join('C13.2','C14.2',(281.94,251.46),(314.96,251.46))
     l.wire('GND',(180.34,251.46),(314.96,251.46))
     l.tag('HBS_VRAW',134.62,229.87); l.tag('GND',134.62,251.46)
-    l.tag('HBS_5V',281.94,229.87)
+    l.tag('+5V_SYS',281.94,229.87)
 
 
 def apply_layout(sheet,symbols):

@@ -1,4 +1,4 @@
-# Altherma controller hardware — revision 0.3
+# Altherma controller hardware — revision 0.4
 
 Open `altherma.kicad_pro` in **KiCad 10**. The editable schematic has four sheets:
 controller, P1/P2 and bus power, isolated X10A, and external I/O. Symbols and
@@ -18,12 +18,12 @@ enclosure dimensions and final connector placement are not settled.
 
 - `review/schematic.pdf`: all four sheets.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 45 grouped LCSC purchasing lines for 114 fitted references.
+- `review/lcsc-bom.csv`: 43 grouped LCSC purchasing lines for 109 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
 - PCB SVG/PNG previews in `review/` show the current routing and placement.
-- `review/footprints/`: SVG drawings of the C6 module, USB connector, CA-IF42088, WRB and RS logo footprints.
+- `review/footprints/`: SVG drawings of the C6 module, USB connector, CA-IF42088 and RS logo footprints.
 - `design.json`: input to the board placement script.
 
 KiCad 10.0.8 validation of the routed draft reports **0 ERC violations,
@@ -43,21 +43,26 @@ sets the CA-IF42088 DTA termination interval for the 9.6 kbit/s target. Coupling
 their effective capacitance and the 9600-bit/s receive/transmit margins need
 measurement on the actual bus.
 
-X10A feeds an **EVISUN WRB0505S-3WR2** isolated, regulated 5 V / 600 mA converter. An
-**ISO6721BDR** isolates UART signals and translates between X10A's 5 V and
-the controller's 3.3 V. Its default output is high, matching UART idle.
-R22 provides the converter's required minimum load: 33 mA / 0.17 W at 5 V. Both
-the power and data paths are isolated; `X10A_GND` must remain separate from
-`GND`. The PCB has a 3 mm functional-isolation clearance rule and copper
-exclusions across the barrier. This is not a mains isolation or mains switching board.
+X10A is an **isolated UART data interface**. J2 pin 1 supplies the Daikin
+side of **ISO6721BDR**, its decoupling and RX pull-up only. The controller
+side uses 3.3 V from P1/P2 or USB. No DC/DC converter or other power-transfer
+path connects X10A to the controller supply. The isolator translates between
+5 V and 3.3 V and defaults high for UART idle. `X10A_GND` stays separate from
+`GND`, with a 3 mm functional-isolation rule and copper exclusions. This is
+not a mains isolation or mains switching board.
 
-D8 and D9 combine the two Daikin 5 V sources. JP3 enables that supply through
-D11; USB-C J14 supplies the MCU rail through D10. These diodes prevent reverse
-current into the Daikin supplies or USB VBUS. JP3 may stay fitted with USB
-connected. U7, an AP2114H-3.3TRG1, supplies 3.3 V to the soldered
-ESP32-C6-MINI-1-N4 module and peripherals. The C6 has native USB Serial/JTAG,
-22 Ω data resistors, USBLC6-2SC6 protection, and separate BOOT/RESET buttons.
-See the [C6 reference](../../docs/esp32-c6-mini-1.md) for power and programming.
+The AP63205's 5 V output directly supplies `+5V_SYS`; the redundant source-OR
+diode D8 has been removed. JP3 enables the P1/P2 supply through D11; USB-C J14
+supplies `+5V_MCU` through D10. D10/D11 prevent backfeeding USB VBUS or the
+P1/P2-derived rail. JP3 may remain fitted with USB connected; remove it to
+power the controller from USB independently of the P1/P2 supply. U7, an
+AP2114H-3.3TRG1, supplies 3.3 V to the ESP32-C6-MINI-1-N4 and peripherals.
+The C6 has native USB Serial/JTAG, 22 Ω data resistors, USBLC6-2SC6 protection,
+and separate BOOT/RESET buttons. See the [C6 reference](../../docs/esp32-c6-mini-1.md).
+
+Revision 0.4 removes U4, R22, C22, D8 and D9 from revision 0.3. Reference
+numbers are retained for the remaining parts. The board outline and GPIO
+assignment are unchanged.
 
 The TCA9534 at I²C address **0x20** drives four NPN relay-input sinks. External
 relay modules take power from `VRELAY_EXT`, supplied at J11, rather than
@@ -82,7 +87,7 @@ Verify the mating-side numbering before making the X10A harness.
 | J11 | 1 VRELAY_EXT, 2 GND | External relay-module supply, nominal 5 V |
 | J12 | 1 PWM open collector, 2 GND | Pump signal; external pull-up required |
 | J13 | P4, P5, P6, P7 | Spare expander I/O; 3.3 V logic |
-| JP3 | 1 +5V_SYS, 2 DAIKIN_5V_FEED | Fit a shunt for Daikin power; diode-isolated from USB |
+| JP3 | 1 +5V_SYS, 2 DAIKIN_5V_FEED | Fit a shunt for P1/P2 power; diode-isolated from USB |
 | J14 | USB-C | Native USB Serial/JTAG and USB power |
 | J15 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART0 recovery; 3.3 V logic adapter |
 
@@ -127,18 +132,21 @@ UART symbols. Firmware protocol support for the exact unit must be confirmed.
 
 ## Power and release checks
 
-The WRB0505S-3WR2 can produce 5 V / 600 mA, but that is **not** a specification of
-the X10A source. Its input current includes conversion loss. The CA-IF42088
-active-inductor output has a 300 mA ceiling at VRAW, minus internal current;
-this is also not a guarantee of the Daikin bus's available current.
+The CA-IF42088 active-inductor output has a 300 mA ceiling at VRAW,
+minus internal current. This is not a guarantee of the Daikin bus's available
+current. P1/P2 supplies the buck, controller and sensors during normal
+operation. X10A supplies only its own side of the UART isolator. USB can
+power the controller for programming and bench use; UART communication still
+requires the X10A interface supply to be present. External relay modules
+retain their separate supply at J11.
 
 Before fabrication/release, confirm:
 
 1. Complete unit model/PCB revision and X10A cable orientation; voltage and
-   available continuous/transient current at both interfaces with the original
-   controller still connected.
-2. Startup, Wi-Fi transmit bursts and brownout behavior on each source and
-   during source transitions. Check buck ripple/loop behavior and P1/P2 signal
+   available continuous/transient P1/P2 current with the original controller
+   still connected, and X10A voltage/current for the isolator only.
+2. Startup, Wi-Fi transmit bursts and brownout behavior on P1/P2 and USB,
+   including hot-plug/source handover. Check buck ripple/loop behavior and P1/P2 signal
    integrity with the added load; scope both grounds using suitable isolation.
 3. Rectified bus voltage at or below D5’s 16 V standoff; actual surge clamp
    voltage below the CA-IF42088’s 28 V limit, including temperature and overshoot.
@@ -161,7 +169,7 @@ No Gerbers or manufacturing release are generated while these items are open.
 
 ## Libraries and provenance
 
-The EVISUN WRB footprint and CA-IF42088/WRB symbols are project definitions.
+The CA-IF42088 symbol is a project definition.
 The C6 footprint uses the standard 53-pad land pattern with only its off-board
 silkscreen clipped; the antenna keepout is preserved. The AP2114H symbol
 uses the pin-compatible LD1117 drawing, with its own manufacturer datasheet.
@@ -190,11 +198,11 @@ Checked references:
 - [ESP32-C6 reference and module pin map](../../docs/esp32-c6-mini-1.md),
   including local copies of Espressif's module datasheet and DevKitM-1 schematic,
   and the regulator datasheet. The controller reset/boot, decoupling and native
-  USB circuit are adapted from Espressif's reference, with new diode power OR.
+  USB circuit are adapted from Espressif's reference, with P1/P2/USB diode power OR.
   Old [C3 SuperMini documentation](../../docs/esp32-c3/esp32-c3-supermini-pinout.md)
   is retained only as historical reference.
 - [LCSC sourcing notes and manufacturer PDFs](SOURCING.md): CA-IF42088,
-  EVISUN WRB0505S-3WR2, AP2114H, the inductor, connectors, switches and passives.
+  AP2114H, the inductor, connectors, switches and passives.
 - [AP63205 datasheet](https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf),
   5 V fixed-output reference circuit.
 - [ISO6721](https://www.ti.com/lit/ds/symlink/iso6721.pdf) and
