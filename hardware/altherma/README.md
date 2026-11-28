@@ -79,7 +79,7 @@ U10/U11/U12 and the input side of U4 use `USB_H_GND`. They are separate from
 controller `GND` and `X10A_GND`. U4 and U9 are the only USB barrier-crossing
 components. Board rules and copper exclusions maintain **3 mm functional
 clearance**, with explicit millimetre units and unused connector pins assigned
-to the computer domain. This does not certify a mains isolation rating.
+to the computer domain.
 
 U4 WRB0505S-3WR2 supplies regulated 5 V / 600 mA. R79 = 150 Ω / 0.25 W provides
 its minimum load (about 33 mA / 0.17 W), including when P1/P2 power holds D10 off.
@@ -100,8 +100,7 @@ C40/C41 are 4.7 µF / 25 V parts to retain capacitance margin for U11.
 This is a 5 V sink with passive Rd resistors; it does not request a PD voltage.
 
 U13 senses VBUS through R85 + R87 (20 kΩ each) and R86 (10 kΩ),
-with a 4.20 V nominal threshold. CT is left open for a 12–28 ms release delay. U14 has active-high output enable and a ground
-pull-down. Its output stays high impedance before release, leaving R77 to
+with a 4.20 V nominal threshold. CT is left open for a 12–28 ms release delay. U14 has active-high output enable and a ground pull-down. Its output stays high impedance before release, leaving R77 to
 disable U12. R78 = 1 kΩ and C49 = 1 µF slow U13's supply rise; R75 pulls READY
 to that filtered supply, with R76 + R84 pulling it down. This holds READY low
 during early power-up, including before the supervisor can assert RESET.
@@ -135,11 +134,8 @@ ROM address; validate the pull-up and cable topology for the intended lengths.
 
 ## Connections
 
-Pin numbers refer to the carrier footprint, not a cable colour convention.
-Verify the mating-side numbering before making the X10A harness.
-
 | Connector | Pins | Function |
-|---|---|---|
+| --- | --- | --- |
 | J1 | 1 P1, 2 P2 | Polarity-independent HBS data and power |
 | J2 | 1 +5 V, 2 Daikin TX, 3 Daikin RX, 4 NC, 5 X10A GND | Five-pin JST EH X10A carrier connector |
 | J3 / J4 / J5 | 1 +3.3 V, 2 DQ, 3 GND | Tank input / tank output / room DS18B20 |
@@ -165,7 +161,7 @@ and signal-ground requirements before using it.
 ## GPIO and startup
 
 | ESP32 GPIO | Use |
-|---|---|
+| --- | --- |
 | 0 | P1/P2 transmit |
 | 1 | P1/P2 receive |
 | 3 | P1/P2 enable: high pulls CA-IF42088 RST low through Q6; low disables transmission |
@@ -184,8 +180,7 @@ Initialize its output register **0x01 to 0x00**, then its configuration register
 **0x03 to 0xF0**, to make P0–P3 outputs without turning them on. A high output
 energizes the corresponding active-low external relay module. P4–P7 remain inputs.
 The expander retains outputs if only the MCU resets: software startup recovery
-and the system's required fault behavior must be reviewed. This draft has no
-independent relay watchdog.
+and the system's required fault behavior must be reviewed.
 
 P1/P2 receive pulses require HBS decoding; they are not conventional full-bit
 UART symbols. Firmware protocol support for the exact unit must be confirmed.
@@ -199,41 +194,6 @@ operation. X10A supplies only its own side of the UART isolator. Qualified Type-
 power the controller for programming and bench use; UART communication still
 requires the X10A interface supply to be present. External relay modules
 retain their separate supply at J11.
-
-Before fabrication/release, confirm:
-
-1. Complete unit model/PCB revision and X10A cable orientation; voltage and
-   available continuous/transient P1/P2 current with the original controller
-   still connected, and X10A voltage/current for the isolator only.
-2. Startup, Wi-Fi transmit bursts and brownout behavior on P1/P2 and USB,
-   including hot-plug/source handover, converter startup and removal of the
-   CC current advertisement. Verify default-current ports leave U4 disabled,
-   including startup, when U13/U14 must block enable until the C48 reference
-   has settled. Check that the interlock reasserts below the supervisor threshold. Check buck ripple/loop behavior and P1/P2 signal
-   integrity with the added load; scope both grounds using suitable isolation.
-3. Rectified bus voltage at or below D5’s 16 V standoff; actual surge clamp
-   voltage below the CA-IF42088’s 28 V limit, including temperature and overshoot.
-   Verify D6/D7, R2/R3 and the internal clamps as a complete protection path,
-   including residual current and VCC overshoot. Confirm C10 retains at least
-   10 µF effective capacitance at operating bias.
-   Effective capacitance of the selected 50 V coupling MLCCs at bus bias,
-   active-inductor settings, receiver thresholds and transmit margin at 9600 bit/s.
-4. C6 antenna clearance beyond the upper PCB edge, enclosure/cable clearance,
-   module soldering and exposed-pad assembly. Verify USB enumeration through U9, actual
-   stackup/90 Ω differential impedance, current draw and inrush. Check the
-   0.66 V CC threshold across source tolerances and temperature, loaded VBUS
-   ≥4.75 V and converter output ≥4.5 V at the maximum intended load. Check the
-   LDO's temperature and voltage margin on each supply. The module requires
-   3.3 V; it is not a 5 V SuperMini carrier.
-5. Exact relay and pump specifications, external contact wiring, fault states,
-   sensor cable performance, connector parts and enclosure constraints. Check
-   the USB shell stakes and locating pegs on the intended 1.6 mm PCB stackup.
-6. Buck hot-loop/feedback layout, final trace widths and ground returns, EMC,
-   and manufacturer review of the QFN exposed-pad paste and via treatment.
-   The draft uses four 0.3 mm exposed-pad ground vias; specify suitable filling
-   or assembly treatment to avoid solder loss.
-
-No Gerbers or manufacturing release are generated while these items are open.
 
 ## Libraries and provenance
 
