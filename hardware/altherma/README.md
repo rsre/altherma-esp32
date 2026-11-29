@@ -10,21 +10,6 @@ The editable schematic has five sheets:
 - external I/O
 - isolated USB
 
-Symbols and footprints resolve through the project-local `sym-lib-table` and `fp-lib-table`.
-Local circuit blocks use orthogonal wires and junction dots, including the
-bridge, converters, pump relay driver, sensor bus and direct GPIO pump control.
-Use net labels only between different pages or distinct logical units. Draw
-internal connections with wires and junctions, without naming every node.
-Ground references use power symbols; `GND`, `USB_H_GND` and `X10A_GND`
-remain three separate electrical domains.
-`circuit_nets.py` defines the logical units and verifies complete pin groups
-when KiCad assigns automatic names to unlabelled internal nets. The board and
-isolation rules use the exported KiCad names; circuit recipes retain descriptive
-names for maintenance.
-
-The 135 × 135 mm review outline deliberately leaves working room;
-enclosure dimensions and final connector placement are not settled.
-
 ## Review files
 
 - `review/schematic.pdf`: all five sheets.
@@ -206,6 +191,10 @@ power the controller for programming and bench use; UART communication still
 requires the X10A interface supply to be present. External relay modules
 retain their separate supply at J11.
 
+The analog threshold corner calculation assumes a measured host 3.3 V error
+within ±2%; its regulator and startup/temperature behavior still require bench
+validation.
+
 ## Libraries and provenance
 
 The CA-IF42088, ADuM3160, LM393LV, TPS2552, TPS3808, LVC1G126 and WRB symbols are project
@@ -229,13 +218,7 @@ are present on the fabrication/courtyard layers.
 `Altherma:RS_Logo_12mm_SilkScreen` is generated from [extra/RS.svg](../../extra/RS.svg)
 as filled vector polygons. LOGO1 is placed at (170, 55) mm in the upper-right
 area of the front silkscreen. Its nominal height is 12 mm; the footprint is
-excluded from the BOM and placement exports. The normal design and board
-generators include it. To regenerate just the logo and update its footprint on
-the existing routed PCB, run this with KiCad's Python:
-
-```sh
-python3 hardware/tools/logo_footprint.py --place
-```
+excluded from the BOM and placement exports.
 
 Checked references:
 
@@ -255,52 +238,3 @@ Checked references:
 - [ESPAltherma](https://github.com/raomin/ESPAltherma), five-pin X10A convention,
   and [Greg Davill's HBS project](https://gregdavill.com/posts/daikin-esp-001/),
   used as functional references; no third-party PCB files were copied into this design.
-
-## Regeneration
-
-The KiCad files are ordinary editable sources. **Do not regenerate over manual
-edits:** both build scripts replace their corresponding deliverables.
-
-```sh
-python3 hardware/tools/build_design.py --controller-only
-# Use a Python interpreter with KiCad's pcbnew module available:
-python3 hardware/tools/build_board.py
-```
-
-`--controller-only` rebuilds the controller and USB sheets while preserving
-the edited P1/P2, X10A and I/O sheets. Omitting
-it regenerates all five sheets from the recipes and discards manual layouts.
-`c6_controller.py` defines the controller; `usb_isolation.py` defines USB; `c6_routing.py` pre-routes USB and
-the main regulator connections before general routing.
-
-`KICAD_SHARE` can override the installed symbol/footprint root; `KICAD_CLI`
-can select the CLI executable. On this Mac, KiCad Python is at
-`/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3`.
-
-`build_board.py` exports `review/altherma.dsn`. Route that file in KiCad or a
-local Specctra-compatible router, preserving the isolation rule areas and
-custom clearance rule. Import a router session and add ground pours with:
-
-```sh
-python3 hardware/tools/finish_board.py --session /path/to/result.ses
-kicad-cli sch erc hardware/altherma/altherma.kicad_sch
-kicad-cli pcb drc hardware/altherma/altherma.kicad_pcb \
-  --refill-zones --save-board --schematic-parity
-```
-
-Review all regenerated geometry and repeat the electrical/layout checks.
-
-USB validation can be repeated after exporting the KiCad XML netlist. The
-negative control uses a temporary board and leaves the design unchanged. It also
-checks USB pair separation, the startup interlock, and the P1/P2 protection path:
-
-```sh
-# Use KiCad's Python for the temporary-board DRC control:
-python3 hardware/tools/check_usb_isolation.py --negative-control
-```
-
-The clearance values in `altherma.kicad_dru` include explicit `mm` units.
-Do not remove those units: the negative control must report a 3 mm minimum
-against its intentionally inserted 1.8 mm gap. The analog threshold corner
-calculation assumes a measured host 3.3 V error within ±2%; its regulator
-and startup/temperature behavior still require bench validation.
