@@ -1168,121 +1168,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Altherma:X10A_GND"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "X10A_GND"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Ground reference for X10A_GND"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "X10A_GND_0_1"
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "X10A_GND_1_1"
-				(pin power_in line
-					(at 0 0 270)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 	)
 	(text "X10A — isolated UART; no controller power feed"
 		(exclude_from_sim no)
@@ -1323,12 +1208,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2bd12f29-f418-4bcf-8ff7-71a5021212af")
-	)
-	(junction
-		(at 137.16 111.76)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "35d6fa22-66ea-4005-a765-14fbd720cd2a")
 	)
 	(junction
 		(at 243.84 82.55)
@@ -1394,7 +1273,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 96.52) (xy 243.84 111.76)
+			(xy 243.84 100.33) (xy 243.84 111.76)
 		)
 		(stroke
 			(width 0)
@@ -1424,6 +1303,16 @@
 	)
 	(wire
 		(pts
+			(xy 222.25 107.95) (xy 222.25 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1abea61b-2035-4b33-8a4c-d82a968ebbfd")
+	)
+	(wire
+		(pts
 			(xy 109.22 101.6) (xy 123.19 101.6)
 		)
 		(stroke
@@ -1434,7 +1323,7 @@
 	)
 	(wire
 		(pts
-			(xy 265.43 96.52) (xy 265.43 111.76)
+			(xy 265.43 100.33) (xy 265.43 111.76)
 		)
 		(stroke
 			(width 0)
@@ -1474,7 +1363,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 82.55) (xy 243.84 88.9)
+			(xy 243.84 82.55) (xy 243.84 92.71)
 		)
 		(stroke
 			(width 0)
@@ -1494,26 +1383,6 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 106.68) (xy 222.25 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "53a794c4-52e1-45cf-8b44-ac74aa92ee83")
-	)
-	(wire
-		(pts
-			(xy 137.16 111.76) (xy 137.16 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5536e00c-d8e4-4679-95e7-2b90625730be")
-	)
-	(wire
-		(pts
 			(xy 196.85 86.36) (xy 203.2 86.36)
 		)
 		(stroke
@@ -1521,16 +1390,6 @@
 			(type default)
 		)
 		(uuid "610c633a-042f-581c-8d4e-f564717b679a")
-	)
-	(wire
-		(pts
-			(xy 132.08 111.76) (xy 265.43 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6132ab9a-c728-49cf-ad72-e99f4f7d3b04")
 	)
 	(wire
 		(pts
@@ -1624,7 +1483,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 121.92) (xy 140.97 121.92)
+			(xy 132.08 111.76) (xy 265.43 111.76)
 		)
 		(stroke
 			(width 0)
@@ -1724,7 +1583,7 @@
 	)
 	(wire
 		(pts
-			(xy 265.43 82.55) (xy 265.43 88.9)
+			(xy 265.43 82.55) (xy 265.43 92.71)
 		)
 		(stroke
 			(width 0)
@@ -2419,7 +2278,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:C")
-		(at 265.43 92.71 0)
+		(at 265.43 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2429,7 +2288,7 @@
 		(dnp no)
 		(uuid "bc6192b4-f1e9-518d-977c-4b5f59c8da08")
 		(property "Reference" "C21"
-			(at 270.51 91.44 0)
+			(at 270.51 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2440,7 +2299,7 @@
 			)
 		)
 		(property "Value" "100nF 50V X7R"
-			(at 270.51 93.98 0)
+			(at 270.51 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2451,7 +2310,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:C0805"
-			(at 290.83 123.19 0)
+			(at 290.83 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2462,7 +2321,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678"
-			(at 290.83 123.19 0)
+			(at 290.83 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2473,7 +2332,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 311.15 95.25 0)
+			(at 311.15 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2483,7 +2342,7 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
-			(at 311.15 95.25 0)
+			(at 311.15 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2494,7 +2353,7 @@
 			)
 		)
 		(property "MPN" "CC0805KRX7R9BB104"
-			(at 311.15 95.25 0)
+			(at 311.15 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2505,7 +2364,7 @@
 			)
 		)
 		(property "LCSC" "C49678"
-			(at 311.15 95.25 0)
+			(at 311.15 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2516,7 +2375,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C49678.html"
-			(at 311.15 95.25 0)
+			(at 311.15 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2543,7 +2402,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:GND")
-		(at 226.06 106.68 0)
+		(at 222.25 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2553,7 +2412,7 @@
 		(dnp no)
 		(uuid "bf97a0b6-4eb5-52f2-83b9-9858a7067c7c")
 		(property "Reference" "#PWR0301"
-			(at 226.06 106.68 0)
+			(at 222.25 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2564,7 +2423,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 226.06 106.68 0)
+			(at 222.25 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2575,7 +2434,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 226.06 106.68 0)
+			(at 222.25 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2586,7 +2445,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 106.68 0)
+			(at 222.25 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2597,7 +2456,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 226.06 106.68 0)
+			(at 222.25 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2620,7 +2479,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:FLAG")
-		(at 140.97 121.92 0)
+		(at 132.08 111.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2630,7 +2489,7 @@
 		(dnp no)
 		(uuid "db5101a3-3205-5293-8d33-a3801547f6d6")
 		(property "Reference" "#FLG06"
-			(at 146.05 120.65 0)
+			(at 133.858 108.204 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2641,7 +2500,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 146.05 123.19 0)
+			(at 134.366 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2652,7 +2511,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 435.61 255.27 0)
+			(at 426.72 245.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2663,7 +2522,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 435.61 255.27 0)
+			(at 426.72 245.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2674,7 +2533,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 179.07 143.51 0)
+			(at 170.18 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2690,82 +2549,6 @@
 			(project "altherma"
 				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15"
 					(reference "#FLG06")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Altherma:X10A_GND")
-		(at 132.08 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "eee61248-e28d-5d3b-9fc8-6f21cab7bda1")
-		(property "Reference" "#PWR0302"
-			(at 132.08 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "X10A_GND"
-			(at 132.08 116.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9 0.9)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 132.08 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 132.08 111.76 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f0701e74-753e-5971-9f42-248163d68111")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15"
-					(reference "#PWR0302")
 					(unit 1)
 				)
 			)
@@ -2897,7 +2680,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:C")
-		(at 243.84 92.71 0)
+		(at 243.84 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2907,7 +2690,7 @@
 		(dnp no)
 		(uuid "fa6e8084-8cc3-5a25-992d-c1ee1209b36d")
 		(property "Reference" "C20"
-			(at 248.92 91.44 0)
+			(at 248.92 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2918,7 +2701,7 @@
 			)
 		)
 		(property "Value" "10uF 16V X7R"
-			(at 248.92 93.98 0)
+			(at 248.92 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2929,7 +2712,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:C0805"
-			(at 353.06 11.43 0)
+			(at 353.06 15.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2940,7 +2723,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156"
-			(at 353.06 11.43 0)
+			(at 353.06 15.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2951,7 +2734,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 292.1 148.59 0)
+			(at 292.1 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2961,7 +2744,7 @@
 			)
 		)
 		(property "Manufacturer" "Taiyo Yuden"
-			(at 292.1 148.59 0)
+			(at 292.1 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2972,7 +2755,7 @@
 			)
 		)
 		(property "MPN" "EMK212BB7106KG-T"
-			(at 292.1 148.59 0)
+			(at 292.1 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2983,7 +2766,7 @@
 			)
 		)
 		(property "LCSC" "C2182156"
-			(at 292.1 148.59 0)
+			(at 292.1 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2994,7 +2777,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C2182156.html"
-			(at 292.1 148.59 0)
+			(at 292.1 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
