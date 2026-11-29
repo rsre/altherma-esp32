@@ -211,11 +211,26 @@ manufacturer drawings; the new coupling capacitors use standard 1812 lands.
 Other footprints/symbols are derived from the installed
 KiCad 10 libraries, preserving their geometry and standard 3D-model references.
 See the [KiCad library license](https://www.kicad.org/libraries/license/).
-KiCad 10's standard 3D models are optional and are not vendored here. The
-installed model set lacks the C6 module model, so the PNG preview shows its
-land pattern; the footprint's standard model reference remains assigned. The
-project-local WRB footprint has no 3D model; its body outline and dimensions
-are present on the fabrication/courtyard layers.
+The ESP32-C6-MINI-1 uses the project-local
+[STEP model](lib/3dmodels/ESP32-C6-MINI-1.step), downloaded unchanged from
+[Espressif](https://www.espressif.com/sites/default/files/3dmodel/ESP32-C6-MINI-1.STEP).
+The footprint library references it through `${KIPRJMOD}`; U1 on the PCB embeds
+the same model for portability.
+Its body and antenna align with the module footprint, including the antenna
+overhang.
+
+U2 and L1 also use project-local STEP models in `lib/3dmodels/`, assigned in
+both the footprint library and the PCB. These are simplified package models
+based on the [CA-IF42088 drawing, page 22](../../docs/lcsc/CA-IF42088.pdf)
+and [MetalLions MNR6028 drawing, page 1](../../docs/lcsc/MNR6028.pdf):
+
+- U2: 4 × 4 mm QFN-24, 0.5 mm pin pitch, 2.7 mm exposed pad and 0.8 mm maximum height.
+- L1: 6 × 6 mm body, 2.8 mm maximum height, and two 1.55 × 4.9 mm bottom terminals.
+
+The models show package envelopes and terminals; cosmetic details are
+illustrative. The PCB also embeds its available KiCad 10 standard models for
+portability. The project-local WRB footprint has no 3D model; its body outline
+and dimensions are present on the fabrication/courtyard layers.
 
 `Altherma:RS_Logo_12mm_SilkScreen` is generated from [extra/RS.svg](../../extra/RS.svg)
 as filled vector polygons. LOGO1 is placed at (170, 55) mm in the upper-right

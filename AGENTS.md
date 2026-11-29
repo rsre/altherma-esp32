@@ -31,6 +31,18 @@ python3 hardware/tools/logo_footprint.py --place
 
 ### Regeneration and validation
 
+U2 and L1 use local STEP package models generated from the manufacturer
+drawings. To rebuild only these models, use Python with `OCP` (`cadquery-ocp`)
+installed:
+
+```sh
+python3 hardware/tools/build_component_models.py
+```
+
+Keep their `${KIPRJMOD}/lib/3dmodels/` references in the footprint library,
+the placed PCB footprints and `lcsc_bom.py` consistent. The ESP32 model is an
+unchanged manufacturer file; its path and alignment are set in `build_design.py`.
+
 The KiCad files are ordinary editable sources. **Do not regenerate over manual
 edits:** both build scripts replace their corresponding deliverables.
 

@@ -166,6 +166,12 @@ def setup_libraries():
     # Edge-mounted MINI-1: antenna overhangs the carrier's upper edge.
     # Keep full Fab/courtyard/antenna exclusion; clip only off-board silkscreen.
     module = footprints['ESP32_C6_MINI_1']
+    # Espressif's STEP origin is at the lower-left of the module body.
+    # Align its 13.2 x 16.6 mm outline to this footprint's body centre and
+    # put the lowest terminal faces on the PCB surface (model +Y is antenna).
+    model = child(module, 'model')
+    model[1] = '${KIPRJMOD}/lib/3dmodels/ESP32-C6-MINI-1.step'
+    child(child(model, 'offset'), 'xyz')[1:] = [A('-6.555467'), A('-5.6'), A('0.017145')]
     for line in list(children(module, 'fp_line')):
         if child(line, 'layer')[1] != 'F.SilkS': continue
         start, end = child(line, 'start'), child(line, 'end')

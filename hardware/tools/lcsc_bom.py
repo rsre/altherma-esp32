@@ -39,6 +39,7 @@ def configure_footprints(fps):
     # Chipanalog datasheet v1.00 p22: 4x4, 0.5 pitch, 0.8x0.3 lands, 2.6 EP.
     ca=fps['CA_IF42088_QFN24']
     child(ca,'descr')[1]='CA-IF42088 QFN24; manufacturer land pattern; EP locally pad 25'
+    child(ca,'model')[1]='${KIPRJMOD}/lib/3dmodels/CA-IF42088.step'
     for pad in children(ca,'pad'):
         n=int(pad[1]) if str(pad[1]).isdigit() else 0
         if not 1<=n<=24: continue
@@ -49,6 +50,7 @@ def configure_footprints(fps):
         child(pad,'size')[1:]=[A('.8'),A('.3')] if abs(x)>1.5 else [A('.3'),A('.8')]
     # MNR6028 manufacturer land pattern: 2.8 gap, 1.7 x 5.7 lands.
     fp=fps['L_MNR6028']; child(fp,'descr')[1]='MetalLions MNR6028; manufacturer 2.8mm gap, 1.7x5.7mm lands'
+    child(fp,'model')[1]='${KIPRJMOD}/lib/3dmodels/MNR6028.step'
     for pad in children(fp,'pad'):
         child(pad,'at')[1]=A('-2.25' if pad[1]=='1' else '2.25')
         child(pad,'size')[1:]=[A('1.7'),A('5.7')]
