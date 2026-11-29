@@ -1,7 +1,7 @@
 """Readable schematic layout; board placement and circuit definitions stay separate.
 
 All dimensions are millimetres on KiCad's 1.27 mm schematic grid. Wires are
-split at real junctions. Net names are preserved for PCB/schematic parity.
+split at real junctions. Labels are reserved for page/logical-block boundaries.
 """
 import copy
 import json
@@ -21,15 +21,17 @@ def on(p,a,b):
 
 
 class Layout:
-    def __init__(self,sheet,symbols):
+    def __init__(self,sheet,symbols,labelled_nets):
         from build_design import uid, effects
         self.sheet,self.symbols=sheet,symbols
         self.uid,self.effects=uid,effects
         self.items=[]; self.pins={}; self.placed=set(); self.lines=[]; self.tags=[]
+        self.labelled_nets=set(labelled_nets)
 
     def place(self,ref,x,y,angle=0,mirror=None):
         record=self.sheet.components[ref]
         item=copy.deepcopy(record['item'])
+        item=[n for n in item if not (isinstance(n,list) and n and n[0]=='mirror')]
         child(item,'at')[1:]=[A(str(x)),A(str(y)),A(str(angle))]
         if mirror: item.append([A('mirror'),A(mirror)])
         self.placed.add(ref)
@@ -79,7 +81,8 @@ class Layout:
         self.wire(self.net(a),self.p(a),*via,self.p(b))
 
     def tag(self,net,x,y,angle=0):
-        self.tags.append((net,point(x,y),angle))
+        if net in self.labelled_nets:
+            self.tags.append((net,point(x,y),angle))
 
     def note(self,text,x,y,size=1.27):
         self.items.append(parse(f'(text {json.dumps(text)} (at {x} {y} 0) '
@@ -93,12 +96,13 @@ class Layout:
             if net is None:
                 self.items.append(parse(f'(no_connect (at {pos[0]} {pos[1]}) (uuid "{self.uid(name+":nc")}"))'))
             elif not any(n==net and on(pos,a,b) for n,a,b in self.lines):
+                if net not in self.labelled_nets:
+                    raise ValueError(f'{self.sheet.name}: wire internal pin {name} ({net}) directly')
                 dx,dy={0:(-5.08,0),180:(5.08,0),90:(0,5.08),270:(0,-5.08)}[d]
                 end=point(pos[0]+dx,pos[1]+dy)
                 self.wire(net,pos,end); self.tag(net,*end,d)
 
-        # Label each physical wire group once. This retains the existing PCB
-        # net names, including local transistor bases and converter nodes.
+        # Name only groups which connect distinct logical blocks or pages.
         groups=[]
         for net,a,b in self.lines:
             hits=[g for g in groups if g['net']==net and any(
@@ -109,6 +113,7 @@ class Layout:
                 hits[0]['lines'].append((a,b))
                 for g in hits[1:]: hits[0]['lines'].extend(g['lines']); groups.remove(g)
         for g in groups:
+            if g['net'] not in self.labelled_nets: continue
             if any(net==g['net'] and any(on(pos,a,b) for a,b in g['lines']) for net,pos,_ in self.tags): continue
             # Short branches place names between wires, away from IC bodies
             # and passive fields. Dense signal banks use half a grid pitch.
@@ -219,8 +224,6 @@ def io(l):
         r=f'R{i+61}'
         l.place(j,jx,jy); l.place(r,jx-22.86,jy,90)
         l.join(r+'.2',j+'.2')
-        l.wire(f'TEMP_DQ{i+1}',(jx-15.24,jy),(jx-15.24,jy+5.08))
-        l.tag(f'TEMP_DQ{i+1}',jx-15.24,jy+5.08)
         l.wire('ONEWIRE',l.p(r+'.1'),(jx-35.56,jy),(jx-35.56,142.24))
         l.wire('+3V3',l.p(j+'.1'),(jx-10.16,jy-2.54),(jx-10.16,58.42))
         l.wire('GND',l.p(j+'.3'),(jx-10.16,jy+2.54),(jx-10.16,154.94))
@@ -356,8 +359,12 @@ def p1p2(l):
     l.tag('+5V_SYS',281.94,229.87)
 
 
-def apply_layout(sheet,symbols):
-    layout=Layout(sheet,symbols)
+def apply_layout(sheet,symbols,parts=None):
+    from circuit_nets import boundary_nets
+    if parts is None:
+        from build_design import OUT
+        parts=json.loads((OUT/'design.json').read_text())
+    layout=Layout(sheet,symbols,boundary_nets(parts))
     from usb_isolation import layout as usb
     {'controller':controller,'p1p2':p1p2,'x10a':x10a,'io':io,'usb':usb}[sheet.name](layout)
     layout.finish()

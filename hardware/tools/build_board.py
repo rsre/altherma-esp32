@@ -7,7 +7,6 @@ import json
 import os
 import shutil
 import subprocess
-import xml.etree.ElementTree as ET
 from pathlib import Path
 import pcbnew as pcb
 
@@ -95,16 +94,14 @@ def main():
         '--format','kicadxml','-o',str(OUT/'review/netlist.xml')],capture_output=True,text=True)
     if result.returncode:
         raise RuntimeError(result.stderr)
+    from circuit_nets import verified_netlist
+    aliases,pin_nets=verified_netlist(parts,OUT/'review/netlist.xml')
     schematic_nets={}
-    for net in ET.parse(OUT/'review/netlist.xml').getroot().find('nets'):
-        for node in net.findall('node'):
-            schematic_nets.setdefault(node.get('ref'),{})[node.get('pin')]=net.get('name')
+    for (ref,pin),name in pin_nets.items():
+        schematic_nets.setdefault(ref,{})[pin]=name
     for part in parts:
         # Consume the independent KiCad netlist, including its synthetic NC nets.
         actual=schematic_nets[part['ref']]
-        for pin,net in part['nets'].items():
-            if actual.get(pin)!=net:
-                raise RuntimeError(f"Netlist differs at {part['ref']}.{pin}")
         part['nets']=actual
     names=sorted({n for part in parts for n in part['nets'].values()})
     nets={}
@@ -239,7 +236,8 @@ def main():
     project_path.write_text(json.dumps(project,indent=2)+'\n')
     primary="(A.NetName == 'X10A_5V' || A.NetName == 'X10A_GND' || A.NetName == 'DAIKIN_TX' || A.NetName == 'DAIKIN_RX' || A.NetName == 'unconnected-(J2-Pin_4-Pad4)')"
     other=primary.replace('A.NetName','B.NetName')
-    host_names=[n for n in names if n.startswith('USB_H_') or n.startswith('unconnected-(U11-')
+    host_aliases={actual for logical,actual in aliases.items() if logical.startswith('USB_H_')}
+    host_names=[n for n in names if n in host_aliases or n.startswith('unconnected-(U11-')
                 or n.startswith('unconnected-(U12-') or n.startswith('unconnected-(U13-')
                 or n.startswith('unconnected-(J14-') or n=='unconnected-(U4-CTRL-Pad3)']
     usb='('+' || '.join("A.NetName == '"+n+"'" for n in host_names)+')'
@@ -257,7 +255,7 @@ def main():
         '  (condition "A.memberOfFootprint(\'J14\') && B.memberOfFootprint(\'J14\')")\n'
         '  (constraint hole_clearance (min 0.15mm)))\n')
     from c6_routing import preroute
-    preroute(board)
+    preroute(board,aliases)
     pcb.SaveBoard(str(OUT/'altherma.kicad_pcb'),board)
     # Re-load the board with its project rules for the routing export.
     board=pcb.LoadBoard(str(OUT/'altherma.kicad_pcb'))

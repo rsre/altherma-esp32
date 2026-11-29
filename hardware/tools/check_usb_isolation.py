@@ -19,9 +19,13 @@ OUT=Path(__file__).resolve().parents[1]/'altherma'
 
 
 def check_netlist():
+    from circuit_nets import verified_netlist
+    design=json.loads((OUT/'design.json').read_text())
+    aliases,_=verified_netlist(design,OUT/'review/netlist.xml')
+    logical_names={actual:logical for logical,actual in aliases.items()}
     nets={};domains={}
     for net in ET.parse(OUT/'review/netlist.xml').getroot().find('nets'):
-        name=net.get('name')
+        name=logical_names.get(net.get('name'),net.get('name'))
         for n in net.findall('node'):
             key=n.get('ref'),n.get('pin');nets[key]=name
             if name.startswith('unconnected-'):continue
@@ -58,7 +62,6 @@ def check_netlist():
         ('U2','11'):'HBS_AIO',('U2','7'):'HBS_BIO',('U2','17'):'HBS_VCC',
         ('C9','1'):'HBS_VCC',('C9','2'):'GND',('C10','1'):'HBS_VCC',('C10','2'):'GND'}
     for key,name in expected.items():assert nets[key]==name,(key,nets[key],name)
-    design=json.loads((OUT/'design.json').read_text())
     for part in design:
         for pin,name in part['nets'].items():assert nets[(part['ref'],pin)]==name,(part['ref'],pin)
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())

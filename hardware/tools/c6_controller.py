@@ -60,7 +60,9 @@ def layout(l):
     l.join('C36.2','C31.2',(25.4,111.76),(43.18,111.76))
     l.place('R33',139.7,88.9); l.place('R34',157.48,88.9); l.place('SW2',177.8,104.14)
     l.join('R33.1','R34.1')
-    # Both boot straps are drawn to the module with labelled wire groups below.
+    # Keep both boot straps wired within the controller block.
+    l.join('U1.22','R33.2',(76.2,83.82),(76.2,124.46),(139.7,124.46))
+    l.join('U1.23','R34.2',(73.66,86.36),(73.66,127),(157.48,127))
     l.join('SW2.1','R34.2',(165.1,104.14),(165.1,97.79),(157.48,97.79))
     l.place('TP1',58.42,111.76); l.place('TP2',60.96,40.64)
     l.place('TP4',132.08,69.85)

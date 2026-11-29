@@ -7,16 +7,21 @@ import pcbnew as pcb
 from build_board import v
 
 
-def preroute(board):
+def preroute(board,aliases=None):
+    aliases=aliases or {}
+    def find_net(name):
+        net=board.FindNet(aliases.get(name,name))
+        if net is None: raise ValueError(f'Missing routing net {name}')
+        return net
     def track(net,points,width=.2,layer=pcb.F_Cu):
         for a,b in zip(points,points[1:]):
             t=pcb.PCB_TRACK(board);t.SetStart(v(*a));t.SetEnd(v(*b))
-            t.SetWidth(pcb.FromMM(width));t.SetLayer(layer);t.SetNet(board.FindNet(net))
+            t.SetWidth(pcb.FromMM(width));t.SetLayer(layer);t.SetNet(find_net(net))
             t.SetLocked(True);board.Add(t)
     def via(net,x,y):
         t=pcb.PCB_VIA(board);t.SetPosition(v(x,y));t.SetViaType(pcb.VIATYPE_THROUGH)
         t.SetWidth(pcb.FromMM(.6));t.SetDrill(pcb.FromMM(.3))
-        t.SetLayerPair(pcb.F_Cu,pcb.B_Cu);t.SetNet(board.FindNet(net));t.SetLocked(True);board.Add(t)
+        t.SetLayerPair(pcb.F_Cu,pcb.B_Cu);t.SetNet(find_net(net));t.SetLocked(True);board.Add(t)
     # Lock the connector-to-switch power trunk at 0.65mm. Allowing the
     # autorouter to neck this whole connection would leave a long thin feed.
     track('USB_H_VBUS',[(103.4,52.18),(103.4,53.3)],.65)

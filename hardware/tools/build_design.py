@@ -446,7 +446,7 @@ def make_circuit():
     adjust_placement(parts)
     from schematic_layout import apply_layout
     for sheet in [c,p,x,o,u]:
-        apply_layout(sheet, symbols)
+        apply_layout(sheet, symbols, parts)
     c.save([p,x,o,u]); p.save(); x.save(); o.save(); u.save()
     (OUT/'design.json').write_text(json.dumps(parts,indent=2)+'\n')
     with (OUT/'review/bom.csv').open('w') as f:
@@ -467,10 +467,12 @@ def update_controller():
     from schematic_layout import apply_layout
     c = Sheet('controller', 'Controller and GPIO expansion', 1)
     populate(c)
-    apply_layout(c, symbols)
+    apply_layout(c, symbols, peripheral_parts + parts)
     from usb_isolation import populate as populate_usb
     u=Sheet('usb','Isolated USB data and power',5)
-    populate_usb(u); apply_layout(u,symbols); u.save()
+    populate_usb(u)
+    apply_layout(u,symbols,[p for p in peripheral_parts if p['sheet']!='usb'] + parts)
+    u.save()
     # Keep the existing peripheral sheets and append USB once.
     existing=children(original,'sheet')
     c.save([] if any(prop(s,'Sheetfile')[2]=='usb.kicad_sch' for s in existing) else [u])
