@@ -2383,12 +2383,6 @@
 		(uuid "ccc700aa-3641-57b2-b207-78c435f97e76")
 	)
 	(junction
-		(at 223.52 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0ffbaf17-e540-4810-9a8c-9c6d1554321c")
-	)
-	(junction
 		(at 275.59 224.79)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2473,16 +2467,16 @@
 		(uuid "713cf043-9929-5740-ad96-f7920028773d")
 	)
 	(junction
+		(at 223.52 99.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7611d71c-e288-4857-bf9f-35ecbaac304e")
+	)
+	(junction
 		(at 194.31 210.82)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "77e7d402-7d38-5083-85cc-306c69227c6e")
-	)
-	(junction
-		(at 313.69 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7a9324ad-df67-4311-8a90-0966cc57c321")
 	)
 	(junction
 		(at 184.15 210.82)
@@ -2491,7 +2485,7 @@
 		(uuid "7c358753-fcbd-4e20-b2ef-214d556432bd")
 	)
 	(junction
-		(at 204.47 147.32)
+		(at 207.01 137.16)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "835ee8ae-4d4c-56d1-a0e9-e316c379f88c")
@@ -2509,7 +2503,7 @@
 		(uuid "874927fa-d461-5f7d-85f2-88bda34226d4")
 	)
 	(junction
-		(at 204.47 171.45)
+		(at 207.01 161.29)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8e23bb27-27ec-4a1a-bfe8-24b8a38f2e39")
@@ -2531,12 +2525,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "97f4497b-7636-47e6-98ab-41bf47e9f2e5")
-	)
-	(junction
-		(at 313.69 113.03)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9a08378c-c1b7-4948-9544-473f682153ee")
 	)
 	(junction
 		(at 217.17 93.98)
@@ -2593,22 +2581,16 @@
 		(uuid "e10d6904-0a6a-5b45-b0b4-ecd7d1e64f59")
 	)
 	(junction
-		(at 303.53 113.03)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e1153be8-d2f1-4e20-95ab-9a52c5f264a2")
-	)
-	(junction
 		(at 153.67 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e3118997-4f43-5751-942d-c126c36e114d")
 	)
 	(junction
-		(at 280.67 113.03)
+		(at 302.26 113.03)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e6e14536-85b1-4aab-bd62-2db4390ddc6b")
+		(uuid "e9cf2a83-dcd2-4f68-be57-803ce877a2b3")
 	)
 	(junction
 		(at 275.59 210.82)
@@ -2617,7 +2599,13 @@
 		(uuid "f1d57c7d-cc3c-575d-b424-db9783b29cce")
 	)
 	(junction
-		(at 303.53 140.97)
+		(at 280.67 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f6ad0c53-dced-4a77-b525-a9155a9c5684")
+	)
+	(junction
+		(at 302.26 140.97)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f785a204-4dfe-47ff-bc5b-cc9d9a28cd26")
@@ -2652,7 +2640,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 132.08) (xy 200.66 132.08)
+			(xy 191.77 132.08) (xy 207.01 132.08)
 		)
 		(stroke
 			(width 0)
@@ -2702,7 +2690,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 129.54) (xy 203.2 129.54)
+			(xy 191.77 129.54) (xy 208.28 129.54)
 		)
 		(stroke
 			(width 0)
@@ -2712,7 +2700,7 @@
 	)
 	(wire
 		(pts
-			(xy 217.17 129.54) (xy 219.71 129.54)
+			(xy 217.17 129.54) (xy 223.52 129.54)
 		)
 		(stroke
 			(width 0)
@@ -2772,6 +2760,16 @@
 	)
 	(wire
 		(pts
+			(xy 223.52 99.06) (xy 302.26 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19df5269-122a-4a0e-91bd-abcd0d51b86d")
+	)
+	(wire
+		(pts
 			(xy 280.67 138.43) (xy 280.67 140.97)
 		)
 		(stroke
@@ -2812,7 +2810,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 129.54) (xy 217.17 129.54)
+			(xy 215.9 129.54) (xy 217.17 129.54)
 		)
 		(stroke
 			(width 0)
@@ -2822,7 +2820,7 @@
 	)
 	(wire
 		(pts
-			(xy 313.69 93.98) (xy 313.69 99.06)
+			(xy 313.69 93.98) (xy 313.69 140.97)
 		)
 		(stroke
 			(width 0)
@@ -2852,7 +2850,7 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 171.45) (xy 204.47 170.18)
+			(xy 207.01 161.29) (xy 207.01 160.02)
 		)
 		(stroke
 			(width 0)
@@ -2869,16 +2867,6 @@
 			(type default)
 		)
 		(uuid "2ac4ab5e-4169-5aca-a8d3-9497d1a23c60")
-	)
-	(wire
-		(pts
-			(xy 280.67 113.03) (xy 313.69 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2de1e4a0-f8bc-4c74-98ab-66b4e326c3c5")
 	)
 	(wire
 		(pts
@@ -2902,7 +2890,7 @@
 	)
 	(wire
 		(pts
-			(xy 303.53 113.03) (xy 303.53 123.19)
+			(xy 302.26 113.03) (xy 302.26 123.19)
 		)
 		(stroke
 			(width 0)
@@ -2912,7 +2900,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 162.56) (xy 220.98 171.45)
+			(xy 223.52 152.4) (xy 223.52 161.29)
 		)
 		(stroke
 			(width 0)
@@ -2989,16 +2977,6 @@
 			(type default)
 		)
 		(uuid "42bcf4ba-73bb-5909-b0de-a2861da0feab")
-	)
-	(wire
-		(pts
-			(xy 198.12 173.99) (xy 203.2 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "43bc46ad-b8c4-4d7c-92e7-b91197548b85")
 	)
 	(wire
 		(pts
@@ -3112,7 +3090,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 137.16) (xy 198.12 173.99)
+			(xy 199.39 137.16) (xy 199.39 140.97)
 		)
 		(stroke
 			(width 0)
@@ -3142,7 +3120,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 147.32) (xy 220.98 147.32)
+			(xy 207.01 137.16) (xy 223.52 137.16)
 		)
 		(stroke
 			(width 0)
@@ -3242,7 +3220,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 137.16) (xy 198.12 137.16)
+			(xy 191.77 137.16) (xy 199.39 137.16)
 		)
 		(stroke
 			(width 0)
@@ -3259,16 +3237,6 @@
 			(type default)
 		)
 		(uuid "64ee5da4-3dc8-40da-9164-0f989b3d1a2d")
-	)
-	(wire
-		(pts
-			(xy 191.77 139.7) (xy 196.85 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "66e3a9b0-0b94-50f8-935c-a6d2d8e41f28")
 	)
 	(wire
 		(pts
@@ -3292,7 +3260,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 132.08) (xy 200.66 147.32)
+			(xy 207.01 132.08) (xy 207.01 137.16)
 		)
 		(stroke
 			(width 0)
@@ -3329,16 +3297,6 @@
 			(type default)
 		)
 		(uuid "7131c34c-ae22-58a6-b44a-c8c85b62ff71")
-	)
-	(wire
-		(pts
-			(xy 223.52 99.06) (xy 313.69 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "73b7ded7-ab8d-4e64-8bd2-183e2fa438e1")
 	)
 	(wire
 		(pts
@@ -3492,6 +3450,16 @@
 	)
 	(wire
 		(pts
+			(xy 191.77 139.7) (xy 191.77 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93217e3a-d9fb-4c23-a095-14a350076092")
+	)
+	(wire
+		(pts
 			(xy 243.84 115.57) (xy 237.49 115.57)
 		)
 		(stroke
@@ -3502,7 +3470,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 129.54) (xy 227.33 129.54)
+			(xy 237.49 129.54) (xy 231.14 129.54)
 		)
 		(stroke
 			(width 0)
@@ -3542,7 +3510,7 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 162.56) (xy 204.47 157.48)
+			(xy 207.01 152.4) (xy 207.01 147.32)
 		)
 		(stroke
 			(width 0)
@@ -3559,16 +3527,6 @@
 			(type default)
 		)
 		(uuid "9cfb11e7-7c9d-4b5e-9a1b-7bfdd5a2ce0a")
-	)
-	(wire
-		(pts
-			(xy 203.2 182.88) (xy 196.85 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f370560-4f7e-451a-a448-f496afe3ed89")
 	)
 	(wire
 		(pts
@@ -3662,7 +3620,17 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 124.46) (xy 227.33 124.46)
+			(xy 280.67 113.03) (xy 302.26 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4dd9114-c67d-486e-92cd-db020620befb")
+	)
+	(wire
+		(pts
+			(xy 237.49 124.46) (xy 231.14 124.46)
 		)
 		(stroke
 			(width 0)
@@ -3712,7 +3680,7 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 171.45) (xy 220.98 171.45)
+			(xy 201.93 161.29) (xy 223.52 161.29)
 		)
 		(stroke
 			(width 0)
@@ -3772,17 +3740,7 @@
 	)
 	(wire
 		(pts
-			(xy 313.69 113.03) (xy 313.69 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c0611340-75c9-4813-965d-3a5a0e1f6d1b")
-	)
-	(wire
-		(pts
-			(xy 220.98 147.32) (xy 220.98 154.94)
+			(xy 223.52 137.16) (xy 223.52 144.78)
 		)
 		(stroke
 			(width 0)
@@ -3799,16 +3757,6 @@
 			(type default)
 		)
 		(uuid "c0b5d9db-9bed-4f0b-88a1-69fcda1600a4")
-	)
-	(wire
-		(pts
-			(xy 196.85 139.7) (xy 196.85 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c0ed8704-eca4-5225-ad9e-399ea23d5f1d")
 	)
 	(wire
 		(pts
@@ -3882,7 +3830,7 @@
 	)
 	(wire
 		(pts
-			(xy 303.53 130.81) (xy 303.53 140.97)
+			(xy 302.26 130.81) (xy 302.26 140.97)
 		)
 		(stroke
 			(width 0)
@@ -3919,6 +3867,16 @@
 			(type default)
 		)
 		(uuid "d07144c0-2dd0-4397-b3fe-4d8a0812ce80")
+	)
+	(wire
+		(pts
+			(xy 302.26 113.03) (xy 302.26 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2c9f760-ab5b-40d4-8374-54e4ce16324c")
 	)
 	(wire
 		(pts
@@ -3982,7 +3940,7 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 147.32) (xy 204.47 149.86)
+			(xy 207.01 137.16) (xy 207.01 139.7)
 		)
 		(stroke
 			(width 0)
@@ -4032,7 +3990,7 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 134.62) (xy 199.39 171.45)
+			(xy 201.93 134.62) (xy 201.93 161.29)
 		)
 		(stroke
 			(width 0)
@@ -4082,7 +4040,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 134.62) (xy 199.39 134.62)
+			(xy 191.77 134.62) (xy 201.93 134.62)
 		)
 		(stroke
 			(width 0)
@@ -4172,27 +4130,7 @@
 	)
 	(wire
 		(pts
-			(xy 313.69 99.06) (xy 313.69 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fda7af37-d7da-4dae-afbe-53a7252e59c6")
-	)
-	(wire
-		(pts
-			(xy 203.2 173.99) (xy 203.2 175.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fdae7e30-aa93-4573-b6a5-ea27fd2a5790")
-	)
-	(wire
-		(pts
-			(xy 191.77 124.46) (xy 219.71 124.46)
+			(xy 191.77 124.46) (xy 223.52 124.46)
 		)
 		(stroke
 			(width 0)
@@ -4444,7 +4382,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:R")
-		(at 204.47 166.37 180)
+		(at 207.01 156.21 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4454,7 +4392,7 @@
 		(dnp no)
 		(uuid "1d23aee3-9ee0-54cf-870f-1eb724022c25")
 		(property "Reference" "R4"
-			(at 209.042 164.592 0)
+			(at 211.582 154.432 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4464,7 +4402,7 @@
 			)
 		)
 		(property "Value" "180k 1%"
-			(at 210.566 168.148 0)
+			(at 213.106 157.988 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4474,7 +4412,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:R0805"
-			(at 156.21 195.58 0)
+			(at 158.75 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4485,7 +4423,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501"
-			(at 156.21 195.58 0)
+			(at 158.75 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4496,7 +4434,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 171.45 170.18 0)
+			(at 173.99 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4506,7 +4444,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 171.45 170.18 0)
+			(at 173.99 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4517,7 +4455,7 @@
 			)
 		)
 		(property "MPN" "0805W8F1803T5E"
-			(at 171.45 170.18 0)
+			(at 173.99 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4528,7 +4466,7 @@
 			)
 		)
 		(property "LCSC" "C17501"
-			(at 171.45 170.18 0)
+			(at 173.99 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4539,7 +4477,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17501.html"
-			(at 171.45 170.18 0)
+			(at 173.99 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4690,7 +4628,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:D")
-		(at 280.67 119.38 90)
+		(at 280.67 119.38 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -4701,7 +4639,7 @@
 		(dnp no)
 		(uuid "23dace27-ccd6-5a56-baff-bbdb31f46522")
 		(property "Reference" "D1"
-			(at 275.59 118.11 90)
+			(at 285.75 120.65 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4711,7 +4649,7 @@
 			)
 		)
 		(property "Value" "SS14"
-			(at 275.59 120.65 90)
+			(at 285.75 118.11 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4721,7 +4659,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:SMA"
-			(at 231.14 120.65 0)
+			(at 330.2 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4732,7 +4670,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480"
-			(at 231.14 120.65 0)
+			(at 330.2 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4743,7 +4681,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 259.08 125.73 0)
+			(at 302.26 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4753,7 +4691,7 @@
 			)
 		)
 		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
-			(at 259.08 125.73 0)
+			(at 302.26 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4764,7 +4702,7 @@
 			)
 		)
 		(property "MPN" "SS14"
-			(at 259.08 125.73 0)
+			(at 302.26 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4775,7 +4713,7 @@
 			)
 		)
 		(property "LCSC" "C2480"
-			(at 259.08 125.73 0)
+			(at 302.26 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4786,7 +4724,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C2480.html"
-			(at 259.08 125.73 0)
+			(at 302.26 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4937,7 +4875,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:R")
-		(at 223.52 129.54 270)
+		(at 227.33 129.54 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -4948,7 +4886,7 @@
 		(dnp no)
 		(uuid "30e69835-bcdc-5044-a2bb-018c1aa2e428")
 		(property "Reference" "R3"
-			(at 221.742 132.334 90)
+			(at 225.552 132.334 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4958,7 +4896,7 @@
 			)
 		)
 		(property "Value" "4.7R 1% 0.5W anti-surge"
-			(at 223.774 134.366 90)
+			(at 227.584 134.366 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4968,7 +4906,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:R1206"
-			(at 303.53 101.6 0)
+			(at 307.34 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4979,7 +4917,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/72ec9a363d94a6fd0729e3976f9248d5.pdf?productCode=C2785702"
-			(at 303.53 101.6 0)
+			(at 307.34 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4990,7 +4928,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 250.19 129.54 0)
+			(at 254 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5000,7 +4938,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 250.19 129.54 0)
+			(at 254 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5011,7 +4949,7 @@
 			)
 		)
 		(property "MPN" "PS06W2F470KT5E"
-			(at 250.19 129.54 0)
+			(at 254 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5022,7 +4960,7 @@
 			)
 		)
 		(property "LCSC" "C2785702"
-			(at 250.19 129.54 0)
+			(at 254 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5033,7 +4971,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C2785702.html"
-			(at 250.19 129.54 0)
+			(at 254 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5564,7 +5502,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:D")
-		(at 280.67 134.62 90)
+		(at 280.67 134.62 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -5575,7 +5513,7 @@
 		(dnp no)
 		(uuid "52479762-4608-56a0-8463-d8d3e89d622c")
 		(property "Reference" "D3"
-			(at 275.59 133.35 90)
+			(at 285.75 135.89 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5585,7 +5523,7 @@
 			)
 		)
 		(property "Value" "SS14"
-			(at 275.59 135.89 90)
+			(at 285.75 133.35 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5595,7 +5533,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:SMA"
-			(at 231.14 115.57 0)
+			(at 330.2 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5606,7 +5544,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480"
-			(at 231.14 115.57 0)
+			(at 330.2 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5617,7 +5555,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 259.08 125.73 0)
+			(at 302.26 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5627,7 +5565,7 @@
 			)
 		)
 		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
-			(at 259.08 125.73 0)
+			(at 302.26 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5638,7 +5576,7 @@
 			)
 		)
 		(property "MPN" "SS14"
-			(at 259.08 125.73 0)
+			(at 302.26 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5649,7 +5587,7 @@
 			)
 		)
 		(property "LCSC" "C2480"
-			(at 259.08 125.73 0)
+			(at 302.26 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5660,7 +5598,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C2480.html"
-			(at 259.08 125.73 0)
+			(at 302.26 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6125,7 +6063,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:R")
-		(at 223.52 124.46 270)
+		(at 227.33 124.46 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6135,7 +6073,7 @@
 		(dnp no)
 		(uuid "67f1e3b0-7ec9-53e0-a674-fe6ecf76234e")
 		(property "Reference" "R2"
-			(at 221.742 121.92 90)
+			(at 225.552 121.92 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6145,7 +6083,7 @@
 			)
 		)
 		(property "Value" "4.7R 1% 0.5W anti-surge"
-			(at 223.52 119.888 90)
+			(at 227.33 119.888 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6155,7 +6093,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:R1206"
-			(at 346.71 114.3 0)
+			(at 350.52 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6166,7 +6104,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/72ec9a363d94a6fd0729e3976f9248d5.pdf?productCode=C2785702"
-			(at 346.71 114.3 0)
+			(at 350.52 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6177,7 +6115,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 252.73 124.46 0)
+			(at 256.54 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6187,7 +6125,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 252.73 124.46 0)
+			(at 256.54 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6198,7 +6136,7 @@
 			)
 		)
 		(property "MPN" "PS06W2F470KT5E"
-			(at 252.73 124.46 0)
+			(at 256.54 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6209,7 +6147,7 @@
 			)
 		)
 		(property "LCSC" "C2785702"
-			(at 252.73 124.46 0)
+			(at 256.54 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6220,7 +6158,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C2785702.html"
-			(at 252.73 124.46 0)
+			(at 256.54 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6247,7 +6185,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:D")
-		(at 269.24 119.38 90)
+		(at 269.24 119.38 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -6258,7 +6196,7 @@
 		(dnp no)
 		(uuid "6bd1c097-285e-5254-8cba-d2c957c695a4")
 		(property "Reference" "D2"
-			(at 264.16 118.11 90)
+			(at 274.32 120.65 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6268,7 +6206,7 @@
 			)
 		)
 		(property "Value" "SS14"
-			(at 264.16 120.65 90)
+			(at 274.32 118.11 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6278,7 +6216,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:SMA"
-			(at 238.76 120.65 0)
+			(at 299.72 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6289,7 +6227,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480"
-			(at 238.76 120.65 0)
+			(at 299.72 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6300,7 +6238,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 269.24 125.73 0)
+			(at 269.24 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6310,7 +6248,7 @@
 			)
 		)
 		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
-			(at 269.24 125.73 0)
+			(at 269.24 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6321,7 +6259,7 @@
 			)
 		)
 		(property "MPN" "SS14"
-			(at 269.24 125.73 0)
+			(at 269.24 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6332,7 +6270,7 @@
 			)
 		)
 		(property "LCSC" "C2480"
-			(at 269.24 125.73 0)
+			(at 269.24 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6343,7 +6281,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C2480.html"
-			(at 269.24 125.73 0)
+			(at 269.24 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6616,7 +6554,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:C")
-		(at 203.2 179.07 180)
+		(at 195.58 140.97 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6626,7 +6564,7 @@
 		(dnp no)
 		(uuid "74f44ec7-f74e-5e04-a270-61d728eebfd2")
 		(property "Reference" "C6"
-			(at 207.772 178.054 0)
+			(at 192.024 142.748 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6636,7 +6574,7 @@
 			)
 		)
 		(property "Value" "100nF 50V X7R"
-			(at 211.582 181.102 0)
+			(at 195.58 145.034 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6646,7 +6584,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:C0805"
-			(at 132.08 247.65 0)
+			(at 264.16 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6657,7 +6595,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678"
-			(at 132.08 247.65 0)
+			(at 264.16 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6668,7 +6606,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 167.64 176.53 0)
+			(at 193.04 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6678,7 +6616,7 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
-			(at 167.64 176.53 0)
+			(at 193.04 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6689,7 +6627,7 @@
 			)
 		)
 		(property "MPN" "CC0805KRX7R9BB104"
-			(at 167.64 176.53 0)
+			(at 193.04 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6700,7 +6638,7 @@
 			)
 		)
 		(property "LCSC" "C49678"
-			(at 167.64 176.53 0)
+			(at 193.04 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6711,7 +6649,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C49678.html"
-			(at 167.64 176.53 0)
+			(at 193.04 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7261,7 +7199,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:R")
-		(at 207.01 129.54 90)
+		(at 212.09 129.54 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7271,7 +7209,7 @@
 		(dnp no)
 		(uuid "98ab5c93-eaf4-572e-bf26-d1c44dd7d101")
 		(property "Reference" "R9"
-			(at 206.248 131.572 90)
+			(at 211.328 131.572 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7282,7 +7220,7 @@
 			)
 		)
 		(property "Value" "82R 1%"
-			(at 210.058 133.096 90)
+			(at 215.138 133.096 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7293,7 +7231,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:R0805"
-			(at 293.37 358.14 0)
+			(at 298.45 358.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7304,7 +7242,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17841"
-			(at 293.37 358.14 0)
+			(at 298.45 358.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7315,7 +7253,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 252.73 259.08 0)
+			(at 257.81 259.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7325,7 +7263,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 252.73 259.08 0)
+			(at 257.81 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7336,7 +7274,7 @@
 			)
 		)
 		(property "MPN" "0805W8F820JT5E"
-			(at 252.73 259.08 0)
+			(at 257.81 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7347,7 +7285,7 @@
 			)
 		)
 		(property "LCSC" "C17841"
-			(at 252.73 259.08 0)
+			(at 257.81 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7358,7 +7296,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17841.html"
-			(at 252.73 259.08 0)
+			(at 257.81 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7586,7 +7524,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:C")
-		(at 220.98 158.75 180)
+		(at 223.52 148.59 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7596,7 +7534,7 @@
 		(dnp no)
 		(uuid "a4d7fa3a-6cd0-58b4-8e5b-add873d81f00")
 		(property "Reference" "C5"
-			(at 225.044 154.686 0)
+			(at 219.71 147.574 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7606,7 +7544,7 @@
 			)
 		)
 		(property "Value" "100nF 50V X7R"
-			(at 229.362 162.052 0)
+			(at 215.138 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7616,7 +7554,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:C0805"
-			(at 210.82 275.59 0)
+			(at 213.36 265.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7627,7 +7565,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678"
-			(at 210.82 275.59 0)
+			(at 213.36 265.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7638,7 +7576,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 203.2 163.83 0)
+			(at 205.74 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7648,7 +7586,7 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
-			(at 203.2 163.83 0)
+			(at 205.74 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7659,7 +7597,7 @@
 			)
 		)
 		(property "MPN" "CC0805KRX7R9BB104"
-			(at 203.2 163.83 0)
+			(at 205.74 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7670,7 +7608,7 @@
 			)
 		)
 		(property "LCSC" "C49678"
-			(at 203.2 163.83 0)
+			(at 205.74 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7681,7 +7619,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C49678.html"
-			(at 203.2 163.83 0)
+			(at 205.74 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7718,7 +7656,7 @@
 		(dnp no)
 		(uuid "a56527ef-2b45-5fb5-b965-d6b4e575fff0")
 		(property "Reference" "J1"
-			(at 292.862 124.46 0)
+			(at 291.084 125.222 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7729,7 +7667,7 @@
 			)
 		)
 		(property "Value" "P1 / P2"
-			(at 292.862 127 0)
+			(at 290.83 127.508 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8732,7 +8670,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:C")
-		(at 204.47 153.67 180)
+		(at 207.01 143.51 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8742,7 +8680,7 @@
 		(dnp no)
 		(uuid "d2d1ad44-0e89-523c-a367-6e4f1047fb47")
 		(property "Reference" "C7"
-			(at 208.28 149.352 0)
+			(at 210.82 141.986 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8752,7 +8690,7 @@
 			)
 		)
 		(property "Value" "1uF 50V X7R"
-			(at 210.82 157.48 0)
+			(at 215.138 144.018 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8762,7 +8700,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:C0805"
-			(at 156.21 181.61 0)
+			(at 158.75 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8773,7 +8711,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592"
-			(at 156.21 181.61 0)
+			(at 158.75 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8784,7 +8722,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 171.45 151.13 0)
+			(at 173.99 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8794,7 +8732,7 @@
 			)
 		)
 		(property "Manufacturer" "muRata"
-			(at 171.45 151.13 0)
+			(at 173.99 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8805,7 +8743,7 @@
 			)
 		)
 		(property "MPN" "GCM21BR71H105KA03L"
-			(at 171.45 151.13 0)
+			(at 173.99 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8816,7 +8754,7 @@
 			)
 		)
 		(property "LCSC" "C126592"
-			(at 171.45 151.13 0)
+			(at 173.99 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8827,7 +8765,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C126592.html"
-			(at 171.45 151.13 0)
+			(at 173.99 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9254,7 +9192,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:D")
-		(at 269.24 134.62 90)
+		(at 269.24 134.62 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -9265,7 +9203,7 @@
 		(dnp no)
 		(uuid "dc64a5e9-d486-5f85-b22a-ea2553515453")
 		(property "Reference" "D4"
-			(at 264.16 133.35 90)
+			(at 274.32 135.89 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9275,7 +9213,7 @@
 			)
 		)
 		(property "Value" "SS14"
-			(at 264.16 135.89 90)
+			(at 274.32 133.35 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9285,7 +9223,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:SMA"
-			(at 238.76 115.57 0)
+			(at 299.72 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9296,7 +9234,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480"
-			(at 238.76 115.57 0)
+			(at 299.72 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9307,7 +9245,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 269.24 125.73 0)
+			(at 269.24 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9317,7 +9255,7 @@
 			)
 		)
 		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
-			(at 269.24 125.73 0)
+			(at 269.24 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9328,7 +9266,7 @@
 			)
 		)
 		(property "MPN" "SS14"
-			(at 269.24 125.73 0)
+			(at 269.24 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9339,7 +9277,7 @@
 			)
 		)
 		(property "LCSC" "C2480"
-			(at 269.24 125.73 0)
+			(at 269.24 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9350,7 +9288,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C2480.html"
-			(at 269.24 125.73 0)
+			(at 269.24 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9377,7 +9315,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:TVS")
-		(at 303.53 127 90)
+		(at 302.26 127 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -9388,7 +9326,7 @@
 		(dnp no)
 		(uuid "e1729fb7-f184-595e-b58a-a440c1023481")
 		(property "Reference" "D5"
-			(at 306.832 125.476 90)
+			(at 305.562 128.016 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9398,7 +9336,7 @@
 			)
 		)
 		(property "Value" "SMBJ16A"
-			(at 307.594 128.27 90)
+			(at 307.848 125.73 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9408,7 +9346,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:SMB"
-			(at 260.35 105.41 0)
+			(at 345.44 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9419,7 +9357,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C2993982"
-			(at 260.35 105.41 0)
+			(at 345.44 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9430,7 +9368,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 313.69 125.73 0)
+			(at 292.1 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9440,7 +9378,7 @@
 			)
 		)
 		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
-			(at 313.69 125.73 0)
+			(at 292.1 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9451,7 +9389,7 @@
 			)
 		)
 		(property "MPN" "SMBJ16A"
-			(at 313.69 125.73 0)
+			(at 292.1 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9462,7 +9400,7 @@
 			)
 		)
 		(property "LCSC" "C2993982"
-			(at 313.69 125.73 0)
+			(at 292.1 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9473,7 +9411,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C2993982.html"
-			(at 313.69 125.73 0)
+			(at 292.1 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

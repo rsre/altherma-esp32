@@ -3039,6 +3039,121 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Altherma:USB_H_GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "USB_H_GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Ground reference for USB_H_GND"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "USB_H_GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "USB_H_GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Altherma:WRB0505"
 			(pin_names
 				(offset 0.7)
@@ -3495,6 +3610,12 @@
 		(uuid "8de39cd1-c1b0-5f10-80f9-81b23d41ab8b")
 	)
 	(junction
+		(at 194.31 78.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8ef20340-7660-4a87-b15f-10ad83afcd43")
+	)
+	(junction
 		(at 72.39 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3597,12 +3718,6 @@
 		(uuid "cd029a00-11bf-4c07-91d4-06e79f2e6874")
 	)
 	(junction
-		(at 194.31 78.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cef806cc-f49e-41d4-90ee-9197108910bc")
-	)
-	(junction
 		(at 33.02 224.79)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3613,12 +3728,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d5f2baf3-a56d-5fe8-a5a5-f0dbfa6e8025")
-	)
-	(junction
-		(at 194.31 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "dd97be6c-5732-50cd-a875-f8e2397ca4a6")
 	)
 	(junction
 		(at 185.42 71.12)
@@ -3685,6 +3794,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f57b5818-55c2-5689-9cee-3e5de2e16248")
+	)
+	(junction
+		(at 194.31 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f59285f8-2dc3-4d58-808b-8f4a00d408c4")
 	)
 	(junction
 		(at 95.25 76.2)
@@ -3877,6 +3992,16 @@
 			(type default)
 		)
 		(uuid "0d8bed6c-07f0-5dc7-8077-1314dce80310")
+	)
+	(wire
+		(pts
+			(xy 194.31 93.98) (xy 199.39 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f658e78-50e4-4fe4-b968-ee3f270a9930")
 	)
 	(wire
 		(pts
@@ -4400,6 +4525,16 @@
 	)
 	(wire
 		(pts
+			(xy 194.31 93.98) (xy 194.31 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f3b9379-4dd7-4774-83e9-03b4dfbd9e05")
+	)
+	(wire
+		(pts
 			(xy 95.25 76.2) (xy 95.25 161.29)
 		)
 		(stroke
@@ -4730,16 +4865,6 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 78.74) (xy 199.39 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7e131dea-353e-4e65-822d-a867c21ea024")
-	)
-	(wire
-		(pts
 			(xy 154.94 193.04) (xy 154.94 198.12)
 		)
 		(stroke
@@ -4787,6 +4912,16 @@
 			(type default)
 		)
 		(uuid "82f26fff-684c-5e47-9221-5cd32f16f998")
+	)
+	(wire
+		(pts
+			(xy 194.31 78.74) (xy 199.39 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "831a2108-a0ca-454b-b358-8481bc8dae48")
 	)
 	(wire
 		(pts
@@ -5460,7 +5595,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 78.74) (xy 194.31 115.57)
+			(xy 194.31 78.74) (xy 194.31 93.98)
 		)
 		(stroke
 			(width 0)
@@ -5487,16 +5622,6 @@
 			(type default)
 		)
 		(uuid "d60c3143-2057-5a43-ba63-a48fa6b3d145")
-	)
-	(wire
-		(pts
-			(xy 194.31 93.98) (xy 199.39 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d6772641-2b18-5398-b8a0-0129d13a6bc1")
 	)
 	(wire
 		(pts
@@ -5757,6 +5882,16 @@
 			(type default)
 		)
 		(uuid "f659d679-f338-501b-a2bd-c8d76c608e4b")
+	)
+	(wire
+		(pts
+			(xy 182.88 229.87) (xy 182.88 224.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f74c5b93-1552-479d-8d06-135ffb50b8d9")
 	)
 	(wire
 		(pts
@@ -9088,6 +9223,84 @@
 			(project "altherma"
 				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/3da63447-dc2f-5188-9556-b93bb979d254"
 					(reference "R70")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Altherma:USB_H_GND")
+		(at 182.88 229.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7ac03916-73ee-43a4-a927-e45865dcb801")
+		(property "Reference" "#PWR02"
+			(at 182.88 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB_H_GND"
+			(at 182.88 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 182.88 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 182.88 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Ground reference for USB_H_GND"
+			(at 182.88 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "93c47a78-926e-4cbc-8163-28a37a8857cf")
+		)
+		(instances
+			(project "altherma"
+				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/3da63447-dc2f-5188-9556-b93bb979d254"
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
