@@ -170,6 +170,12 @@ class Layout:
                 f'(uuid "{self.uid(self.sheet.name+net+str(pos)+str(i))}") '
                 f'(property "Intersheetrefs" "${{INTERSHEET_REFS}}" (at {pos[0]} {pos[1]} {angle}) '
                 f'{self.effects(.8,"(hide yes)")}))'))
+        from schematic_power import ground_symbols, GROUND_NAMES
+        self.items,count=ground_symbols(self.items,self.sheet.name,self.sheet.uuid,self.uid('controller'))
+        if count:
+            self.sheet.used.update(str(child(n,'lib_id')[1]).split(':')[-1]
+                for n in self.items if n[0]=='symbol' and
+                str(child(n,'lib_id')[1]).split(':')[-1] in GROUND_NAMES)
         self.sheet.items=self.items
 
 

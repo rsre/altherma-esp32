@@ -11,6 +11,121 @@
 		(comment 1 "Engineering prototype — verify on bench before connecting to heat pump")
 	)
 	(lib_symbols
+		(symbol "Altherma:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Altherma:J2"
 			(pin_names
 				(offset 1.016)
@@ -808,7 +923,7 @@
 	)
 	(text "Powered sensors; identify each by ROM address. No parasite power."
 		(exclude_from_sim no)
-		(at 22.86 273.05 0)
+		(at 38.608 137.414 0)
 		(effects
 			(font
 				(size 1 1)
@@ -1675,72 +1790,6 @@
 		)
 		(uuid "ff25c21d-527b-564d-b538-db3f9ce7a3e7")
 	)
-	(global_label "GND"
-		(shape input)
-		(at 170.18 201.93 180)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify right)
-		)
-		(uuid "0125f60c-62f7-52dc-a724-032bff5d71d7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 201.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 87.63 128.27 180)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify right)
-		)
-		(uuid "06243f3b-4f84-553d-85ca-bc24ef0b6711")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 87.63 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 250.19 245.11 180)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify right)
-		)
-		(uuid "06dde155-742f-59bd-becf-ec6c369a2ead")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 250.19 245.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
 	(global_label "VRELAY_EXT"
 		(shape input)
 		(at 170.18 199.39 180)
@@ -1775,28 +1824,6 @@
 		(uuid "614ec36b-74a5-5bfb-8cb7-75b6dddcc0d8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 45.72 224.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 67.31 256.54 180)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify right)
-		)
-		(uuid "64cd134b-ebbf-50e3-b102-ec22669cee58")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 67.31 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2769,6 +2796,83 @@
 		)
 	)
 	(symbol
+		(lib_id "Altherma:GND")
+		(at 170.18 201.93 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "67e6a7ec-e98b-585c-8ba8-b5b6db7eb1fa")
+		(property "Reference" "#PWR0401"
+			(at 170.18 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 170.18 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 170.18 201.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f77a3fbb-3201-5e36-a954-26aaf3d2d50c")
+		)
+		(instances
+			(project "altherma"
+				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+					(reference "#PWR0401")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Altherma:R")
 		(at 232.41 209.55 90)
 		(unit 1)
@@ -3385,6 +3489,83 @@
 			(project "altherma"
 				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
 					(reference "R63")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Altherma:GND")
+		(at 87.63 128.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8dd60470-c043-5e7b-b23e-d19f412ded6c")
+		(property "Reference" "#PWR0402"
+			(at 87.63 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 87.63 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 87.63 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 87.63 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 87.63 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b0ca691c-eed5-573d-98fc-fd7c2d09ebbf")
+		)
+		(instances
+			(project "altherma"
+				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+					(reference "#PWR0402")
 					(unit 1)
 				)
 			)
@@ -4015,6 +4196,83 @@
 		)
 	)
 	(symbol
+		(lib_id "Altherma:GND")
+		(at 67.31 256.54 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cdf0d763-0955-57b8-a9c6-ab1e3eefd18a")
+		(property "Reference" "#PWR0404"
+			(at 67.31 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 67.31 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 67.31 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 67.31 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 67.31 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ed1d4079-3a55-5014-a525-9612d1d85ee7")
+		)
+		(instances
+			(project "altherma"
+				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+					(reference "#PWR0404")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Altherma:R")
 		(at 336.55 83.82 90)
 		(unit 1)
@@ -4504,6 +4762,83 @@
 			(project "altherma"
 				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
 					(reference "R61")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Altherma:GND")
+		(at 250.19 245.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fc4f0fc1-c17e-55ab-b8ee-306da872da95")
+		(property "Reference" "#PWR0403"
+			(at 250.19 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 250.19 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 250.19 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 250.19 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 250.19 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8701d8ef-db64-54f9-9ccf-841671bb281e")
+		)
+		(instances
+			(project "altherma"
+				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+					(reference "#PWR0403")
 					(unit 1)
 				)
 			)

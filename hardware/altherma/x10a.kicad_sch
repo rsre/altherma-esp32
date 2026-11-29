@@ -281,6 +281,121 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Altherma:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Altherma:ISO6721"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1053,6 +1168,121 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Altherma:X10A_GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "X10A_GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Ground reference for X10A_GND"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "X10A_GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "X10A_GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "X10A — isolated UART; no controller power feed"
 		(exclude_from_sim no)
@@ -1064,39 +1294,6 @@
 			(justify left)
 		)
 		(uuid "07d7f7e5-cded-5fb0-9769-af15bf8ce6b3")
-	)
-	(text "ISOLATION BARRIER\nOnly UART data crosses through U5."
-		(exclude_from_sim no)
-		(at 171.704 124.206 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left)
-		)
-		(uuid "0cf75672-7635-5630-ac61-143218dec9d8")
-	)
-	(text "X10A pin 1 powers only the Daikin-side isolator and pull-up.\nThe ESP32 is powered from P1/P2 or USB.\nISO6721BDR defaults to HIGH when input power is lost."
-		(exclude_from_sim no)
-		(at 193.802 143.002 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "980e5c54-b70f-5ef2-a627-e1027e1e93ce")
-	)
-	(text "X10A_GND and GND are separate domains.\nFunctional isolation; no mains switching on this PCB."
-		(exclude_from_sim no)
-		(at 93.218 142.24 0)
-		(effects
-			(font
-				(size 1.3 1.3)
-			)
-			(justify left)
-		)
-		(uuid "9cc1c8ac-9689-5131-aec6-f2769177186f")
 	)
 	(text "Carrier J2 pin order: +5V / Daikin TX / Daikin RX / NC / X10A GND. Verify the cable mating orientation."
 		(exclude_from_sim no)
@@ -1150,6 +1347,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8c4e3a3b-960d-5bb1-a0b0-53e68b377446")
+	)
+	(junction
+		(at 132.08 111.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9d67d992-522f-4b40-bf03-f425ddd2c96f")
 	)
 	(junction
 		(at 203.2 86.36)
@@ -1321,6 +1524,16 @@
 	)
 	(wire
 		(pts
+			(xy 132.08 111.76) (xy 265.43 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6132ab9a-c728-49cf-ad72-e99f4f7d3b04")
+	)
+	(wire
+		(pts
 			(xy 186.69 106.68) (xy 222.25 106.68)
 		)
 		(stroke
@@ -1361,7 +1574,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 111.76) (xy 265.43 111.76)
+			(xy 109.22 111.76) (xy 132.08 111.76)
 		)
 		(stroke
 			(width 0)
@@ -1538,28 +1751,6 @@
 			(type default)
 		)
 		(uuid "f27b0cea-212f-5a9b-8f90-a1b09c62145f")
-	)
-	(global_label "GND"
-		(shape input)
-		(at 226.06 106.68 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "306f0642-dd2b-5cc2-8431-4b1d413bcb7e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 226.06 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
 	)
 	(global_label "X10A_TX"
 		(shape input)
@@ -2351,6 +2542,83 @@
 		)
 	)
 	(symbol
+		(lib_id "Altherma:GND")
+		(at 226.06 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bf97a0b6-4eb5-52f2-83b9-9858a7067c7c")
+		(property "Reference" "#PWR0301"
+			(at 226.06 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 226.06 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 226.06 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 226.06 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "913269cf-668d-5243-9af1-5cf8b9aac6fd")
+		)
+		(instances
+			(project "altherma"
+				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15"
+					(reference "#PWR0301")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Altherma:FLAG")
 		(at 140.97 121.92 0)
 		(unit 1)
@@ -2422,6 +2690,82 @@
 			(project "altherma"
 				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15"
 					(reference "#FLG06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Altherma:X10A_GND")
+		(at 132.08 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eee61248-e28d-5d3b-9fc8-6f21cab7bda1")
+		(property "Reference" "#PWR0302"
+			(at 132.08 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "X10A_GND"
+			(at 132.08 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 132.08 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 132.08 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f0701e74-753e-5971-9f42-248163d68111")
+		)
+		(instances
+			(project "altherma"
+				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15"
+					(reference "#PWR0302")
 					(unit 1)
 				)
 			)
@@ -2675,12 +3019,4 @@
 			)
 		)
 	)
-
-  (label "X10A_GND"
-  (at 137.16 111.76 0)
-  (effects
-    (font
-      (size 1 1))
-    (justify left bottom))
-  (uuid "c7c33192-47fd-5926-b72b-2ffc805f8dec"))
 )

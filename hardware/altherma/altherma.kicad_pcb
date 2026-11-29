@@ -4225,7 +4225,7 @@
 			(drill 0.95)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Isolated X10A UART/X10A_GND")
+			(net "X10A_GND")
 			(zone_connect 2)
 			(uuid "85a9a85c-944b-46d5-bb8c-6c338d61e3e5")
 		)
@@ -14355,7 +14355,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated X10A UART/X10A_GND")
+			(net "X10A_GND")
 			(uuid "fb1e1309-cd6f-4aff-aef2-d1ace027717e")
 		)
 		(pad "5" smd roundrect
@@ -28558,7 +28558,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated X10A UART/X10A_GND")
+			(net "X10A_GND")
 			(zone_connect 2)
 			(uuid "16fdda08-ed5c-4aeb-9e57-31cc0486371e")
 		)
@@ -36699,7 +36699,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated X10A UART/X10A_GND")
+			(net "X10A_GND")
 			(uuid "332686d1-3e88-47a8-a05c-0838802334f0")
 		)
 		(embedded_fonts no)
@@ -44230,7 +44230,7 @@
 		(end 86.525 77.905)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(uuid "0a41d671-d4cd-443e-ad48-b1dd74deef9f")
 	)
 	(segment
@@ -44238,7 +44238,7 @@
 		(end 85.855 77.905)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(uuid "10e1b409-cec9-47da-a82b-59d3b71adc54")
 	)
 	(segment
@@ -44246,7 +44246,7 @@
 		(end 68.95 58.7419)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(uuid "4a4c8af8-b44d-4b85-a460-0647fd9868dd")
 	)
 	(segment
@@ -44254,7 +44254,7 @@
 		(end 60 50.1017)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(uuid "54680678-beb9-4e1e-95d1-d10303fd02bd")
 	)
 	(segment
@@ -44262,7 +44262,7 @@
 		(end 68.95 62)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(uuid "84fbcae1-273c-4874-a7ab-35ff420da500")
 	)
 	(segment
@@ -44270,7 +44270,7 @@
 		(end 83.95 76.1627)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(uuid "8f3011b5-fe8b-43e9-ba6b-e413cf1240bd")
 	)
 	(segment
@@ -44278,7 +44278,7 @@
 		(end 60.3098 50.1017)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(uuid "e578842b-d2f8-48f9-8b81-c855ac45797f")
 	)
 	(via
@@ -44286,7 +44286,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(uuid "0cf1b573-be74-4319-a9d4-8c372d309388")
 	)
 	(via
@@ -44294,7 +44294,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(uuid "0d1c2bce-50be-41a8-9e6a-ec03786f104f")
 	)
 	(segment
@@ -44302,7 +44302,7 @@
 		(end 69.7873 62)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(uuid "1dbcfc65-a2ce-4124-80ae-c62116fefbd9")
 	)
 	(segment
@@ -44310,7 +44310,7 @@
 		(end 68.95 62)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(uuid "637b87de-7b85-415c-be83-3b7a5359a2a8")
 	)
 	(segment
@@ -49136,7 +49136,7 @@
 		(uuid "cccb2edb-42fa-4cce-9e95-2b3624b75b95")
 	)
 	(zone
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(layer "F.Cu")
 		(uuid "0749bdb8-abe1-48c1-a784-38fc67d2896b")
 		(hatch edge 0.5)
@@ -54789,7 +54789,7 @@
 		)
 	)
 	(zone
-		(net "/Isolated X10A UART/X10A_GND")
+		(net "X10A_GND")
 		(layer "B.Cu")
 		(uuid "0fab373b-bade-439a-88eb-e68dc5718de2")
 		(hatch edge 0.5)

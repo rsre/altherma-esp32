@@ -119,7 +119,7 @@ def setup_libraries():
         'ISO6721': 'Isolator:ISO6721BD',
         'J2': 'Connector_Generic:Conn_01x02', 'J3': 'Connector_Generic:Conn_01x03',
         'J4': 'Connector_Generic:Conn_01x04', 'J5': 'Connector_Generic:Conn_01x05',
-        'TP': 'Connector:TestPoint', 'FLAG': 'power:PWR_FLAG',
+        'TP': 'Connector:TestPoint', 'FLAG': 'power:PWR_FLAG', 'GND': 'power:GND',
         'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
         'AP2114H': 'Regulator_Linear:LD1117S33TR_SOT223',
         'AP2112K': 'Regulator_Linear:AP2112K-3.3',
@@ -127,6 +127,8 @@ def setup_libraries():
         'USB_ESD': 'Power_Protection:USBLC6-2SC6', 'SW': 'Switch:SW_Push',
     }.items():
         standard(name, source)
+    from schematic_power import ground_definitions
+    symbols.update(ground_definitions(symbols['GND']))
     prop(symbols['AP2114H'], 'Datasheet')[2] = 'https://www.diodes.com/assets/Datasheets/AP2114.pdf'
     prop(symbols['AP2114H'], 'Description')[2] = 'AP2114H-3.3TRG1; 1A CMOS LDO; H pinout 1 GND, 2 OUT, 3 IN; ceramic Cout >=4.7uF'
     for name, source in {

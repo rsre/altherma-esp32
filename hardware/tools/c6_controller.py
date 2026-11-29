@@ -33,8 +33,7 @@ def populate(c):
     add('J15','J4','UART0 RECOVERY 3V3 LOGIC','Header4',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},144,85)
     for i,(net,x,y) in enumerate([('GND',138,88),('+3V3',104,81),('+5V_SYS',115,86),('P1P2_RX',103,99)]):
         add(f'TP{i+1}','TP',net,'TP1',{'1':net},x,y,bom=False)
-    for i,net in enumerate(['+5V_MCU','+5V_SYS']):
-        add(f'#FLG0{i+1}','FLAG','PWR_FLAG','',{'1':net},0,0,bom=False)
+    add('#FLG01','FLAG','PWR_FLAG','',{'1':'+5V_MCU'},0,0,bom=False)
 
 
 def layout(l):
@@ -72,7 +71,7 @@ def layout(l):
     l.join('C34.2','C35.2'); l.join('U7.1','C34.2',(114.3,179.07),(96.52,179.07))
     l.place('C30',20.32,175.26); l.join('C30.1','JP3.1',(20.32,148.59))
     l.place('TP3',20.32,148.59)
-    l.place('#FLG01',96.52,151.13); l.place('#FLG02',20.32,148.59)
+    l.place('#FLG01',96.52,151.13)
 
     l.note('ISOLATED USB — data and power on sheet 5; controller remains P1/P2-referenced',132.08,43.18,1.1)
     usb_series_resistors(l)

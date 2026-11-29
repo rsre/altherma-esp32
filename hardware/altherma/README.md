@@ -15,6 +15,8 @@ Local circuit blocks use orthogonal wires and junction dots, including the
 bridge, converters, pump relay driver, sensor bus and direct GPIO pump control.
 Use net labels only between different pages or distinct logical units. Draw
 internal connections with wires and junctions, without naming every node.
+Ground references use power symbols; `GND`, `USB_H_GND` and `X10A_GND`
+remain three separate electrical domains.
 `circuit_nets.py` defines the logical units and verifies complete pin groups
 when KiCad assigns automatic names to unlabelled internal nets. The board and
 isolation rules use the exported KiCad names; circuit recipes retain descriptive
