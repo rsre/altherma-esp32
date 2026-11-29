@@ -50,7 +50,7 @@ AP2114H-3.3TRG1 rather than the DevKit's SGM2212. The [LCSC sourcing](../hardwar
 | 23 | GPIO9 | BOOT_IO9, 10 kΩ pull-up and SW2 to GND |
 | 24 | GPIO18 | X10A_TX to isolated UART |
 | 25 | GPIO19 | X10A_RX from isolated UART |
-| 26 | GPIO20 | ONEWIRE, five powered DS18B20 connectors (J3–J6, J16) |
+| 26 | GPIO20 | ONEWIRE, five powered DS18B20 connectors (J3–J7) |
 | 27 | GPIO21 | PUMP_PWM, inverted by Q5 |
 | 30 | GPIO17 / RXD0 | UART0_RX, recovery header J15 pin 3 |
 | 31 | GPIO16 / TXD0 | UART0_TX, recovery header J15 pin 2; ROM logging allowed |

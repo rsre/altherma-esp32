@@ -10,7 +10,7 @@ Targeting a Daikin D6V7.
 - Connects also on port X10A for extra information.
 
 - 5 pin JST EH 2.5mm connector for X10A.
-- 5 powered DS18B20 temperature sensor connections on one shared bus: tank input, tank output, room, and two additional probes.
+- 5 powered DS18B20 temperature sensor connections on one shared bus.
 - 1 relay and PWM to handle external pump.
 
 ## Notes

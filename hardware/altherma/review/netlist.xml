@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/ricardo/Documents/GitHub/altherma-esp32/hardware/altherma/altherma.kicad_sch</source>
-    <date>2026-11-29T12:52:20</date>
+    <date>2026-11-29T15:42:29</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -2672,7 +2672,7 @@
       </units>
     </comp>
     <comp ref="J3">
-      <value>Tank input</value>
+      <value>Temperature 1</value>
       <footprint>Altherma:JST_EH_3</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259</datasheet>
       <fields>
@@ -2706,7 +2706,41 @@
       </units>
     </comp>
     <comp ref="J4">
-      <value>Tank output</value>
+      <value>Temperature 2</value>
+      <footprint>Altherma:JST_EH_3</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259</datasheet>
+      <fields>
+        <field name="Manufacturer">JST</field>
+        <field name="MPN">B3B-EH-A(LF)(SN)</field>
+        <field name="LCSC">C160259</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C160259.html</field>
+        <field name="Footprint">Altherma:JST_EH_3</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J3" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="JST"/>
+      <property name="MPN" value="B3B-EH-A(LF)(SN)"/>
+      <property name="LCSC" value="C160259"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C160259.html"/>
+      <property name="Sheetname" value="Pump relay, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Pump relay, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>ee492927-38b9-5958-83fc-7cd6c327e0ba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>Temperature 3</value>
       <footprint>Altherma:JST_EH_3</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259</datasheet>
       <fields>
@@ -2729,40 +2763,6 @@
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Pump relay, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
       <tstamps>94b0a24c-3a5e-5a2f-8f80-99e233085571</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="J5">
-      <value>Room</value>
-      <footprint>Altherma:JST_EH_3</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259</datasheet>
-      <fields>
-        <field name="Manufacturer">JST</field>
-        <field name="MPN">B3B-EH-A(LF)(SN)</field>
-        <field name="LCSC">C160259</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C160259.html</field>
-        <field name="Footprint">Altherma:JST_EH_3</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="J3" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="Manufacturer" value="JST"/>
-      <property name="MPN" value="B3B-EH-A(LF)(SN)"/>
-      <property name="LCSC" value="C160259"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C160259.html"/>
-      <property name="Sheetname" value="Pump relay, PWM and temperature sensors"/>
-      <property name="Sheetfile" value="io.kicad_sch"/>
-      <property name="ki_keywords" value="connector"/>
-      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
-      <sheetpath names="/Pump relay, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
-      <tstamps>799e3317-7649-57f6-a3ef-97bf7d1b35e0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2796,7 +2796,41 @@
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Pump relay, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
-      <tstamps>ee492927-38b9-5958-83fc-7cd6c327e0ba</tstamps>
+      <tstamps>3c05449c-6f81-59a9-9a17-ba5498ae7359</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>Temperature 5</value>
+      <footprint>Altherma:JST_EH_3</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259</datasheet>
+      <fields>
+        <field name="Manufacturer">JST</field>
+        <field name="MPN">B3B-EH-A(LF)(SN)</field>
+        <field name="LCSC">C160259</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C160259.html</field>
+        <field name="Footprint">Altherma:JST_EH_3</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J3" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="JST"/>
+      <property name="MPN" value="B3B-EH-A(LF)(SN)"/>
+      <property name="LCSC" value="C160259"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C160259.html"/>
+      <property name="Sheetname" value="Pump relay, PWM and temperature sensors"/>
+      <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Pump relay, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
+      <tstamps>799e3317-7649-57f6-a3ef-97bf7d1b35e0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2903,40 +2937,6 @@
           <pins>
             <pin num="1"/>
             <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="J16">
-      <value>Temperature 5</value>
-      <footprint>Altherma:JST_EH_3</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259</datasheet>
-      <fields>
-        <field name="Manufacturer">JST</field>
-        <field name="MPN">B3B-EH-A(LF)(SN)</field>
-        <field name="LCSC">C160259</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C160259.html</field>
-        <field name="Footprint">Altherma:JST_EH_3</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="J3" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="Manufacturer" value="JST"/>
-      <property name="MPN" value="B3B-EH-A(LF)(SN)"/>
-      <property name="LCSC" value="C160259"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C160259.html"/>
-      <property name="Sheetname" value="Pump relay, PWM and temperature sensors"/>
-      <property name="Sheetfile" value="io.kicad_sch"/>
-      <property name="ki_keywords" value="connector"/>
-      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
-      <sheetpath names="/Pump relay, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
-      <tstamps>3c05449c-6f81-59a9-9a17-ba5498ae7359</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
           </pins>
         </unit>
       </units>
@@ -3263,7 +3263,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/Pump relay, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
-      <tstamps>8534dc6c-e1e5-5f02-944e-b9f28be26578</tstamps>
+      <tstamps>c9e30ab3-dc91-581e-8262-3f14e2e4aa15</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3296,7 +3296,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/Pump relay, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
-      <tstamps>d6acecc0-0f97-5e4a-8bde-ca5f74b71ec3</tstamps>
+      <tstamps>8534dc6c-e1e5-5f02-944e-b9f28be26578</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3329,7 +3329,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/Pump relay, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
-      <tstamps>c9e30ab3-dc91-581e-8262-3f14e2e4aa15</tstamps>
+      <tstamps>6604c40e-4d9a-5685-a94f-d7067da7d973</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3362,7 +3362,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/Pump relay, PWM and temperature sensors/" tstamps="/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba/"/>
-      <tstamps>6604c40e-4d9a-5685-a94f-d7067da7d973</tstamps>
+      <tstamps>d6acecc0-0f97-5e4a-8bde-ca5f74b71ec3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5432,18 +5432,18 @@
       <node ref="C35" pin="1" pintype="passive"/>
       <node ref="C47" pin="1" pintype="passive"/>
       <node ref="J15" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
-      <node ref="J16" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J4" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J5" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J6" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J7" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="R10" pin="1" pintype="passive"/>
       <node ref="R12" pin="1" pintype="passive"/>
       <node ref="R21" pin="1" pintype="passive"/>
       <node ref="R30" pin="1" pintype="passive"/>
       <node ref="R31" pin="1" pintype="passive"/>
       <node ref="R32" pin="1" pintype="passive"/>
-      <node ref="R33" pin="1" pintype="passive"/>
+      <node ref="R33" pin="2" pintype="passive"/>
       <node ref="R34" pin="1" pintype="passive"/>
       <node ref="R60" pin="1" pintype="passive"/>
       <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
@@ -5517,11 +5517,11 @@
       <node ref="J11" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J12" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J15" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
-      <node ref="J16" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J3" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J4" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J5" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J6" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J7" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="Q4" pin="2" pinfunction="E_2" pintype="passive"/>
       <node ref="Q5" pin="2" pinfunction="E_2" pintype="passive"/>
       <node ref="Q6" pin="2" pinfunction="E_2" pintype="passive"/>
@@ -5533,7 +5533,7 @@
       <node ref="R79" pin="2" pintype="passive"/>
       <node ref="R8" pin="2" pintype="passive"/>
       <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="SW2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="1" pinfunction="GND_1" pintype="power_in"/>
       <node ref="U1" pin="11" pinfunction="GND_11" pintype="passive"/>
@@ -5661,34 +5661,34 @@
       <node ref="J6" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R64" pin="2" pintype="passive"/>
     </net>
-    <net code="28" name="Net-(J10-Pin_2)" class="Default">
+    <net code="28" name="Net-(J7-Pin_2)" class="Default">
+      <node ref="J7" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="R65" pin="2" pintype="passive"/>
+    </net>
+    <net code="29" name="Net-(J10-Pin_2)" class="Default">
       <node ref="J10" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="Q4" pin="3" pinfunction="C_3" pintype="passive"/>
       <node ref="R51" pin="2" pintype="passive"/>
     </net>
-    <net code="29" name="Net-(J12-Pin_1)" class="Default">
+    <net code="30" name="Net-(J12-Pin_1)" class="Default">
       <node ref="J12" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="Q5" pin="3" pinfunction="C_3" pintype="passive"/>
     </net>
-    <net code="30" name="Net-(J13-Pin_1)" class="Default">
+    <net code="31" name="Net-(J13-Pin_1)" class="Default">
       <node ref="J13" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="U6" pin="9" pinfunction="P4_9" pintype="bidirectional"/>
     </net>
-    <net code="31" name="Net-(J13-Pin_2)" class="Default">
+    <net code="32" name="Net-(J13-Pin_2)" class="Default">
       <node ref="J13" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="U6" pin="10" pinfunction="P5_10" pintype="bidirectional"/>
     </net>
-    <net code="32" name="Net-(J13-Pin_3)" class="Default">
+    <net code="33" name="Net-(J13-Pin_3)" class="Default">
       <node ref="J13" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="U6" pin="11" pinfunction="P6_11" pintype="bidirectional"/>
     </net>
-    <net code="33" name="Net-(J13-Pin_4)" class="Default">
+    <net code="34" name="Net-(J13-Pin_4)" class="Default">
       <node ref="J13" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="U6" pin="12" pinfunction="P7_12" pintype="bidirectional"/>
-    </net>
-    <net code="34" name="Net-(J16-Pin_2)" class="Default">
-      <node ref="J16" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
-      <node ref="R65" pin="2" pintype="passive"/>
     </net>
     <net code="35" name="Net-(Q4-B)" class="Default">
       <node ref="Q4" pin="1" pinfunction="B_1" pintype="input"/>
@@ -5724,12 +5724,12 @@
       <node ref="U1" pin="8" pinfunction="EN_8" pintype="input"/>
     </net>
     <net code="42" name="Net-(U1-IO8)" class="Default">
-      <node ref="R33" pin="2" pintype="passive"/>
+      <node ref="R33" pin="1" pintype="passive"/>
       <node ref="U1" pin="22" pinfunction="IO8_22" pintype="bidirectional"/>
     </net>
     <net code="43" name="Net-(U1-IO9)" class="Default">
       <node ref="R34" pin="2" pintype="passive"/>
-      <node ref="SW2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="23" pinfunction="IO9_23" pintype="bidirectional"/>
     </net>
     <net code="44" name="Net-(U2-CAPN)" class="Default">

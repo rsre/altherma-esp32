@@ -14,7 +14,7 @@ PCB footprints carry hidden `Manufacturer`, `MPN`, `LCSC` and `LCSC URL` fields.
 These selections concern LCSC's distributable parts; they do not establish
 JLCPCB assembly availability or assembly-service eligibility.
 
-The five temperature branches use J3–J6 and J16 with R61–R65. The two
+The five temperature branches use J3–J7 with R61–R65. The two
 additional branches reuse the existing JST EH connector and 100 Ω resistor
 selections, keeping the purchasing-line count at 53.
 

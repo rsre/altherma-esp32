@@ -34,10 +34,10 @@ SMAJ5.0A,"D6,D7",Altherma:SMA,C113952,MDD(Microdiode Semiconductor),SMAJ5.0A,2,3
 22R 1%,"R37,R38",Altherma:R0805,C17561,UNI-ROYAL,0805W8F220JT5E,2,419800,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17561.html
 1k 1%,"R49,R52,R54,R78",Altherma:R0805,C17513,UNI-ROYAL,0805W8F1001T5E,4,30447800,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17513.html
 100k 1%,"R50,R53,R55,R76,R75",Altherma:R0805,C149504,UNI-ROYAL,0805W8F1003T5E,5,561400,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C149504.html
-100R 1%,"R61,R62,R63,R64,R65",Altherma:R0805,C17408,UNI-ROYAL,0805W8F1000T5E,5,3246200,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17408.html
+100R 1%,"R61,R63,R65,R62,R64",Altherma:R0805,C17408,UNI-ROYAL,0805W8F1000T5E,5,3246200,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17408.html
 P1 / P2,"J1,J11,J12",Altherma:JST_EH_2,C160262,JST,B2B-EH-A(LF)(SN),3,79180,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C160262.html
 X10A 5-pin EH,J2,Altherma:JST_EH_5,C160256,JST,B5B-EH-A(LF)(SN),1,51150,10,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C160256.html
-Tank input,"J3,J4,J5,J10,J6,J16",Altherma:JST_EH_3,C160259,JST,B3B-EH-A(LF)(SN),6,6900,10,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C160259.html
+Temperature 1,"J3,J5,J7,J10,J4,J6",Altherma:JST_EH_3,C160259,JST,B3B-EH-A(LF)(SN),6,6900,10,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C160259.html
 SPARE EXPANDER I/O,"J13,J15",Altherma:Header4,C124378,Ckmtw,B-2100S04P-A110,2,68150,10,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C124378.html
 DAIKIN POWER ENABLE,JP3,Altherma:Header2,C124375,Ckmtw,B-2100S02P-A110,1,85500,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C124375.html
 TYPE-C 16PIN 2MD(073),J14,Altherma:USB_C_SH_2MD073,C2765186,SHOU HAN,TYPE-C 16PIN 2MD(073),1,932180,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C2765186.html

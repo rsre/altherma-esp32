@@ -136,8 +136,8 @@ open-collector PWM from a native ESP32 GPIO.
 Five powered DS18B20 connectors share one 1-Wire bus on GPIO20. Each branch has a
 100 Ω series resistor, with one common 4.7 kΩ pull-up. Identify sensors by
 ROM address; validate the pull-up and cable topology for the intended lengths.
-J3–J5 retain the tank input, tank output and room assignments. J6 and J16
-provide two additional probes, with R64 and R65 as their branch resistors.
+J3–J7 provide temperature inputs 1–5, with R61–R65 as their branch resistors.
+Assign their measurement roles by probe ROM address in firmware.
 All five probes use powered three-wire operation, without parasite power.
 
 ## Connections
@@ -146,8 +146,7 @@ All five probes use powered three-wire operation, without parasite power.
 | --- | --- | --- |
 | J1 | 1 P1, 2 P2 | Polarity-independent HBS data and power |
 | J2 | 1 +5 V, 2 Daikin TX, 3 Daikin RX, 4 NC, 5 X10A GND | Five-pin JST EH X10A carrier connector |
-| J3 / J4 / J5 | 1 +3.3 V, 2 DQ, 3 GND | Tank input / tank output / room DS18B20 |
-| J6 / J16 | 1 +3.3 V, 2 DQ, 3 GND | Temperature 4 / temperature 5 DS18B20 |
+| J3–J7 | 1 +3.3 V, 2 DQ, 3 GND | Temperature 1–5 DS18B20 |
 | J10 | 1 VRELAY_EXT, 2 CTRL, 3 GND | Pump relay module |
 | J11 | 1 VRELAY_EXT, 2 GND | External relay-module supply, nominal 5 V |
 | J12 | 1 PWM open collector, 2 GND | Pump signal; external pull-up required |
@@ -161,7 +160,8 @@ is not a dry contact, coil driver or mains terminal. Use an active-low module
 input drawing at most 20 mA; the onboard 10 kΩ pull-up holds the control line
 inactive when Q4 is off. Relay contacts, contact ratings and pump power wiring
 are external to this PCB. The thermostat and SG1/SG2 relay channels have been
-removed; J10, Q4 and R49–R51 retain their reference numbers.
+removed; J10, Q4 and R49–R51 retain their reference numbers. J7 now identifies
+temperature input 5.
 
 J12 is a sinking output: GPIO high pulls PWM low. Its provisional design
 envelope is an external pull-up of at most 24 V and sink current at most 10 mA.

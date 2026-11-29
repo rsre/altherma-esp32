@@ -215,6 +215,8 @@ class Sheet:
         self.items = []
         self.used = set()
         self.components = {}
+        design=OUT/'design.json'
+        self.identities={p['ref']:p['uuid'] for p in json.loads(design.read_text())} if design.exists() else {}
 
     def note(self, text, x, y, size=1.27):
         self.items.append(sx(f'(text {json.dumps(text)} (at {x} {y} 0) {effects(size, "(justify left)")} (uuid "{uid(self.name+text+str(x)+str(y))}"))'))
@@ -226,7 +228,7 @@ class Sheet:
             value=selected.get('value',value); fp=selected.get('footprint',fp)
         self.used.add(symbol)
         libsym = symbols[symbol]
-        ident = uid(ref)
+        ident = self.identities.get(ref,uid(ref))
         place = sx(f'''(symbol (lib_id "Altherma:{symbol}") (at {x} {y} 0) (unit 1)
           (in_bom {'yes' if bom else 'no'}) (on_board {'yes' if fp else 'no'}) (dnp no) (uuid "{ident}")
           (property "Reference" "{ref}" (at {x} {y-4} 0) {effects(1.0)})
@@ -409,8 +411,8 @@ def make_circuit():
     o.add('J12','J2','PUMP PWM / GND','JST_EH_2',{'1':'PWM_OC','2':'GND'},205.74,220.98,160,108,90)
     o.note('PWM is inverted at J12; sink <=10mA, external pull-up <=24V.\nConfirm pump voltage, frequency and stop-duty convention.',110,272,1.0)
     o.note('FIVE DS18B20 CONNECTIONS — powered 3-wire; shared 1-Wire bus',240,194,1.4)
-    for i,(ref,label) in enumerate([('J3','Tank input'),('J4','Tank output'),('J5','Room'),
-                                   ('J6','Temperature 4'),('J16','Temperature 5')]):
+    for i in range(5):
+        ref=f'J{i+3}';label=f'Temperature {i+1}'
         o.add(ref,'J3',label,'JST_EH_3',{'1':'+3V3','2':f'TEMP_DQ{i+1}','3':'GND'},256.54,220.98,130,80,90)
         o.add(f'R{61+i}','R','100R 1%','R0805',{'1':'ONEWIRE','2':f'TEMP_DQ{i+1}'},256.54,254,132,89)
     o.add('R60','R','4.7k 1%','R0805',{'1':'+3V3','2':'ONEWIRE'},226.06,254,127,93)
@@ -431,8 +433,8 @@ def make_circuit():
         'C13':(106,133),'C14':(113,133),
         'R30':(137,103),'R31':(137,107),'C33':(145,101),
         'TP1':(138,88),'TP2':(104,81),'TP3':(115,86),'TP4':(103,99),
-        'J3':(144,75),'J4':(160,75),'J5':(176,75),'R61':(146,84),'R62':(160,84),'R63':(176,84),'R60':(140,85),
-        'J6':(130,168),'J16':(150,168),'R64':(130,154),'R65':(150,154),
+        'J3':(144,75),'J4':(130,168),'J5':(160,75),'J6':(150,168),'J7':(176,75),
+        'R61':(146,84),'R62':(130,154),'R63':(160,84),'R64':(150,154),'R65':(176,84),'R60':(140,85),
         'Q5':(175,125),'R52':(169,122),'R53':(175,119),'J12':(180,112),'J11':(178,145),
     }
     for i in [3]:

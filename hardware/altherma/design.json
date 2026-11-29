@@ -1236,7 +1236,7 @@
   {
     "ref": "J3",
     "symbol": "J3",
-    "value": "Tank input",
+    "value": "Temperature 1",
     "footprint": "JST_EH_3",
     "nets": {
       "1": "+3V3",
@@ -1277,62 +1277,19 @@
     "url": "https://www.lcsc.com/product-detail/C17408.html"
   },
   {
-    "ref": "J4",
-    "symbol": "J3",
-    "value": "Tank output",
-    "footprint": "JST_EH_3",
-    "nets": {
-      "1": "+3V3",
-      "2": "TEMP_DQ2",
-      "3": "GND"
-    },
-    "x": 160,
-    "y": 75,
-    "angle": 90,
-    "uuid": "94b0a24c-3a5e-5a2f-8f80-99e233085571",
-    "sheet": "io",
-    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259",
-    "manufacturer": "JST",
-    "mpn": "B3B-EH-A(LF)(SN)",
-    "lcsc": "C160259",
-    "url": "https://www.lcsc.com/product-detail/C160259.html"
-  },
-  {
-    "ref": "R62",
-    "symbol": "R",
-    "value": "100R 1%",
-    "footprint": "R0805",
-    "nets": {
-      "1": "ONEWIRE",
-      "2": "TEMP_DQ2"
-    },
-    "x": 160,
-    "y": 84,
-    "angle": 0,
-    "uuid": "8534dc6c-e1e5-5f02-944e-b9f28be26578",
-    "sheet": "io",
-    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17408",
-    "manufacturer": "UNI-ROYAL",
-    "mpn": "0805W8F1000T5E",
-    "lcsc": "C17408",
-    "url": "https://www.lcsc.com/product-detail/C17408.html"
-  },
-  {
     "ref": "J5",
     "symbol": "J3",
-    "value": "Room",
+    "value": "Temperature 3",
     "footprint": "JST_EH_3",
     "nets": {
       "1": "+3V3",
       "2": "TEMP_DQ3",
       "3": "GND"
     },
-    "x": 176,
+    "x": 160,
     "y": 75,
     "angle": 90,
-    "uuid": "799e3317-7649-57f6-a3ef-97bf7d1b35e0",
+    "uuid": "94b0a24c-3a5e-5a2f-8f80-99e233085571",
     "sheet": "io",
     "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
     "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259",
@@ -1349,6 +1306,49 @@
     "nets": {
       "1": "ONEWIRE",
       "2": "TEMP_DQ3"
+    },
+    "x": 160,
+    "y": 84,
+    "angle": 0,
+    "uuid": "8534dc6c-e1e5-5f02-944e-b9f28be26578",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17408",
+    "manufacturer": "UNI-ROYAL",
+    "mpn": "0805W8F1000T5E",
+    "lcsc": "C17408",
+    "url": "https://www.lcsc.com/product-detail/C17408.html"
+  },
+  {
+    "ref": "J7",
+    "symbol": "J3",
+    "value": "Temperature 5",
+    "footprint": "JST_EH_3",
+    "nets": {
+      "1": "+3V3",
+      "2": "TEMP_DQ5",
+      "3": "GND"
+    },
+    "x": 176,
+    "y": 75,
+    "angle": 90,
+    "uuid": "799e3317-7649-57f6-a3ef-97bf7d1b35e0",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259",
+    "manufacturer": "JST",
+    "mpn": "B3B-EH-A(LF)(SN)",
+    "lcsc": "C160259",
+    "url": "https://www.lcsc.com/product-detail/C160259.html"
+  },
+  {
+    "ref": "R65",
+    "symbol": "R",
+    "value": "100R 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "ONEWIRE",
+      "2": "TEMP_DQ5"
     },
     "x": 176,
     "y": 84,
@@ -1700,12 +1700,12 @@
     "value": "10k 1%",
     "footprint": "R0805",
     "nets": {
-      "1": "+3V3",
-      "2": "BOOT_IO8"
+      "1": "BOOT_IO8",
+      "2": "+3V3"
     },
     "x": 133,
     "y": 60,
-    "angle": 0,
+    "angle": 180,
     "uuid": "cbca7a86-6cf9-596d-930e-b8029dd37329",
     "sheet": "controller",
     "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
@@ -1763,12 +1763,12 @@
     "value": "BOOT",
     "footprint": "SW_TS5215A",
     "nets": {
-      "1": "BOOT_IO9",
-      "2": "GND"
+      "1": "GND",
+      "2": "BOOT_IO9"
     },
     "x": 140,
     "y": 64,
-    "angle": 0,
+    "angle": 180,
     "uuid": "6f5d0862-de33-5446-b7b6-f7edf2c4fb99",
     "sheet": "controller",
     "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
@@ -2936,6 +2936,49 @@
     "url": "https://www.lcsc.com/product-detail/C49678.html"
   },
   {
+    "ref": "J4",
+    "symbol": "J3",
+    "value": "Temperature 2",
+    "footprint": "JST_EH_3",
+    "nets": {
+      "1": "+3V3",
+      "2": "TEMP_DQ2",
+      "3": "GND"
+    },
+    "x": 130,
+    "y": 168,
+    "angle": 90,
+    "uuid": "ee492927-38b9-5958-83fc-7cd6c327e0ba",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259",
+    "manufacturer": "JST",
+    "mpn": "B3B-EH-A(LF)(SN)",
+    "lcsc": "C160259",
+    "url": "https://www.lcsc.com/product-detail/C160259.html"
+  },
+  {
+    "ref": "R62",
+    "symbol": "R",
+    "value": "100R 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "ONEWIRE",
+      "2": "TEMP_DQ2"
+    },
+    "x": 130,
+    "y": 154,
+    "angle": 0,
+    "uuid": "c9e30ab3-dc91-581e-8262-3f14e2e4aa15",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17408",
+    "manufacturer": "UNI-ROYAL",
+    "mpn": "0805W8F1000T5E",
+    "lcsc": "C17408",
+    "url": "https://www.lcsc.com/product-detail/C17408.html"
+  },
+  {
     "ref": "J6",
     "symbol": "J3",
     "value": "Temperature 4",
@@ -2945,10 +2988,10 @@
       "2": "TEMP_DQ4",
       "3": "GND"
     },
-    "x": 130,
+    "x": 150,
     "y": 168,
     "angle": 90,
-    "uuid": "ee492927-38b9-5958-83fc-7cd6c327e0ba",
+    "uuid": "3c05449c-6f81-59a9-9a17-ba5498ae7359",
     "sheet": "io",
     "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
     "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259",
@@ -2965,49 +3008,6 @@
     "nets": {
       "1": "ONEWIRE",
       "2": "TEMP_DQ4"
-    },
-    "x": 130,
-    "y": 154,
-    "angle": 0,
-    "uuid": "c9e30ab3-dc91-581e-8262-3f14e2e4aa15",
-    "sheet": "io",
-    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17408",
-    "manufacturer": "UNI-ROYAL",
-    "mpn": "0805W8F1000T5E",
-    "lcsc": "C17408",
-    "url": "https://www.lcsc.com/product-detail/C17408.html"
-  },
-  {
-    "ref": "J16",
-    "symbol": "J3",
-    "value": "Temperature 5",
-    "footprint": "JST_EH_3",
-    "nets": {
-      "1": "+3V3",
-      "2": "TEMP_DQ5",
-      "3": "GND"
-    },
-    "x": 150,
-    "y": 168,
-    "angle": 90,
-    "uuid": "3c05449c-6f81-59a9-9a17-ba5498ae7359",
-    "sheet": "io",
-    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259",
-    "manufacturer": "JST",
-    "mpn": "B3B-EH-A(LF)(SN)",
-    "lcsc": "C160259",
-    "url": "https://www.lcsc.com/product-detail/C160259.html"
-  },
-  {
-    "ref": "R65",
-    "symbol": "R",
-    "value": "100R 1%",
-    "footprint": "R0805",
-    "nets": {
-      "1": "ONEWIRE",
-      "2": "TEMP_DQ5"
     },
     "x": 150,
     "y": 154,

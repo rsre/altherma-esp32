@@ -710,20 +710,20 @@
       "altherma"
     ],
     [
-      "3da63447-dc2f-5188-9556-b93bb979d254",
-      "Isolated USB data and power"
-    ],
-    [
-      "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-      "Relay controls, PWM and temperature sensors"
-    ],
-    [
       "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
       "P1/P2 transceiver and bus power"
     ],
     [
       "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
       "Isolated X10A UART"
+    ],
+    [
+      "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+      "Pump relay, PWM and temperature sensors"
+    ],
+    [
+      "3da63447-dc2f-5188-9556-b93bb979d254",
+      "Isolated USB data and power"
     ]
   ],
   "text_variables": {},

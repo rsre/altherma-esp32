@@ -1035,10 +1035,10 @@
     {
       "references": [
         "R61",
-        "R62",
         "R63",
-        "R64",
-        "R65"
+        "R65",
+        "R62",
+        "R64"
       ],
       "lcsc": "C17408",
       "manufacturer": "UNI-ROYAL",
@@ -1140,11 +1140,11 @@
     {
       "references": [
         "J3",
-        "J4",
         "J5",
+        "J7",
         "J10",
-        "J6",
-        "J16"
+        "J4",
+        "J6"
       ],
       "lcsc": "C160259",
       "manufacturer": "JST",
