@@ -116,7 +116,7 @@ def setup_libraries():
         'R': 'Device:R', 'C': 'Device:C', 'CP': 'Device:C_Polarized',
         'D': 'Device:D_Schottky', 'TVS': 'Device:D_TVS', 'L': 'Device:L',
         'NPN': 'Transistor_BJT:MMBT3904', 'AP63205': 'Regulator_Switching:AP63205WU',
-        'TCA9534': 'Interface_Expansion:TCA9534', 'ISO6721': 'Isolator:ISO6721BD',
+        'ISO6721': 'Isolator:ISO6721BD',
         'J2': 'Connector_Generic:Conn_01x02', 'J3': 'Connector_Generic:Conn_01x03',
         'J4': 'Connector_Generic:Conn_01x04', 'J5': 'Connector_Generic:Conn_01x05',
         'TP': 'Connector:TestPoint', 'FLAG': 'power:PWR_FLAG',
@@ -300,7 +300,7 @@ class Sheet:
 
 
 def make_circuit():
-    c=Sheet('controller','Controller and GPIO expansion',1)
+    c=Sheet('controller','Controller and pump control',1)
     p=Sheet('p1p2','P1/P2 transceiver and bus power',2)
     x=Sheet('x10a','Isolated X10A UART',3)
     o=Sheet('io','Relay controls, PWM and temperature sensors',4)
@@ -420,7 +420,7 @@ def make_circuit():
 
     # Review placement has generous working room; enclosure is intentionally TBD.
     placement = {
-        'U2':(88,107.5),'U6':(145,108),'J13':(160,95),
+        'U2':(88,107.5),
         'J1':(56,100),'D1':(65,90),'D2':(73,90),'D3':(65,99),'D4':(73,99),
         'D5':(82,90),'R1':(82,96),'C1':(64,107),'C2':(64,114),'C3':(71,107),'C4':(71,114),
         'R2':(78,104),'R3':(78,110),'D6':(65,122),'D7':(74,122),
@@ -431,7 +431,6 @@ def make_circuit():
         'Q6':(112,112),'R54':(108,116),'R55':(116,115),'R15':(99,114),
         'U3':(101,126),'C11':(95,124),'C12':(100,121),'L1':(108,126),
         'C13':(106,133),'C14':(113,133),
-        'R30':(137,103),'R31':(137,107),'C33':(145,101),
         'TP1':(138,88),'TP2':(104,81),'TP3':(115,86),'TP4':(103,99),
         'J3':(144,75),'J4':(130,168),'J5':(160,75),'J6':(150,168),'J7':(176,75),
         'R61':(146,84),'R62':(130,154),'R63':(160,84),'R64':(150,154),'R65':(176,84),'R60':(140,85),
@@ -467,7 +466,7 @@ def update_controller():
                         if p['sheet'] != 'controller']
     from c6_controller import populate
     from schematic_layout import apply_layout
-    c = Sheet('controller', 'Controller and GPIO expansion', 1)
+    c = Sheet('controller', 'Controller and pump control', 1)
     populate(c)
     apply_layout(c, symbols, peripheral_parts + parts)
     from usb_isolation import populate as populate_usb

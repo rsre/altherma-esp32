@@ -12,7 +12,7 @@ The editable schematic has five sheets:
 
 Symbols and footprints resolve through the project-local `sym-lib-table` and `fp-lib-table`.
 Local circuit blocks use orthogonal wires and junction dots, including the
-bridge, converters, pump relay driver, sensor bus and controller-to-expander I²C.
+bridge, converters, pump relay driver, sensor bus and direct GPIO pump control.
 Use net labels only between different pages or distinct logical units. Draw
 internal connections with wires and junctions, without naming every node.
 `circuit_nets.py` defines the logical units and verifies complete pin groups
@@ -27,7 +27,7 @@ enclosure dimensions and final connector placement are not settled.
 
 - `review/schematic.pdf`: all five sheets.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 53 grouped LCSC purchasing lines for 134 fitted references.
+- `review/lcsc-bom.csv`: 52 grouped LCSC purchasing lines for 129 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
@@ -128,8 +128,8 @@ An ordinary USB-UART adapter at J15, grounded test equipment or other external
 wiring can bypass the isolation provided at J14. Use J14 for isolated programming.
 See the [C6 reference](../../docs/esp32-c6-mini-1.md).
 
-The TCA9534 at I²C address **0x20** drives one NPN relay-input sink for the pump
-on P3. The external relay module takes power from `VRELAY_EXT`, supplied at J11,
+ESP32 GPIO22 (module pad 28) drives the NPN relay-input sink for the pump
+through R49 and Q4. The external relay module takes power from `VRELAY_EXT`, supplied at J11,
 rather than from either Daikin interface. A separate transistor provides inverted,
 open-collector PWM from a native ESP32 GPIO.
 
@@ -150,7 +150,6 @@ All five probes use powered three-wire operation, without parasite power.
 | J10 | 1 VRELAY_EXT, 2 CTRL, 3 GND | Pump relay module |
 | J11 | 1 VRELAY_EXT, 2 GND | External relay-module supply, nominal 5 V |
 | J12 | 1 PWM open collector, 2 GND | Pump signal; external pull-up required |
-| J13 | P4, P5, P6, P7 | Spare expander I/O; 3.3 V logic |
 | JP3 | 1 +5V_SYS, 2 DAIKIN_5V_FEED | Fit a shunt for P1/P2 power; diode-isolated from USB |
 | J14 | USB-C | Isolated full-speed Serial/JTAG; isolated power with Type-C ≥1.5 A source |
 | J15 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART0 recovery; 3.3 V logic adapter |
@@ -177,21 +176,20 @@ and signal-ground requirements before using it.
 | 3 | P1/P2 enable: high pulls CA-IF42088 RST low through Q6; low disables transmission |
 | 18 | X10A transmit |
 | 19 | X10A receive |
-| 6 / 7 | I²C SDA / SCL |
+| 6 / 7 | Unused |
 | 21 | Pump PWM |
+| 22 | Pump relay: HIGH turns it on |
 | 20 | DS18B20 1-Wire |
 | 4 / 5 / 15 | Reserved strapping pins; no application loads |
 | 8 / 9 | Boot pull-ups; GPIO9 has the BOOT button |
 | 12 / 13 | Native USB D− / D+ |
 | 16 / 17 | UART0 TX / RX recovery header |
 
-The expander powers up as inputs; the 100 kΩ base pull-down keeps the pump relay sink off.
-Initialize its output register **0x01 to 0x00**, then its configuration register
-**0x03 to 0xF7**, to make only P3 an output without turning it on. A high P3 output
-energizes the active-low pump relay module. P0–P2 are unused inputs with no
-external connections; P4–P7 remain inputs on J13.
-The expander retains its output if only the MCU resets: software startup recovery
-and the system's required fault behavior must be reviewed.
+R50, the 100 kΩ base pull-down, keeps Q4 and the pump relay off while GPIO22
+is high impedance during reset. Set the GPIO22 output latch LOW before enabling
+output mode, then drive HIGH to energize the active-low relay module. An MCU
+reset turns the relay off. U6, R30, R31, C33 and the spare I/O connector J13 have
+been removed; GPIO6 and GPIO7 are available for future use.
 
 P1/P2 receive pulses require HBS decoding; they are not conventional full-bit
 UART symbols. Firmware protocol support for the exact unit must be confirmed.
@@ -251,8 +249,7 @@ Checked references:
   connectors, switches and passives.
 - [AP63205 datasheet](https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf),
   5 V fixed-output reference circuit.
-- [ISO6721](https://www.ti.com/lit/ds/symlink/iso6721.pdf) and
-  [TCA9534](https://www.ti.com/lit/ds/symlink/tca9534.pdf) manufacturer datasheets.
+- [ISO6721 manufacturer datasheet](https://www.ti.com/lit/ds/symlink/iso6721.pdf).
 - [ESPAltherma](https://github.com/raomin/ESPAltherma), five-pin X10A convention,
   and [Greg Davill's HBS project](https://gregdavill.com/posts/daikin-esp-001/),
   used as functional references; no third-party PCB files were copied into this design.

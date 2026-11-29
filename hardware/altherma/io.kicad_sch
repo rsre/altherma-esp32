@@ -795,7 +795,7 @@
 		)
 		(uuid "724e2cc0-f46a-5b2e-bd3c-699a9f3bb4b4")
 	)
-	(text "Pump relay (expander P3)"
+	(text "Pump relay (ESP32 GPIO22)"
 		(exclude_from_sim no)
 		(at 41.91 171.45 0)
 		(effects

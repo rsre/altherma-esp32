@@ -1,7 +1,7 @@
 # LCSC sourcing
 
-All **134 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **53 purchasing lines**. The selections
+All **129 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **52 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
@@ -16,7 +16,10 @@ JLCPCB assembly availability or assembly-service eligibility.
 
 The five temperature branches use J3–J7 with R61–R65. The two
 additional branches reuse the existing JST EH connector and 100 Ω resistor
-selections, keeping the purchasing-line count at 53.
+selections, keeping the purchasing-line count at 52.
+
+The pump relay now uses ESP32 GPIO22 directly through its existing transistor
+driver. U6, R30, R31, C33 and J13 are omitted from the BOM.
 
 ## Substitutions that affect the design
 
@@ -35,7 +38,6 @@ selections, keeping the purchasing-line count at 53.
 
 U3 AP63205WU-7 ([C2071056](https://www.lcsc.com/product-detail/C2071056.html))
 U5 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
-U6 TCA9534PWR ([C783615](https://www.lcsc.com/product-detail/C783615.html))
 U8 USBLC6-2SC6 ([C7519](https://www.lcsc.com/product-detail/C7519.html))
 
 ## Electrical checks behind the selections

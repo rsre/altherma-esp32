@@ -42,8 +42,8 @@ AP2114H-3.3TRG1 rather than the DevKit's SGM2212. The [LCSC sourcing](../hardwar
 | 12 | GPIO0 | P1P2_TX |
 | 13 | GPIO1 | P1P2_RX |
 | 6 | GPIO3 | P1P2_ENABLE; high enables the Q6 reset sink |
-| 15 | GPIO6 | I2C_SDA, TCA9534 at address 0x20 |
-| 16 | GPIO7 | I2C_SCL |
+| 15 | GPIO6 | Unused |
+| 16 | GPIO7 | Unused |
 | 17 | GPIO12 | ESP_USB_DM, through R37 = 22 Ω |
 | 18 | GPIO13 | ESP_USB_DP, through R38 = 22 Ω |
 | 22 | GPIO8 | BOOT_IO8, 10 kΩ pull-up; no external load |
@@ -52,9 +52,10 @@ AP2114H-3.3TRG1 rather than the DevKit's SGM2212. The [LCSC sourcing](../hardwar
 | 25 | GPIO19 | X10A_RX from isolated UART |
 | 26 | GPIO20 | ONEWIRE, five powered DS18B20 connectors (J3–J7) |
 | 27 | GPIO21 | PUMP_PWM, inverted by Q5 |
+| 28 | GPIO22 | PUMP_RELAY, through R49/Q4; HIGH turns the relay on |
 | 30 | GPIO17 / RXD0 | UART0_RX, recovery header J15 pin 3 |
 | 31 | GPIO16 / TXD0 | UART0_TX, recovery header J15 pin 2; ROM logging allowed |
-| 5, 19, 28, 29 | GPIO2, GPIO14, GPIO22, GPIO23 | Unused |
+| 5, 19, 29 | GPIO2, GPIO14, GPIO23 | Unused |
 | 9, 10, 20 | GPIO4, GPIO5, GPIO15 | Reserved strapping pins; no application load |
 | 1, 2, 11, 14, 36–53 | GND, including exposed pad 49 | All connected to GND |
 | 4, 7, 21, 32–35 | NC | Leave unconnected |
@@ -89,10 +90,9 @@ J15 UART0, sensors and relay controls remain controller/P1/P2-referenced.
   Cross TX/RX to a **3.3 V logic** USB-UART adapter. Power the board through
   USB or its P1/P2 feed; leave the adapter's power output disconnected.
   J15 has no DTR/RTS automatic-reset circuit; use the buttons for recovery.
-- Firmware must target ESP32-C6. Preserve the expander's safe initialization:
-  output register 0x01 = 0x00 before configuration register 0x03 = 0xF7.
-  Only P3 drives the pump relay at J10; P0–P2 are unused inputs and P4–P7
-  remain inputs on J13. An MCU reset alone retains the pump relay state.
+- Firmware must target ESP32-C6. Set GPIO22 LOW before enabling it as an
+  output; HIGH energizes the pump relay at J10 through R49/Q4. R50 holds the
+  driver off while the MCU resets. No I²C expander initialization is required.
 
 ## PCB and validation limits
 

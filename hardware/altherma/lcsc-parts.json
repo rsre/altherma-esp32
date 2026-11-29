@@ -132,34 +132,6 @@
     },
     {
       "references": [
-        "U6"
-      ],
-      "lcsc": "C783615",
-      "manufacturer": "TI",
-      "mpn": "TCA9534PWR",
-      "package": "TSSOP-16",
-      "url": "https://www.lcsc.com/product-detail/C783615.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/8925ca4161c170f92886d7e9c8e1a6e1.pdf?productCode=C783615",
-      "stock": 4759,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "specifications": {
-        "Operating Temperature": "-40\u2103~+85\u2103",
-        "Interrupt Output": "Interrupt Output",
-        "Number of I/O": "8",
-        "Features": "Reset function;Built-in LED driver;Cascade and address expansion",
-        "Voltage - Supply": "1.65V~5.5V",
-        "Quiescent Supply Current": "1.5uA",
-        "Number of Supporting Devices": "8",
-        "Current - Output High(IOH)": "10mA",
-        "Interface": "I2C"
-      },
-      "evidence_sha256": "133e82efaadb9b14954386ee8a017cdfe810d3ed6335f4dc3570e1ea0efeda1b",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
         "U7"
       ],
       "lcsc": "C150716",
@@ -411,7 +383,6 @@
         "C21",
         "C23",
         "C31",
-        "C33",
         "C37",
         "C42",
         "C43",
@@ -852,8 +823,6 @@
     {
       "references": [
         "R10",
-        "R30",
-        "R31",
         "R60"
       ],
       "lcsc": "C17673",
@@ -1181,7 +1150,6 @@
     },
     {
       "references": [
-        "J13",
         "J15"
       ],
       "lcsc": "C124378",

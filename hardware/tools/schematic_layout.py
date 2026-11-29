@@ -199,7 +199,7 @@ def relay_channel(l,ox,index):
 def io(l):
     l.note('PUMP RELAY CONTROL — one active-low input sink',22.86,20.32,2)
     l.note('External relay power enters J11. J10 carries VRELAY_EXT / CTRL / GND; no relay coils or mains wiring.',22.86,31.75)
-    l.note('Pump relay (expander P3)',22.86,45.72,1.5)
+    l.note('Pump relay (ESP32 GPIO22)',22.86,45.72,1.5)
     relay_channel(l,22.86,3)
     l.note('RELAY SUPPLY',25.4,166.37,1.5)
     l.place('J11',60.96,195.58)
