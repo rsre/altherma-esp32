@@ -10,7 +10,6 @@ Targeting a Daikin D6V7.
 - Connects also on port X10A for extra information.
 
 - 5 pin JST EH 2.5mm connector for X10A.
-- 3 extra connectors for external relays for J1 wired thermostat and SG1 and SG2 contacts for smart grid.
 - 3 extra DS18B20 temperature sensors in case you want to monitor an external inertia tank. (tank input, tank output, room).
 - 1 relay and PWM to handle external pump.
 

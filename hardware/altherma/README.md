@@ -12,7 +12,7 @@ The editable schematic has five sheets:
 
 Symbols and footprints resolve through the project-local `sym-lib-table` and `fp-lib-table`.
 Local circuit blocks use orthogonal wires and junction dots, including the
-bridge, converters, relay drivers, sensor bus and controller-to-expander I²C.
+bridge, converters, pump relay driver, sensor bus and controller-to-expander I²C.
 Named labels retain the existing net names and sheet-to-sheet connections.
 
 The 135 × 135 mm review outline deliberately leaves working room;
@@ -22,7 +22,7 @@ enclosure dimensions and final connector placement are not settled.
 
 - `review/schematic.pdf`: all five sheets.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 53 grouped LCSC purchasing lines for 145 fitted references.
+- `review/lcsc-bom.csv`: 53 grouped LCSC purchasing lines for 130 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
@@ -123,9 +123,9 @@ An ordinary USB-UART adapter at J15, grounded test equipment or other external
 wiring can bypass the isolation provided at J14. Use J14 for isolated programming.
 See the [C6 reference](../../docs/esp32-c6-mini-1.md).
 
-The TCA9534 at I²C address **0x20** drives four NPN relay-input sinks. External
-relay modules take power from `VRELAY_EXT`, supplied at J11, rather than
-from either Daikin interface. A separate transistor provides inverted,
+The TCA9534 at I²C address **0x20** drives one NPN relay-input sink for the pump
+on P3. The external relay module takes power from `VRELAY_EXT`, supplied at J11,
+rather than from either Daikin interface. A separate transistor provides inverted,
 open-collector PWM from a native ESP32 GPIO.
 
 Three powered DS18B20 connectors share one 1-Wire bus. Each branch has a
@@ -139,7 +139,7 @@ ROM address; validate the pull-up and cable topology for the intended lengths.
 | J1 | 1 P1, 2 P2 | Polarity-independent HBS data and power |
 | J2 | 1 +5 V, 2 Daikin TX, 3 Daikin RX, 4 NC, 5 X10A GND | Five-pin JST EH X10A carrier connector |
 | J3 / J4 / J5 | 1 +3.3 V, 2 DQ, 3 GND | Tank input / tank output / room DS18B20 |
-| J7 / J8 / J9 / J10 | 1 VRELAY_EXT, 2 CTRL, 3 GND | Thermostat / SG1 / SG2 / spare or pump relay module |
+| J10 | 1 VRELAY_EXT, 2 CTRL, 3 GND | Pump relay module |
 | J11 | 1 VRELAY_EXT, 2 GND | External relay-module supply, nominal 5 V |
 | J12 | 1 PWM open collector, 2 GND | Pump signal; external pull-up required |
 | J13 | P4, P5, P6, P7 | Spare expander I/O; 3.3 V logic |
@@ -147,11 +147,12 @@ ROM address; validate the pull-up and cable topology for the intended lengths.
 | J14 | USB-C | Isolated full-speed Serial/JTAG; isolated power with Type-C ≥1.5 A source |
 | J15 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART0 recovery; 3.3 V logic adapter |
 
-J7–J10 are **logic connections to separately powered relay modules**. They
-are not dry contacts, coil drivers or mains terminals. Use active-low module
-inputs drawing at most 20 mA per control; the onboard 10 kΩ pull-ups hold the
-control lines inactive when the NPNs are off. Relay contacts, contact ratings and
-the thermostat/SG terminal wiring are external to this PCB.
+J10 is a **logic connection to a separately powered pump relay module**. It
+is not a dry contact, coil driver or mains terminal. Use an active-low module
+input drawing at most 20 mA; the onboard 10 kΩ pull-up holds the control line
+inactive when Q4 is off. Relay contacts, contact ratings and pump power wiring
+are external to this PCB. The thermostat and SG1/SG2 relay channels have been
+removed; J10, Q4 and R49–R51 retain their reference numbers.
 
 J12 is a sinking output: GPIO high pulls PWM low. Its provisional design
 envelope is an external pull-up of at most 24 V and sink current at most 10 mA.
@@ -175,11 +176,12 @@ and signal-ground requirements before using it.
 | 12 / 13 | Native USB D− / D+ |
 | 16 / 17 | UART0 TX / RX recovery header |
 
-The expander powers up as inputs; 100 kΩ base pull-downs keep relay sinks off.
+The expander powers up as inputs; the 100 kΩ base pull-down keeps the pump relay sink off.
 Initialize its output register **0x01 to 0x00**, then its configuration register
-**0x03 to 0xF0**, to make P0–P3 outputs without turning them on. A high output
-energizes the corresponding active-low external relay module. P4–P7 remain inputs.
-The expander retains outputs if only the MCU resets: software startup recovery
+**0x03 to 0xF7**, to make only P3 an output without turning it on. A high P3 output
+energizes the active-low pump relay module. P0–P2 are unused inputs with no
+external connections; P4–P7 remain inputs on J13.
+The expander retains its output if only the MCU resets: software startup recovery
 and the system's required fault behavior must be reviewed.
 
 P1/P2 receive pulses require HBS decoding; they are not conventional full-bit

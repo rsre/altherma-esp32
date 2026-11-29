@@ -2072,17 +2072,14 @@
 		)
 		(uuid "1eeb14c2-2f4d-548d-abf7-6e5372a32002")
 	)
-	(text "UART0 recovery: GND / TX / RX / 3V3 (reference only). Use a 3.3 V logic adapter.\nWrite expander output 0x01 = 0x00 before direction 0x03 = 0xF0; MCU reset alone retains relay states."
-		(exclude_from_sim no)
-		(at 20.32 198.12 0)
-		(effects
-			(font
-				(size 1.05 1.05)
-			)
-			(justify left)
-		)
-		(uuid "7763b594-5183-53e1-979b-8b2ac1d6d976")
-	)
+	(text "UART0 recovery: GND / TX / RX / 3V3 (reference only). Use a 3.3 V logic adapter.\nWrite expander output 0x01 = 0x00 before direction 0x03 = 0xF7; P3 drives the pump relay. MCU reset retains its state."
+  (exclude_from_sim no)
+  (at 20.32 198.12 0)
+  (effects
+    (font
+      (size 1.05 1.05))
+    (justify left))
+  (uuid "7763b594-5183-53e1-979b-8b2ac1d6d976"))
 	(text "C6 GPIO18/19: X10A TX/RX; GPIO21: inverted pump PWM."
 		(exclude_from_sim no)
 		(at 20.32 121.92 0)
@@ -2423,16 +2420,7 @@
 		)
 		(uuid "0cce5179-e28e-5e6f-bd0e-273efb2e12c7")
 	)
-	(wire
-		(pts
-			(xy 292.1 78.74) (xy 297.18 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e8c5dbe-046b-5d22-be1d-83ca8b986fcf")
-	)
+
 	(wire
 		(pts
 			(xy 326.39 88.9) (xy 326.39 90.17)
@@ -3133,16 +3121,7 @@
 		)
 		(uuid "7b807f6a-27cc-5a82-ac1d-0fce8fd018df")
 	)
-	(wire
-		(pts
-			(xy 292.1 83.82) (xy 297.18 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7cddb468-9573-5069-bb92-6c2cec12fe5b")
-	)
+
 	(wire
 		(pts
 			(xy 96.52 179.07) (xy 114.3 179.07)
@@ -3523,16 +3502,7 @@
 		)
 		(uuid "c581bdbb-7468-5c32-8114-92ea45acf0aa")
 	)
-	(wire
-		(pts
-			(xy 292.1 81.28) (xy 297.18 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c6c39f91-cea7-5a16-ace4-bb4381ae2252")
-	)
+
 	(wire
 		(pts
 			(xy 43.18 48.26) (xy 43.18 111.76)
@@ -4157,28 +4127,7 @@
 			)
 		)
 	)
-	(global_label "RELAY_2"
-		(shape input)
-		(at 297.18 81.28 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "6af98389-7d47-54e7-8700-010b4c1e82ff")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 297.18 81.28 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+
 	(global_label "UART0_RX"
 		(shape input)
 		(at 116.84 60.96 0)
@@ -4443,28 +4392,7 @@
 			)
 		)
 	)
-	(global_label "RELAY_3"
-		(shape input)
-		(at 297.18 83.82 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "b1f896ea-0974-5eb2-8e4a-74b6344f1f86")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 297.18 83.82 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+
 	(global_label "+3V3"
 		(shape input)
 		(at 130.81 152.4 180)
@@ -4487,28 +4415,7 @@
 			)
 		)
 	)
-	(global_label "RELAY_1"
-		(shape input)
-		(at 297.18 78.74 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "b9699fa5-d0a5-505b-b1f4-ef1b417edca7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 297.18 78.74 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+
 	(global_label "GND"
 		(shape input)
 		(at 355.6 148.59 180)
@@ -4707,28 +4614,22 @@
 			)
 		)
 	)
-	(global_label "RELAY_4"
-		(shape input)
-		(at 297.18 86.36 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "dce24fd1-dfc6-5b87-b728-1ece7cf25ebc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 297.18 86.36 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+	(global_label "PUMP_RELAY"
+  (shape input)
+  (at 297.18 86.36 0)
+  (effects
+    (font
+      (size 0.9 0.9))
+    (justify left))
+  (uuid "dce24fd1-dfc6-5b87-b728-1ece7cf25ebc")
+  (property "Intersheetrefs" "${INTERSHEET_REFS}"
+    (at 297.18 86.36 180)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 0.8 0.8)))))
 	(global_label "BOOT_IO9"
 		(shape input)
 		(at 76.2 86.36 180)
@@ -7691,51 +7592,39 @@
 		)
 	)
 	(sheet
-		(at 270 215)
-		(size 90 25)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba")
-		(property "Sheetname" "Relay controls, PWM and temperature sensors"
-			(at 270 214 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Sheetfile" "io.kicad_sch"
-			(at 270 241 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
-					(page "4")
-				)
-			)
-		)
-	)
+  (at 270 215)
+  (size 90 25)
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (dnp no)
+  (fields_autoplaced yes)
+  (stroke
+    (width 0.1524)
+    (type solid))
+  (fill
+    (color 0 0 0 0))
+  (uuid "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba")
+  (property "Sheetname" "Pump relay, PWM and temperature sensors"
+    (at 270 214 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left)))
+  (property "Sheetfile" "io.kicad_sch"
+    (at 270 241 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
+        (page "4")))))
 	(sheet
 		(at 50 215)
 		(size 90 25)
@@ -7834,4 +7723,14 @@
 		)
 	)
 	(embedded_fonts no)
+
+  (no_connect
+  (at 292.1 81.28)
+  (uuid "eecc653c-6b45-5345-a399-b2e0332b4b35"))
+  (no_connect
+  (at 292.1 83.82)
+  (uuid "2e73c7f8-fa01-5459-9fca-bb63afc7b059"))
+  (no_connect
+  (at 292.1 78.74)
+  (uuid "ddac2934-c827-5ed0-b7c8-4ac634b4e5f7"))
 )

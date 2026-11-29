@@ -389,15 +389,15 @@ def make_circuit():
     x.add('#FLG05','FLAG','PWR_FLAG','',{'1':'X10A_5V'},350.52,203.2,0,0,bom=False)
     x.add('#FLG06','FLAG','PWR_FLAG','',{'1':'X10A_GND'},375.92,203.2,0,0,bom=False)
 
-    o.note('FOUR EXTERNAL RELAY CONTROLS — active-low module inputs; separately powered relay modules',20,18,1.7)
-    o.note('J7..J10: pin 1=external relay supply, pin 2=CTRL sink, pin 3=GND.\nJ11 feeds VRELAY_EXT (nominal 5V). Never connect mains, relay coils or Daikin dry-contact wiring to these outputs.',20,29)
-    for i,label in enumerate(['J1 thermostat','SG1','SG2','Relay 4 / pump']):
+    o.note('PUMP RELAY CONTROL — active-low module input; separately powered relay module',20,18,1.7)
+    o.note('J10: pin 1=external relay supply, pin 2=CTRL sink, pin 3=GND.\nJ11 feeds VRELAY_EXT (nominal 5V). Never connect mains or relay coils to this output.',20,29)
+    for i,label in [(3,'Pump relay')]:
         col=45.72+i*96.52
         rowy=92
         bx=104+i*14
         o.note(label,col-20,49)
         o.add(f'Q{i+1}','NPN','MMBT3904','SOT23',{'1':f'BASE_{i+1}','2':'GND','3':f'CTRL_{i+1}'},col,76.2,bx,137)
-        o.add(f'R{40+i*3}','R','1k 1%','R0805',{'1':f'RELAY_{i+1}','2':f'BASE_{i+1}'},col-15.24,111.76,bx-4,133)
+        o.add(f'R{40+i*3}','R','1k 1%','R0805',{'1':'PUMP_RELAY','2':f'BASE_{i+1}'},col-15.24,111.76,bx-4,133)
         o.add(f'R{41+i*3}','R','100k 1%','R0805',{'1':f'BASE_{i+1}','2':'GND'},col+20.32,111.76,bx+1,132)
         o.add(f'R{42+i*3}','R','10k 1%','R0805',{'1':'VRELAY_EXT','2':f'CTRL_{i+1}'},col+20.32,142.24,bx+4,137)
         o.add(f'J{i+7}','J3',label,'JST_EH_3',{'1':'VRELAY_EXT','2':f'CTRL_{i+1}','3':'GND'},col,167.64,bx-2,148,90)
@@ -433,7 +433,7 @@ def make_circuit():
         'J3':(144,75),'J4':(160,75),'J5':(176,75),'R61':(146,84),'R62':(160,84),'R63':(176,84),'R60':(140,85),
         'Q5':(175,125),'R52':(169,122),'R53':(175,119),'J12':(180,112),'J11':(178,145),
     }
-    for i in range(4):
+    for i in [3]:
         bx=112+i*20
         placement.update({f'Q{i+1}':(bx,150), f'J{i+7}':(bx-2,168),
             f'R{40+i*3}':(bx-4,144),f'R{41+i*3}':(bx+1,143),f'R{42+i*3}':(bx+4,150)})

@@ -77,8 +77,7 @@ def polygon_zone(board, points, layer, net=None, keepout=False):
 def interface_legends(board):
     for xx in [144,160,176]:
         text(board,'1:3V3 2:DQ 3:G',xx,79.5,.8)
-    for xx in [110,130,150,170]:
-        text(board,'1:V 2:CTRL 3:G',xx,159,.8)
+    text(board,'1:V 2:CTRL 3:G',170,159,.8)
     text(board,'1:+5 2:G',178,153.5,.8)
     text(board,'1:PWM 2:G',178,116,.8)
 
@@ -202,8 +201,7 @@ def main():
     text(board,'ROOM',176,66,.8)
     text(board,'PWM / GND',176,104,.8)
     text(board,'RELAY SUPPLY',175,137,.8)
-    for i,label in enumerate(['THERM','SG1','SG2','RELAY4']):
-        text(board,label,110+i*20,174,.8)
+    text(board,'PUMP RELAY',170,174,.8)
     text(board,'RELAY / SENSOR SIGNALS ONLY',122,177,.9)
     text(board,'X10A_GND ISOLATED',68,80,.8,pcb.B_SilkS)
     text(board,'VERIFY PINOUTS AND CURRENT BUDGET BEFORE USE',114,60,.8,pcb.Dwgs_User)

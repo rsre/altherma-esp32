@@ -192,14 +192,13 @@ def relay_channel(l,ox,index):
 
 
 def io(l):
-    l.note('EXTERNAL RELAY CONTROLS — four identical active-low input sinks',22.86,20.32,2)
-    l.note('External relay power enters J11. J7..J10 carry VRELAY_EXT / CTRL / GND; no relay coils or mains wiring.',22.86,31.75)
-    for i,title in enumerate(['Thermostat','Smart grid SG1','Smart grid SG2','Relay 4 / pump']):
-        ox=22.86+93.98*i
-        l.note(title,ox,45.72,1.5); relay_channel(l,ox,i)
+    l.note('PUMP RELAY CONTROL — one active-low input sink',22.86,20.32,2)
+    l.note('External relay power enters J11. J10 carries VRELAY_EXT / CTRL / GND; no relay coils or mains wiring.',22.86,31.75)
+    l.note('Pump relay (expander P3)',22.86,45.72,1.5)
+    relay_channel(l,22.86,3)
     l.note('RELAY SUPPLY',25.4,166.37,1.5)
     l.place('J11',60.96,195.58)
-    l.note('Separately powered relay modules.\nLogic high turns the sink ON.',25.4,220.98)
+    l.note('Separately powered pump relay module.\nLogic high turns the sink ON.',25.4,220.98)
     l.note('PUMP PWM — external pull-up',114.3,166.37,1.5)
     l.place('Q5',160.02,208.28); l.place('R52',129.54,208.28,90)
     l.place('R53',147.32,228.6); l.place('J12',210.82,195.58)

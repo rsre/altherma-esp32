@@ -90,7 +90,9 @@ J15 UART0, sensors and relay controls remain controller/P1/P2-referenced.
   USB or its P1/P2 feed; leave the adapter's power output disconnected.
   J15 has no DTR/RTS automatic-reset circuit; use the buttons for recovery.
 - Firmware must target ESP32-C6. Preserve the expander's safe initialization:
-  output register 0x01 = 0x00 before configuration register 0x03 = 0xF0.
+  output register 0x01 = 0x00 before configuration register 0x03 = 0xF7.
+  Only P3 drives the pump relay at J10; P0–P2 are unused inputs and P4–P7
+  remain inputs on J13. An MCU reset alone retains the pump relay state.
 
 ## PCB and validation limits
 

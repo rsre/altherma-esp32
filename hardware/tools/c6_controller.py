@@ -31,7 +31,7 @@ def populate(c):
     add('R38','R','22R 1%','R0805',{'1':'ESP_USB_DP','2':'USB_CTRL_DP'},120.6,59,270)
     add('J15','J4','UART0 RECOVERY 3V3 LOGIC','Header4',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},144,85)
     add('U6','TCA9534','TCA9534PWR','TSSOP16',
-        {'1':'GND','2':'GND','3':'GND','4':'RELAY_1','5':'RELAY_2','6':'RELAY_3','7':'RELAY_4',
+        {'1':'GND','2':'GND','3':'GND','7':'PUMP_RELAY',
         '8':'GND','9':'IO_SPARE4','10':'IO_SPARE5','11':'IO_SPARE6','12':'IO_SPARE7',
         '14':'I2C_SCL','15':'I2C_SDA','16':'+3V3'},145,108)
     add('R30','R','4.7k 1%','R0805',{'1':'+3V3','2':'I2C_SDA'},137,103)
@@ -100,7 +100,7 @@ def layout(l):
     l.note('ISOLATED USB — data and power on sheet 5; controller remains P1/P2-referenced',210.82,132.08,1.4)
     l.place('R37',261.62,151.13,90);l.place('R38',261.62,166.37,90)
     l.place('J15',365.76,151.13)
-    l.note('UART0 recovery: GND / TX / RX / 3V3 (reference only). Use a 3.3 V logic adapter.\nWrite expander output 0x01 = 0x00 before direction 0x03 = 0xF0; MCU reset alone retains relay states.',20.32,198.12,1.05)
+    l.note('UART0 recovery: GND / TX / RX / 3V3 (reference only). Use a 3.3 V logic adapter.\nWrite expander output 0x01 = 0x00 before direction 0x03 = 0xF7; P3 drives the pump relay. MCU reset retains its state.',20.32,198.12,1.05)
 
     # Keep regulator and power-flag fields clear of wires and neighbouring parts.
     from sexpr import prop, parse

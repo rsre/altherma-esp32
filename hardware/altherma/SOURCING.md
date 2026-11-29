@@ -1,6 +1,6 @@
 # LCSC sourcing
 
-All **145 fitted PCB component references** have an exact manufacturer part
+All **130 fitted PCB component references** have an exact manufacturer part
 number and LCSC order code, grouped into **53 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
@@ -27,7 +27,7 @@ JLCPCB assembly availability or assembly-service eligibility.
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | New manufacturer-sized lands; top two contacts common, bottom two contacts common |
 | C1–C4 | PSA FS43X226K500ERG | [C22388553](https://www.lcsc.com/product-detail/C22388553.html) | Retains 22 µF / 50 V X7R; footprint grows from 1210 to 1812 |
 | C30 | Rubycon 16ZLH470MEFC8X11.5 | [C109066](https://www.lcsc.com/product-detail/C109066.html) | 470 µF rating increased from 10 V to 16 V; same 8 mm body and 3.5 mm lead pitch |
-| Q1–Q6 | Nexperia PMBT3904,215 | [C8667](https://www.lcsc.com/product-detail/C8667.html) | Same SOT23 base/emitter/collector mapping as the previous MMBT3904 |
+| Q4–Q6 | Nexperia PMBT3904,215 | [C8667](https://www.lcsc.com/product-detail/C8667.html) | Pump relay, pump PWM and HBS enable; same SOT23 base/emitter/collector mapping as the previous MMBT3904 |
 
 U3 AP63205WU-7 ([C2071056](https://www.lcsc.com/product-detail/C2071056.html))
 U5 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
