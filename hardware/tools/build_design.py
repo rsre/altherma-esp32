@@ -408,10 +408,11 @@ def make_circuit():
     o.add('R53','R','100k 1%','R0805',{'1':'PWM_BASE','2':'GND'},165.1,254,155,110)
     o.add('J12','J2','PUMP PWM / GND','JST_EH_2',{'1':'PWM_OC','2':'GND'},205.74,220.98,160,108,90)
     o.note('PWM is inverted at J12; sink <=10mA, external pull-up <=24V.\nConfirm pump voltage, frequency and stop-duty convention.',110,272,1.0)
-    o.note('THREE DS18B20 CONNECTIONS — powered 3-wire; shared 1-Wire bus',240,194,1.4)
-    for i,label in enumerate(['Tank input','Tank output','Room']):
-        o.add(f'J{i+3}','J3',label,'JST_EH_3',{'1':'+3V3','2':f'TEMP_DQ{i+1}','3':'GND'},256.54+i*55.88,220.98,130+i*14,80,90)
-        o.add(f'R{61+i}','R','100R 1%','R0805',{'1':'ONEWIRE','2':f'TEMP_DQ{i+1}'},256.54+i*55.88,254,132+i*14,89)
+    o.note('FIVE DS18B20 CONNECTIONS — powered 3-wire; shared 1-Wire bus',240,194,1.4)
+    for i,(ref,label) in enumerate([('J3','Tank input'),('J4','Tank output'),('J5','Room'),
+                                   ('J6','Temperature 4'),('J16','Temperature 5')]):
+        o.add(ref,'J3',label,'JST_EH_3',{'1':'+3V3','2':f'TEMP_DQ{i+1}','3':'GND'},256.54,220.98,130,80,90)
+        o.add(f'R{61+i}','R','100R 1%','R0805',{'1':'ONEWIRE','2':f'TEMP_DQ{i+1}'},256.54,254,132,89)
     o.add('R60','R','4.7k 1%','R0805',{'1':'+3V3','2':'ONEWIRE'},226.06,254,127,93)
     o.note('Sensors require unique ROM IDs in firmware. No parasite power.\nCable lengths and pull-up strength require bench validation.',240,272,1.0)
 
@@ -431,6 +432,7 @@ def make_circuit():
         'R30':(137,103),'R31':(137,107),'C33':(145,101),
         'TP1':(138,88),'TP2':(104,81),'TP3':(115,86),'TP4':(103,99),
         'J3':(144,75),'J4':(160,75),'J5':(176,75),'R61':(146,84),'R62':(160,84),'R63':(176,84),'R60':(140,85),
+        'J6':(130,168),'J16':(150,168),'R64':(130,154),'R65':(150,154),
         'Q5':(175,125),'R52':(169,122),'R53':(175,119),'J12':(180,112),'J11':(178,145),
     }
     for i in [3]:

@@ -1,6 +1,6 @@
 # LCSC sourcing
 
-All **130 fitted PCB component references** have an exact manufacturer part
+All **134 fitted PCB component references** have an exact manufacturer part
 number and LCSC order code, grouped into **53 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
@@ -13,6 +13,10 @@ Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
 PCB footprints carry hidden `Manufacturer`, `MPN`, `LCSC` and `LCSC URL` fields.
 These selections concern LCSC's distributable parts; they do not establish
 JLCPCB assembly availability or assembly-service eligibility.
+
+The five temperature branches use J3–J6 and J16 with R61–R65. The two
+additional branches reuse the existing JST EH connector and 100 Ω resistor
+selections, keeping the purchasing-line count at 53.
 
 ## Substitutions that affect the design
 

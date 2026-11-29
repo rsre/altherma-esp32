@@ -209,20 +209,23 @@ def io(l):
     l.tag('GND',147.32,243.84); l.tag('PWM_BASE',147.32,220.98)
     l.tag('PWM_OC',162.56,198.12)
     l.note('Inverted PWM; external pull-up <=24V, sink <=10mA.\nConfirm pump frequency, polarity and stop duty.',114.3,260.35,1.0)
-    l.note('DS18B20 — shared powered 1-Wire bus',241.3,166.37,1.5)
-    l.place('R60',241.3,200.66)
-    l.wire('+3V3',(241.3,190.5),(378.46,190.5))
-    l.wire('+3V3',l.p('R60.1'),(241.3,190.5)); l.tag('+3V3',241.3,190.5)
-    l.wire('ONEWIRE',l.p('R60.2'),(241.3,238.76),(353.06,238.76))
-    for i,jx in enumerate([276.86,332.74,388.62]):
-        j=f'J{i+3}'; r=f'R{i+61}'
-        l.place(j,jx,213.36); l.place(r,jx-22.86,213.36,90)
+    l.note('FIVE DS18B20 SENSORS — shared powered 1-Wire bus / GPIO20',119.38,45.72,1.5)
+    l.place('R60',119.38,91.44)
+    l.wire('+3V3',(119.38,58.42),(349.25,58.42))
+    l.wire('+3V3',l.p('R60.1'),(119.38,58.42)); l.tag('+3V3',119.38,58.42)
+    l.wire('ONEWIRE',l.p('R60.2'),(119.38,142.24),(323.85,142.24))
+    for i,(j,jx,jy) in enumerate([('J3',180.34,83.82),('J4',269.24,83.82),('J5',359.41,83.82),
+                                 ('J6',224.79,119.38),('J16',314.96,119.38)]):
+        r=f'R{i+61}'
+        l.place(j,jx,jy); l.place(r,jx-22.86,jy,90)
         l.join(r+'.2',j+'.2')
-        l.wire('ONEWIRE',l.p(r+'.1'),(jx-35.56,213.36),(jx-35.56,238.76))
-        l.wire('+3V3',l.p(j+'.1'),(jx-10.16,210.82),(jx-10.16,190.5))
-        l.wire('GND',l.p(j+'.3'),(jx-10.16,215.9),(jx-10.16,251.46))
-    l.wire('GND',(266.7,251.46),(378.46,251.46))
-    l.tag('ONEWIRE',241.3,238.76); l.tag('GND',266.7,251.46)
+        l.wire(f'TEMP_DQ{i+1}',(jx-15.24,jy),(jx-15.24,jy+5.08))
+        l.tag(f'TEMP_DQ{i+1}',jx-15.24,jy+5.08)
+        l.wire('ONEWIRE',l.p(r+'.1'),(jx-35.56,jy),(jx-35.56,142.24))
+        l.wire('+3V3',l.p(j+'.1'),(jx-10.16,jy-2.54),(jx-10.16,58.42))
+        l.wire('GND',l.p(j+'.3'),(jx-10.16,jy+2.54),(jx-10.16,154.94))
+    l.wire('GND',(170.18,154.94),(349.25,154.94))
+    l.tag('ONEWIRE',119.38,142.24); l.tag('GND',170.18,154.94)
     l.note('Powered sensors; identify each by ROM address. No parasite power.',22.86,273.05,1.0)
 
 
