@@ -4,10 +4,17 @@
     "barrier_crossing_components": [
       "U5"
     ],
-    "fitted_references": 85,
-    "purchasing_lines": 38,
+    "fitted_references": 92,
+    "purchasing_lines": 39,
     "programming": "J15 UART0, 3.3 V logic",
-    "controller_power": "P1/P2 with JP3 fitted"
+    "controller_power": "P1/P2 with JP3 fitted",
+    "hbs_signal_isolators": [
+      "U15",
+      "U16"
+    ],
+    "hbs_isolator_default_output": "HIGH: DIN idle, RST transmit disabled",
+    "hbs_whole_board_galvanic_isolation": false,
+    "shared_power_return": "GND"
   },
   "isolation_drc_negative_control": {
     "passed": true,

@@ -684,6 +684,10 @@
     [
       "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
       "Pump relay, PWM and temperature sensors"
+    ],
+    [
+      "cc699dbe-f0ba-5775-9401-58a327f3bc51",
+      "HBS digital signal interface"
     ]
   ],
   "text_variables": {},

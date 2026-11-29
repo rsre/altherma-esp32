@@ -25,6 +25,12 @@ def check_netlist():
         ('J15','1'):'GND',('J15','2'):'UART0_TX',('J15','3'):'UART0_RX',('J15','4'):'+3V3',
         ('U1','30'):'UART0_RX',('U1','31'):'UART0_TX',
         ('U1','6'):'P1P2_ENABLE',('U1','12'):'P1P2_TX',('U1','13'):'P1P2_RX',
+        ('U2','1'):'HBS_DOUT',('U2','2'):'HBS_DIN',('U2','3'):'HBS_RST',
+        ('U15','1'):'+3V3',('U15','2'):'P1P2_TX',('U15','3'):'HBS_RST_CTRL',('U15','4'):'GND',
+        ('U15','8'):'HBS_VCC',('U15','7'):'HBS_DIN',('U15','6'):'HBS_RST',('U15','5'):'GND',
+        ('U16','1'):'HBS_VCC',('U16','2'):'HBS_DOUT',('U16','3'):'GND',('U16','4'):'GND',
+        ('U16','8'):'+3V3',('U16','7'):'P1P2_RX',('U16','5'):'GND',
+        ('R16','1'):'HBS_VCC',('R16','2'):'HBS_DOUT',
         ('U1','28'):'PUMP_RELAY',('U1','26'):'ONEWIRE',
         ('JP3','1'):'+5V_SYS',('JP3','2'):'DAIKIN_5V_FEED',
         ('D11','2'):'DAIKIN_5V_FEED',('D11','1'):'+5V_MCU',
@@ -37,7 +43,7 @@ def check_netlist():
         ('D6','1'):'HBS_AC_A',('D6','2'):'GND',('D7','1'):'HBS_AC_B',('D7','2'):'GND',
         ('R2','1'):'HBS_AC_A',('R2','2'):'HBS_AIO',('R3','1'):'HBS_AC_B',('R3','2'):'HBS_BIO',
         ('U2','24'):'HBS_DTA',('R15','2'):'HBS_DTA',('R15','1'):'GND',
-        ('Q6','2'):'GND',('Q6','3'):'HBS_RST',('R11','1'):'HBS_VCC',('R11','2'):'HBS_RST',
+        ('Q6','2'):'GND',('Q6','3'):'HBS_RST_CTRL',('R11','1'):'+3V3',('R11','2'):'HBS_RST_CTRL',
         ('J2','1'):'X10A_5V',('J2','5'):'X10A_GND',
         ('U5','1'):'X10A_5V',('U5','2'):'DAIKIN_RX',('U5','3'):'DAIKIN_TX',('U5','4'):'X10A_GND',
         ('U5','5'):'GND',('U5','6'):'X10A_RX',('U5','7'):'X10A_TX',('U5','8'):'+3V3',
@@ -46,6 +52,9 @@ def check_netlist():
         assert nets.get(pin)==net,(pin,nets.get(pin),net)
     for pin in ['17','18']:
         assert nets['U1',pin].startswith('unconnected-'),('USB pin connected',pin)
+    assert nets['U16','6'].startswith('unconnected-')
+    for ref,power in [('C15','+3V3'),('C16','HBS_VCC'),('C17','HBS_VCC'),('C18','+3V3')]:
+        assert nets[ref,'1']==power and nets[ref,'2']=='GND',(ref,'isolator bypass')
     domains={}
     for (ref,pin),name in nets.items():
         if name.startswith('unconnected-'):continue
@@ -60,11 +69,14 @@ def check_netlist():
     assert fitted=={p['ref'] for p in design if not p['ref'].startswith('TP')}
     values={c.get('ref'):c.findtext('value') for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
     for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R15':'180k 1%',
-                      'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8'}.items():
+                      'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
+                      'U15':'CA-IS3720HS','U16':'CA-IS3720HS'}.items():
         assert values[ref]==value,(ref,values[ref])
     return dict(barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
                 purchasing_lines=len(manifest['parts']),programming='J15 UART0, 3.3 V logic',
-                controller_power='P1/P2 with JP3 fitted')
+                controller_power='P1/P2 with JP3 fitted',hbs_signal_isolators=['U15','U16'],
+                hbs_isolator_default_output='HIGH: DIN idle, RST transmit disabled',
+                hbs_whole_board_galvanic_isolation=False,shared_power_return='GND')
 
 
 def negative_control(cli):

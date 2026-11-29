@@ -53,8 +53,11 @@ python3 hardware/tools/build_board.py
 
 `--controller-only` rebuilds the controller sheet while preserving
 the edited P1/P2, X10A and I/O sheets. Omitting
-it regenerates all four sheets from the recipes and discards manual layouts.
-`c6_controller.py` defines the controller; `c6_routing.py` pre-routes the
+it regenerates all five sheets from the recipes and discards manual layouts.
+`c6_controller.py` defines the controller; `hbs_isolators.py` defines the fitted
+HBS signal isolators. Keep their two supply references on GND while the existing
+shared-ground P1/P2 power path is retained; do not claim whole-board galvanic
+isolation. `c6_routing.py` pre-routes the
 main regulator connections before general routing.
 
 `KICAD_SHARE` can override the installed symbol/footprint root; `KICAD_CLI`
@@ -76,7 +79,8 @@ Review all regenerated geometry and repeat the electrical/layout checks.
 
 Hardware validation can be repeated after exporting the KiCad XML netlist. The
 negative control uses a temporary board and leaves the design unchanged. It also
-checks UART connectivity, X10A isolation and the P1/P2 protection path:
+checks UART connectivity, HBS signal paths/default-high parts, X10A isolation
+and the P1/P2 protection path:
 
 ```sh
 # Use KiCad's Python for the temporary-board DRC control:

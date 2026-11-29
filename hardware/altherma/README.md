@@ -2,18 +2,19 @@
 
 The selected family is **D6V7**.
 
-The editable schematic has four sheets:
+The editable schematic has five sheets:
 
 - controller
 - P1/P2 and bus power
 - isolated X10A
 - external I/O
+- HBS digital signal interface
 
 ## Review files
 
-- `review/schematic.pdf`: all four sheets.
+- `review/schematic.pdf`: all five sheets.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 38 grouped LCSC purchasing lines for 85 fitted references.
+- `review/lcsc-bom.csv`: 39 grouped LCSC purchasing lines for 92 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
@@ -30,10 +31,14 @@ electrical performance or compatibility with every unit in the family.
 
 P1/P2 feeds a Schottky bridge and the CA-IF42088 active inductor. A separate
 AP63205 buck converts VRAW to 5 V. The transceiver's internal VCC regulator
-supplies its own circuit; it is not the ESP32 power source. The receive signal
-is pulled up to 3.3 V. RST has a pull-up to the transceiver's own supply;
-Q6 pulls it low only when firmware drives GPIO3 high. Its base pull-down keeps
-transmission disabled while the MCU is unpowered or starting. R15 = 180 kΩ
+supplies its own circuit; it is not the ESP32 power source. U15/U16 CA-IS3720HS devices carry DIN, RST and DOUT, matching Greg Davill's
+fitted two-isolator arrangement. U15 translates transmit and reset from 3.3 V
+to transceiver VCC; U16 returns receive data at 3.3 V. R16 pulls the
+transceiver's open-drain DOUT up to HBS_VCC; R10 remains on the MCU receive
+side. R11 now pulls the U15 reset input up to 3.3 V. Q6 pulls that input low
+only when firmware drives GPIO3 high, preserving HIGH = transmit enabled.
+Its base pull-down holds transmission disabled during MCU reset. The HS
+parts default HIGH on input-power loss, keeping DIN idle and RST disabled. R15 = 180 kΩ
 sets the CA-IF42088 DTA termination interval for the 9.6 kbit/s target. Coupling capacitors are paralleled to allow for DC bias;
 their effective capacitance and the 9600-bit/s receive/transmit margins need
 measurement on the actual bus.
@@ -46,6 +51,12 @@ pin limit omitted that current-limiting stage. The topology is retained;
 C10 is increased to **22 µF / 25 V in 1210** to leave effective-capacitance
 margin for the VCC reservoir. Surge waveform, residual current and VCC
 overshoot still require measurement.
+
+The two CA-IS3720HS parts have separate supply pins for their 3.3 V and HBS
+VCC sides, with C15-C18 providing local bypassing. Both sides use `GND`:
+the existing P1/P2 controller power path joins their returns. They therefore
+do not provide complete galvanic isolation of the ESP32 or UART header from
+the bus. No isolated power converter or new ground domain has been added.
 
 X10A is an **isolated UART data interface**. J2 pin 1 supplies the Daikin
 side of **ISO6721BDR**, its decoupling and RX pull-up only. The controller
@@ -114,7 +125,7 @@ and signal-ground requirements before using it.
 | --- | --- |
 | 0 | P1/P2 transmit |
 | 1 | P1/P2 receive |
-| 3 | P1/P2 enable: high pulls CA-IF42088 RST low through Q6; low disables transmission |
+| 3 | P1/P2 enable: high pulls U15 reset input low through Q6; U15 drives CA-IF42088 RST low |
 | 18 | X10A transmit |
 | 19 | X10A receive |
 | 6 / 7 | Unused |
@@ -150,7 +161,7 @@ validation.
 
 ## Libraries and provenance
 
-The CA-IF42088 and ISO6721 symbols use physical pin numbering from their
+The CA-IF42088, CA-IS3720 and ISO6721 symbols use physical pin numbering from their
 manufacturer datasheets.
 The C6 footprint uses the standard 53-pad land pattern with only its off-board
 silkscreen clipped; the antenna keepout is preserved. The AP2114H symbol
@@ -195,7 +206,7 @@ Checked references:
   Old [C3 SuperMini documentation](../../docs/esp32-c3/esp32-c3-supermini-pinout.md)
   is retained only as historical reference.
 - [LCSC sourcing notes and manufacturer PDFs](SOURCING.md): CA-IF42088,
-  AP2114H, ISO6721, the inductor,
+  AP2114H, CA-IS3720HS, ISO6721, the inductor,
   connectors, switches and passives.
 - [AP63205 datasheet](https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf),
   5 V fixed-output reference circuit.

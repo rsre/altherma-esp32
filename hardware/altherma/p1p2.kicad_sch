@@ -3068,16 +3068,7 @@
 		)
 		(uuid "4e73b4d4-7ac2-49ce-9157-282dc9bb9e3e")
 	)
-	(wire
-		(pts
-			(xy 124.46 86.36) (xy 124.46 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4f8f69b7-d169-4ff6-bfb9-5f256dc59884")
-	)
+
 	(wire
 		(pts
 			(xy 134.62 223.52) (xy 134.62 227.33)
@@ -3159,15 +3150,13 @@
 		(uuid "5cb072f5-d0d4-560a-98bd-45f4eaf81c4f")
 	)
 	(wire
-		(pts
-			(xy 91.44 86.36) (xy 124.46 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5ded2195-8a2e-4ae8-8504-187e446c010e")
-	)
+  (pts
+    (xy 91.44 86.36)
+    (xy 107.95 86.36))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "5ded2195-8a2e-4ae8-8504-187e446c010e"))
 	(wire
 		(pts
 			(xy 134.62 158.75) (xy 134.62 156.21)
@@ -4008,16 +3997,7 @@
 		)
 		(uuid "e7fd44f1-2374-4f02-9fa7-355105297e73")
 	)
-	(wire
-		(pts
-			(xy 138.43 116.84) (xy 156.21 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eca0e6d9-89b2-4164-a8f9-1c9bc5ffe199")
-	)
+
 	(wire
 		(pts
 			(xy 227.33 210.82) (xy 256.54 210.82)
@@ -4204,28 +4184,22 @@
 			)
 		)
 	)
-	(global_label "P1P2_TX"
-		(shape input)
-		(at 151.13 114.3 180)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify right)
-		)
-		(uuid "43eaa145-d9bb-57e6-a6f4-6645b1cdf428")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 151.13 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+	(global_label "HBS_DIN"
+  (shape input)
+  (at 151.13 114.3 180)
+  (effects
+    (font
+      (size 0.9 0.9))
+    (justify right))
+  (uuid "43eaa145-d9bb-57e6-a6f4-6645b1cdf428")
+  (property "Intersheetrefs" "${INTERSHEET_REFS}"
+    (at 151.13 114.3 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 0.8 0.8)))))
 	(global_label "HBS_VCC"
 		(shape input)
 		(at 124.46 209.55 90)
@@ -4336,28 +4310,22 @@
 			)
 		)
 	)
-	(global_label "P1P2_RX"
-		(shape input)
-		(at 151.13 119.38 180)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify right)
-		)
-		(uuid "e530d6db-97d3-51ea-8234-ccdb70db0f5f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 151.13 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+	(global_label "HBS_DOUT"
+  (shape input)
+  (at 151.13 119.38 180)
+  (effects
+    (font
+      (size 0.9 0.9))
+    (justify right))
+  (uuid "e530d6db-97d3-51ea-8234-ccdb70db0f5f")
+  (property "Intersheetrefs" "${INTERSHEET_REFS}"
+    (at 151.13 119.38 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 0.8 0.8)))))
 	(global_label "HBS_VRAW"
 		(shape input)
 		(at 184.15 205.74 90)
@@ -9960,4 +9928,69 @@
 			)
 		)
 	)
+
+(wire
+  (pts
+    (xy 151.13 116.84)
+    (xy 156.21 116.84))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "a2512a3e-3951-53e1-a9f1-bdf129063972"))
+(global_label "HBS_RST"
+  (shape input)
+  (at 151.13 116.84 180)
+  (effects
+    (font
+      (size 0.9 0.9))
+    (justify right))
+  (uuid "d19cac8e-82b6-5e88-82fd-6c5ac9e1779e")
+  (property "Intersheetrefs" "${INTERSHEET_REFS}"
+    (at 151.13 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 0.8 0.8)))))
+(global_label "HBS_RST_CTRL"
+  (shape input)
+  (at 138.43 116.84 180)
+  (effects
+    (font
+      (size 0.9 0.9))
+    (justify right))
+  (uuid "92fb3662-0aea-5337-a42d-ffb6e8058f6c")
+  (property "Intersheetrefs" "${INTERSHEET_REFS}"
+    (at 138.43 116.84 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 0.8 0.8)))))
+(wire
+  (pts
+    (xy 124.46 90.17)
+    (xy 129.54 90.17))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "d9895f63-e203-57e4-81d8-78060e6997bf"))
+(global_label "+3V3"
+  (shape input)
+  (at 129.54 90.17 180)
+  (effects
+    (font
+      (size 0.9 0.9))
+    (justify right))
+  (uuid "133718d5-51a9-5226-a33d-7f7efb002978")
+  (property "Intersheetrefs" "${INTERSHEET_REFS}"
+    (at 129.54 90.17 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 0.8 0.8)))))
 )

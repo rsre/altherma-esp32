@@ -7698,4 +7698,31 @@
       (path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
         (reference "#FLG02")
         (unit 1)))))
+
+(sheet
+  (at 50 250)
+  (size 90 25)
+  (fields_autoplaced)
+  (stroke
+    (width 0.1524)
+    (type solid))
+  (fill
+    (color 0 0 0 0))
+  (uuid "cc699dbe-f0ba-5775-9401-58a327f3bc51")
+  (property "Sheetname" "HBS digital signal interface"
+    (at 50 249 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left)))
+  (property "Sheetfile" "hbs.kicad_sch"
+    (at 50 276 0)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
+        (page "5")))))
 )

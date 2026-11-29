@@ -91,7 +91,7 @@ def update_project():
     data=catalog(); selections={r:p for p in data['parts'] for r in p['references']}
     library=parse((OUT/'lib/Altherma.kicad_sym').read_text())
     symbols={s[1]:s for s in children(library,'symbol')}
-    for path in [OUT/'altherma.kicad_sch',*[OUT/(s+'.kicad_sch') for s in ['p1p2','x10a','io']]]:
+    for path in [OUT/'altherma.kicad_sch',*[OUT/(s+'.kicad_sch') for s in ['p1p2','x10a','io','hbs']]]:
         text=path.read_text(); sch=parse(text)
         used=set()
         for node in children(sch,'symbol'):

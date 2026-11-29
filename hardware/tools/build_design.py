@@ -198,6 +198,8 @@ def setup_libraries():
     custom('CA_IF42088', [(n, *hbspins[n]) for n in left], [(n, *hbspins[n]) for n in right],
            'CA_IF42088_QFN24', 'https://www.lcsc.com/datasheet/C39673499.pdf',
            'CA-IF42088; QFN24 4x4mm; DTA pin 24; exposed pad numbered 25 locally')
+    from hbs_isolators import setup_symbols
+    setup_symbols(custom)
 
     from logo_footprint import NAME as LOGO_NAME, make_footprint
     footprints[LOGO_NAME]=make_footprint()
@@ -308,6 +310,9 @@ def make_circuit():
     p=Sheet('p1p2','P1/P2 transceiver and bus power',2)
     x=Sheet('x10a','Isolated X10A UART',3)
     o=Sheet('io','Relay controls, PWM and temperature sensors',4)
+    h=Sheet('hbs','HBS digital signal interface',5)
+    from hbs_isolators import populate as populate_hbs
+    populate_hbs(h)
 
     from c6_controller import populate
     populate(c)
@@ -324,7 +329,7 @@ def make_circuit():
     p.add('D5','TVS','SMBJ16A','SMB',{'1':'BUS_POS','2':'BUS_NEG'},177.8,53.34,76,88,90)
     p.add('R1','R','1R 1% pulse-rated','R1206',{'1':'BUS_POS','2':'HBS_HP'},177.8,78.74,76,94)
     p.add('U2','CA_IF42088','CA-IF42088','CA_IF42088_QFN24',
-          {'1':'P1P2_RX','2':'P1P2_TX','3':'HBS_RST','4':'HBS_CAPN','5':'HBS_HNA',
+          {'1':'HBS_DOUT','2':'HBS_DIN','3':'HBS_RST','4':'HBS_CAPN','5':'HBS_HNA',
            '7':'HBS_BIO','8':'BUS_NEG','9':'GND','10':'HBS_HP','11':'HBS_AIO',
            '12':'HBS_TERM','14':'HBS_HPA','15':'HBS_CAPP','16':'GND','17':'HBS_VCC',
            '18':'HBS_VRAW','19':'HBS_VRAW','20':'GND','21':'HBS_TVL','22':'HBS_TVT',
@@ -350,11 +355,11 @@ def make_circuit():
         ('R7','R','4.3k 1%','R0805','HBS_TVL','HBS_TVT',373.38,152.4,79,109),
         ('R8','R','20k 1%','R0805','HBS_TVT','GND',33.02,175.26,79,113),
         ('R9','R','82R 1%','R0805','HBS_TERM','HBS_BIO',73.66,175.26,89,105),
-        ('R11','R','10k 1%','R0805','HBS_VCC','HBS_RST',154.94,175.26,95,97),
+        ('R11','R','10k 1%','R0805','+3V3','HBS_RST_CTRL',154.94,175.26,95,97),
     ]
     for ref,symbol,value,fp,a,b,sx_,sy,bx,by in passives:
         p.add(ref,symbol,value,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    p.add('Q6','NPN','MMBT3904','SOT23',{'1':'HBS_ENABLE_BASE','2':'GND','3':'HBS_RST'},284.48,175.26,105,103)
+    p.add('Q6','NPN','MMBT3904','SOT23',{'1':'HBS_ENABLE_BASE','2':'GND','3':'HBS_RST_CTRL'},284.48,175.26,105,103)
     p.add('R54','R','1k 1%','R0805',{'1':'P1P2_ENABLE','2':'HBS_ENABLE_BASE'},251.46,175.26,105,107)
     p.add('R55','R','100k 1%','R0805',{'1':'HBS_ENABLE_BASE','2':'GND'},332.74,175.26,109,104,90)
     p.add('R15','R','180k 1%','R0805',{'1':'GND','2':'HBS_DTA'},233.68,139.7,100,112)
@@ -368,7 +373,7 @@ def make_circuit():
         ('C13','C','22uF 10V X7R','C1210','+5V_SYS','GND',241.3,224.79,104,132),
         ('C14','C','22uF 10V X7R','C1210','+5V_SYS','GND',281.94,224.79,109,132),
     ]: p.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nRST pulls up to HBS_VCC: GPIO3 HIGH enables TX through Q6; LOW or floating disables TX.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
+    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nR11 pulls HBS_RST_CTRL to 3.3V: GPIO3 HIGH enables TX through Q6 and U15; LOW or floating disables TX.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)
     p.add('#FLG04','FLAG','PWR_FLAG','',{'1':'HBS_HP'},388.62,224.79,0,0,bom=False)
 
@@ -445,9 +450,9 @@ def make_circuit():
     from c6_controller import adjust_placement
     adjust_placement(parts)
     from schematic_layout import apply_layout
-    for sheet in [c,p,x,o]:
+    for sheet in [c,p,x,o,h]:
         apply_layout(sheet, symbols, parts)
-    c.save([p,x,o]); p.save(); x.save(); o.save()
+    c.save([p,x,o,h]); p.save(); x.save(); o.save(); h.save()
     (OUT/'design.json').write_text(json.dumps(parts,indent=2)+'\n')
     with (OUT/'review/bom.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=['Reference','Value','Footprint','Datasheet'])

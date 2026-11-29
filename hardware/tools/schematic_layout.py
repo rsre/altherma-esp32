@@ -343,7 +343,7 @@ def p1p2(l):
     l.join('R54.2','Q6.1'); l.join('R55.1','Q6.1',(193.04,170.18))
     l.join('R11.2','Q6.3')
     l.join('R55.2','Q6.2',(193.04,198.12),(210.82,198.12))
-    l.tag('HBS_RST',210.82,157.48); l.tag('HBS_ENABLE_BASE',193.04,180.34); l.tag('GND',193.04,198.12)
+    l.tag('HBS_RST_CTRL',210.82,157.48); l.tag('HBS_ENABLE_BASE',193.04,180.34); l.tag('GND',193.04,198.12)
     hbs_local_parts(l)
     # Buck output: input bypass, bootstrap loop, inductor, feedback and output bank.
     l.note('5V BUCK — powered from VRAW',119.38,208.28,1.5)
@@ -380,5 +380,6 @@ def apply_layout(sheet,symbols,parts=None):
         from build_design import OUT
         parts=json.loads((OUT/'design.json').read_text())
     layout=Layout(sheet,symbols,boundary_nets(parts))
-    {'controller':controller,'p1p2':p1p2,'x10a':x10a,'io':io}[sheet.name](layout)
+    from hbs_isolators import layout as hbs
+    {'controller':controller,'p1p2':p1p2,'x10a':x10a,'io':io,'hbs':hbs}[sheet.name](layout)
     layout.finish()

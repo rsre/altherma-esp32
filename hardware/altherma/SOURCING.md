@@ -1,11 +1,11 @@
 # LCSC sourcing
 
-All **85 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **38 purchasing lines**. The selections
+All **92 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **39 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). H8 module selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). H8 module and HBS isolator selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -27,6 +27,7 @@ driver. U6, R30, R31, C33 and J13 are omitted from the BOM.
 | --- | --- | --- | --- |
 | U1 | Espressif ESP32-C6-MINI-1-H8 | [C42403058](https://www.lcsc.com/product-detail/C42403058.html) | 8 MB flash; −40 to +105 °C module rating; same MINI-1 pinout, footprint and GPIO map |
 | U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | Replaces MAX22088; verified QFN24 land pattern; R15 = 180 kΩ on DTA pin 24 |
+| U15, U16 | Chipanalog CA-IS3720HS | [C428882](https://www.lcsc.com/product-detail/C428882.html) | Same fitted two-channel parts as Greg Davill; default HIGH, 2.5–5.5 V supplies; separate 3.3 V and HBS VCC supply pins |
 | U7 | Diodes AP2114H-3.3TRG1 | [C150716](https://www.lcsc.com/product-detail/C150716.html) | Low-dropout 3.3 V / 1 A regulator; H pinout 1 GND, 2/tab OUT, 3 IN; C35 increased to 22 µF |
 | D5 | MDD SMBJ16A | [C2993982](https://www.lcsc.com/product-detail/C2993982.html) | Replaces SMBJ24A; 16 V standoff / 26 V tabulated clamp for the CA part’s 28 V absolute maximum |
 | L1 | MetalLions MNR6028T4R7MT | [C18222083](https://www.lcsc.com/product-detail/C18222083.html) | 4.7 µH ±20%, Isat ≥3 A, DCR ≤39 mΩ; manufacturer land dimensions |
@@ -51,12 +52,23 @@ reported 295 immediately available units at the U1 check timestamp in the manife
 CA-IF42088 is not treated as a generic label replacement for MAX22088. Its
 manufacturer datasheet identifies pad 24 as **DTA**, rather than NC. At the
 9.6 kbit/s target, the recommended DTA resistance is 120–200 kΩ; R15 = 180 kΩ
-sets a nominal 180 µs dynamic-termination interval. DIN/RST accept 3.3 V logic;
-DOUT remains open drain with its 3.3 V pull-up. The 100 nF active-inductor
+sets a nominal 180 µs dynamic-termination interval. U15 drives DIN/RST at HBS_VCC;
+DOUT remains open drain and uses R16 to HBS_VCC ahead of U16. The 100 nF active-inductor
 capacitors, threshold divider, 62 kΩ slew resistor and 330 µF VRAW reservoir
 are retained. The CA part specifies up to 300 mA from its active inductor and
 90 mA from its internal VCC LDO. These are device limits, not Daikin-port
 current ratings.
+
+U15 and U16 use the exact C428882 part in [Greg Davill's assembly BOM](https://github.com/gregdavill/daikin-esp/blob/main/pcb/hb-bob/BOM-hb-bob-r1p0.csv).
+The [manufacturer datasheet](../../docs/lcsc/CA-IS3720.pdf) identifies the
+SOIC8 pin map (1 VDDA, 2 VI1, 3 VI2, 4 GNDA, 5 GNDB, 6 VO2, 7 VO1, 8 VDDB),
+2.5–5.5 V supplies and HIGH default outputs on input-power loss. U15 carries
+DIN and RST toward U2; U16 carries DOUT back to the MCU, with its spare input
+grounded and spare output unconnected. C15-C18 are 100 nF local bypasses.
+R16 = 20 kΩ pulls DOUT up to HBS_VCC. R11 now uses 3.3 V and Q6 retains the
+existing GPIO3 HIGH = enable convention. The existing power return joins
+both isolator grounds; this is not whole-board galvanic isolation.
+The manifest records the new part's own stock timestamp and source hash.
 
 The CA part has a **28 V absolute maximum** on HP/VRAW. D5 is **SMBJ16A** (16 V standoff,
 26 V maximum tabulated clamp at the rated 10/1000 µs pulse). This selection
@@ -106,7 +118,7 @@ External assemblies not implied by the PCB order list:
 ## Source documents and maintenance
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
-AP2114, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
+AP2114, CA-IS3720, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
 PDFs for removed USB components are retained as historical references.
 
 LCSC part pages and datasheet URLs for every other selected line are in the

@@ -31,9 +31,9 @@ AP2114H-3.3TRG1 rather than the DevKit's SGM2212. See the
 | --- | --- | --- |
 | 3 | 3V3 | +3V3 input; **never 5 V** |
 | 8 | EN | ESP_EN; 10 kΩ pull-up, 1 µF delay, SW1 reset |
-| 12 | GPIO0 | P1P2_TX |
-| 13 | GPIO1 | P1P2_RX |
-| 6 | GPIO3 | P1P2_ENABLE; high enables the Q6 reset sink |
+| 12 | GPIO0 | P1P2_TX to U15 |
+| 13 | GPIO1 | P1P2_RX from U16 |
+| 6 | GPIO3 | P1P2_ENABLE; high enables the Q6 reset sink feeding U15 |
 | 15 | GPIO6 | Unused |
 | 16 | GPIO7 | Unused |
 | 17 | GPIO12 | Unused; marked unconnected |
@@ -57,6 +57,9 @@ AP2114H-3.3TRG1 rather than the DevKit's SGM2212. See the
 The P1/P2-derived AP63205 buck supplies +5V_SYS. Fit JP3 to feed that rail
 through D11 to the controller supply; U7 regulates it to +3V3. C30's 470 µF
 reservoir remains on +5V_SYS. USB power and data circuitry have been removed.
+U15/U16 CA-IS3720HS carry the HBS logic signals between 3.3 V and HBS VCC.
+Their grounds remain joined by the existing power return; the ESP32 is not
+galvanically isolated from P1/P2. GPIO3 HIGH still enables TX through Q6 and U15.
 X10A retains its separate UART isolation. J15, sensors and pump controls share
 controller/P1/P2 ground. Use an isolated UART adapter when the programming
 computer needs to remain isolated from that ground.

@@ -173,8 +173,8 @@
       "12": "HBS_TERM",
       "21": "HBS_TVL",
       "22": "HBS_TVT",
-      "1": "P1P2_RX",
-      "2": "P1P2_TX"
+      "1": "HBS_DOUT",
+      "2": "HBS_DIN"
     },
     "x": 88.0,
     "y": 107.5,
@@ -635,8 +635,8 @@
     "value": "10k 1%",
     "footprint": "R0805",
     "nets": {
-      "1": "HBS_VCC",
-      "2": "HBS_RST"
+      "1": "+3V3",
+      "2": "HBS_RST_CTRL"
     },
     "x": 142.0,
     "y": 98.0,
@@ -679,7 +679,7 @@
     "nets": {
       "2": "GND",
       "1": "HBS_ENABLE_BASE",
-      "3": "HBS_RST"
+      "3": "HBS_RST_CTRL"
     },
     "x": 112.0,
     "y": 112.0,
@@ -1926,5 +1926,163 @@
     "mpn": "0805W8F1000T5E",
     "lcsc": "C17408",
     "url": "https://www.lcsc.com/product-detail/C17408.html"
+  },
+  {
+    "ref": "U15",
+    "symbol": "CA_IS3720",
+    "value": "CA-IS3720HS",
+    "footprint": "SOIC8",
+    "nets": {
+      "1": "+3V3",
+      "2": "P1P2_TX",
+      "3": "HBS_RST_CTRL",
+      "4": "GND",
+      "8": "HBS_VCC",
+      "7": "HBS_DIN",
+      "6": "HBS_RST",
+      "5": "GND"
+    },
+    "x": 105,
+    "y": 69,
+    "angle": 0,
+    "uuid": "144799c7-fc07-5020-b75d-cbe74c3e7388",
+    "sheet": "hbs",
+    "sheet_uuid": "cc699dbe-f0ba-5775-9401-58a327f3bc51",
+    "datasheet": "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf",
+    "manufacturer": "Chipanalog",
+    "mpn": "CA-IS3720HS",
+    "lcsc": "C428882",
+    "url": "https://www.lcsc.com/product-detail/C428882.html"
+  },
+  {
+    "ref": "U16",
+    "symbol": "CA_IS3720",
+    "value": "CA-IS3720HS",
+    "footprint": "SOIC8",
+    "nets": {
+      "1": "HBS_VCC",
+      "2": "HBS_DOUT",
+      "3": "GND",
+      "4": "GND",
+      "8": "+3V3",
+      "7": "P1P2_RX",
+      "5": "GND"
+    },
+    "x": 105,
+    "y": 83,
+    "angle": 0,
+    "uuid": "00f78b81-0553-53fd-b4e4-60306bc55b37",
+    "sheet": "hbs",
+    "sheet_uuid": "cc699dbe-f0ba-5775-9401-58a327f3bc51",
+    "datasheet": "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf",
+    "manufacturer": "Chipanalog",
+    "mpn": "CA-IS3720HS",
+    "lcsc": "C428882",
+    "url": "https://www.lcsc.com/product-detail/C428882.html"
+  },
+  {
+    "ref": "C15",
+    "symbol": "C",
+    "value": "100nF 50V X7R",
+    "footprint": "C0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "x": 99.0,
+    "y": 66,
+    "angle": 180,
+    "uuid": "489ea1cd-0aaa-5553-8f47-f9f9ea3e1c1f",
+    "sheet": "hbs",
+    "sheet_uuid": "cc699dbe-f0ba-5775-9401-58a327f3bc51",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0805KRX7R9BB104",
+    "lcsc": "C49678",
+    "url": "https://www.lcsc.com/product-detail/C49678.html"
+  },
+  {
+    "ref": "C16",
+    "symbol": "C",
+    "value": "100nF 50V X7R",
+    "footprint": "C0805",
+    "nets": {
+      "1": "HBS_VCC",
+      "2": "GND"
+    },
+    "x": 110.4,
+    "y": 65.5,
+    "angle": 0,
+    "uuid": "7d82d17d-0f64-5196-b8f6-a2336d89738a",
+    "sheet": "hbs",
+    "sheet_uuid": "cc699dbe-f0ba-5775-9401-58a327f3bc51",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0805KRX7R9BB104",
+    "lcsc": "C49678",
+    "url": "https://www.lcsc.com/product-detail/C49678.html"
+  },
+  {
+    "ref": "C17",
+    "symbol": "C",
+    "value": "100nF 50V X7R",
+    "footprint": "C0805",
+    "nets": {
+      "1": "HBS_VCC",
+      "2": "GND"
+    },
+    "x": 99.0,
+    "y": 80,
+    "angle": 180,
+    "uuid": "d4f3891a-f8d8-5b7c-82c0-94c894c98049",
+    "sheet": "hbs",
+    "sheet_uuid": "cc699dbe-f0ba-5775-9401-58a327f3bc51",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0805KRX7R9BB104",
+    "lcsc": "C49678",
+    "url": "https://www.lcsc.com/product-detail/C49678.html"
+  },
+  {
+    "ref": "C18",
+    "symbol": "C",
+    "value": "100nF 50V X7R",
+    "footprint": "C0805",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "x": 110.4,
+    "y": 79.5,
+    "angle": 0,
+    "uuid": "49426f87-73c3-5f98-ab3a-6d5a8fed3cda",
+    "sheet": "hbs",
+    "sheet_uuid": "cc699dbe-f0ba-5775-9401-58a327f3bc51",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0805KRX7R9BB104",
+    "lcsc": "C49678",
+    "url": "https://www.lcsc.com/product-detail/C49678.html"
+  },
+  {
+    "ref": "R16",
+    "symbol": "R",
+    "value": "20k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "HBS_VCC",
+      "2": "HBS_DOUT"
+    },
+    "x": 99.8,
+    "y": 87,
+    "angle": 0,
+    "uuid": "725a1ce7-4c83-5540-a782-57dc2daf72cb",
+    "sheet": "hbs",
+    "sheet_uuid": "cc699dbe-f0ba-5775-9401-58a327f3bc51",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328",
+    "manufacturer": "UNI-ROYAL",
+    "mpn": "0805W8F2002T5E",
+    "lcsc": "C4328",
+    "url": "https://www.lcsc.com/product-detail/C4328.html"
   }
 ]
