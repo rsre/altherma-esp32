@@ -544,7 +544,7 @@
     "netclass_patterns": [
       {
         "netclass": "USB_Power",
-        "pattern": "Net-(U10-VCC)"
+        "pattern": "VCC"
       },
       {
         "netclass": "USB_Power",
@@ -701,7 +701,7 @@
         "uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81"
       }
     ],
-    "used_designators": "U1",
+    "used_designators": "#FLG8,R13,TP4,U1",
     "variants": []
   },
   "sheets": [

@@ -236,7 +236,8 @@ def main():
     project['sheets']=[[uid('controller'),'altherma']]+[
         [child(sheet,'uuid')[1],prop(sheet,'Sheetname')[2]] for sheet in sheets]
     project_path.write_text(json.dumps(project,indent=2)+'\n')
-    primary="(A.NetName == 'X10A_5V' || A.NetName == 'X10A_GND' || A.NetName == 'DAIKIN_TX' || A.NetName == 'DAIKIN_RX' || A.NetName == 'unconnected-(J2-Pin_4-Pad4)')"
+    primary_names=[aliases[n] for n in ['X10A_5V','X10A_GND','DAIKIN_TX','DAIKIN_RX']]+['unconnected-(J2-Pin_4-Pad4)']
+    primary='('+' || '.join("A.NetName == '"+n+"'" for n in primary_names)+')'
     other=primary.replace('A.NetName','B.NetName')
     host_aliases={actual for logical,actual in aliases.items() if logical.startswith('USB_H_')}
     host_names=[n for n in names if n in host_aliases or n.startswith('unconnected-(U11-')

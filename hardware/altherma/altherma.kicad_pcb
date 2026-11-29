@@ -657,7 +657,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "b73c2419-a2c3-4bff-a225-9160dbdfbad1")
 		)
 		(embedded_fonts no)
@@ -1435,7 +1435,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "4fd7179f-1051-49a0-90b2-8473632d4803")
 		)
 		(pad "2" smd roundrect
@@ -1828,7 +1828,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U11-VOUT)")
+			(net "VOUT")
 			(uuid "6b164fc4-e8ff-4b04-8eaf-53f53f673df5")
 		)
 		(pad "2" smd roundrect
@@ -1836,7 +1836,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "b7657b93-3616-424f-8cf9-41c197aed1c9")
 		)
 		(embedded_fonts no)
@@ -2354,7 +2354,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "Net-(U11-VOUT)")
+			(net "VOUT")
 			(uuid "5ae93e37-718c-4590-a90e-f95079ccbe8f")
 		)
 		(pad "2" smd roundrect
@@ -4189,7 +4189,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.147059)
-			(net "X10A_5V")
+			(net "Net-(J2-Pin_1)")
 			(uuid "1fd173a7-15ba-4a8a-9c02-913d62483905")
 		)
 		(pad "2" thru_hole oval
@@ -4198,7 +4198,7 @@
 			(drill 0.95)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "DAIKIN_TX")
+			(net "Net-(J2-Pin_2)")
 			(uuid "255dc088-e815-4beb-a460-e04aa346826b")
 		)
 		(pad "3" thru_hole oval
@@ -4207,7 +4207,7 @@
 			(drill 0.95)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "DAIKIN_RX")
+			(net "Net-(J2-Pin_3)")
 			(uuid "b69ec474-22bf-42f7-9e9e-3f382d7b67d5")
 		)
 		(pad "4" thru_hole oval
@@ -4225,7 +4225,7 @@
 			(drill 0.95)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "X10A_GND")
+			(net "/Isolated X10A UART/X10A_GND")
 			(zone_connect 2)
 			(uuid "85a9a85c-944b-46d5-bb8c-6c338d61e3e5")
 		)
@@ -4627,7 +4627,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "90d71346-9740-41c0-8d95-df54c2b6a517")
 		)
 		(pad "2" smd roundrect
@@ -4635,7 +4635,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "276e59db-10d5-4647-ab4d-7871eeff241d")
 		)
 		(pad "3" smd roundrect
@@ -4643,7 +4643,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "da664fa2-df30-48fb-8797-bbbd752c13c4")
 		)
 		(pad "4" smd roundrect
@@ -4659,7 +4659,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U11-VOUT)")
+			(net "VOUT")
 			(uuid "8e08a3b8-8201-4909-ba01-2b37d36559fd")
 		)
 		(embedded_fonts no)
@@ -5010,7 +5010,7 @@
 			(size 2.05 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U11-VOUT)")
+			(net "VOUT")
 			(uuid "3f69212a-0970-4fa1-bb77-d45a96b4b9f9")
 		)
 		(pad "2" smd roundrect
@@ -5018,7 +5018,7 @@
 			(size 2.05 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "47c66aef-4d97-4261-a8f8-d634f823fc08")
 		)
 		(pad "3" smd roundrect
@@ -5026,7 +5026,7 @@
 			(size 2.05 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U11-VOUT)")
+			(net "VOUT")
 			(uuid "783bf1b9-7c95-4b68-a8ce-89dccc6a2082")
 		)
 		(pad "4" smd roundrect
@@ -5034,7 +5034,7 @@
 			(size 2.05 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U11-VOUT)")
+			(net "VOUT")
 			(uuid "5be24147-4f56-47f9-a7ba-1f41475032b9")
 		)
 		(pad "5" smd roundrect
@@ -5042,7 +5042,7 @@
 			(size 2.05 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U11-VOUT)")
+			(net "VOUT")
 			(uuid "a954d129-835f-483f-a794-43938ee1cb97")
 		)
 		(pad "6" smd roundrect
@@ -5066,7 +5066,7 @@
 			(size 2.05 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "a34f1321-837f-47e6-ab92-233b5a8691ba")
 		)
 		(pad "9" smd roundrect
@@ -5916,7 +5916,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "6dd6f474-3e7b-409d-8a75-a736dc0cc3cf")
 		)
 		(embedded_fonts no)
@@ -6429,7 +6429,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "ed2da209-a359-4a94-8e5a-53dd93b7e090")
 		)
 		(embedded_fonts no)
@@ -7056,7 +7056,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "6d1aac37-874d-462a-bf1b-61203c3f069f")
 		)
 		(embedded_fonts no)
@@ -14402,7 +14402,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "f5a6fc97-2987-479a-8089-ced729c88c64")
 		)
 		(pad "2" smd roundrect
@@ -14957,7 +14957,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "X10A_5V")
+			(net "Net-(J2-Pin_1)")
 			(uuid "f3a27c1e-0c69-49f3-bf5e-6bb186b72e98")
 		)
 		(pad "2" smd roundrect
@@ -14965,7 +14965,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "DAIKIN_RX")
+			(net "Net-(J2-Pin_3)")
 			(uuid "f2bb695d-80c9-4e50-a87d-792129f907fc")
 		)
 		(pad "3" smd roundrect
@@ -14973,7 +14973,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "DAIKIN_TX")
+			(net "Net-(J2-Pin_2)")
 			(uuid "4a510680-22c5-47f4-93f6-ea7f9b3ba102")
 		)
 		(pad "4" smd roundrect
@@ -14981,7 +14981,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "X10A_GND")
+			(net "/Isolated X10A UART/X10A_GND")
 			(uuid "fb1e1309-cd6f-4aff-aef2-d1ace027717e")
 		)
 		(pad "5" smd roundrect
@@ -15764,7 +15764,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "9fcf5914-1ee2-4185-af1c-e23c7837a7ca")
 		)
 		(pad "3" smd roundrect
@@ -15788,7 +15788,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "dcd6a882-32d2-4d07-a747-9d4a6f0f5388")
 		)
 		(pad "6" smd roundrect
@@ -16181,7 +16181,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "62554466-2af5-4657-bb9f-c92cacb427fb")
 		)
 		(pad "2" smd roundrect
@@ -17585,7 +17585,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "54a79346-cc6c-4196-9470-e3a5bbb697e8")
 		)
 		(embedded_fonts no)
@@ -18587,7 +18587,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "c7cb536d-778d-41c0-b979-80ac5f279722")
 		)
 		(embedded_fonts no)
@@ -18776,7 +18776,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "b205f0a7-4871-41c2-bc4c-83ea54038753")
 		)
 		(pad "2" smd roundrect
@@ -18784,7 +18784,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "bcda6384-0e32-4947-bb68-1d891798816b")
 		)
 		(embedded_fonts no)
@@ -20322,7 +20322,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "Net-(U11-VOUT)")
+			(net "VOUT")
 			(uuid "a24568b1-64cb-46be-b8e6-dbd11e3eae56")
 		)
 		(pad "2" smd roundrect
@@ -22167,7 +22167,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "X10A_5V")
+			(net "Net-(J2-Pin_1)")
 			(uuid "4acdf63c-4909-4c47-ab5e-269d2115d8f0")
 		)
 		(pad "2" smd roundrect
@@ -22175,7 +22175,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "DAIKIN_TX")
+			(net "Net-(J2-Pin_2)")
 			(uuid "cd4e1232-4217-44d7-ae4c-0bbc4048476d")
 		)
 		(embedded_fonts no)
@@ -22364,7 +22364,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "75654b22-0ab4-47b8-b4c1-723fafb33ad7")
 		)
 		(pad "2" smd roundrect
@@ -22372,7 +22372,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "ce6ea5d5-155a-4262-8164-ef79a546cefa")
 		)
 		(embedded_fonts no)
@@ -23782,7 +23782,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "c8168a1c-e656-481e-8de9-b5188e38f92f")
 		)
 		(pad "3" smd roundrect
@@ -25100,7 +25100,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "3049fc68-216c-4541-a20b-4ef778d6f0b1")
 		)
 		(embedded_fonts no)
@@ -26227,7 +26227,7 @@
 			(size 0.6 1.15)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "e37e3172-6289-49df-9099-7a7dcd92d199")
 		)
 		(pad "A4" smd roundrect
@@ -26235,7 +26235,7 @@
 			(size 0.6 1.15)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "7a96c784-db2f-4687-a89e-72cfbf924b3e")
 		)
 		(pad "A5" smd roundrect
@@ -26275,7 +26275,7 @@
 			(size 0.6 1.15)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "3c360374-ed2d-41ef-9e03-2d153afb5b6b")
 		)
 		(pad "A12" smd roundrect
@@ -26283,7 +26283,7 @@
 			(size 0.6 1.15)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "fdebc696-4117-48fa-b3d2-d4f403470ffc")
 		)
 		(pad "B1" smd roundrect
@@ -26291,7 +26291,7 @@
 			(size 0.6 1.15)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "5f1d9939-e87b-4240-84e9-39afbbc92667")
 		)
 		(pad "B4" smd roundrect
@@ -26299,7 +26299,7 @@
 			(size 0.6 1.15)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "a08e64f9-a6c7-4785-986b-00d288f146fd")
 		)
 		(pad "B5" smd roundrect
@@ -26339,7 +26339,7 @@
 			(size 0.6 1.15)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "01b71bd8-b031-465e-8dea-03967a84a9ca")
 		)
 		(pad "B12" smd roundrect
@@ -26347,7 +26347,7 @@
 			(size 0.6 1.15)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "16a07eb9-2330-4457-9460-3987ffe9a179")
 		)
 		(pad "SH" thru_hole oval
@@ -26357,7 +26357,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask" "F.Paste")
 			(remove_unused_layers no)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "3beff6a7-a2b5-4b7d-b093-53dc2dc7352b")
 		)
 		(pad "SH" thru_hole oval
@@ -26367,7 +26367,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask" "F.Paste")
 			(remove_unused_layers no)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "9688660b-bf08-4df0-95b2-4d84d5cbc11e")
 		)
 		(pad "SH" thru_hole oval
@@ -26377,7 +26377,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask" "F.Paste")
 			(remove_unused_layers no)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "2bb88300-dee5-4988-8195-45d85cbe5f26")
 		)
 		(pad "SH" thru_hole oval
@@ -26387,7 +26387,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask" "F.Paste")
 			(remove_unused_layers no)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "3167630c-5b8e-444b-b539-6ca7edc1f9a6")
 		)
 		(embedded_fonts no)
@@ -26872,7 +26872,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "236bd6c8-e007-413f-b70a-cdc0c999027e")
 		)
 		(pad "2" smd roundrect
@@ -26880,7 +26880,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "223eef3a-52e4-4017-a9d2-1559a84600d5")
 		)
 		(embedded_fonts no)
@@ -29667,7 +29667,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "X10A_5V")
+			(net "Net-(J2-Pin_1)")
 			(uuid "c40c04eb-59d8-4c8d-8447-c368fce59936")
 		)
 		(pad "2" smd roundrect
@@ -29675,7 +29675,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "X10A_GND")
+			(net "/Isolated X10A UART/X10A_GND")
 			(zone_connect 2)
 			(uuid "16fdda08-ed5c-4aeb-9e57-31cc0486371e")
 		)
@@ -30266,7 +30266,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "99c843bc-d9a0-4d97-8008-1eae1e92332a")
 		)
 		(embedded_fonts no)
@@ -31967,7 +31967,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "e94bc57d-8e61-4df1-aab8-22ef88d6ce83")
 		)
 		(embedded_fonts no)
@@ -32307,7 +32307,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(zone_connect 2)
 			(uuid "1016edb9-2497-4136-b506-e8c3e699356d")
 		)
@@ -32541,7 +32541,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U11-VOUT)")
+			(net "VOUT")
 			(uuid "e1c50e73-09a5-43fb-b531-7b9cfabed989")
 		)
 		(pad "2" smd roundrect
@@ -32549,7 +32549,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "1999fafd-9681-4829-9e92-cfffc60f13c2")
 		)
 		(embedded_fonts no)
@@ -33684,7 +33684,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "272a341c-68ea-4229-b223-8261343215f7")
 		)
 		(pad "2" smd roundrect
@@ -33692,7 +33692,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "b650d032-c6e3-4109-a1c9-782adf24a91a")
 		)
 		(pad "3" smd roundrect
@@ -34841,7 +34841,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U11-VOUT)")
+			(net "VOUT")
 			(uuid "89d7b19d-518d-4408-81a5-3a9a26905443")
 		)
 		(pad "2" smd roundrect
@@ -34849,7 +34849,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "eff6e4d9-4f5f-4329-a3f4-1b63101d1d06")
 		)
 		(embedded_fonts no)
@@ -35658,7 +35658,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "3accc19a-b00d-496a-8715-44b0019e0b53")
 		)
 		(pad "4" smd roundrect
@@ -35674,7 +35674,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U11-VOUT)")
+			(net "VOUT")
 			(uuid "08e2b725-ca67-41a4-8104-a005d45ef9d8")
 		)
 		(embedded_fonts no)
@@ -36049,7 +36049,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "6ee5ad44-a50e-4611-853a-7250304b2245")
 		)
 		(pad "5" smd roundrect
@@ -36081,7 +36081,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "376131d6-8941-494a-b900-8ce746bcb0b2")
 		)
 		(embedded_fonts no)
@@ -36270,7 +36270,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U10-VCC)")
+			(net "VCC")
 			(uuid "922336ff-7ebc-402d-9ea6-aaebb96f4bb7")
 		)
 		(pad "2" smd roundrect
@@ -36278,7 +36278,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Isolated USB data and power/USB_H_GND")
+			(net "USB_H_GND")
 			(uuid "69bac5bc-4834-4156-b3b6-6e4f0b2df5b6")
 		)
 		(embedded_fonts no)
@@ -38004,7 +38004,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "X10A_5V")
+			(net "Net-(J2-Pin_1)")
 			(uuid "0b09ef02-8daf-4468-b63e-45b1bf05347b")
 		)
 		(pad "2" smd roundrect
@@ -38012,7 +38012,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "X10A_GND")
+			(net "/Isolated X10A UART/X10A_GND")
 			(uuid "332686d1-3e88-47a8-a05c-0838802334f0")
 		)
 		(embedded_fonts no)
@@ -39358,7 +39358,7 @@
 		(end 96.68 52.9067)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "010de867-3998-449b-ab3a-e831be723d17")
 	)
 	(segment
@@ -39366,7 +39366,7 @@
 		(end 98.8557 65.5728)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "018a5072-a7ea-4cf7-98c5-c862bdd644f0")
 	)
 	(segment
@@ -39374,7 +39374,7 @@
 		(end 107.95 81)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "01ef8611-0a49-4a46-8f4b-0f1c7149851e")
 	)
 	(segment
@@ -39382,7 +39382,7 @@
 		(end 97.9125 60.4625)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "02e08054-3fc2-4fc2-b3ab-e77c3662847b")
 	)
 	(segment
@@ -39390,7 +39390,7 @@
 		(end 105.5571 67.7723)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "05f1ed24-35d4-4f6f-a580-e14848450e9d")
 	)
 	(segment
@@ -39398,7 +39398,7 @@
 		(end 107.95 59.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "07a18f5d-d840-4793-b0dd-70fc5cf15385")
 	)
 	(segment
@@ -39406,7 +39406,7 @@
 		(end 106.95 62)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "081d307d-5973-4ec3-a579-b3a227e9c3a0")
 	)
 	(segment
@@ -39414,7 +39414,7 @@
 		(end 97.95 102)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "091a3a70-08b0-4a09-b9d6-770fb1b31e09")
 	)
 	(segment
@@ -39422,7 +39422,7 @@
 		(end 104.31485 64.63545)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "0a6f9dd0-1381-4380-b77a-7b9a4289056e")
 	)
 	(segment
@@ -39430,7 +39430,7 @@
 		(end 100.4366 95.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "115a9105-192e-4fb6-9396-daed096389c1")
 	)
 	(segment
@@ -39438,7 +39438,7 @@
 		(end 98.525 86.905)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "1e43b79d-9e2a-4ce3-9de9-8f5ba9e98b35")
 	)
 	(segment
@@ -39446,7 +39446,7 @@
 		(end 108.541 63.591)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "245bdd91-4178-4862-8946-5949572fd355")
 	)
 	(segment
@@ -39454,7 +39454,7 @@
 		(end 97.0733 52.9067)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "348f43ec-8abd-4bee-a118-bd7e4d64e638")
 	)
 	(segment
@@ -39462,7 +39462,7 @@
 		(end 105.8587 71.27)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "357ef0da-c7b3-4e2e-b522-e0ee0ef3ae24")
 	)
 	(segment
@@ -39470,7 +39470,7 @@
 		(end 99.2926 76.8801)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "3dac8927-b821-4902-a434-7f1c51f7f1bf")
 	)
 	(segment
@@ -39478,7 +39478,7 @@
 		(end 101.8625 67)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "41c91a4f-1443-417d-8407-166700ac0240")
 	)
 	(segment
@@ -39486,7 +39486,7 @@
 		(end 105.32 55.4075)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "439d9e9c-4cab-4a08-b17c-12e7aaa2335d")
 	)
 	(segment
@@ -39494,7 +39494,7 @@
 		(end 96.8029 65)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "46d78632-b1f6-453c-b1a8-bb33f59f9c67")
 	)
 	(segment
@@ -39502,7 +39502,7 @@
 		(end 101.8625 90.75)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "4867a4e8-b3cf-4509-9909-d2cdca08a45d")
 	)
 	(segment
@@ -39510,7 +39510,7 @@
 		(end 102.9075 66.0428)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "49998b21-bd17-4cd1-8e6c-68e7d38b4f8a")
 	)
 	(segment
@@ -39518,7 +39518,7 @@
 		(end 101 55.0611)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "49f97af4-0c9f-47f7-aec4-6c65dc9dc93f")
 	)
 	(segment
@@ -39526,7 +39526,7 @@
 		(end 97.9125 55.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "4a7d6f6e-7d35-4b0d-9a61-d6d27068d892")
 	)
 	(segment
@@ -39534,7 +39534,7 @@
 		(end 106.85 66.825)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "4aeed709-ec79-4c9c-bd1e-c10bafc4c922")
 	)
 	(segment
@@ -39542,7 +39542,7 @@
 		(end 97.95 60.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "4d3d33ac-3c28-4ba2-9a92-762c5d0919bd")
 	)
 	(segment
@@ -39550,7 +39550,7 @@
 		(end 98.2566 97.6559)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "4f738513-e7f7-4e14-ba11-b03636a075de")
 	)
 	(segment
@@ -39558,7 +39558,7 @@
 		(end 100.4366 90.75)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "51aaa6ad-61da-4a36-aeb0-a8e600d77871")
 	)
 	(segment
@@ -39566,7 +39566,7 @@
 		(end 100.8983 96)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "51c60367-a15a-4c2e-b782-04678edbd75e")
 	)
 	(segment
@@ -39574,7 +39574,7 @@
 		(end 104.9267 52.9067)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "5ad824f3-1a9b-48a4-9f93-e349460e5c70")
 	)
 	(segment
@@ -39582,7 +39582,7 @@
 		(end 98.0838 64.8009)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "5ae04854-5519-414c-a6a8-e7f645a806d2")
 	)
 	(segment
@@ -39590,7 +39590,7 @@
 		(end 105.32 52.9067)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "5d1ba23a-b084-4be9-aebc-d19499293702")
 	)
 	(segment
@@ -39598,7 +39598,7 @@
 		(end 101.6974 54.3637)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "5f4d885c-ccf6-41c2-9435-ba8fc8415033")
 	)
 	(segment
@@ -39606,7 +39606,7 @@
 		(end 96.8807 81.0693)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "61309aa8-e7b6-424d-8a0a-bfcdf662adb3")
 	)
 	(segment
@@ -39614,7 +39614,7 @@
 		(end 102.5775 90.75)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "61c1e111-74bd-48c0-84de-6bd8edf25b6c")
 	)
 	(segment
@@ -39622,7 +39622,7 @@
 		(end 98.525 86.905)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "61cc0e5e-8ad9-492d-ba83-c5d4c70d0e56")
 	)
 	(segment
@@ -39630,7 +39630,7 @@
 		(end 107.0515 74.6465)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "6346345a-cb69-4b2e-ae8d-626d4c79f5b8")
 	)
 	(segment
@@ -39638,7 +39638,7 @@
 		(end 107.9125 83)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "635eb9c3-0917-4adb-b4f7-26803e9ddcec")
 	)
 	(segment
@@ -39646,7 +39646,7 @@
 		(end 97.9125 55.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "649fea68-7661-4c05-9948-a30532fce967")
 	)
 	(segment
@@ -39654,7 +39654,7 @@
 		(end 102.2257 67)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "6e417849-2c26-4acb-b696-8cfdb7d3a90e")
 	)
 	(segment
@@ -39662,7 +39662,7 @@
 		(end 96.8807 85.5574)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "726ca5a8-8cd7-48ef-877e-f6e85fd601c1")
 	)
 	(segment
@@ -39670,7 +39670,7 @@
 		(end 107.8569 71.27)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "79178e5f-a375-48f1-a2dc-01249817aa2b")
 	)
 	(segment
@@ -39678,7 +39678,7 @@
 		(end 104.2 52.18)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "7c9116f6-80c1-4b66-b142-35c085f1d8db")
 	)
 	(segment
@@ -39686,7 +39686,7 @@
 		(end 105.5571 70.9684)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "92184fee-e763-4e44-84d3-1815d59bc9f7")
 	)
 	(segment
@@ -39694,7 +39694,7 @@
 		(end 107.0515 74.6465)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "98494f98-497e-4310-a30f-50803ee25b25")
 	)
 	(segment
@@ -39702,7 +39702,7 @@
 		(end 98.8557 67.5943)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "984d5e14-1bb1-4ce6-bbdf-bbc4190584c0")
 	)
 	(segment
@@ -39710,7 +39710,7 @@
 		(end 98.2566 95.8441)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "99326c00-f43d-45de-9bf7-c5dde5dfae68")
 	)
 	(segment
@@ -39718,7 +39718,7 @@
 		(end 105.32 48.5767)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "9ac0966c-d05a-4031-b86e-036c3abbbbf1")
 	)
 	(segment
@@ -39726,7 +39726,7 @@
 		(end 105.9125 56)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "9ce2dbf4-0934-4432-b2bb-929a8d7a7699")
 	)
 	(segment
@@ -39734,7 +39734,7 @@
 		(end 103.35 63.6706)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "9f9402ca-7c96-470c-9493-775e8277fe5c")
 	)
 	(segment
@@ -39742,7 +39742,7 @@
 		(end 105.32 48.5767)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "a269e405-f192-445c-8be6-a47e9d2a3eab")
 	)
 	(segment
@@ -39750,7 +39750,7 @@
 		(end 97.1141 101.1641)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "a3834532-38b8-410a-952d-d587dbff5bea")
 	)
 	(segment
@@ -39758,7 +39758,7 @@
 		(end 97.0733 54.6608)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "a7f66480-a75e-4e65-a0ea-77fddfa3507d")
 	)
 	(segment
@@ -39766,7 +39766,7 @@
 		(end 97.8 52.18)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "a988003f-27e6-42e1-8929-a5d5791d7619")
 	)
 	(segment
@@ -39774,7 +39774,7 @@
 		(end 97.9125 75.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "aa2a5a8a-3231-471e-9103-d6fce040ce39")
 	)
 	(segment
@@ -39782,7 +39782,7 @@
 		(end 100.4366 88.3178)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "aa4679f1-6cc1-4156-acbe-7d6b9fd8028b")
 	)
 	(segment
@@ -39790,7 +39790,7 @@
 		(end 97.9125 95.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "ac56ccb8-0b0b-4589-b0b5-67f8856ea880")
 	)
 	(segment
@@ -39798,7 +39798,7 @@
 		(end 101.8625 80)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "ad359968-9a8b-4c23-b981-98edf8302351")
 	)
 	(segment
@@ -39806,7 +39806,7 @@
 		(end 107.95 81)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "ae1cac7b-32fd-478e-8ace-9b103ebe0f43")
 	)
 	(segment
@@ -39814,7 +39814,7 @@
 		(end 97.002 61.448)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "af7d7e07-e9fe-4224-b7ab-f0e6502912d8")
 	)
 	(segment
@@ -39822,7 +39822,7 @@
 		(end 97.1141 98.7984)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "b0a743f6-653a-4acc-a03d-f88b32a0df85")
 	)
 	(segment
@@ -39830,7 +39830,7 @@
 		(end 103.515 89.8125)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "b43ea143-cd3d-4408-9a93-1b4ed20d6cb1")
 	)
 	(segment
@@ -39838,7 +39838,7 @@
 		(end 99.0238 86.905)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "bab65e15-aed1-477a-8788-4ef72ca6a3bb")
 	)
 	(segment
@@ -39846,7 +39846,7 @@
 		(end 108.6869 83.7744)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "be7ee844-2675-4f08-8098-fcb7482adc26")
 	)
 	(segment
@@ -39854,7 +39854,7 @@
 		(end 100.4366 90.75)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "bff75c0a-b98e-4ba2-817e-4e19df060765")
 	)
 	(segment
@@ -39862,7 +39862,7 @@
 		(end 100.8983 95.9617)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "c666b439-b205-4cc8-b722-04cbde5c29d4")
 	)
 	(segment
@@ -39870,7 +39870,7 @@
 		(end 107.95 90.8)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "cadf4261-694d-4b95-8c18-04228af93b11")
 	)
 	(segment
@@ -39878,7 +39878,7 @@
 		(end 108.1372 73.5608)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "cdd50d98-723d-4cdb-b588-9bf4cdc15e64")
 	)
 	(segment
@@ -39886,7 +39886,7 @@
 		(end 107.95 82.9625)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "d589b865-2270-42aa-ba4b-dbdf1120172a")
 	)
 	(segment
@@ -39894,7 +39894,7 @@
 		(end 106.5044 66.825)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "d641ce03-94cd-43e5-a33f-f7e16f8cb60b")
 	)
 	(segment
@@ -39902,7 +39902,7 @@
 		(end 108.6869 87.4631)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "d667cd1e-8a2d-46dc-aa31-66ef6d0c4949")
 	)
 	(segment
@@ -39910,7 +39910,7 @@
 		(end 98.2283 86.905)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "dbbbf0cf-c969-4653-8e1e-7294a5347da6")
 	)
 	(segment
@@ -39918,7 +39918,7 @@
 		(end 107.95 61)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "dbd40666-5161-4b61-bd33-db5fbdd0d4fb")
 	)
 	(segment
@@ -39926,7 +39926,7 @@
 		(end 96.68 48.5767)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "de2d57bc-7a21-4229-acd1-7039fc6db6b7")
 	)
 	(segment
@@ -39934,7 +39934,7 @@
 		(end 107.95 89.8125)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "dfff9053-fdb6-4c40-92b6-d98230eed8bd")
 	)
 	(segment
@@ -39942,7 +39942,7 @@
 		(end 97.9125 95.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "e287a73b-bae8-4118-a1f1-a54cdfeaf41d")
 	)
 	(segment
@@ -39950,7 +39950,7 @@
 		(end 108.541 70.5859)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "e58d1bf2-5935-4140-9d36-f2494dbb1251")
 	)
 	(segment
@@ -39958,7 +39958,7 @@
 		(end 102.9075 66.3182)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "ec77ccce-7d47-4ed3-95c7-eb34a1d7bd41")
 	)
 	(segment
@@ -39966,7 +39966,7 @@
 		(end 107.0515 80.1015)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "f326b13b-bd42-4e77-8a9b-a1e0719dd060")
 	)
 	(segment
@@ -39974,7 +39974,7 @@
 		(end 106.95 62)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "f33c7b91-7505-4770-bf51-94bbeb3ca9c0")
 	)
 	(segment
@@ -39982,7 +39982,7 @@
 		(end 107.95 58.0375)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "f4e7b5eb-d36d-4a6a-b045-7b4e6b4d96b2")
 	)
 	(segment
@@ -39990,7 +39990,7 @@
 		(end 97.002 64.8009)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "f89c5335-30c8-44e9-b918-4be4d6a5ddeb")
 	)
 	(segment
@@ -39998,7 +39998,7 @@
 		(end 108.1372 71.5503)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "fd74e027-12fd-48df-b3c8-2903879dae34")
 	)
 	(segment
@@ -40006,7 +40006,7 @@
 		(end 97.95 68.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "ff4eb7d1-e367-431e-8a6e-238ac96e2051")
 	)
 	(via
@@ -40014,7 +40014,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "4cc2a384-5375-47c2-8236-feefe85650a4")
 	)
 	(via
@@ -40022,7 +40022,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "e078adda-5bbb-4d77-bd82-ec9653c2142d")
 	)
 	(via
@@ -40030,7 +40030,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "ebbb0d57-8211-49b4-b4ba-7a76902c86bc")
 	)
 	(segment
@@ -40038,7 +40038,7 @@
 		(end 103.148 52.6865)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "201278d9-ac52-4aee-8e43-c5632701f452")
 	)
 	(segment
@@ -40046,7 +40046,7 @@
 		(end 105.32 52.9067)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "57986eba-9455-4a09-a9af-2ace902fde5c")
 	)
 	(segment
@@ -40054,7 +40054,7 @@
 		(end 105.32 47.425)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "675863a4-9092-4c1d-b3d7-115088cb1d20")
 	)
 	(segment
@@ -40062,7 +40062,7 @@
 		(end 99.2926 76.9191)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "7598eded-bb4d-44e5-91bd-25c3f1c32861")
 	)
 	(segment
@@ -40070,7 +40070,7 @@
 		(end 102.7172 53.3439)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "7a1418aa-012e-4f78-9600-0c2318b9e04f")
 	)
 	(segment
@@ -40078,7 +40078,7 @@
 		(end 96.68 47.425)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "8025ac19-b0ef-4027-ab32-92f5780f502b")
 	)
 	(segment
@@ -40086,7 +40086,7 @@
 		(end 105.32 52.9067)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "807569e3-5101-4945-981d-ae4c64ea8334")
 	)
 	(segment
@@ -40094,7 +40094,7 @@
 		(end 99.2926 78.6574)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "a2d9d482-454d-4628-ae94-8bacff5899d2")
 	)
 	(segment
@@ -40102,7 +40102,7 @@
 		(end 102.7172 53.1173)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "a71ed172-9543-40b0-af70-4c5861aba898")
 	)
 	(segment
@@ -40110,7 +40110,7 @@
 		(end 105.0998 52.6865)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(uuid "b2228618-9a8e-4429-8fda-b1601ad62fb0")
 	)
 	(segment
@@ -41405,7 +41405,7 @@
 		(end 95.7867 65.95)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "03aeca57-c8c5-49aa-b84d-8104d75bd9ea")
 	)
 	(segment
@@ -41413,7 +41413,7 @@
 		(end 98.6 52.18)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "0ecc18f7-10df-4634-a18a-ef95ba8d4712")
 	)
 	(segment
@@ -41422,7 +41422,7 @@
 		(width 0.65)
 		(locked yes)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "1346eb6c-fbad-46cd-a4bd-129f765e1250")
 	)
 	(segment
@@ -41430,7 +41430,7 @@
 		(end 104.281 82.289)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "18a4a8fb-734f-4b52-beba-d430c3253926")
 	)
 	(segment
@@ -41438,7 +41438,7 @@
 		(end 95.7867 64.05)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "34652678-2062-4eab-b09c-658dad8c13b2")
 	)
 	(segment
@@ -41446,7 +41446,7 @@
 		(end 102.1147 79.05)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "3d113b6b-a991-41b9-911a-bd2aaac14266")
 	)
 	(segment
@@ -41454,7 +41454,7 @@
 		(end 101.8625 79.05)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "475b5068-98b3-4f5f-affe-ee8be84170e2")
 	)
 	(segment
@@ -41462,7 +41462,7 @@
 		(end 103.2482 80.1835)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "4d6f105d-e1a6-4ed5-a250-e8f24cf26e43")
 	)
 	(segment
@@ -41470,7 +41470,7 @@
 		(end 96.05 80)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "69dd6a76-dee1-4ea8-a9d4-677d04e2b0b7")
 	)
 	(segment
@@ -41478,7 +41478,7 @@
 		(end 101.8625 79.05)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "6ffa7ff7-b99b-4dc4-aa96-dc4774f92fb5")
 	)
 	(segment
@@ -41486,7 +41486,7 @@
 		(end 106.0875 80.9625)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "797aeea0-469c-4b79-b899-aa4efc0c5148")
 	)
 	(segment
@@ -41494,7 +41494,7 @@
 		(end 96.05 62.4066)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "8658b7a5-2487-4d98-8619-1837482d182c")
 	)
 	(segment
@@ -41502,7 +41502,7 @@
 		(end 106.05 81)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "9816b0ad-c945-4a7c-8ec2-03552df01833")
 	)
 	(segment
@@ -41510,7 +41510,7 @@
 		(end 96.05 62.4066)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "9fcc8f32-308d-4809-a329-b1a30945982d")
 	)
 	(segment
@@ -41518,7 +41518,7 @@
 		(end 99.0732 54.2733)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "a102903a-e394-429e-8c8a-b340493ceb0f")
 	)
 	(segment
@@ -41527,7 +41527,7 @@
 		(width 0.65)
 		(locked yes)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "b3307183-89d7-45df-a345-5e4b81116e96")
 	)
 	(segment
@@ -41535,7 +41535,7 @@
 		(end 103.2482 81.2562)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "b539a2bc-502b-4ba2-a6a0-5b83d784c1a2")
 	)
 	(segment
@@ -41543,7 +41543,7 @@
 		(end 104.281 82.289)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "b91ad3d6-3665-45d3-9a50-f9632311a8b9")
 	)
 	(segment
@@ -41551,7 +41551,7 @@
 		(end 95.7867 64.05)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "b9e20ced-ae50-41c8-8110-c0fa653df8b3")
 	)
 	(segment
@@ -41559,7 +41559,7 @@
 		(end 96.0875 78.9531)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "c49fa857-a012-4163-9f59-e692a2bf44fe")
 	)
 	(segment
@@ -41567,7 +41567,7 @@
 		(end 96.101 62.4066)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "df6a0b99-37b0-40bb-b2c8-d2e1fb875a74")
 	)
 	(segment
@@ -41575,7 +41575,7 @@
 		(end 96.0875 78.9531)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "e171a97f-3a7f-4484-9a9a-f1eaad4291bd")
 	)
 	(segment
@@ -41583,7 +41583,7 @@
 		(end 104.401 82.289)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "e63889a6-37c6-4191-b01d-a3a83da527d1")
 	)
 	(segment
@@ -41591,7 +41591,7 @@
 		(end 105.69 81)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "eea0451a-7623-4c40-ac1a-a2aba805285d")
 	)
 	(segment
@@ -41599,7 +41599,7 @@
 		(end 98.6 53.8001)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "f2bea164-effe-42df-9d5b-7642a0b7213b")
 	)
 	(segment
@@ -41607,7 +41607,7 @@
 		(end 106.05 81)
 		(width 0.65)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "fa361a47-45ff-4bc0-86f4-f9aeaffd0904")
 	)
 	(segment
@@ -41615,7 +41615,7 @@
 		(end 101.7656 78.9531)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "fb4bc81a-8087-4c17-98e5-b43a9df67804")
 	)
 	(via
@@ -41623,7 +41623,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "237538e3-f501-4031-ac1e-0b72514dc7cb")
 	)
 	(via
@@ -41632,7 +41632,7 @@
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "38246975-9ada-464d-bbc9-a975ed259eaf")
 	)
 	(via
@@ -41640,7 +41640,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "48c79879-787c-4710-a831-009cc442594e")
 	)
 	(via
@@ -41648,7 +41648,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "65d76573-7b55-4f70-b24d-218f12fc8d05")
 	)
 	(via
@@ -41656,7 +41656,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "6f140105-b3c8-4d6a-9612-1a1679b89c35")
 	)
 	(via
@@ -41665,7 +41665,7 @@
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "6fae1591-0e48-41ea-bf6e-781203789cd2")
 	)
 	(via
@@ -41673,7 +41673,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "76b2b853-a1fd-4826-b547-19772a3299d4")
 	)
 	(via
@@ -41681,7 +41681,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "b837211c-d5d9-48d7-a92b-1e7fd4ecd575")
 	)
 	(via
@@ -41689,7 +41689,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "c6166502-2337-4558-90f1-41b69e26dc14")
 	)
 	(segment
@@ -41697,7 +41697,7 @@
 		(end 99.0732 55.2388)
 		(width 0.65)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "0dc7c60a-df54-4eed-b976-64177ac84b7d")
 	)
 	(segment
@@ -41705,7 +41705,7 @@
 		(end 103.4 56.2375)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "158631a5-ad26-4ea5-8188-d25943dc25cb")
 	)
 	(segment
@@ -41713,7 +41713,7 @@
 		(end 95.5268 99.4393)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "1c0e459f-eed1-4a1d-9c8b-56999f6bb90c")
 	)
 	(segment
@@ -41721,7 +41721,7 @@
 		(end 106.05 59.5)
 		(width 0.65)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "4262f6e4-30bd-4423-9df7-5277c40a7318")
 	)
 	(segment
@@ -41729,7 +41729,7 @@
 		(end 95.5268 66.2099)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "464f4d16-5efd-49f0-b92e-baffcec33416")
 	)
 	(segment
@@ -41737,7 +41737,7 @@
 		(end 96.05 80)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "496a1c88-19cf-4a02-8856-e27a4f586c09")
 	)
 	(segment
@@ -41746,7 +41746,7 @@
 		(width 0.65)
 		(locked yes)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "7fb95a70-3940-4cc4-88b8-fda253d90d47")
 	)
 	(segment
@@ -41754,7 +41754,7 @@
 		(end 96.101 62.4066)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "8c36a5e0-e621-4b42-96e3-a56d59eba79e")
 	)
 	(segment
@@ -41762,7 +41762,7 @@
 		(end 95.7867 65.95)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "9d4a22d9-e651-4c67-ad45-d4017687424e")
 	)
 	(segment
@@ -41770,7 +41770,7 @@
 		(end 99.0732 58.6375)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "a7800a93-0c79-4df7-be2e-55932a3a083b")
 	)
 	(segment
@@ -41779,7 +41779,7 @@
 		(width 0.65)
 		(locked yes)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "b278983f-d2af-4372-b064-ce0068d6e103")
 	)
 	(segment
@@ -41788,7 +41788,7 @@
 		(width 0.65)
 		(locked yes)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "be51429b-79ca-496d-828e-f07f4b017c99")
 	)
 	(segment
@@ -41796,7 +41796,7 @@
 		(end 105.8109 59.7391)
 		(width 0.65)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "c04ea8f9-5160-4d35-a9ce-1bc9b52c516c")
 	)
 	(segment
@@ -41804,7 +41804,7 @@
 		(end 95.5268 79.4768)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "d6505cb6-2649-4570-be0b-9b9d1bed69e6")
 	)
 	(segment
@@ -41812,7 +41812,7 @@
 		(end 103.4 53.3)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "d6796f0b-89cc-47b5-861a-b29a56f7e036")
 	)
 	(segment
@@ -41820,7 +41820,7 @@
 		(end 95.5268 80.5232)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "e07d7505-2737-48bb-80bf-f2deb5e2f601")
 	)
 	(segment
@@ -41828,7 +41828,7 @@
 		(end 96.101 65.6357)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "eb089fa5-213a-408e-9382-a6caab5777f2")
 	)
 	(segment
@@ -41836,7 +41836,7 @@
 		(end 99.0732 58.6375)
 		(width 0.65)
 		(layer "B.Cu")
-		(net "Net-(U10-VCC)")
+		(net "VCC")
 		(uuid "eb40da0b-3d45-4acb-b793-fb7b959b8ead")
 	)
 	(segment
@@ -44268,7 +44268,7 @@
 		(end 105.05 62)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "083a41fa-368d-4765-8e58-6b6a5a2f6ebe")
 	)
 	(segment
@@ -44276,7 +44276,7 @@
 		(end 106.85 68.095)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "0d4ae572-677f-4ced-8e11-187f7ecb5015")
 	)
 	(segment
@@ -44284,7 +44284,7 @@
 		(end 104.1375 88.85)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "1fb56156-d2d6-4c06-b8fa-d0dbfd7f39d7")
 	)
 	(segment
@@ -44292,7 +44292,7 @@
 		(end 99.2075 65.32)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "27891780-d4a3-4b7c-a975-9c319a392d2b")
 	)
 	(segment
@@ -44300,7 +44300,7 @@
 		(end 98.0913 70.1634)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "2afe97ca-c67b-474b-a932-fe0523fba7dd")
 	)
 	(segment
@@ -44308,7 +44308,7 @@
 		(end 107.2235 68.095)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "38a1a75f-5ef6-475f-9d06-0990fe476446")
 	)
 	(segment
@@ -44316,7 +44316,7 @@
 		(end 105.05 62)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "3b269b55-3082-4f4d-884a-006a708ea3ae")
 	)
 	(segment
@@ -44324,7 +44324,7 @@
 		(end 105.05 63.755)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "3ef284e9-4a1f-4a4c-87cb-9d6f54618d2a")
 	)
 	(segment
@@ -44332,7 +44332,7 @@
 		(end 99.0242 87.6856)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "4afdb555-c983-4e39-8d36-acaef4e4b9b3")
 	)
 	(segment
@@ -44340,7 +44340,7 @@
 		(end 97.7134 70.1634)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "5503c589-9643-4f35-b426-4c66ecc6d85c")
 	)
 	(segment
@@ -44348,7 +44348,7 @@
 		(end 104.1375 88.85)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "72f7dedb-f048-45b8-a5f2-92897e86acef")
 	)
 	(segment
@@ -44356,7 +44356,7 @@
 		(end 97.4019 87.6856)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "739fbad9-835c-477b-8ea2-ead73510e345")
 	)
 	(segment
@@ -44364,7 +44364,7 @@
 		(end 108.1488 66.5066)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "754b89a3-595f-4505-9ddb-5544f8bfd198")
 	)
 	(segment
@@ -44372,7 +44372,7 @@
 		(end 96.05 68.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "79624e5d-ac75-4746-b2a2-2760c0d5a102")
 	)
 	(segment
@@ -44380,7 +44380,7 @@
 		(end 104.1899 61.1399)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "a678882a-bc38-4382-a4eb-b2ecd926b932")
 	)
 	(segment
@@ -44388,7 +44388,7 @@
 		(end 106.85 68.095)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "b15bef3b-1c56-4908-a68e-6090a02a1a9b")
 	)
 	(segment
@@ -44396,7 +44396,7 @@
 		(end 99.2075 69.0472)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "b798eddf-09b7-4361-8d16-2ebc2ae3f335")
 	)
 	(segment
@@ -44404,7 +44404,7 @@
 		(end 106.85 69.365)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "b7de4706-635b-4ce8-a11c-6bd21c566b03")
 	)
 	(segment
@@ -44412,7 +44412,7 @@
 		(end 104.7875 88.2)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "c61fc0de-9753-4e1c-b68c-82d70a5bd312")
 	)
 	(segment
@@ -44420,7 +44420,7 @@
 		(end 101.6993 87.632)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "d376a13a-0884-455f-b96c-8f698c3632c7")
 	)
 	(segment
@@ -44428,7 +44428,7 @@
 		(end 107.1972 65.555)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "d871daa3-32c0-491f-a7cd-061b7b7da315")
 	)
 	(segment
@@ -44436,7 +44436,7 @@
 		(end 106.05 88.2)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "dfd9e825-1ab9-42b2-bcc6-7f724ca680a1")
 	)
 	(segment
@@ -44444,7 +44444,7 @@
 		(end 106.0875 88.1625)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "e41519c1-c195-496d-bce8-39ab4584ed33")
 	)
 	(segment
@@ -44452,7 +44452,7 @@
 		(end 102.9195 87.632)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "f603723b-a04f-4068-a405-0e222022cdb4")
 	)
 	(segment
@@ -44460,7 +44460,7 @@
 		(end 108.1488 67.1697)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "f6bcbb2e-04b0-46c1-955c-046e6de24065")
 	)
 	(via
@@ -44468,7 +44468,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "4867fc24-f4db-4dd8-abe5-533ebeb72c8e")
 	)
 	(via
@@ -44476,7 +44476,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "51fa8e69-e525-4f14-920a-0e805b390b3b")
 	)
 	(via
@@ -44484,7 +44484,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "5d73c659-9ec6-4f5e-b11e-becf1d4d6b91")
 	)
 	(via
@@ -44492,7 +44492,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "7200b8ef-6b21-4936-b80a-f07578169ca9")
 	)
 	(via
@@ -44500,7 +44500,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "838c0471-4450-4e7f-97be-6dddf10354cd")
 	)
 	(via
@@ -44508,7 +44508,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "f741337b-c9c9-45e9-9fa8-00d6088b807d")
 	)
 	(segment
@@ -44516,7 +44516,7 @@
 		(end 96.6606 71.3454)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "343f165d-fed8-4936-8336-878853eacba1")
 	)
 	(segment
@@ -44524,7 +44524,7 @@
 		(end 97.9587 64.05)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "3de8a808-0888-4522-9456-3a10b605757c")
 	)
 	(segment
@@ -44532,7 +44532,7 @@
 		(end 101.1679 87.1006)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "5b3df1ac-396d-40cf-bac9-25c66b143302")
 	)
 	(segment
@@ -44540,7 +44540,7 @@
 		(end 96.6606 88.4269)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "615c6109-cb5f-4c8a-8bdd-49ae1cb4e11c")
 	)
 	(segment
@@ -44548,7 +44548,7 @@
 		(end 96.0875 89)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "6d7dc2fc-f66c-4cfc-8039-a03c8463b910")
 	)
 	(segment
@@ -44556,7 +44556,7 @@
 		(end 97.8426 70.1634)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "90492ca0-51bc-4353-b0d7-be521e44bd2b")
 	)
 	(segment
@@ -44564,7 +44564,7 @@
 		(end 100.5829 87.6856)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "987c28b2-5ebc-49f4-ad14-a0c741750736")
 	)
 	(segment
@@ -44572,7 +44572,7 @@
 		(end 100.8688 61.1399)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U11-VOUT)")
+		(net "VOUT")
 		(uuid "b344ea62-ca0d-43da-954d-90ef8d5e1db2")
 	)
 	(segment
@@ -45343,7 +45343,7 @@
 		(end 79.0875 76)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_5V")
+		(net "Net-(J2-Pin_1)")
 		(uuid "1e89bd11-879a-40bc-bbae-dc385223db10")
 	)
 	(segment
@@ -45351,7 +45351,7 @@
 		(end 78.9304 73.8804)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_5V")
+		(net "Net-(J2-Pin_1)")
 		(uuid "34890244-1854-43b9-9d9a-c1111fdeb832")
 	)
 	(segment
@@ -45359,7 +45359,7 @@
 		(end 82.05 73.8804)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_5V")
+		(net "Net-(J2-Pin_1)")
 		(uuid "3cd3554f-0082-4673-a165-11a845944c06")
 	)
 	(segment
@@ -45367,7 +45367,7 @@
 		(end 82.05 76)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_5V")
+		(net "Net-(J2-Pin_1)")
 		(uuid "3d2cbb87-aaf1-4589-8bb5-c5b12465de95")
 	)
 	(segment
@@ -45375,7 +45375,7 @@
 		(end 86.3104 73.8804)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_5V")
+		(net "Net-(J2-Pin_1)")
 		(uuid "6e66d432-00f6-4e7d-be81-71fae0293d6c")
 	)
 	(segment
@@ -45383,7 +45383,7 @@
 		(end 77.0875 78)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_5V")
+		(net "Net-(J2-Pin_1)")
 		(uuid "901f01c3-05d7-4892-bf65-cfc51d3d5c96")
 	)
 	(segment
@@ -45391,7 +45391,7 @@
 		(end 82.05 73.8804)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_5V")
+		(net "Net-(J2-Pin_1)")
 		(uuid "b9db7a57-392f-430a-b14a-b784db4bda75")
 	)
 	(via
@@ -45399,7 +45399,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "X10A_5V")
+		(net "Net-(J2-Pin_1)")
 		(uuid "2c29c454-de8d-414f-a89e-a93c9b253a04")
 	)
 	(segment
@@ -45407,7 +45407,7 @@
 		(end 67.05 62)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "X10A_5V")
+		(net "Net-(J2-Pin_1)")
 		(uuid "0c94a4cf-c763-47dd-b925-7af157676ca5")
 	)
 	(segment
@@ -45415,7 +45415,7 @@
 		(end 63 62)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "X10A_5V")
+		(net "Net-(J2-Pin_1)")
 		(uuid "4efd9b30-f8fa-472d-9e21-00fafef2c991")
 	)
 	(segment
@@ -45423,7 +45423,7 @@
 		(end 84.4087 75.0233)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "DAIKIN_TX")
+		(net "Net-(J2-Pin_2)")
 		(uuid "29ff200f-0eed-4904-ac6f-47834302f4c5")
 	)
 	(segment
@@ -45431,7 +45431,7 @@
 		(end 82.8017 76.6837)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "DAIKIN_TX")
+		(net "Net-(J2-Pin_2)")
 		(uuid "3102ac02-a2df-4ecb-ba50-590d39e5164e")
 	)
 	(segment
@@ -45439,7 +45439,7 @@
 		(end 86.0204 76.635)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "DAIKIN_TX")
+		(net "Net-(J2-Pin_2)")
 		(uuid "6579fc16-d02c-431f-95b5-77f0fc5986dd")
 	)
 	(segment
@@ -45447,7 +45447,7 @@
 		(end 83.4913 75.0233)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "DAIKIN_TX")
+		(net "Net-(J2-Pin_2)")
 		(uuid "8535a671-a25c-4f3c-9a88-c933aebeae12")
 	)
 	(segment
@@ -45455,7 +45455,7 @@
 		(end 81.4854 78)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "DAIKIN_TX")
+		(net "Net-(J2-Pin_2)")
 		(uuid "8f27661f-1bdb-43c7-a375-b393b06399c6")
 	)
 	(segment
@@ -45463,7 +45463,7 @@
 		(end 82.8017 75.7129)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "DAIKIN_TX")
+		(net "Net-(J2-Pin_2)")
 		(uuid "b3fe83f5-ed22-4ee1-ae21-c67d043d0905")
 	)
 	(segment
@@ -45471,7 +45471,7 @@
 		(end 86.525 76.635)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "DAIKIN_TX")
+		(net "Net-(J2-Pin_2)")
 		(uuid "d7b317f8-ee5c-4a6f-acb3-d68e63003cee")
 	)
 	(via
@@ -45479,7 +45479,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "DAIKIN_TX")
+		(net "Net-(J2-Pin_2)")
 		(uuid "7bab6527-9006-4678-b70e-162b52d1a4ec")
 	)
 	(segment
@@ -45487,7 +45487,7 @@
 		(end 62.3389 56.5)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "DAIKIN_TX")
+		(net "Net-(J2-Pin_2)")
 		(uuid "a8169d9f-8ccc-4de8-ace4-dafce951eeb6")
 	)
 	(segment
@@ -45495,7 +45495,7 @@
 		(end 60 56.5)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "DAIKIN_TX")
+		(net "Net-(J2-Pin_2)")
 		(uuid "d482d3f4-cedc-412b-836e-a05bd8770e1b")
 	)
 	(segment
@@ -45503,7 +45503,7 @@
 		(end 78.9125 73.0736)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "DAIKIN_TX")
+		(net "Net-(J2-Pin_2)")
 		(uuid "d9c6bd2e-1e3f-426d-83e4-24f3c2280fe9")
 	)
 	(segment
@@ -45511,7 +45511,7 @@
 		(end 86.525 75.365)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "DAIKIN_RX")
+		(net "Net-(J2-Pin_3)")
 		(uuid "11ae270f-c3df-4b12-a9b0-28dadcf52bdc")
 	)
 	(segment
@@ -45519,7 +45519,7 @@
 		(end 85.299 75.365)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "DAIKIN_RX")
+		(net "Net-(J2-Pin_3)")
 		(uuid "1a7bcbbc-f0b0-4724-a878-c63ac18a23f8")
 	)
 	(segment
@@ -45527,7 +45527,7 @@
 		(end 84.3712 74.4372)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "DAIKIN_RX")
+		(net "Net-(J2-Pin_3)")
 		(uuid "b64907da-d604-4b0b-880b-382bd4d660d9")
 	)
 	(via
@@ -45535,7 +45535,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "DAIKIN_RX")
+		(net "Net-(J2-Pin_3)")
 		(uuid "8fc740bc-d9a2-40c4-9e53-96cbc3ac90c5")
 	)
 	(segment
@@ -45543,7 +45543,7 @@
 		(end 60 54)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "DAIKIN_RX")
+		(net "Net-(J2-Pin_3)")
 		(uuid "3c23561a-3b24-4944-bb18-c85f1c1b5ce2")
 	)
 	(segment
@@ -45551,7 +45551,7 @@
 		(end 63.5396 54)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "DAIKIN_RX")
+		(net "Net-(J2-Pin_3)")
 		(uuid "a91a85b5-3b92-473d-8165-e4a0377a2ff9")
 	)
 	(segment
@@ -45559,7 +45559,7 @@
 		(end 86.525 77.905)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(uuid "0a41d671-d4cd-443e-ad48-b1dd74deef9f")
 	)
 	(segment
@@ -45567,7 +45567,7 @@
 		(end 85.855 77.905)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(uuid "10e1b409-cec9-47da-a82b-59d3b71adc54")
 	)
 	(segment
@@ -45575,7 +45575,7 @@
 		(end 68.95 58.7419)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(uuid "4a4c8af8-b44d-4b85-a460-0647fd9868dd")
 	)
 	(segment
@@ -45583,7 +45583,7 @@
 		(end 60 50.1017)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(uuid "54680678-beb9-4e1e-95d1-d10303fd02bd")
 	)
 	(segment
@@ -45591,7 +45591,7 @@
 		(end 68.95 62)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(uuid "84fbcae1-273c-4874-a7ab-35ff420da500")
 	)
 	(segment
@@ -45599,7 +45599,7 @@
 		(end 83.95 76.1627)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(uuid "8f3011b5-fe8b-43e9-ba6b-e413cf1240bd")
 	)
 	(segment
@@ -45607,7 +45607,7 @@
 		(end 60.3098 50.1017)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(uuid "e578842b-d2f8-48f9-8b81-c855ac45797f")
 	)
 	(via
@@ -45615,7 +45615,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(uuid "0cf1b573-be74-4319-a9d4-8c372d309388")
 	)
 	(via
@@ -45623,7 +45623,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(uuid "0d1c2bce-50be-41a8-9e6a-ec03786f104f")
 	)
 	(segment
@@ -45631,7 +45631,7 @@
 		(end 69.7873 62)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(uuid "1dbcfc65-a2ce-4124-80ae-c62116fefbd9")
 	)
 	(segment
@@ -45639,7 +45639,7 @@
 		(end 68.95 62)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(uuid "637b87de-7b85-415c-be83-3b7a5359a2a8")
 	)
 	(segment
@@ -47481,6 +47481,62 @@
 		(layer "B.Cu")
 		(net "UART0_RX")
 		(uuid "a4acfcaa-0065-426d-bbbd-b9486b388904")
+	)
+	(segment
+		(start 150.9125 157.3914)
+		(end 150.9125 154)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(J6-Pin_2)")
+		(uuid "24d7b184-f91a-400a-91eb-27d40359cb7f")
+	)
+	(segment
+		(start 151.3508 157.8297)
+		(end 150.9125 157.3914)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(J6-Pin_2)")
+		(uuid "8dd05a23-474c-4656-a677-bd3079e6d3fc")
+	)
+	(via
+		(at 151.3508 157.8297)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "Net-(J6-Pin_2)")
+		(uuid "93e80b30-9c29-4ec7-a918-304a537c1f6c")
+	)
+	(segment
+		(start 150 165.5)
+		(end 150 164.3983)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(J6-Pin_2)")
+		(uuid "62e462c5-445d-4658-91e4-b72287dfd38e")
+	)
+	(segment
+		(start 150.2908 164.3983)
+		(end 150 164.3983)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(J6-Pin_2)")
+		(uuid "ba1c6ab9-fb96-4265-a6ad-9b93190f9f61")
+	)
+	(segment
+		(start 151.3508 157.8297)
+		(end 151.3508 163.3383)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(J6-Pin_2)")
+		(uuid "e3af5ab5-f4d0-4dbf-9809-d8f30b729815")
+	)
+	(segment
+		(start 151.3508 163.3383)
+		(end 150.2908 164.3983)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(J6-Pin_2)")
+		(uuid "f4cd6fb2-eb75-4adc-9119-c06490ac55f7")
 	)
 	(segment
 		(start 86.045 106.25)
@@ -50377,6 +50433,54 @@
 		(uuid "ec2b1f31-9be3-4281-9ec7-aae0d3308b9e")
 	)
 	(via
+		(at 176.9125 84)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "Net-(J7-Pin_2)")
+		(uuid "e3cae6c7-0557-49e3-aa71-194ae5db8afa")
+	)
+	(segment
+		(start 176 72.5)
+		(end 176 73.6017)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(J7-Pin_2)")
+		(uuid "187e1920-3a4d-4b31-bcd8-488ec324f9a5")
+	)
+	(segment
+		(start 176.9125 84)
+		(end 177.2768 83.6357)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(J7-Pin_2)")
+		(uuid "1a979f43-9490-4464-92b9-dcc838e967a2")
+	)
+	(segment
+		(start 176.7116 73.6017)
+		(end 176 73.6017)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(J7-Pin_2)")
+		(uuid "2c4f904a-c820-43fd-9bd4-4eea68da1dc1")
+	)
+	(segment
+		(start 177.2768 74.1669)
+		(end 176.7116 73.6017)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(J7-Pin_2)")
+		(uuid "35a0f93f-13e4-4155-b2a1-9643954a9679")
+	)
+	(segment
+		(start 177.2768 83.6357)
+		(end 177.2768 74.1669)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(J7-Pin_2)")
+		(uuid "d1e034d3-44f0-462e-af3a-8ce0c97db920")
+	)
+	(via
 		(at 160.9125 84)
 		(size 0.6)
 		(drill 0.3)
@@ -50423,46 +50527,6 @@
 		(layer "B.Cu")
 		(net "Net-(J5-Pin_2)")
 		(uuid "dcdf4927-47b4-4903-a1bc-0c1bc56940d7")
-	)
-	(segment
-		(start 130.9125 154)
-		(end 131.2768 154.3643)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(J4-Pin_2)")
-		(uuid "318ee639-693c-4848-a2de-2c51092eff85")
-	)
-	(segment
-		(start 130 165.5)
-		(end 130 164.3983)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(J4-Pin_2)")
-		(uuid "3bba802c-1c7b-4804-8919-70fb7b3dea82")
-	)
-	(segment
-		(start 130.290799 164.3983)
-		(end 130 164.3983)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(J4-Pin_2)")
-		(uuid "5fcd9ad9-8c1b-4aa6-b7eb-9d880af4ab9d")
-	)
-	(segment
-		(start 131.2768 163.4123)
-		(end 130.290799 164.3983)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(J4-Pin_2)")
-		(uuid "6e7e4de0-9219-48a5-93d1-4aa5c56186e8")
-	)
-	(segment
-		(start 131.2768 154.3643)
-		(end 131.2768 163.4123)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(J4-Pin_2)")
-		(uuid "cccb2edb-42fa-4cce-9e95-2b3624b75b95")
 	)
 	(segment
 		(start 111.0625 111.05)
@@ -50753,111 +50817,47 @@
 		(uuid "c9dbb8af-1d9d-484b-9c1d-e2200370de01")
 	)
 	(segment
-		(start 150.9125 157.3914)
-		(end 150.9125 154)
+		(start 130.9125 154)
+		(end 131.2768 154.3643)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(J6-Pin_2)")
-		(uuid "24d7b184-f91a-400a-91eb-27d40359cb7f")
+		(net "Net-(J4-Pin_2)")
+		(uuid "318ee639-693c-4848-a2de-2c51092eff85")
 	)
 	(segment
-		(start 151.3508 157.8297)
-		(end 150.9125 157.3914)
+		(start 130 165.5)
+		(end 130 164.3983)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "Net-(J6-Pin_2)")
-		(uuid "8dd05a23-474c-4656-a677-bd3079e6d3fc")
-	)
-	(via
-		(at 151.3508 157.8297)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "Net-(J6-Pin_2)")
-		(uuid "93e80b30-9c29-4ec7-a918-304a537c1f6c")
+		(net "Net-(J4-Pin_2)")
+		(uuid "3bba802c-1c7b-4804-8919-70fb7b3dea82")
 	)
 	(segment
-		(start 150 165.5)
-		(end 150 164.3983)
+		(start 130.290799 164.3983)
+		(end 130 164.3983)
 		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(J6-Pin_2)")
-		(uuid "62e462c5-445d-4658-91e4-b72287dfd38e")
+		(layer "F.Cu")
+		(net "Net-(J4-Pin_2)")
+		(uuid "5fcd9ad9-8c1b-4aa6-b7eb-9d880af4ab9d")
 	)
 	(segment
-		(start 150.2908 164.3983)
-		(end 150 164.3983)
+		(start 131.2768 163.4123)
+		(end 130.290799 164.3983)
 		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(J6-Pin_2)")
-		(uuid "ba1c6ab9-fb96-4265-a6ad-9b93190f9f61")
+		(layer "F.Cu")
+		(net "Net-(J4-Pin_2)")
+		(uuid "6e7e4de0-9219-48a5-93d1-4aa5c56186e8")
 	)
 	(segment
-		(start 151.3508 157.8297)
-		(end 151.3508 163.3383)
+		(start 131.2768 154.3643)
+		(end 131.2768 163.4123)
 		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(J6-Pin_2)")
-		(uuid "e3af5ab5-f4d0-4dbf-9809-d8f30b729815")
-	)
-	(segment
-		(start 151.3508 163.3383)
-		(end 150.2908 164.3983)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(J6-Pin_2)")
-		(uuid "f4cd6fb2-eb75-4adc-9119-c06490ac55f7")
-	)
-	(via
-		(at 176.9125 84)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "Net-(J7-Pin_2)")
-		(uuid "e3cae6c7-0557-49e3-aa71-194ae5db8afa")
-	)
-	(segment
-		(start 176 72.5)
-		(end 176 73.6017)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(J7-Pin_2)")
-		(uuid "187e1920-3a4d-4b31-bcd8-488ec324f9a5")
-	)
-	(segment
-		(start 176.9125 84)
-		(end 177.2768 83.6357)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(J7-Pin_2)")
-		(uuid "1a979f43-9490-4464-92b9-dcc838e967a2")
-	)
-	(segment
-		(start 176.7116 73.6017)
-		(end 176 73.6017)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(J7-Pin_2)")
-		(uuid "2c4f904a-c820-43fd-9bd4-4eea68da1dc1")
-	)
-	(segment
-		(start 177.2768 74.1669)
-		(end 176.7116 73.6017)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(J7-Pin_2)")
-		(uuid "35a0f93f-13e4-4155-b2a1-9643954a9679")
-	)
-	(segment
-		(start 177.2768 83.6357)
-		(end 177.2768 74.1669)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(J7-Pin_2)")
-		(uuid "d1e034d3-44f0-462e-af3a-8ce0c97db920")
+		(layer "F.Cu")
+		(net "Net-(J4-Pin_2)")
+		(uuid "cccb2edb-42fa-4cce-9e95-2b3624b75b95")
 	)
 	(zone
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(layer "F.Cu")
 		(uuid "0749bdb8-abe1-48c1-a784-38fc67d2896b")
 		(hatch edge 0.5)
@@ -55551,7 +55551,7 @@
 		)
 	)
 	(zone
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(layer "F.Cu")
 		(uuid "57e38c96-5c2f-4c37-b672-633558e2c117")
 		(hatch edge 0.5)
@@ -56842,7 +56842,7 @@
 		)
 	)
 	(zone
-		(net "X10A_GND")
+		(net "/Isolated X10A UART/X10A_GND")
 		(layer "B.Cu")
 		(uuid "0fab373b-bade-439a-88eb-e68dc5718de2")
 		(hatch edge 0.5)
@@ -57022,7 +57022,7 @@
 		)
 	)
 	(zone
-		(net "/Isolated USB data and power/USB_H_GND")
+		(net "USB_H_GND")
 		(layer "B.Cu")
 		(uuid "33a3f228-4c7a-46c3-9bfe-19a5eb64f438")
 		(hatch edge 0.5)

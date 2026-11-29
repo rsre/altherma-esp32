@@ -24,7 +24,7 @@ def main():
     if any(not z.GetIsRuleArea() for z in board.Zones()):
         raise RuntimeError('Board already has pours; do not add them twice')
     ground=board.FindNet('GND')
-    primary=board.FindNet('X10A_GND')
+    primary=board.FindNet(aliases['X10A_GND'])
     mainpoly=[(50.5,85.5),(92.3,85.5),(92.3,108.5),(113,108.5),
               (113,45.5),(184.5,45.5),(184.5,179.5),(50.5,179.5)]
     primarypoly=[(50.5,45.5),(79.5,45.5),(79.5,70.5),(84.8,70.5),(84.8,81.5),(50.5,81.5)]

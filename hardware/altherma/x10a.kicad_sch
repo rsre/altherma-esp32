@@ -1128,34 +1128,16 @@
 		(uuid "2bd12f29-f418-4bcf-8ff7-71a5021212af")
 	)
 	(junction
-		(at 124.46 104.14)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "306f746c-14d2-4cd2-bac7-bed6f63ead5b")
-	)
-	(junction
 		(at 137.16 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "35d6fa22-66ea-4005-a765-14fbd720cd2a")
 	)
 	(junction
-		(at 124.46 106.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3cbfac9c-5faf-4fb4-b4a2-842e140478af")
-	)
-	(junction
 		(at 243.84 82.55)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3d9a3096-103c-4c4b-adcc-04136ac7d0d4")
-	)
-	(junction
-		(at 124.46 111.76)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4b073d32-a375-4b56-84bc-6c6ea45a4cb5")
 	)
 	(junction
 		(at 203.2 101.6)
@@ -1168,12 +1150,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8c4e3a3b-960d-5bb1-a0b0-53e68b377446")
-	)
-	(junction
-		(at 123.19 97.79)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9bb485d1-5c45-44a8-b006-5d7626c75a3f")
 	)
 	(junction
 		(at 203.2 86.36)
@@ -1265,16 +1241,6 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 114.3) (xy 124.46 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "21d9d810-bcfe-4c32-86e6-c1d1649605fc")
-	)
-	(wire
-		(pts
 			(xy 166.37 82.55) (xy 243.84 82.55)
 		)
 		(stroke
@@ -1312,16 +1278,6 @@
 			(type default)
 		)
 		(uuid "3ecd4261-2240-4ba3-b903-a1daf7d29fa3")
-	)
-	(wire
-		(pts
-			(xy 124.46 97.79) (xy 123.19 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fabebac-72f2-42c9-a11b-13c28f3003c2")
 	)
 	(wire
 		(pts
@@ -1455,16 +1411,6 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 101.6) (xy 124.46 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bd5b2eb9-665e-4c7f-89e6-cffc3baa248e")
-	)
-	(wire
-		(pts
 			(xy 137.16 121.92) (xy 140.97 121.92)
 		)
 		(stroke
@@ -1472,16 +1418,6 @@
 			(type default)
 		)
 		(uuid "bd80ba1d-615f-5fc9-9e00-eb480a873bb8")
-	)
-	(wire
-		(pts
-			(xy 123.19 82.55) (xy 123.19 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bdff8110-807a-5d05-a8e9-ede294ffba6a")
 	)
 	(wire
 		(pts
@@ -1535,26 +1471,6 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 97.79) (xy 123.19 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d0bd3eb4-1bd9-42a9-a696-b7de9ffa4d4d")
-	)
-	(wire
-		(pts
-			(xy 124.46 109.22) (xy 124.46 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d4ef41bc-6ddf-42c7-abc3-71994292203f")
-	)
-	(wire
-		(pts
 			(xy 160.02 106.68) (xy 160.02 111.76)
 		)
 		(stroke
@@ -1582,6 +1498,16 @@
 			(type default)
 		)
 		(uuid "e87a7180-a2cd-53db-8f40-38b3c26f6486")
+	)
+	(wire
+		(pts
+			(xy 123.19 82.55) (xy 123.19 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e90c288b-0a7b-4cb0-be0b-cf7b1ad050c4")
 	)
 	(wire
 		(pts
@@ -1613,28 +1539,6 @@
 		)
 		(uuid "f27b0cea-212f-5a9b-8f90-a1b09c62145f")
 	)
-	(global_label "X10A_5V"
-		(shape input)
-		(at 124.46 97.79 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "0a66861d-7432-4bb5-9838-30a24942877a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 124.46 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
 	(global_label "GND"
 		(shape input)
 		(at 226.06 106.68 0)
@@ -1647,72 +1551,6 @@
 		(uuid "306f0642-dd2b-5cc2-8431-4b1d413bcb7e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 226.06 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
-	(global_label "X10A_GND"
-		(shape input)
-		(at 124.46 114.3 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "35527ffe-9b20-52ea-a91b-e380d44975f6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 124.46 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
-	(global_label "DAIKIN_TX"
-		(shape input)
-		(at 124.46 101.6 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "5d219938-5706-5bcb-bffe-fdd4bc9616e1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 124.46 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
-	(global_label "DAIKIN_RX"
-		(shape input)
-		(at 124.46 109.22 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "6bbfe99b-3d46-5dbf-a898-67294c9c4791")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 124.46 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2837,4 +2675,12 @@
 			)
 		)
 	)
+
+  (label "X10A_GND"
+  (at 137.16 111.76 0)
+  (effects
+    (font
+      (size 1 1))
+    (justify left bottom))
+  (uuid "c7c33192-47fd-5926-b72b-2ffc805f8dec"))
 )
