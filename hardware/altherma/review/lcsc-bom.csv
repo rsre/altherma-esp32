@@ -1,5 +1,5 @@
 Comment,Designator,Footprint,LCSC Part #,Manufacturer,MPN,Quantity,Stock at check,Minimum order,Checked at,Product URL
-ESP32-C6-MINI-1-N4,U1,Altherma:ESP32_C6_MINI_1,C5736265,ESPRESSIF,ESP32-C6-MINI-1-N4,1,4784,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C5736265.html
+ESP32-C6-MINI-1-H8,U1,Altherma:ESP32_C6_MINI_1,C42403058,ESPRESSIF,ESP32-C6-MINI-1-H8,1,295,1,2026-11-29T22:11:41+00:00,https://www.lcsc.com/product-detail/C42403058.html
 CA-IF42088,U2,Altherma:CA_IF42088_QFN24,C39673499,Chipanalog,CA-IF42088,1,3865,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C39673499.html
 AP63205WU-7,U3,Altherma:TSOT26,C2071056,DIODES,AP63205WU-7,1,25191,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C2071056.html
 ISO6721BDR,U5,Altherma:SOIC8,C5216430,TI,ISO6721BDR,1,2540,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C5216430.html

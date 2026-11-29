@@ -8,31 +8,33 @@
       "references": [
         "U1"
       ],
-      "lcsc": "C5736265",
+      "lcsc": "C42403058",
       "manufacturer": "ESPRESSIF",
-      "mpn": "ESP32-C6-MINI-1-N4",
-      "package": "SMD-53P",
-      "url": "https://www.lcsc.com/product-detail/C5736265.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/8c9e790e742a6ae68ec7257bca2d3e51.pdf?productCode=C5736265",
-      "stock": 4784,
+      "mpn": "ESP32-C6-MINI-1-H8",
+      "package": "SMD,16.6x13.2mm",
+      "url": "https://www.lcsc.com/product-detail/C42403058.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/d68df2584c3c6f15c23c2e596bed6651.pdf?productCode=C42403058",
+      "stock": 295,
       "minimum_order": 1,
       "order_multiple": 1,
       "specifications": {
-        "Frequency Range": "2.4GHz",
+        "Frequency Range": "2.484GHz",
         "Voltage - Supply": "3V~3.6V",
-        "Utilized IC / Part": "ESP32-C6FH4",
-        "Output Power": "21dBm",
+        "Utilized IC / Part": "ESP32-C6FH8",
+        "Output Power": "20.5dBm",
         "Antenna Type": "On-board PCB Antenna",
-        "Sensitivity": "-106dBm",
-        "Receive  Current": "71mA",
-        "Features": "Integrated Bluetooth function;Integrated Zigbee function",
-        "Interface": "GPIO;SPI;UART;I2C;I2S",
-        "Operating Temperature": "-40\u2103~+85\u2103",
-        "Current Of Transmitting": "354mA"
+        "Wireless Standard": "IEEE802.11b/g/n/ax;Bluetooth5.3;IEEE802.15.4;Thread1.3",
+        "Sensitivity": "-99.2dBm;-96.8dBm;-93.6dBm",
+        "Receive  Current": "78mA;82mA",
+        "Interface": "UART;SPI;I2C",
+        "Operating Temperature": "-40\u2103~+105\u2103",
+        "Current Of Transmitting": "382mA;316mA;295mA;280mA"
       },
-      "evidence_sha256": "344f16537c620ad1b5cbf4fb7b308626299af728d8e7e5b2c56550b9d3b4293a",
+      "evidence_sha256": "0a66714fd76b5c4cc6db6a60e777174ac1d886851987e73feef56e90f2444a0c",
       "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
+      "checked_at": "2026-11-29T22:11:41+00:00",
+      "value": "ESP32-C6-MINI-1-H8",
+      "note": "8 MB flash and -40 to +105 C module rating; same MINI-1 pinout, land pattern and PCB antenna. Board temperature rating is not established by the module rating."
     },
     {
       "references": [

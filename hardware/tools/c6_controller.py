@@ -12,7 +12,7 @@ def populate(c):
         '28':'PUMP_RELAY','30':'UART0_RX','31':'UART0_TX'})
     def add(ref,sym,value,fp,nets,x,y,angle=0,bom=True):
         c.add(ref,sym,value,fp,nets,0,0,x,y,angle,bom)
-    add('U1','ESP32_C6_MINI_1','ESP32-C6-MINI-1-N4','ESP32_C6_MINI_1',pins,120,51.2)
+    add('U1','ESP32_C6_MINI_1','ESP32-C6-MINI-1-H8','ESP32_C6_MINI_1',pins,120,51.2)
     add('JP3','J2','DAIKIN POWER ENABLE','Header2',{'1':'+5V_SYS','2':'DAIKIN_5V_FEED'},119,78,90)
     add('D10','D','SS14','SMA',{'1':'+5V_MCU','2':'USB_ISO_5V'},126,106,90)
     add('D11','D','SS14','SMA',{'1':'+5V_MCU','2':'DAIKIN_5V_FEED'},130,74,90)

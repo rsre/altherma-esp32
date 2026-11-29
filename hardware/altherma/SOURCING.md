@@ -5,7 +5,7 @@ number and LCSC order code, grouped into **52 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). New USB selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). New USB and H8 module selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -25,7 +25,7 @@ driver. U6, R30, R31, C33 and J13 are omitted from the BOM.
 
 | References | Selected part | LCSC | Design consequence |
 | --- | --- | --- | --- |
-| U1 | Espressif ESP32-C6-MINI-1-N4 | [C5736265](https://www.lcsc.com/product-detail/C5736265.html) | C6 module and GPIO map retained |
+| U1 | Espressif ESP32-C6-MINI-1-H8 | [C42403058](https://www.lcsc.com/product-detail/C42403058.html) | 8 MB flash; −40 to +105 °C module rating; same MINI-1 pinout, footprint and GPIO map |
 | U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | Replaces MAX22088; verified QFN24 land pattern; R15 = 180 kΩ on DTA pin 24 |
 | U7 | Diodes AP2114H-3.3TRG1 | [C150716](https://www.lcsc.com/product-detail/C150716.html) | Low-dropout 3.3 V / 1 A regulator; H pinout 1 GND, 2/tab OUT, 3 IN; C35 increased to 22 µF |
 | D5 | MDD SMBJ16A | [C2993982](https://www.lcsc.com/product-detail/C2993982.html) | Replaces SMBJ24A; 16 V standoff / 26 V tabulated clamp for the CA part’s 28 V absolute maximum |
@@ -41,6 +41,14 @@ U5 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
 U8 USBLC6-2SC6 ([C7519](https://www.lcsc.com/product-detail/C7519.html))
 
 ## Electrical checks behind the selections
+
+U1's H8 selection uses the same pin definitions and recommended land pattern
+as the N4 in the [Espressif module datasheet](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf).
+The 3.3 V supply, reset/boot circuitry, antenna exclusion and routing are retained.
+Firmware must configure 8 MB flash and a matching partition table to use the
+additional capacity. The higher module temperature rating does not establish
+the board's operating temperature range. LCSC's live product-page inventory
+reported 295 immediately available units at the U1 check timestamp in the manifest.
 
 CA-IF42088 is not treated as a generic label replacement for MAX22088. Its
 manufacturer datasheet identifies pad 24 as **DTA**, rather than NC. At the

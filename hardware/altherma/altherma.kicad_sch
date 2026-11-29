@@ -5998,7 +5998,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-C6-MINI-1-N4"
+		(property "Value" "ESP32-C6-MINI-1-H8"
 			(at 210.058 60.706 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6019,7 +6019,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/8c9e790e742a6ae68ec7257bca2d3e51.pdf?productCode=C5736265"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/d68df2584c3c6f15c23c2e596bed6651.pdf?productCode=C42403058"
 			(at 102.87 7.62 0)
 			(hide yes)
 			(show_name no)
@@ -6051,7 +6051,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESP32-C6-MINI-1-N4"
+		(property "MPN" "ESP32-C6-MINI-1-H8"
 			(at 102.87 7.62 0)
 			(hide yes)
 			(show_name no)
@@ -6062,7 +6062,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5736265"
+		(property "LCSC" "C42403058"
 			(at 102.87 7.62 0)
 			(hide yes)
 			(show_name no)
@@ -6073,7 +6073,7 @@
 				)
 			)
 		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C5736265.html"
+		(property "LCSC URL" "https://www.lcsc.com/product-detail/C42403058.html"
 			(at 102.87 7.62 0)
 			(hide yes)
 			(show_name no)

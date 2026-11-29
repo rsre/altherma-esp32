@@ -60,7 +60,9 @@ The AP63205's 5 V output directly supplies `+5V_SYS`. JP3 enables the P1/P2
 supply through D11. USB supplies `+5V_MCU` through the **isolated** U4 converter
 and D10. D10/D11 prevent backfeeding either supply. JP3 may remain fitted with
 USB connected; remove it for USB bench power independent of the P1/P2 feed.
-U7 AP2114H-3.3TRG1 supplies 3.3 V to the ESP32-C6-MINI-1-N4 and peripherals.
+U7 AP2114H-3.3TRG1 supplies 3.3 V to the ESP32-C6-MINI-1-H8 and peripherals.
+The module has 8 MB flash and a −40 to +105 °C ambient rating; the complete
+board's temperature range still requires validation.
 The GPIO map, native Serial/JTAG and BOOT/RESET procedure remain unchanged.
 U1 moves to (129, 51.2) mm to preserve its antenna exclusion beside the USB port.
 
@@ -113,7 +115,7 @@ Verify power-up, brownout and source-current changes on hardware.
 The ESP32, sensors, relay controls and J15 recovery header remain P1/P2-referenced.
 An ordinary USB-UART adapter at J15, grounded test equipment or other external
 wiring can bypass the isolation provided at J14. Use J14 for isolated programming.
-See the [C6 reference](../../docs/esp32-c6-mini-1.md).
+See the [C6 reference](../../docs/esp32-c6/esp32-c6-mini-1.md).
 
 ESP32 GPIO22 (module pad 28) drives the NPN relay-input sink for the pump
 through R49 and Q4. The external relay module takes power from `VRELAY_EXT`, supplied at J11,
@@ -222,7 +224,7 @@ excluded from the BOM and placement exports.
 
 Checked references:
 
-- [ESP32-C6 reference and module pin map](../../docs/esp32-c6-mini-1.md),
+- [ESP32-C6 reference and module pin map](../../docs/esp32-c6/esp32-c6-mini-1.md),
   including local copies of Espressif's module datasheet and DevKitM-1 schematic,
   and the regulator datasheet. The controller reset/boot, decoupling and native
   USB circuit are adapted from Espressif's reference, with P1/P2/USB diode power OR.

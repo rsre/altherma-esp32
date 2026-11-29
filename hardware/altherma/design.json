@@ -1407,7 +1407,7 @@
   {
     "ref": "U1",
     "symbol": "ESP32_C6_MINI_1",
-    "value": "ESP32-C6-MINI-1-N4",
+    "value": "ESP32-C6-MINI-1-H8",
     "footprint": "ESP32_C6_MINI_1",
     "nets": {
       "1": "GND",
@@ -1455,11 +1455,11 @@
     "uuid": "7495af4c-5102-591d-bc22-0d5daf8b9e51",
     "sheet": "controller",
     "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/8c9e790e742a6ae68ec7257bca2d3e51.pdf?productCode=C5736265",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/d68df2584c3c6f15c23c2e596bed6651.pdf?productCode=C42403058",
     "manufacturer": "ESPRESSIF",
-    "mpn": "ESP32-C6-MINI-1-N4",
-    "lcsc": "C5736265",
-    "url": "https://www.lcsc.com/product-detail/C5736265.html"
+    "mpn": "ESP32-C6-MINI-1-H8",
+    "lcsc": "C42403058",
+    "url": "https://www.lcsc.com/product-detail/C42403058.html"
   },
   {
     "ref": "JP3",

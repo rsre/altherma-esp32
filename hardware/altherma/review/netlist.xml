@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/ricardo/Documents/GitHub/altherma-esp32/hardware/altherma/altherma.kicad_sch</source>
-    <date>2026-11-29T22:33:14</date>
+    <date>2026-11-29T23:11:53</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -820,23 +820,23 @@
       </units>
     </comp>
     <comp ref="U1">
-      <value>ESP32-C6-MINI-1-N4</value>
+      <value>ESP32-C6-MINI-1-H8</value>
       <footprint>Altherma:ESP32_C6_MINI_1</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/8c9e790e742a6ae68ec7257bca2d3e51.pdf?productCode=C5736265</datasheet>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/d68df2584c3c6f15c23c2e596bed6651.pdf?productCode=C42403058</datasheet>
       <fields>
         <field name="Manufacturer">ESPRESSIF</field>
-        <field name="MPN">ESP32-C6-MINI-1-N4</field>
-        <field name="LCSC">C5736265</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C5736265.html</field>
+        <field name="MPN">ESP32-C6-MINI-1-H8</field>
+        <field name="LCSC">C42403058</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C42403058.html</field>
         <field name="Footprint">Altherma:ESP32_C6_MINI_1</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/8c9e790e742a6ae68ec7257bca2d3e51.pdf?productCode=C5736265</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/d68df2584c3c6f15c23c2e596bed6651.pdf?productCode=C42403058</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Altherma" part="ESP32_C6_MINI_1" description="RF Module, ESP32-C6 SoC, Wi-Fi 802.11b/g/n/ax, Bluetooth, BLE, Zigbee, Thread, 32-bit, 3.3V, SMD, onboard antenna"/>
       <property name="Manufacturer" value="ESPRESSIF"/>
-      <property name="MPN" value="ESP32-C6-MINI-1-N4"/>
-      <property name="LCSC" value="C5736265"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C5736265.html"/>
+      <property name="MPN" value="ESP32-C6-MINI-1-H8"/>
+      <property name="LCSC" value="C42403058"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C42403058.html"/>
       <property name="Sheetname" value="altherma"/>
       <property name="Sheetfile" value="altherma.kicad_sch"/>
       <property name="ki_keywords" value="Radio BT ESP Espressif"/>

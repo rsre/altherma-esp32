@@ -1,7 +1,10 @@
 # ESP32-C6-MINI-1 reference
 
-U1 is a **soldered ESP32-C6-MINI-1-N4 module** with a PCB antenna and 4 MB
-flash.
+U1 is a **soldered ESP32-C6-MINI-1-H8 module** with a PCB antenna and 8 MB
+Quad SPI flash. Its specified ambient temperature range is −40 to +105 °C;
+this is the module rating, not a temperature rating for the complete board.
+The H8 uses the same MINI-1 pinout, land pattern and antenna exclusion as the
+previous N4 selection, so the GPIO assignments and PCB routing are unchanged.
 All pin numbers below are physical **module pads**, not development-board
 header numbers or ESP32 chip-package pins.
 
@@ -90,7 +93,8 @@ J15 UART0, sensors and relay controls remain controller/P1/P2-referenced.
   Cross TX/RX to a **3.3 V logic** USB-UART adapter. Power the board through
   USB or its P1/P2 feed; leave the adapter's power output disconnected.
   J15 has no DTR/RTS automatic-reset circuit; use the buttons for recovery.
-- Firmware must target ESP32-C6. Set GPIO22 LOW before enabling it as an
+- Firmware must target ESP32-C6 and configure 8 MB flash with a matching
+  partition table to use the full capacity. Set GPIO22 LOW before enabling it as an
   output; HIGH energizes the pump relay at J10 through R49/Q4. R50 holds the
   driver off while the MCU resets. No I²C expander initialization is required.
 

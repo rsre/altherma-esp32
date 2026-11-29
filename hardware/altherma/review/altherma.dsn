@@ -260,7 +260,7 @@
       (place D6 65000 -122000 front 0 (PN SMAJ5.0A))
     )
     (component Altherma:ESP32_C6_MINI_1
-      (place U1 129000 -51200 front 0 (PN "ESP32-C6-MINI-1-N4"))
+      (place U1 129000 -51200 front 0 (PN "ESP32-C6-MINI-1-H8"))
     )
     (component Altherma:USB_C_SH_2MD073
       (place J14 101000 -48500 front 180 (PN "TYPE-C 16PIN 2MD(073)"))

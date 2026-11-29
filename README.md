@@ -4,7 +4,7 @@ Targeting a Daikin D6V7.
 
 ## Features
 
-- ESP32-C6-MINI-1 for control, with USB-C programming and onboard 3.3 V regulation.
+- ESP32-C6-MINI-1-H8 with 8 MB flash for control, with USB-C programming and onboard 3.3 V regulation.
 - Uses the Chipanalog CA-IF42088 HBS transceiver.
 - Every fitted PCB component has an [LCSC ordering code](hardware/altherma/SOURCING.md).
 - Connects also on port X10A for extra information.
