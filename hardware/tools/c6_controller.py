@@ -100,8 +100,8 @@ def layout(l):
     l.place('TP3',20.32,148.59)
     l.place('#FLG01',96.52,151.13); l.place('#FLG02',20.32,148.59)
 
-    l.note('ISOLATED USB — data and power on sheet 5; controller remains P1/P2-referenced',210.82,132.08,1.4)
-    l.place('R37',261.62,151.13,90);l.place('R38',261.62,166.37,90)
+    l.note('ISOLATED USB — data and power on sheet 5; controller remains P1/P2-referenced',132.08,43.18,1.1)
+    usb_series_resistors(l)
     l.place('J15',365.76,151.13)
     l.note('UART0 recovery: GND / TX / RX / 3V3 (reference only). Use a 3.3 V logic adapter.\nWrite expander output 0x01 = 0x00 before direction 0x03 = 0xF7; P3 drives the pump relay. MCU reset retains its state.',20.32,198.12,1.05)
 
@@ -125,3 +125,16 @@ def layout(l):
             for name,y in [('Reference',139.7),('Value',142.24)]:
                 field=prop(item,name);field[3]=parse(f'(at 114.3 {y} 0)')
                 field[-1]=parse(l.effects(1))
+
+
+def usb_series_resistors(l):
+    """Keep the USB series resistors wired directly to the module."""
+    x,dm=l.p('U1.17');_,dp=l.p('U1.18')
+    l.place('R37',x+27.94,dm,90)
+    l.place('R38',x+27.94,dp+7.62,90)
+    l.join('U1.17','R37.1')
+    l.join('U1.18','R38.1',(x+10.16,dp),(x+10.16,dp+7.62))
+    for ref in ['R37','R38']:
+        px,py=l.p(ref+'.2')
+        l.wire(l.net(ref+'.2'),(px,py),(x+48.26,py))
+        l.tag(l.net(ref+'.2'),x+48.26,py,180)

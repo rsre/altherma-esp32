@@ -3048,16 +3048,13 @@
 		)
 	)
 	(text "ISOLATED USB — data and power on sheet 5; controller remains P1/P2-referenced"
-		(exclude_from_sim no)
-		(at 210.82 132.08 0)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-			(justify left)
-		)
-		(uuid "0213aee8-7371-5b99-b793-a33bc5645521")
-	)
+  (exclude_from_sim no)
+  (at 132.08 43.18 0)
+  (effects
+    (font
+      (size 1.1 1.1))
+    (justify left))
+  (uuid "0213aee8-7371-5b99-b793-a33bc5645521"))
 	(text "ESP32-C6-MINI-1 — 3.3 V module, native USB and GPIO expansion"
 		(exclude_from_sim no)
 		(at 20.32 17.78 0)
@@ -3172,12 +3169,7 @@
 		(color 0 0 0 0)
 		(uuid "6876989d-6368-55fd-93eb-33aa6874c323")
 	)
-	(junction
-		(at 104.14 156.21)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "696d2d77-d9db-4998-9d19-e975e139e0ac")
-	)
+
 	(junction
 		(at 40.64 80.01)
 		(diameter 0)
@@ -3214,30 +3206,15 @@
 		(color 0 0 0 0)
 		(uuid "8a9550e0-4ea7-55e1-a498-eddbc571ac9e")
 	)
-	(junction
-		(at 29.21 48.26)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a0544f78-70ac-4578-ab2d-1878242d0583")
-	)
-	(junction
-		(at 60.96 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ba9f66f4-88d9-4157-80b3-4d046fd088b6")
-	)
+
+
 	(junction
 		(at 238.76 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bb0ebb37-650e-5138-954f-c42efc7399ac")
 	)
-	(junction
-		(at 57.15 80.01)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bb17985b-3959-4d1b-b586-3684ad6c8dc4")
-	)
+
 	(junction
 		(at 184.15 171.45)
 		(diameter 0)
@@ -3268,12 +3245,7 @@
 		(color 0 0 0 0)
 		(uuid "e721778d-b98c-50b6-97f6-6cbf4898e356")
 	)
-	(junction
-		(at 50.8 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e8951cb5-c8b4-4307-925f-4f4df8abba16")
-	)
+
 	(junction
 		(at 96.52 40.64)
 		(diameter 0)
@@ -3424,16 +3396,7 @@
 		)
 		(uuid "16fa5a58-3015-4cad-b5c0-06f0397e648d")
 	)
-	(wire
-		(pts
-			(xy 265.43 151.13) (xy 270.51 151.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1734a870-f16d-5512-85b7-0ee6a53659ed")
-	)
+
 	(wire
 		(pts
 			(xy 111.76 78.74) (xy 116.84 78.74)
@@ -3454,16 +3417,7 @@
 		)
 		(uuid "181b864c-0125-5d8e-ab37-584aa71e3f9a")
 	)
-	(wire
-		(pts
-			(xy 29.21 40.64) (xy 60.96 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "184d37d0-35c9-55cd-895a-418b246d2003")
-	)
+
 	(wire
 		(pts
 			(xy 96.52 35.56) (xy 93.98 35.56)
@@ -3504,16 +3458,7 @@
 		)
 		(uuid "20935bf9-31bb-5fce-a326-d2a30fa4f414")
 	)
-	(wire
-		(pts
-			(xy 191.77 156.21) (xy 203.2 156.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "21024c84-0af0-5b9d-9306-47a876a7335f")
-	)
+
 	(wire
 		(pts
 			(xy 40.64 80.01) (xy 40.64 97.79)
@@ -3584,16 +3529,7 @@
 		)
 		(uuid "33eade8e-0fd7-50e3-9ae3-2b45b2b9c95d")
 	)
-	(wire
-		(pts
-			(xy 252.73 151.13) (xy 257.81 151.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "363579b3-3953-5d17-9d60-102d3ee66781")
-	)
+
 	(wire
 		(pts
 			(xy 238.76 64.77) (xy 238.76 81.28)
@@ -3604,16 +3540,7 @@
 		)
 		(uuid "37a23fe0-5eb4-5638-9f3b-45b62ed18b1a")
 	)
-	(wire
-		(pts
-			(xy 111.76 68.58) (xy 116.84 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "38cdd60d-376c-5274-bf03-b3f94e867fbd")
-	)
+
 	(wire
 		(pts
 			(xy 208.28 81.28) (xy 238.76 81.28)
@@ -3724,16 +3651,7 @@
 		)
 		(uuid "50191e98-986f-56e3-9734-7486bd2810d5")
 	)
-	(wire
-		(pts
-			(xy 184.15 163.83) (xy 184.15 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "540a2be1-f4cc-4ea7-8918-6224fe645567")
-	)
+
 	(wire
 		(pts
 			(xy 96.52 104.14) (xy 96.52 111.76)
@@ -3754,16 +3672,7 @@
 		)
 		(uuid "581df33a-f7cf-4c5b-83f9-32f73c4af24f")
 	)
-	(wire
-		(pts
-			(xy 265.43 166.37) (xy 270.51 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5be6fdd1-266f-50b2-a7f2-5c0def591094")
-	)
+
 	(wire
 		(pts
 			(xy 72.39 91.44) (xy 72.39 92.71)
@@ -3804,16 +3713,7 @@
 		)
 		(uuid "621865d6-7a86-546c-a259-ba605087eea7")
 	)
-	(wire
-		(pts
-			(xy 29.21 111.76) (xy 96.52 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6398aa93-4aaa-40e4-807d-c0783a21d126")
-	)
+
 	(wire
 		(pts
 			(xy 355.6 151.13) (xy 360.68 151.13)
@@ -3994,26 +3894,8 @@
 		)
 		(uuid "9518784f-f562-477b-8a3c-d48b21fbe1bd")
 	)
-	(wire
-		(pts
-			(xy 96.52 156.21) (xy 114.3 156.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "95db1420-e0f9-4248-ab9b-3e2bd3569bf4")
-	)
-	(wire
-		(pts
-			(xy 252.73 166.37) (xy 257.81 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "978196d9-7f4d-5724-81ee-dc0e71c0ea98")
-	)
+
+
 	(wire
 		(pts
 			(xy 111.76 60.96) (xy 116.84 60.96)
@@ -4404,16 +4286,7 @@
 		)
 		(uuid "eb74c428-434f-5d09-b461-3acdb7375cc7")
 	)
-	(wire
-		(pts
-			(xy 40.64 58.42) (xy 81.28 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ecd87a2c-f6ee-5b25-8de0-0b248152134c")
-	)
+
 	(wire
 		(pts
 			(xy 63.5 81.28) (xy 63.5 115.57)
@@ -4424,16 +4297,7 @@
 		)
 		(uuid "eece2ce3-9bc7-59f7-8ec6-f47dbaa944f1")
 	)
-	(wire
-		(pts
-			(xy 111.76 66.04) (xy 116.84 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ef5d81bd-e8eb-596a-bcbe-6081396b3eb4")
-	)
+
 	(wire
 		(pts
 			(xy 203.2 171.45) (xy 203.2 167.64)
@@ -4692,28 +4556,7 @@
 			)
 		)
 	)
-	(global_label "ESP_USB_DP"
-		(shape input)
-		(at 116.84 68.58 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "46a96427-02fb-59c9-aaf1-3279fff45d1c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 116.84 68.58 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+
 	(global_label "+3V3"
 		(shape input)
 		(at 196.85 151.13 180)
@@ -4890,28 +4733,7 @@
 			)
 		)
 	)
-	(global_label "ESP_USB_DM"
-		(shape input)
-		(at 116.84 66.04 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "83a95f16-edc8-5e87-8573-4872c1bf3392")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 116.84 66.04 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+
 	(global_label "GND"
 		(shape input)
 		(at 57.15 115.57 270)
@@ -5044,72 +4866,9 @@
 			)
 		)
 	)
-	(global_label "USB_CTRL_DP"
-		(shape input)
-		(at 270.51 166.37 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "c326daab-d001-540a-8c4c-6ff3ccef16e0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 270.51 166.37 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
-	(global_label "ESP_USB_DP"
-		(shape input)
-		(at 252.73 166.37 180)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify right)
-		)
-		(uuid "c3c6745c-73c1-58f3-89d6-d35156c29b80")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 252.73 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
-	(global_label "ESP_USB_DM"
-		(shape input)
-		(at 252.73 151.13 180)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify right)
-		)
-		(uuid "c454cd25-43f8-566f-8433-772b7f61cf0f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 252.73 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+
+
+
 	(global_label "P1P2_RX"
 		(shape input)
 		(at 76.2 66.04 180)
@@ -5176,28 +4935,7 @@
 			)
 		)
 	)
-	(global_label "USB_CTRL_DM"
-		(shape input)
-		(at 270.51 151.13 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "ea12bcb9-c016-575c-93ff-c2abc5eb7c75")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 270.51 151.13 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+
 	(global_label "+5V_MCU"
 		(shape input)
 		(at 154.94 148.59 180)
@@ -7765,127 +7503,94 @@
 		)
 	)
 	(symbol
-		(lib_id "Altherma:R")
-		(at 261.62 166.37 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bd0fbca4-06bc-5730-a33d-aa7b2448d071")
-		(property "Reference" "R38"
-			(at 261.62 161.29 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "22R 1%"
-			(at 261.62 163.83 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "Altherma:R0805"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17561"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 261.62 166.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "MPN" "0805W8F220JT5E"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C17561"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17561.html"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2396c571-e8e4-5035-a84e-d6f06745cdec")
-		)
-		(pin "2"
-			(uuid "e68443dc-83d9-586b-ab28-f4e1dfe7f7f8")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
-					(reference "R38")
-					(unit 1)
-				)
-			)
-		)
-	)
+  (lib_id "Altherma:R")
+  (at 139.70000000000002 76.2 90)
+  (unit 1)
+  (body_style 1)
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (in_pos_files yes)
+  (dnp no)
+  (uuid "bd0fbca4-06bc-5730-a33d-aa7b2448d071")
+  (property "Reference" "R38"
+    (at 139.70000000000002 71.12 90)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Value" "22R 1%"
+    (at 139.70000000000002 73.66 90)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Footprint" "Altherma:R0805"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17561"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Description" ""
+    (at 261.62 166.37 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F220JT5E"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17561"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17561.html"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "2396c571-e8e4-5035-a84e-d6f06745cdec"))
+  (pin "2"
+    (uuid "e68443dc-83d9-586b-ab28-f4e1dfe7f7f8"))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
+        (reference "R38")
+        (unit 1)))))
 	(symbol
 		(lib_id "Altherma:C")
 		(at 29.21 44.45 0)
@@ -8011,127 +7716,94 @@
 		)
 	)
 	(symbol
-		(lib_id "Altherma:R")
-		(at 261.62 151.13 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c4099cec-2505-5cb2-9cbb-932d008e8c9a")
-		(property "Reference" "R37"
-			(at 261.62 146.05 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "22R 1%"
-			(at 261.62 148.59 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "Altherma:R0805"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17561"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 261.62 151.13 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "MPN" "0805W8F220JT5E"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C17561"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17561.html"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "36c93061-92b5-596f-a1d4-3135980e4e03")
-		)
-		(pin "2"
-			(uuid "788a3b3a-f440-58d4-b5eb-882c7af6e20b")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
-					(reference "R37")
-					(unit 1)
-				)
-			)
-		)
-	)
+  (lib_id "Altherma:R")
+  (at 139.70000000000002 66.04 90)
+  (unit 1)
+  (body_style 1)
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (in_pos_files yes)
+  (dnp no)
+  (uuid "c4099cec-2505-5cb2-9cbb-932d008e8c9a")
+  (property "Reference" "R37"
+    (at 139.70000000000002 60.96000000000001 90)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Value" "22R 1%"
+    (at 139.70000000000002 63.50000000000001 90)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Footprint" "Altherma:R0805"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17561"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Description" ""
+    (at 261.62 151.13 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F220JT5E"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17561"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17561.html"
+    (at 0 0 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "36c93061-92b5-596f-a1d4-3135980e4e03"))
+  (pin "2"
+    (uuid "788a3b3a-f440-58d4-b5eb-882c7af6e20b"))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
+        (reference "R37")
+        (unit 1)))))
 	(symbol
 		(lib_id "Altherma:R")
 		(at 72.39 87.63 0)
@@ -9099,4 +8771,193 @@
 		)
 	)
 	(embedded_fonts no)
+
+  (wire
+  (pts
+    (xy 29.21 40.64)
+    (xy 50.8 40.64))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "3f4c3283-731a-5349-99e8-33747cb83a2c"))
+  (wire
+  (pts
+    (xy 50.8 40.64)
+    (xy 60.96 40.64))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "d168395f-6119-5551-b03f-6b6d2b59dc7d"))
+  (wire
+  (pts
+    (xy 191.77 156.21)
+    (xy 196.85 156.21))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "ed314ed7-2d21-594c-b323-d0e518abdb0c"))
+  (wire
+  (pts
+    (xy 196.85 156.21)
+    (xy 203.2 156.21))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "be12b6ba-e041-51c7-82ae-7ad2cdc03c3c"))
+  (wire
+  (pts
+    (xy 96.52 156.21)
+    (xy 100.33 156.21))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "6c5f9e59-ff01-5d32-a516-aa2f32f7f7bc"))
+  (wire
+  (pts
+    (xy 100.33 156.21)
+    (xy 104.14 156.21))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "e97c3f1d-23d1-5c1d-8ca7-9b12e156e2a9"))
+  (wire
+  (pts
+    (xy 104.14 156.21)
+    (xy 114.3 156.21))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "f9b467d2-5e15-5a95-8cd7-831380311c38"))
+  (wire
+  (pts
+    (xy 40.64 58.42)
+    (xy 68.58 58.42))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "b55936c4-ddae-5fdc-b1f6-b819eaf5c9e3"))
+  (wire
+  (pts
+    (xy 68.58 58.42)
+    (xy 81.28 58.42))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "b4900251-2f19-5afc-8a8d-235a9c1b2bb6"))
+  (wire
+  (pts
+    (xy 111.76 66.04)
+    (xy 135.89 66.04))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "1f5be97d-6989-5af5-94f6-8f1c29a1dbcd"))
+  (wire
+  (pts
+    (xy 111.76 68.58)
+    (xy 121.92 68.58))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "8e77f9de-936f-5cb5-9b53-b98fb084cca1"))
+  (wire
+  (pts
+    (xy 121.92 68.58)
+    (xy 121.92 76.2))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "c9ab2d54-8f13-5319-b160-0231c3add620"))
+  (wire
+  (pts
+    (xy 121.92 76.2)
+    (xy 135.89 76.2))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "2163a5b4-a362-5683-963c-894607953b62"))
+  (wire
+  (pts
+    (xy 29.21 111.76)
+    (xy 40.64 111.76))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "4c496a97-5749-5cc7-90b2-8747d2b1e9a5"))
+  (wire
+  (pts
+    (xy 40.64 111.76)
+    (xy 57.15 111.76))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "31503763-6c07-51ec-bf71-13922c524391"))
+  (wire
+  (pts
+    (xy 57.15 111.76)
+    (xy 96.52 111.76))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "ae457297-4fe0-5a52-bedb-59ee3e259c1e"))
+  (wire
+  (pts
+    (xy 184.15 163.83)
+    (xy 184.15 171.45))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "74d294aa-377c-597c-8e89-a63bbf1aaae3"))
+  (wire
+  (pts
+    (xy 184.15 171.45)
+    (xy 184.15 173.99))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "2f560949-b895-5311-8337-d2852f40630a"))
+  (wire
+  (pts
+    (xy 143.51 66.04)
+    (xy 160.02 66.04))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "556d5bf9-6534-5ac3-bda4-1ae8bb9a0301"))
+  (wire
+  (pts
+    (xy 143.51 76.2)
+    (xy 160.02 76.2))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "7fe93830-b5e3-5e15-9720-14c07f500fa7"))
+  (global_label "USB_CTRL_DM"
+  (shape input)
+  (at 160.02 66.04 180)
+  (effects
+    (font
+      (size 0.9 0.9))
+    (justify right))
+  (uuid "7a88ca88-5094-55a4-bfcc-ee87cb742b2a")
+  (property "Intersheetrefs" "${INTERSHEET_REFS}"
+    (at 160.02 66.04 180)
+    (effects
+      (font
+        (size 0.8 0.8))
+      (hide yes))))
+  (global_label "USB_CTRL_DP"
+  (shape input)
+  (at 160.02 76.2 180)
+  (effects
+    (font
+      (size 0.9 0.9))
+    (justify right))
+  (uuid "714b7b81-6bbc-531f-a777-79a0411c7a94")
+  (property "Intersheetrefs" "${INTERSHEET_REFS}"
+    (at 160.02 76.2 180)
+    (effects
+      (font
+        (size 0.8 0.8))
+      (hide yes))))
 )

@@ -327,7 +327,6 @@ def p1p2(l):
         l.join(first+'.2',r+'.1')
         l.join(d+'.1',r+'.1',(99.06,yy))
         l.tag(bus,48.26,yy); l.tag(ac,81.28,yy)
-    l.place('R9',172.72,134.62,90)
     # Startup transmitter inhibit. The ESP32 drives Q6, never the 5V RST node.
     l.place('Q6',208.28,170.18); l.place('R54',175.26,170.18,90)
     l.place('R55',193.04,187.96); l.place('R11',210.82,144.78)
@@ -335,9 +334,7 @@ def p1p2(l):
     l.join('R11.2','Q6.3')
     l.join('R55.2','Q6.2',(193.04,198.12),(210.82,198.12))
     l.tag('HBS_RST',210.82,157.48); l.tag('HBS_ENABLE_BASE',193.04,180.34); l.tag('GND',193.04,198.12)
-    # Receive / transmit input pull-ups remain short named connections to sheet 1.
-    l.place('R10',25.4,215.9); l.place('R12',63.5,215.9)
-    l.join('R10.1','R12.1',(25.4,203.2),(63.5,203.2)); l.tag('+3V3',25.4,203.2)
+    hbs_local_parts(l)
     # Buck output: input bypass, bootstrap loop, inductor, feedback and output bank.
     l.note('5V BUCK — powered from VRAW',119.38,208.28,1.5)
     l.place('U3',180.34,232.41); l.place('C11',134.62,237.49)
@@ -357,6 +354,23 @@ def p1p2(l):
     l.wire('GND',(180.34,251.46),(314.96,251.46))
     l.tag('HBS_VRAW',134.62,229.87); l.tag('GND',134.62,251.46)
     l.tag('+5V_SYS',281.94,229.87)
+
+
+def hbs_local_parts(l):
+    """Draw the termination and logic pull-ups at their transceiver pins."""
+    x,rx=l.p('U2.1')
+    _,tx=l.p('U2.2')
+    top=tx-20.32
+    l.place('R10',x-20.32,top);l.place('R12',x-7.62,top)
+    l.join('R10.2','U2.1',(x-20.32,rx))
+    l.join('R12.2','U2.2',(x-7.62,tx))
+    rail=top-8.89
+    l.join('R10.1','R12.1',(x-20.32,rail),(x-7.62,rail))
+    l.tag('+3V3',x-20.32,rail)
+    x,term=l.p('U2.12');_,bio=l.p('U2.7')
+    l.place('R9',x+12.7,term+11.43)
+    l.join('R9.1','U2.12',(x+12.7,term))
+    l.join('R9.2','U2.7',(x+25.4,term+15.24),(x+25.4,bio))
 
 
 def apply_layout(sheet,symbols,parts=None):

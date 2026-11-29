@@ -19560,14 +19560,14 @@
 			(at -0.8 4.9 90)
 			(size 0.8 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "ESP_USB_DM")
+			(net "Net-(U1-IO12)")
 			(uuid "52daee10-b001-4861-879c-cc9665ef56f1")
 		)
 		(pad "18" smd rect
 			(at 0 4.9 90)
 			(size 0.8 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "ESP_USB_DP")
+			(net "Net-(U1-IO13)")
 			(uuid "b3aee21f-ad97-4240-96cd-b1226b3ea4fb")
 		)
 		(pad "19" smd rect
@@ -29865,7 +29865,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "ESP_USB_DP")
+			(net "Net-(U1-IO13)")
 			(uuid "25eb8cdc-c489-4a25-b3c1-b2554a95f2b8")
 		)
 		(pad "2" smd roundrect
@@ -30954,7 +30954,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net "ESP_USB_DM")
+			(net "Net-(U1-IO12)")
 			(uuid "1ef5d3b6-786c-430e-b897-41e367912b59")
 		)
 		(pad "2" smd roundrect
@@ -50306,7 +50306,7 @@
 		(width 0.2)
 		(locked yes)
 		(layer "F.Cu")
-		(net "ESP_USB_DM")
+		(net "Net-(U1-IO12)")
 		(uuid "69ade0d8-3ca8-426e-abfc-a004cec8d4c4")
 	)
 	(segment
@@ -50315,7 +50315,7 @@
 		(width 0.2)
 		(locked yes)
 		(layer "F.Cu")
-		(net "ESP_USB_DM")
+		(net "Net-(U1-IO12)")
 		(uuid "efcad1dd-f4d9-4902-9b4a-75e850e9210b")
 	)
 	(segment
@@ -50324,7 +50324,7 @@
 		(width 0.2)
 		(locked yes)
 		(layer "F.Cu")
-		(net "ESP_USB_DP")
+		(net "Net-(U1-IO13)")
 		(uuid "929659f6-a360-4d30-a2b5-6ff08b62a50a")
 	)
 	(segment
@@ -50333,7 +50333,7 @@
 		(width 0.2)
 		(locked yes)
 		(layer "F.Cu")
-		(net "ESP_USB_DP")
+		(net "Net-(U1-IO13)")
 		(uuid "cd5292bc-b533-42f9-8d80-a4d58fc07faa")
 	)
 	(segment
