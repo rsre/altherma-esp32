@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/ricardo/Documents/GitHub/altherma-esp32/hardware/altherma/altherma.kicad_sch</source>
-    <date>2026-11-29T16:15:01</date>
+    <date>2026-11-29T16:27:43</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -5471,22 +5471,54 @@
       <node ref="TP3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U3" pin="1" pinfunction="FB_1" pintype="input"/>
     </net>
-    <net code="4" name="BUS_NEG" class="Default">
+    <net code="4" name="/Isolated USB data and power/USB_H_GND" class="Default">
+      <node ref="C37" pin="2" pintype="passive"/>
+      <node ref="C40" pin="2" pintype="passive"/>
+      <node ref="C41" pin="2" pintype="passive"/>
+      <node ref="C42" pin="2" pintype="passive"/>
+      <node ref="C43" pin="2" pintype="passive"/>
+      <node ref="C44" pin="2" pintype="passive"/>
+      <node ref="C46" pin="2" pintype="passive"/>
+      <node ref="C48" pin="2" pintype="passive"/>
+      <node ref="C49" pin="2" pintype="passive"/>
+      <node ref="C50" pin="2" pintype="passive"/>
+      <node ref="J14" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="J14" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="J14" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="J14" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J14" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="R35" pin="2" pintype="passive"/>
+      <node ref="R36" pin="2" pintype="passive"/>
+      <node ref="R72" pin="2" pintype="passive"/>
+      <node ref="R74" pin="2" pintype="passive"/>
+      <node ref="R84" pin="2" pintype="passive"/>
+      <node ref="R86" pin="2" pintype="passive"/>
+      <node ref="U10" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U11" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U12" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U13" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U14" pin="3" pinfunction="GND_3" pintype="power_in"/>
+      <node ref="U4" pin="1" pinfunction="-VIN_1" pintype="power_in"/>
+      <node ref="U8" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U9" pin="2" pinfunction="GND1_2" pintype="power_in"/>
+      <node ref="U9" pin="8" pinfunction="GND1_8" pintype="power_in"/>
+    </net>
+    <net code="5" name="BUS_NEG" class="Default">
       <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D5" pin="2" pinfunction="A2_2" pintype="passive"/>
       <node ref="U2" pin="8" pinfunction="HN_8" pintype="power_in"/>
     </net>
-    <net code="5" name="DAIKIN_RX" class="Default">
+    <net code="6" name="DAIKIN_RX" class="Default">
       <node ref="J2" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="U5" pin="2" pinfunction="OUTA_2" pintype="output"/>
     </net>
-    <net code="6" name="DAIKIN_TX" class="Default">
+    <net code="7" name="DAIKIN_TX" class="Default">
       <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R20" pin="2" pintype="passive"/>
       <node ref="U5" pin="3" pinfunction="INB_3" pintype="input"/>
     </net>
-    <net code="7" name="GND" class="Default">
+    <net code="8" name="GND" class="Default">
       <node ref="C10" pin="2" pintype="passive"/>
       <node ref="C11" pin="2" pintype="passive"/>
       <node ref="C13" pin="2" pintype="passive"/>
@@ -5564,36 +5596,36 @@
       <node ref="U9" pin="15" pinfunction="GND2_15" pintype="power_in"/>
       <node ref="U9" pin="9" pinfunction="GND2_9" pintype="power_in"/>
     </net>
-    <net code="8" name="HBS_AIO" class="Default">
+    <net code="9" name="HBS_AIO" class="Default">
       <node ref="R2" pin="2" pintype="passive"/>
       <node ref="U2" pin="11" pinfunction="AIO_11" pintype="bidirectional"/>
     </net>
-    <net code="9" name="HBS_BIO" class="Default">
+    <net code="10" name="HBS_BIO" class="Default">
       <node ref="R3" pin="2" pintype="passive"/>
       <node ref="R9" pin="2" pintype="passive"/>
       <node ref="U2" pin="7" pinfunction="BIO_7" pintype="bidirectional"/>
     </net>
-    <net code="10" name="HBS_HP" class="Default">
+    <net code="11" name="HBS_HP" class="Default">
       <node ref="R1" pin="2" pintype="passive"/>
       <node ref="U2" pin="10" pinfunction="HP_10" pintype="power_in"/>
     </net>
-    <net code="11" name="HBS_RST" class="Default">
+    <net code="12" name="HBS_RST" class="Default">
       <node ref="Q6" pin="3" pinfunction="C_3" pintype="passive"/>
       <node ref="R11" pin="2" pintype="passive"/>
       <node ref="U2" pin="3" pinfunction="RST_3" pintype="input"/>
     </net>
-    <net code="12" name="HBS_TERM" class="Default">
+    <net code="13" name="HBS_TERM" class="Default">
       <node ref="R9" pin="1" pintype="passive"/>
       <node ref="U2" pin="12" pinfunction="TERM_12" pintype="passive"/>
     </net>
-    <net code="13" name="HBS_VCC" class="Default">
+    <net code="14" name="HBS_VCC" class="Default">
       <node ref="C10" pin="1" pintype="passive"/>
       <node ref="C9" pin="1" pintype="passive"/>
       <node ref="R11" pin="1" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
       <node ref="U2" pin="17" pinfunction="VCC_17" pintype="power_out"/>
     </net>
-    <net code="14" name="HBS_VRAW" class="Default">
+    <net code="15" name="HBS_VRAW" class="Default">
       <node ref="C11" pin="1" pintype="passive"/>
       <node ref="C8" pin="1" pintype="passive"/>
       <node ref="U2" pin="18" pinfunction="VRAW_18" pintype="power_out"/>
@@ -5601,375 +5633,236 @@
       <node ref="U3" pin="2" pinfunction="EN_2" pintype="input"/>
       <node ref="U3" pin="3" pinfunction="IN_3" pintype="power_in"/>
     </net>
-    <net code="15" name="I2C_SCL" class="Default">
+    <net code="16" name="I2C_SCL" class="Default">
       <node ref="R31" pin="2" pintype="passive"/>
       <node ref="U1" pin="16" pinfunction="IO7_16" pintype="bidirectional"/>
       <node ref="U6" pin="14" pinfunction="SCL_14" pintype="input"/>
     </net>
-    <net code="16" name="I2C_SDA" class="Default">
+    <net code="17" name="I2C_SDA" class="Default">
       <node ref="R30" pin="2" pintype="passive"/>
       <node ref="U1" pin="15" pinfunction="IO6_15" pintype="bidirectional"/>
       <node ref="U6" pin="15" pinfunction="SDA_15" pintype="bidirectional"/>
     </net>
-    <net code="17" name="Net-(C7-Pad2)" class="Default">
+    <net code="18" name="Net-(C7-Pad2)" class="Default">
       <node ref="C7" pin="2" pintype="passive"/>
       <node ref="R4" pin="1" pintype="passive"/>
     </net>
-    <net code="18" name="Net-(D1-K)" class="Default">
+    <net code="19" name="Net-(D1-K)" class="Default">
       <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D5" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="R1" pin="1" pintype="passive"/>
     </net>
-    <net code="19" name="Net-(D6-A1)" class="Default">
+    <net code="20" name="Net-(D6-A1)" class="Default">
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C2" pin="2" pintype="passive"/>
       <node ref="D6" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="R2" pin="1" pintype="passive"/>
     </net>
-    <net code="20" name="Net-(D7-A1)" class="Default">
+    <net code="21" name="Net-(D7-A1)" class="Default">
       <node ref="C3" pin="2" pintype="passive"/>
       <node ref="C4" pin="2" pintype="passive"/>
       <node ref="D7" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="R3" pin="1" pintype="passive"/>
     </net>
-    <net code="21" name="Net-(D11-A)" class="Default">
+    <net code="22" name="Net-(D11-A)" class="Default">
       <node ref="D11" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="JP3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="22" name="Net-(J3-Pin_2)" class="Default">
+    <net code="23" name="Net-(J3-Pin_2)" class="Default">
       <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R61" pin="2" pintype="passive"/>
     </net>
-    <net code="23" name="Net-(J4-Pin_2)" class="Default">
+    <net code="24" name="Net-(J4-Pin_2)" class="Default">
       <node ref="J4" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R62" pin="2" pintype="passive"/>
     </net>
-    <net code="24" name="Net-(J5-Pin_2)" class="Default">
+    <net code="25" name="Net-(J5-Pin_2)" class="Default">
       <node ref="J5" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R63" pin="2" pintype="passive"/>
     </net>
-    <net code="25" name="Net-(J6-Pin_2)" class="Default">
+    <net code="26" name="Net-(J6-Pin_2)" class="Default">
       <node ref="J6" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R64" pin="2" pintype="passive"/>
     </net>
-    <net code="26" name="Net-(J7-Pin_2)" class="Default">
+    <net code="27" name="Net-(J7-Pin_2)" class="Default">
       <node ref="J7" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R65" pin="2" pintype="passive"/>
     </net>
-    <net code="27" name="Net-(J10-Pin_2)" class="Default">
+    <net code="28" name="Net-(J10-Pin_2)" class="Default">
       <node ref="J10" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="Q4" pin="3" pinfunction="C_3" pintype="passive"/>
       <node ref="R51" pin="2" pintype="passive"/>
     </net>
-    <net code="28" name="Net-(J12-Pin_1)" class="Default">
+    <net code="29" name="Net-(J12-Pin_1)" class="Default">
       <node ref="J12" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="Q5" pin="3" pinfunction="C_3" pintype="passive"/>
     </net>
-    <net code="29" name="Net-(J13-Pin_1)" class="Default">
+    <net code="30" name="Net-(J13-Pin_1)" class="Default">
       <node ref="J13" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="U6" pin="9" pinfunction="P4_9" pintype="bidirectional"/>
     </net>
-    <net code="30" name="Net-(J13-Pin_2)" class="Default">
+    <net code="31" name="Net-(J13-Pin_2)" class="Default">
       <node ref="J13" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="U6" pin="10" pinfunction="P5_10" pintype="bidirectional"/>
     </net>
-    <net code="31" name="Net-(J13-Pin_3)" class="Default">
+    <net code="32" name="Net-(J13-Pin_3)" class="Default">
       <node ref="J13" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="U6" pin="11" pinfunction="P6_11" pintype="bidirectional"/>
     </net>
-    <net code="32" name="Net-(J13-Pin_4)" class="Default">
+    <net code="33" name="Net-(J13-Pin_4)" class="Default">
       <node ref="J13" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="U6" pin="12" pinfunction="P7_12" pintype="bidirectional"/>
     </net>
-    <net code="33" name="Net-(Q4-B)" class="Default">
-      <node ref="Q4" pin="1" pinfunction="B_1" pintype="input"/>
-      <node ref="R49" pin="2" pintype="passive"/>
-      <node ref="R50" pin="1" pintype="passive"/>
-    </net>
-    <net code="34" name="Net-(Q5-B)" class="Default">
-      <node ref="Q5" pin="1" pinfunction="B_1" pintype="input"/>
-      <node ref="R52" pin="2" pintype="passive"/>
-      <node ref="R53" pin="1" pintype="passive"/>
-    </net>
-    <net code="35" name="Net-(Q6-B)" class="Default">
-      <node ref="Q6" pin="1" pinfunction="B_1" pintype="input"/>
-      <node ref="R54" pin="2" pintype="passive"/>
-      <node ref="R55" pin="1" pintype="passive"/>
-    </net>
-    <net code="36" name="Net-(R70-Pad2)" class="Default">
-      <node ref="R70" pin="2" pintype="passive"/>
-      <node ref="R71" pin="1" pintype="passive"/>
-    </net>
-    <net code="37" name="Net-(R76-Pad2)" class="Default">
-      <node ref="R76" pin="2" pintype="passive"/>
-      <node ref="R84" pin="1" pintype="passive"/>
-    </net>
-    <net code="38" name="Net-(R85-Pad2)" class="Default">
-      <node ref="R85" pin="2" pintype="passive"/>
-      <node ref="R87" pin="1" pintype="passive"/>
-    </net>
-    <net code="39" name="Net-(U1-EN)" class="Default">
-      <node ref="C36" pin="1" pintype="passive"/>
-      <node ref="R32" pin="2" pintype="passive"/>
-      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U1" pin="8" pinfunction="EN_8" pintype="input"/>
-    </net>
-    <net code="40" name="Net-(U1-IO8)" class="Default">
-      <node ref="R33" pin="1" pintype="passive"/>
-      <node ref="U1" pin="22" pinfunction="IO8_22" pintype="bidirectional"/>
-    </net>
-    <net code="41" name="Net-(U1-IO9)" class="Default">
-      <node ref="R34" pin="2" pintype="passive"/>
-      <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="U1" pin="23" pinfunction="IO9_23" pintype="bidirectional"/>
-    </net>
-    <net code="42" name="Net-(U1-IO12)" class="Default">
-      <node ref="R37" pin="1" pintype="passive"/>
-      <node ref="U1" pin="17" pinfunction="IO12_17" pintype="bidirectional"/>
-    </net>
-    <net code="43" name="Net-(U1-IO13)" class="Default">
-      <node ref="R38" pin="1" pintype="passive"/>
-      <node ref="U1" pin="18" pinfunction="IO13_18" pintype="bidirectional"/>
-    </net>
-    <net code="44" name="Net-(U2-CAPN)" class="Default">
-      <node ref="C6" pin="1" pintype="passive"/>
-      <node ref="U2" pin="4" pinfunction="CAPN_4" pintype="passive"/>
-    </net>
-    <net code="45" name="Net-(U2-CAPP)" class="Default">
-      <node ref="C5" pin="1" pintype="passive"/>
-      <node ref="C7" pin="1" pintype="passive"/>
-      <node ref="U2" pin="15" pinfunction="CAPP_15" pintype="passive"/>
-    </net>
-    <net code="46" name="Net-(U2-DTA)" class="Default">
-      <node ref="R15" pin="1" pintype="passive"/>
-      <node ref="U2" pin="24" pinfunction="DTA_24" pintype="input"/>
-    </net>
-    <net code="47" name="Net-(U2-HNA)" class="Default">
-      <node ref="C6" pin="2" pintype="passive"/>
-      <node ref="U2" pin="5" pinfunction="HNA_5" pintype="passive"/>
-    </net>
-    <net code="48" name="Net-(U2-HPA)" class="Default">
-      <node ref="C5" pin="2" pintype="passive"/>
-      <node ref="R4" pin="2" pintype="passive"/>
-      <node ref="U2" pin="14" pinfunction="HPA_14" pintype="passive"/>
-    </net>
-    <net code="49" name="Net-(U2-SRA)" class="Default">
-      <node ref="R5" pin="1" pintype="passive"/>
-      <node ref="U2" pin="23" pinfunction="SRA_23" pintype="input"/>
-    </net>
-    <net code="50" name="Net-(U2-TVL)" class="Default">
-      <node ref="R6" pin="2" pintype="passive"/>
-      <node ref="R7" pin="1" pintype="passive"/>
-      <node ref="U2" pin="21" pinfunction="TVL_21" pintype="input"/>
-    </net>
-    <net code="51" name="Net-(U2-TVT)" class="Default">
-      <node ref="R7" pin="2" pintype="passive"/>
-      <node ref="R8" pin="1" pintype="passive"/>
-      <node ref="U2" pin="22" pinfunction="TVT_22" pintype="input"/>
-    </net>
-    <net code="52" name="Net-(U3-BST)" class="Default">
-      <node ref="C12" pin="1" pintype="passive"/>
-      <node ref="U3" pin="6" pinfunction="BST_6" pintype="passive"/>
-    </net>
-    <net code="53" name="Net-(U3-SW)" class="Default">
-      <node ref="C12" pin="2" pintype="passive"/>
-      <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U3" pin="5" pinfunction="SW_5" pintype="output"/>
-    </net>
-    <net code="54" name="Net-(U9-DD+)" class="Default">
-      <node ref="R83" pin="1" pintype="passive"/>
-      <node ref="U9" pin="10" pinfunction="DD+_10" pintype="bidirectional"/>
-    </net>
-    <net code="55" name="Net-(U9-DD-)" class="Default">
-      <node ref="R82" pin="1" pintype="passive"/>
-      <node ref="U9" pin="11" pinfunction="DD-_11" pintype="bidirectional"/>
-    </net>
-    <net code="56" name="Net-(U9-UD+)" class="Default">
-      <node ref="R81" pin="2" pintype="passive"/>
-      <node ref="U9" pin="7" pinfunction="UD+_7" pintype="bidirectional"/>
-    </net>
-    <net code="57" name="Net-(U9-UD-)" class="Default">
-      <node ref="R80" pin="2" pintype="passive"/>
-      <node ref="U9" pin="6" pinfunction="UD-_6" pintype="bidirectional"/>
-    </net>
-    <net code="58" name="Net-(U10-IN1+)" class="Default">
-      <node ref="C48" pin="1" pintype="passive"/>
-      <node ref="R71" pin="2" pintype="passive"/>
-      <node ref="R72" pin="1" pintype="passive"/>
-      <node ref="U10" pin="3" pinfunction="IN1+_3" pintype="input"/>
-      <node ref="U10" pin="5" pinfunction="IN2+_5" pintype="input"/>
-    </net>
-    <net code="59" name="Net-(U12-ILIM)" class="Default">
-      <node ref="R74" pin="1" pintype="passive"/>
-      <node ref="U12" pin="5" pinfunction="ILIM_5" pintype="passive"/>
-    </net>
-    <net code="60" name="Net-(U13-MR_N)" class="Default">
-      <node ref="C49" pin="1" pintype="passive"/>
-      <node ref="R75" pin="1" pintype="passive"/>
-      <node ref="R78" pin="2" pintype="passive"/>
-      <node ref="U13" pin="3" pinfunction="MR_N_3" pintype="input"/>
-      <node ref="U13" pin="6" pinfunction="VDD_6" pintype="power_in"/>
-    </net>
-    <net code="61" name="Net-(U13-RESET_N)" class="Default">
-      <node ref="R75" pin="2" pintype="passive"/>
-      <node ref="R76" pin="1" pintype="passive"/>
-      <node ref="U13" pin="1" pinfunction="RESET_N_1" pintype="open_collector"/>
-      <node ref="U14" pin="1" pinfunction="OE_1" pintype="input"/>
-    </net>
-    <net code="62" name="Net-(U13-SENSE)" class="Default">
-      <node ref="R86" pin="1" pintype="passive"/>
-      <node ref="R87" pin="2" pintype="passive"/>
-      <node ref="U13" pin="5" pinfunction="SENSE_5" pintype="input"/>
-    </net>
-    <net code="63" name="ONEWIRE" class="Default">
-      <node ref="R60" pin="2" pintype="passive"/>
-      <node ref="R61" pin="1" pintype="passive"/>
-      <node ref="R62" pin="1" pintype="passive"/>
-      <node ref="R63" pin="1" pintype="passive"/>
-      <node ref="R64" pin="1" pintype="passive"/>
-      <node ref="R65" pin="1" pintype="passive"/>
-      <node ref="U1" pin="26" pinfunction="IO20_26" pintype="bidirectional"/>
-    </net>
-    <net code="64" name="P1" class="Default">
-      <node ref="C1" pin="1" pintype="passive"/>
-      <node ref="C2" pin="1" pintype="passive"/>
-      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
-    </net>
-    <net code="65" name="P1P2_ENABLE" class="Default">
-      <node ref="R54" pin="1" pintype="passive"/>
-      <node ref="U1" pin="6" pinfunction="IO3_6" pintype="bidirectional"/>
-    </net>
-    <net code="66" name="P1P2_RX" class="Default">
-      <node ref="R10" pin="2" pintype="passive"/>
-      <node ref="TP4" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U1" pin="13" pinfunction="IO1_13" pintype="bidirectional"/>
-      <node ref="U2" pin="1" pinfunction="DOUT_1" pintype="open_collector"/>
-    </net>
-    <net code="67" name="P1P2_TX" class="Default">
-      <node ref="R12" pin="2" pintype="passive"/>
-      <node ref="U1" pin="12" pinfunction="IO0_12" pintype="bidirectional"/>
-      <node ref="U2" pin="2" pinfunction="DIN_2" pintype="input"/>
-    </net>
-    <net code="68" name="P2" class="Default">
-      <node ref="C3" pin="1" pintype="passive"/>
-      <node ref="C4" pin="1" pintype="passive"/>
-      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
-    </net>
-    <net code="69" name="PUMP_PWM" class="Default">
-      <node ref="R52" pin="1" pintype="passive"/>
-      <node ref="U1" pin="27" pinfunction="IO21_27" pintype="bidirectional"/>
-    </net>
-    <net code="70" name="PUMP_RELAY" class="Default">
-      <node ref="R49" pin="1" pintype="passive"/>
-      <node ref="U6" pin="7" pinfunction="P3_7" pintype="bidirectional"/>
-    </net>
-    <net code="71" name="UART0_RX" class="Default">
-      <node ref="J15" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
-      <node ref="U1" pin="30" pinfunction="RXD0_30" pintype="bidirectional"/>
-    </net>
-    <net code="72" name="UART0_TX" class="Default">
-      <node ref="J15" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
-      <node ref="U1" pin="31" pinfunction="TXD0_31" pintype="bidirectional"/>
-    </net>
-    <net code="73" name="USB_CTRL_DM" class="Default">
-      <node ref="R37" pin="2" pintype="passive"/>
-      <node ref="R82" pin="2" pintype="passive"/>
-    </net>
-    <net code="74" name="USB_CTRL_DP" class="Default">
-      <node ref="R38" pin="2" pintype="passive"/>
-      <node ref="R83" pin="2" pintype="passive"/>
-    </net>
-    <net code="75" name="USB_H_3V3" class="Default">
-      <node ref="C41" pin="1" pintype="passive"/>
-      <node ref="C46" pin="1" pintype="passive"/>
-      <node ref="C50" pin="1" pintype="passive"/>
-      <node ref="R70" pin="1" pintype="passive"/>
-      <node ref="R73" pin="1" pintype="passive"/>
-      <node ref="U11" pin="5" pinfunction="VOUT_5" pintype="power_out"/>
-      <node ref="U14" pin="5" pinfunction="VCC_5" pintype="power_in"/>
-      <node ref="U9" pin="1" pinfunction="VBUS1_1" pintype="power_in"/>
-      <node ref="U9" pin="3" pinfunction="VDD1_3" pintype="power_in"/>
-      <node ref="U9" pin="4" pinfunction="PDEN_4" pintype="input"/>
-      <node ref="U9" pin="5" pinfunction="SPU_5" pintype="input"/>
-    </net>
-    <net code="76" name="USB_H_CC1" class="Default">
+    <net code="34" name="Net-(J14-CC1)" class="Default">
       <node ref="J14" pin="A5" pinfunction="CC1_A5" pintype="bidirectional"/>
       <node ref="R35" pin="1" pintype="passive"/>
       <node ref="U10" pin="2" pinfunction="IN1-_2" pintype="input"/>
     </net>
-    <net code="77" name="USB_H_CC2" class="Default">
+    <net code="35" name="Net-(J14-CC2)" class="Default">
       <node ref="J14" pin="B5" pinfunction="CC2_B5" pintype="bidirectional"/>
       <node ref="R36" pin="1" pintype="passive"/>
       <node ref="U10" pin="6" pinfunction="IN2-_6" pintype="input"/>
     </net>
-    <net code="78" name="USB_H_CC_OK_N" class="Default">
-      <node ref="R73" pin="2" pintype="passive"/>
-      <node ref="U10" pin="1" pinfunction="OUT1_1" pintype="open_collector"/>
-      <node ref="U10" pin="7" pinfunction="OUT2_7" pintype="open_collector"/>
-      <node ref="U14" pin="2" pinfunction="A_2" pintype="input"/>
-    </net>
-    <net code="79" name="USB_H_DM" class="Default">
-      <node ref="J14" pin="A7" pinfunction="D-_A7" pintype="bidirectional"/>
-      <node ref="J14" pin="B7" pinfunction="D-_B7" pintype="bidirectional"/>
-      <node ref="R80" pin="1" pintype="passive"/>
-      <node ref="U8" pin="1" pinfunction="I/O1_1" pintype="passive"/>
-      <node ref="U8" pin="6" pinfunction="I/O1_6" pintype="passive"/>
-    </net>
-    <net code="80" name="USB_H_DP" class="Default">
+    <net code="36" name="Net-(J14-D+-PadA6)" class="Default">
       <node ref="J14" pin="A6" pinfunction="D+_A6" pintype="bidirectional"/>
       <node ref="J14" pin="B6" pinfunction="D+_B6" pintype="bidirectional"/>
       <node ref="R81" pin="1" pintype="passive"/>
       <node ref="U8" pin="3" pinfunction="I/O2_3" pintype="passive"/>
       <node ref="U8" pin="4" pinfunction="I/O2_4" pintype="passive"/>
     </net>
-    <net code="81" name="USB_H_EN_N" class="Default">
-      <node ref="R77" pin="2" pintype="passive"/>
-      <node ref="U12" pin="3" pinfunction="EN_N_3" pintype="input"/>
-      <node ref="U14" pin="4" pinfunction="Y_4" pintype="tri_state"/>
+    <net code="37" name="Net-(J14-D--PadA7)" class="Default">
+      <node ref="J14" pin="A7" pinfunction="D-_A7" pintype="bidirectional"/>
+      <node ref="J14" pin="B7" pinfunction="D-_B7" pintype="bidirectional"/>
+      <node ref="R80" pin="1" pintype="passive"/>
+      <node ref="U8" pin="1" pinfunction="I/O1_1" pintype="passive"/>
+      <node ref="U8" pin="6" pinfunction="I/O1_6" pintype="passive"/>
     </net>
-    <net code="82" name="USB_H_GND" class="Default">
-      <node ref="C37" pin="2" pintype="passive"/>
-      <node ref="C40" pin="2" pintype="passive"/>
-      <node ref="C41" pin="2" pintype="passive"/>
-      <node ref="C42" pin="2" pintype="passive"/>
-      <node ref="C43" pin="2" pintype="passive"/>
-      <node ref="C44" pin="2" pintype="passive"/>
-      <node ref="C46" pin="2" pintype="passive"/>
-      <node ref="C48" pin="2" pintype="passive"/>
-      <node ref="C49" pin="2" pintype="passive"/>
-      <node ref="C50" pin="2" pintype="passive"/>
-      <node ref="J14" pin="A1" pinfunction="GND_A1" pintype="passive"/>
-      <node ref="J14" pin="A12" pinfunction="GND_A12" pintype="passive"/>
-      <node ref="J14" pin="B1" pinfunction="GND_B1" pintype="passive"/>
-      <node ref="J14" pin="B12" pinfunction="GND_B12" pintype="passive"/>
-      <node ref="J14" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
-      <node ref="R35" pin="2" pintype="passive"/>
-      <node ref="R36" pin="2" pintype="passive"/>
-      <node ref="R72" pin="2" pintype="passive"/>
-      <node ref="R74" pin="2" pintype="passive"/>
-      <node ref="R84" pin="2" pintype="passive"/>
-      <node ref="R86" pin="2" pintype="passive"/>
-      <node ref="U10" pin="4" pinfunction="GND_4" pintype="power_in"/>
-      <node ref="U11" pin="2" pinfunction="GND_2" pintype="power_in"/>
-      <node ref="U12" pin="2" pinfunction="GND_2" pintype="power_in"/>
-      <node ref="U13" pin="2" pinfunction="GND_2" pintype="power_in"/>
-      <node ref="U14" pin="3" pinfunction="GND_3" pintype="power_in"/>
-      <node ref="U4" pin="1" pinfunction="-VIN_1" pintype="power_in"/>
-      <node ref="U8" pin="2" pinfunction="GND_2" pintype="passive"/>
-      <node ref="U9" pin="2" pinfunction="GND1_2" pintype="power_in"/>
-      <node ref="U9" pin="8" pinfunction="GND1_8" pintype="power_in"/>
+    <net code="38" name="Net-(Q4-B)" class="Default">
+      <node ref="Q4" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R49" pin="2" pintype="passive"/>
+      <node ref="R50" pin="1" pintype="passive"/>
     </net>
-    <net code="83" name="USB_H_SW5V" class="USB_Power">
-      <node ref="C44" pin="1" pintype="passive"/>
-      <node ref="U12" pin="6" pinfunction="OUT_6" pintype="power_out"/>
-      <node ref="U4" pin="2" pinfunction="+VIN_2" pintype="power_in"/>
+    <net code="39" name="Net-(Q5-B)" class="Default">
+      <node ref="Q5" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R52" pin="2" pintype="passive"/>
+      <node ref="R53" pin="1" pintype="passive"/>
     </net>
-    <net code="84" name="USB_H_VBUS" class="USB_Power">
+    <net code="40" name="Net-(Q6-B)" class="Default">
+      <node ref="Q6" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R54" pin="2" pintype="passive"/>
+      <node ref="R55" pin="1" pintype="passive"/>
+    </net>
+    <net code="41" name="Net-(R70-Pad2)" class="Default">
+      <node ref="R70" pin="2" pintype="passive"/>
+      <node ref="R71" pin="1" pintype="passive"/>
+    </net>
+    <net code="42" name="Net-(R76-Pad2)" class="Default">
+      <node ref="R76" pin="2" pintype="passive"/>
+      <node ref="R84" pin="1" pintype="passive"/>
+    </net>
+    <net code="43" name="Net-(R85-Pad2)" class="Default">
+      <node ref="R85" pin="2" pintype="passive"/>
+      <node ref="R87" pin="1" pintype="passive"/>
+    </net>
+    <net code="44" name="Net-(U1-EN)" class="Default">
+      <node ref="C36" pin="1" pintype="passive"/>
+      <node ref="R32" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="EN_8" pintype="input"/>
+    </net>
+    <net code="45" name="Net-(U1-IO8)" class="Default">
+      <node ref="R33" pin="1" pintype="passive"/>
+      <node ref="U1" pin="22" pinfunction="IO8_22" pintype="bidirectional"/>
+    </net>
+    <net code="46" name="Net-(U1-IO9)" class="Default">
+      <node ref="R34" pin="2" pintype="passive"/>
+      <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="23" pinfunction="IO9_23" pintype="bidirectional"/>
+    </net>
+    <net code="47" name="Net-(U1-IO12)" class="Default">
+      <node ref="R37" pin="1" pintype="passive"/>
+      <node ref="U1" pin="17" pinfunction="IO12_17" pintype="bidirectional"/>
+    </net>
+    <net code="48" name="Net-(U1-IO13)" class="Default">
+      <node ref="R38" pin="1" pintype="passive"/>
+      <node ref="U1" pin="18" pinfunction="IO13_18" pintype="bidirectional"/>
+    </net>
+    <net code="49" name="Net-(U2-CAPN)" class="Default">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="CAPN_4" pintype="passive"/>
+    </net>
+    <net code="50" name="Net-(U2-CAPP)" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="U2" pin="15" pinfunction="CAPP_15" pintype="passive"/>
+    </net>
+    <net code="51" name="Net-(U2-DTA)" class="Default">
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="U2" pin="24" pinfunction="DTA_24" pintype="input"/>
+    </net>
+    <net code="52" name="Net-(U2-HNA)" class="Default">
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="HNA_5" pintype="passive"/>
+    </net>
+    <net code="53" name="Net-(U2-HPA)" class="Default">
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="U2" pin="14" pinfunction="HPA_14" pintype="passive"/>
+    </net>
+    <net code="54" name="Net-(U2-SRA)" class="Default">
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U2" pin="23" pinfunction="SRA_23" pintype="input"/>
+    </net>
+    <net code="55" name="Net-(U2-TVL)" class="Default">
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U2" pin="21" pinfunction="TVL_21" pintype="input"/>
+    </net>
+    <net code="56" name="Net-(U2-TVT)" class="Default">
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U2" pin="22" pinfunction="TVT_22" pintype="input"/>
+    </net>
+    <net code="57" name="Net-(U3-BST)" class="Default">
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="BST_6" pintype="passive"/>
+    </net>
+    <net code="58" name="Net-(U3-SW)" class="Default">
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="SW_5" pintype="output"/>
+    </net>
+    <net code="59" name="Net-(U9-DD+)" class="Default">
+      <node ref="R83" pin="1" pintype="passive"/>
+      <node ref="U9" pin="10" pinfunction="DD+_10" pintype="bidirectional"/>
+    </net>
+    <net code="60" name="Net-(U9-DD-)" class="Default">
+      <node ref="R82" pin="1" pintype="passive"/>
+      <node ref="U9" pin="11" pinfunction="DD-_11" pintype="bidirectional"/>
+    </net>
+    <net code="61" name="Net-(U9-UD+)" class="Default">
+      <node ref="R81" pin="2" pintype="passive"/>
+      <node ref="U9" pin="7" pinfunction="UD+_7" pintype="bidirectional"/>
+    </net>
+    <net code="62" name="Net-(U9-UD-)" class="Default">
+      <node ref="R80" pin="2" pintype="passive"/>
+      <node ref="U9" pin="6" pinfunction="UD-_6" pintype="bidirectional"/>
+    </net>
+    <net code="63" name="Net-(U10-IN1+)" class="Default">
+      <node ref="C48" pin="1" pintype="passive"/>
+      <node ref="R71" pin="2" pintype="passive"/>
+      <node ref="R72" pin="1" pintype="passive"/>
+      <node ref="U10" pin="3" pinfunction="IN1+_3" pintype="input"/>
+      <node ref="U10" pin="5" pinfunction="IN2+_5" pintype="input"/>
+    </net>
+    <net code="64" name="Net-(U10-OUT1)" class="Default">
+      <node ref="R73" pin="2" pintype="passive"/>
+      <node ref="U10" pin="1" pinfunction="OUT1_1" pintype="open_collector"/>
+      <node ref="U10" pin="7" pinfunction="OUT2_7" pintype="open_collector"/>
+      <node ref="U14" pin="2" pinfunction="A_2" pintype="input"/>
+    </net>
+    <net code="65" name="Net-(U10-VCC)" class="USB_Power">
       <node ref="C37" pin="1" pintype="passive"/>
       <node ref="C40" pin="1" pintype="passive"/>
       <node ref="C42" pin="1" pintype="passive"/>
@@ -5986,6 +5879,113 @@
       <node ref="U11" pin="3" pinfunction="EN_3" pintype="input"/>
       <node ref="U12" pin="1" pinfunction="IN_1" pintype="power_in"/>
       <node ref="U8" pin="5" pinfunction="VBUS_5" pintype="passive"/>
+    </net>
+    <net code="66" name="Net-(U11-VOUT)" class="Default">
+      <node ref="C41" pin="1" pintype="passive"/>
+      <node ref="C46" pin="1" pintype="passive"/>
+      <node ref="C50" pin="1" pintype="passive"/>
+      <node ref="R70" pin="1" pintype="passive"/>
+      <node ref="R73" pin="1" pintype="passive"/>
+      <node ref="U11" pin="5" pinfunction="VOUT_5" pintype="power_out"/>
+      <node ref="U14" pin="5" pinfunction="VCC_5" pintype="power_in"/>
+      <node ref="U9" pin="1" pinfunction="VBUS1_1" pintype="power_in"/>
+      <node ref="U9" pin="3" pinfunction="VDD1_3" pintype="power_in"/>
+      <node ref="U9" pin="4" pinfunction="PDEN_4" pintype="input"/>
+      <node ref="U9" pin="5" pinfunction="SPU_5" pintype="input"/>
+    </net>
+    <net code="67" name="Net-(U12-EN_N)" class="Default">
+      <node ref="R77" pin="2" pintype="passive"/>
+      <node ref="U12" pin="3" pinfunction="EN_N_3" pintype="input"/>
+      <node ref="U14" pin="4" pinfunction="Y_4" pintype="tri_state"/>
+    </net>
+    <net code="68" name="Net-(U12-ILIM)" class="Default">
+      <node ref="R74" pin="1" pintype="passive"/>
+      <node ref="U12" pin="5" pinfunction="ILIM_5" pintype="passive"/>
+    </net>
+    <net code="69" name="Net-(U12-OUT)" class="USB_Power">
+      <node ref="C44" pin="1" pintype="passive"/>
+      <node ref="U12" pin="6" pinfunction="OUT_6" pintype="power_out"/>
+      <node ref="U4" pin="2" pinfunction="+VIN_2" pintype="power_in"/>
+    </net>
+    <net code="70" name="Net-(U13-MR_N)" class="Default">
+      <node ref="C49" pin="1" pintype="passive"/>
+      <node ref="R75" pin="1" pintype="passive"/>
+      <node ref="R78" pin="2" pintype="passive"/>
+      <node ref="U13" pin="3" pinfunction="MR_N_3" pintype="input"/>
+      <node ref="U13" pin="6" pinfunction="VDD_6" pintype="power_in"/>
+    </net>
+    <net code="71" name="Net-(U13-RESET_N)" class="Default">
+      <node ref="R75" pin="2" pintype="passive"/>
+      <node ref="R76" pin="1" pintype="passive"/>
+      <node ref="U13" pin="1" pinfunction="RESET_N_1" pintype="open_collector"/>
+      <node ref="U14" pin="1" pinfunction="OE_1" pintype="input"/>
+    </net>
+    <net code="72" name="Net-(U13-SENSE)" class="Default">
+      <node ref="R86" pin="1" pintype="passive"/>
+      <node ref="R87" pin="2" pintype="passive"/>
+      <node ref="U13" pin="5" pinfunction="SENSE_5" pintype="input"/>
+    </net>
+    <net code="73" name="ONEWIRE" class="Default">
+      <node ref="R60" pin="2" pintype="passive"/>
+      <node ref="R61" pin="1" pintype="passive"/>
+      <node ref="R62" pin="1" pintype="passive"/>
+      <node ref="R63" pin="1" pintype="passive"/>
+      <node ref="R64" pin="1" pintype="passive"/>
+      <node ref="R65" pin="1" pintype="passive"/>
+      <node ref="U1" pin="26" pinfunction="IO20_26" pintype="bidirectional"/>
+    </net>
+    <net code="74" name="P1" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="75" name="P1P2_ENABLE" class="Default">
+      <node ref="R54" pin="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="IO3_6" pintype="bidirectional"/>
+    </net>
+    <net code="76" name="P1P2_RX" class="Default">
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="IO1_13" pintype="bidirectional"/>
+      <node ref="U2" pin="1" pinfunction="DOUT_1" pintype="open_collector"/>
+    </net>
+    <net code="77" name="P1P2_TX" class="Default">
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="IO0_12" pintype="bidirectional"/>
+      <node ref="U2" pin="2" pinfunction="DIN_2" pintype="input"/>
+    </net>
+    <net code="78" name="P2" class="Default">
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+    </net>
+    <net code="79" name="PUMP_PWM" class="Default">
+      <node ref="R52" pin="1" pintype="passive"/>
+      <node ref="U1" pin="27" pinfunction="IO21_27" pintype="bidirectional"/>
+    </net>
+    <net code="80" name="PUMP_RELAY" class="Default">
+      <node ref="R49" pin="1" pintype="passive"/>
+      <node ref="U6" pin="7" pinfunction="P3_7" pintype="bidirectional"/>
+    </net>
+    <net code="81" name="UART0_RX" class="Default">
+      <node ref="J15" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="U1" pin="30" pinfunction="RXD0_30" pintype="bidirectional"/>
+    </net>
+    <net code="82" name="UART0_TX" class="Default">
+      <node ref="J15" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="U1" pin="31" pinfunction="TXD0_31" pintype="bidirectional"/>
+    </net>
+    <net code="83" name="USB_CTRL_DM" class="Default">
+      <node ref="R37" pin="2" pintype="passive"/>
+      <node ref="R82" pin="2" pintype="passive"/>
+    </net>
+    <net code="84" name="USB_CTRL_DP" class="Default">
+      <node ref="R38" pin="2" pintype="passive"/>
+      <node ref="R83" pin="2" pintype="passive"/>
     </net>
     <net code="85" name="USB_ISO_5V" class="USB_Power">
       <node ref="C45" pin="1" pintype="passive"/>

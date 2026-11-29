@@ -15,11 +15,13 @@ OUT = ROOT/'hardware/altherma'
 USB_POWER_NETS = ['USB_H_VBUS', 'USB_H_SW5V', 'USB_ISO_5V', '+5V_MCU']
 
 
-def sync_dsn_netclasses(path):
+def sync_dsn_netclasses(path,aliases=None):
     """Carry project supply widths into standalone pcbnew's routing export."""
     import copy
     import re
     from sexpr import Atom, parse, dump, child
+    aliases=aliases or {}
+    power_nets=[aliases.get(name,name) for name in USB_POWER_NETS]
     source=path.read_text().replace('(clearance 200)', '(clearance 150)')
     start=source.index('(class kicad_default ')
     depth=0
@@ -31,9 +33,9 @@ def sync_dsn_netclasses(path):
                 end=start+token.end()
                 break
     original=parse(source[start:end])
-    assert set(USB_POWER_NETS).issubset(set(n for n in original[2:] if not isinstance(n,list)))
-    default=[n for n in original if isinstance(n,list) or n not in USB_POWER_NETS]
-    power=[Atom('class'),Atom('USB_Power')]+[Atom(n) for n in USB_POWER_NETS]
+    assert set(power_nets).issubset(set(n for n in original[2:] if not isinstance(n,list)))
+    default=[n for n in original if isinstance(n,list) or n not in power_nets]
+    power=[Atom('class'),Atom('USB_Power')]+power_nets
     power.extend(copy.deepcopy(n) for n in original if isinstance(n,list))
     child(child(power,'rule'),'width')[1]=Atom('650')
     path.write_text(source[:start]+dump(default)+'\n    '+dump(power)+source[end:])
@@ -227,7 +229,7 @@ def main():
     power.update(clearance=.15,track_width=.65)
     patterns=project['net_settings'].setdefault('netclass_patterns',[])
     patterns[:]=[p for p in patterns if p.get('netclass')!='USB_Power']
-    patterns.extend({'netclass':'USB_Power','pattern':name} for name in USB_POWER_NETS)
+    patterns.extend({'netclass':'USB_Power','pattern':aliases.get(name,name)} for name in USB_POWER_NETS)
     project['schematic']['top_level_sheets']=[{'filename':'altherma.kicad_sch','name':'altherma','uuid':uid('controller')}]
     from sexpr import parse, children, child, prop
     sheets=children(parse((OUT/'altherma.kicad_sch').read_text()), 'sheet')
@@ -261,7 +263,7 @@ def main():
     board=pcb.LoadBoard(str(OUT/'altherma.kicad_pcb'))
     pcb.ExportSpecctraDSN(board,str(OUT/'review/altherma.dsn'))
     # Standalone pcbnew does not load the project's netclass assignments.
-    sync_dsn_netclasses(OUT/'review/altherma.dsn')
+    sync_dsn_netclasses(OUT/'review/altherma.dsn',aliases)
     print(f'Placed {len(parts)} components plus 4 mounting holes; exported DSN.')
 
 

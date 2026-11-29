@@ -544,11 +544,11 @@
     "netclass_patterns": [
       {
         "netclass": "USB_Power",
-        "pattern": "USB_H_VBUS"
+        "pattern": "Net-(U10-VCC)"
       },
       {
         "netclass": "USB_Power",
-        "pattern": "USB_H_SW5V"
+        "pattern": "Net-(U12-OUT)"
       },
       {
         "netclass": "USB_Power",

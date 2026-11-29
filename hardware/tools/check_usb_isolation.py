@@ -101,6 +101,8 @@ def threshold_corners():
 
 def negative_control(cli):
     import pcbnew as pcb
+    from circuit_nets import verified_netlist
+    aliases,_=verified_netlist(json.loads((OUT/'design.json').read_text()),OUT/'review/netlist.xml')
     with tempfile.TemporaryDirectory(prefix='altherma-usb-drc-') as folder:
         folder=Path(folder)
         for ext in ['kicad_pro','kicad_dru']:shutil.copyfile(OUT/('altherma.'+ext),folder/('altherma.'+ext))
@@ -117,7 +119,7 @@ def negative_control(cli):
         board=pcb.LoadBoard(str(temporary_board))
         ids=[]
         for net,y in [('USB_H_GND',155),('GND',157)]:
-            item=pcb.PCB_TRACK(board);item.SetNet(board.FindNet(net));item.SetLayer(pcb.F_Cu)
+            item=pcb.PCB_TRACK(board);item.SetNet(board.FindNet(aliases.get(net,net)));item.SetLayer(pcb.F_Cu)
             item.SetWidth(pcb.FromMM(.2));item.SetStart(pcb.VECTOR2I(pcb.FromMM(160),pcb.FromMM(y)))
             item.SetEnd(pcb.VECTOR2I(pcb.FromMM(165),pcb.FromMM(y)));ids.append(item.m_Uuid.AsString());board.Add(item)
         pcb.SaveBoard(str(folder/'altherma.kicad_pcb'),board)

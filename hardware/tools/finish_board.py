@@ -5,6 +5,7 @@ Run with KiCad's Python after build_board.py and routing. This edits the PCB.
 Always run KiCad DRC, zone refill and schematic parity afterwards.
 """
 import argparse
+import json
 from pathlib import Path
 import pcbnew as pcb
 from build_board import OUT, polygon_zone, v
@@ -14,6 +15,8 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--session',type=Path)
     args=parser.parse_args()
+    from circuit_nets import verified_netlist
+    aliases,_=verified_netlist(json.loads((OUT/'design.json').read_text()),OUT/'review/netlist.xml')
     filename=OUT/'altherma.kicad_pcb'
     board=pcb.LoadBoard(str(filename))
     if args.session and not pcb.ImportSpecctraSES(board,str(args.session.resolve())):
@@ -29,7 +32,7 @@ def main():
     for layer in [pcb.F_Cu,pcb.B_Cu]:
         polygon_zone(board,mainpoly,layer,ground)
         polygon_zone(board,primarypoly,layer,primary)
-        polygon_zone(board,usbpoly,layer,board.FindNet('USB_H_GND'))
+        polygon_zone(board,usbpoly,layer,board.FindNet(aliases['USB_H_GND']))
     # Copper spreader on the LDO's +3V3 output tab, above the ground pours.
     sink=polygon_zone(board,[(127.5,81),(136,81),(136,90),(127.5,90)],
                       pcb.F_Cu,board.FindNet('+3V3'))
