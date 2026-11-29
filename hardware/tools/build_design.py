@@ -123,8 +123,7 @@ def setup_libraries():
         'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
         'AP2114H': 'Regulator_Linear:LD1117S33TR_SOT223',
         'AP2112K': 'Regulator_Linear:AP2112K-3.3',
-        'USB_C': 'Connector:USB_C_Receptacle_USB2.0_16P',
-        'USB_ESD': 'Power_Protection:USBLC6-2SC6', 'SW': 'Switch:SW_Push',
+        'SW': 'Switch:SW_Push',
     }.items():
         standard(name, source)
     from schematic_power import ground_definitions
@@ -134,7 +133,6 @@ def setup_libraries():
     for name, source in {
         'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
         'SOT223': 'Package_TO_SOT_SMD:SOT-223-3_TabPin2',
-        'USB_C_SH_2MD073': 'Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal',
         'SOT23_6': 'Package_TO_SOT_SMD:SOT-23-6',
         'SOT23_5': 'Package_TO_SOT_SMD:SOT-23-5',
         'SOIC16W': 'Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm',
@@ -200,8 +198,6 @@ def setup_libraries():
     custom('CA_IF42088', [(n, *hbspins[n]) for n in left], [(n, *hbspins[n]) for n in right],
            'CA_IF42088_QFN24', 'https://www.lcsc.com/datasheet/C39673499.pdf',
            'CA-IF42088; QFN24 4x4mm; DTA pin 24; exposed pad numbered 25 locally')
-    from usb_isolation import setup_symbols
-    setup_symbols(custom, rect_footprint)
 
     from logo_footprint import NAME as LOGO_NAME, make_footprint
     footprints[LOGO_NAME]=make_footprint()
@@ -312,9 +308,6 @@ def make_circuit():
     p=Sheet('p1p2','P1/P2 transceiver and bus power',2)
     x=Sheet('x10a','Isolated X10A UART',3)
     o=Sheet('io','Relay controls, PWM and temperature sensors',4)
-    u=Sheet('usb','Isolated USB data and power',5)
-    from usb_isolation import populate as populate_usb
-    populate_usb(u)
 
     from c6_controller import populate
     populate(c)
@@ -323,10 +316,10 @@ def make_circuit():
     p.note('9600 bit/s HBS target. Thresholds and coupling require validation on the actual Daikin model.\nX10A ground is isolated on sheet 3. This board does not provide mains isolation.',20,27)
     p.add('J1','J2','P1 / P2','JST_EH_2',{'1':'P1','2':'P2'},40.64,58.42,60,94,90)
     for ref,nets,sx_,sy,bx,by in [
-        ('D1',{'1':'BUS_POS','2':'P1'},91.44,53.34,63,89),
-        ('D2',{'1':'BUS_POS','2':'P2'},132.08,53.34,69,89),
-        ('D3',{'1':'P1','2':'BUS_NEG'},91.44,78.74,63,94),
-        ('D4',{'1':'P2','2':'BUS_NEG'},132.08,78.74,69,94),
+        ('D1',{'1':'P1','2':'BUS_NEG'},91.44,53.34,63,89),
+        ('D2',{'1':'P2','2':'BUS_NEG'},132.08,53.34,69,89),
+        ('D3',{'1':'BUS_POS','2':'P1'},91.44,78.74,63,94),
+        ('D4',{'1':'BUS_POS','2':'P2'},132.08,78.74,69,94),
     ]: p.add(ref,'D','SS14','SMA',nets,sx_,sy,bx,by,90)
     p.add('D5','TVS','SMBJ16A','SMB',{'1':'BUS_POS','2':'BUS_NEG'},177.8,53.34,76,88,90)
     p.add('R1','R','1R 1% pulse-rated','R1206',{'1':'BUS_POS','2':'HBS_HP'},177.8,78.74,76,94)
@@ -345,10 +338,10 @@ def make_circuit():
         ('R3','R','4.7R 1% pulse-rated','R1206','HBS_AC_B','HBS_BIO',73.66,144.78,76,107),
         ('D6','TVS','SMAJ5.0A','SMA','HBS_AC_A','GND',114.3,144.78,68,114),
         ('D7','TVS','SMAJ5.0A','SMA','HBS_AC_B','GND',154.94,144.78,74,114),
-        ('C5','C','100nF 50V','C0805','HBS_CAPP','HBS_HPA',210.82,124.46,89,109),
+        ('C5','C','100nF 50V','C0805','HBS_HPA','HBS_CAPP',210.82,124.46,89,109),
         ('C6','C','100nF 50V','C0805','HBS_CAPN','HBS_HNA',251.46,124.46,83,111),
-        ('C7','C','1uF 50V','C0805','HBS_CAPP','HBS_DAMP',292.1,124.46,90,114),
-        ('R4','R','180k 1%','R0805','HBS_DAMP','HBS_HPA',332.74,124.46,90,118),
+        ('C7','C','1uF 50V','C0805','HBS_DAMP','HBS_CAPP',292.1,124.46,90,114),
+        ('R4','R','180k 1%','R0805','HBS_HPA','HBS_DAMP',332.74,124.46,90,118),
         ('C8','CP','330uF 35V low ESR','CP10','HBS_VRAW','GND',373.38,124.46,82,122),
         ('C9','C','1uF 16V','C0805','HBS_VCC','GND',210.82,152.4,89,101),
         ('C10','C','22uF 25V X7R','C1210','HBS_VCC','GND',251.46,152.4,89,97),
@@ -357,16 +350,14 @@ def make_circuit():
         ('R7','R','4.3k 1%','R0805','HBS_TVL','HBS_TVT',373.38,152.4,79,109),
         ('R8','R','20k 1%','R0805','HBS_TVT','GND',33.02,175.26,79,113),
         ('R9','R','82R 1%','R0805','HBS_TERM','HBS_BIO',73.66,175.26,89,105),
-        ('R10','R','4.7k 1%','R0805','+3V3','P1P2_RX',114.3,175.26,91,93),
         ('R11','R','10k 1%','R0805','HBS_VCC','HBS_RST',154.94,175.26,95,97),
-        ('R12','R','10k 1%','R0805','+3V3','P1P2_TX',195.58,175.26,95,101),
     ]
     for ref,symbol,value,fp,a,b,sx_,sy,bx,by in passives:
         p.add(ref,symbol,value,fp,{'1':a,'2':b},sx_,sy,bx,by)
     p.add('Q6','NPN','MMBT3904','SOT23',{'1':'HBS_ENABLE_BASE','2':'GND','3':'HBS_RST'},284.48,175.26,105,103)
     p.add('R54','R','1k 1%','R0805',{'1':'P1P2_ENABLE','2':'HBS_ENABLE_BASE'},251.46,175.26,105,107)
     p.add('R55','R','100k 1%','R0805',{'1':'HBS_ENABLE_BASE','2':'GND'},332.74,175.26,109,104,90)
-    p.add('R15','R','180k 1%','R0805',{'1':'HBS_DTA','2':'GND'},233.68,139.7,100,112)
+    p.add('R15','R','180k 1%','R0805',{'1':'GND','2':'HBS_DTA'},233.68,139.7,100,112)
     p.note('BUS POWER — buck from VRAW; CA-IF42088 VCC powers the transceiver only',20,196,1.5)
     p.add('U3','AP63205','AP63205WU-7','TSOT26',
           {'1':'+5V_SYS','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
@@ -381,7 +372,7 @@ def make_circuit():
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)
     p.add('#FLG04','FLAG','PWR_FLAG','',{'1':'HBS_HP'},388.62,224.79,0,0,bom=False)
 
-    x.note('X10A — isolated UART only; controller power comes from P1/P2 or USB',20,20,1.8)
+    x.note('X10A — isolated UART only; controller power comes from P1/P2',20,20,1.8)
     x.note('J2 is the CARRIER connector. Cable maps 1:1 only after confirming the mating-side pin numbering.\nFive-pin X10A convention: 1=5V, 2=Daikin TX, 3=Daikin RX, 4=NC, 5=GND.',20,31)
     x.add('J2','J5','X10A 5-pin EH','JST_EH_5',{'1':'X10A_5V','2':'DAIKIN_TX','3':'DAIKIN_RX','5':'X10A_GND'},50.8,78.74,60,59,90)
     x.add('U5','ISO6721','ISO6721BDR','SOIC8',
@@ -394,7 +385,7 @@ def make_circuit():
         ('R20','R','10k 1%','R0805','X10A_5V','DAIKIN_TX',243.84,203.2,78,78),
         ('R21','R','10k 1%','R0805','+3V3','X10A_TX',294.64,203.2,99,72),
     ]: x.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    x.note('ISO6721BDR: default HIGH (UART idle) when the opposite side loses power.\nX10A pin 1 supplies only the Daikin-side isolator and its pull-up.\nNo power crosses the isolation barrier to the ESP32 supply.\nThe controller-side isolator uses the P1/P2- or USB-derived 3.3V rail.',270,75,1.2)
+    x.note('ISO6721BDR: default HIGH (UART idle) when the opposite side loses power.\nX10A pin 1 supplies only the Daikin-side isolator and its pull-up.\nNo power crosses the isolation barrier to the ESP32 supply.\nThe controller-side isolator uses the P1/P2-derived 3.3V rail.',270,75,1.2)
     x.note('ISOLATION: keep copper and test equipment grounds apart across the marked barrier.\nFunctional isolation for the Daikin interfaces; no mains switching is provided on this PCB.',30,249,1.3)
     x.add('#FLG05','FLAG','PWR_FLAG','',{'1':'X10A_5V'},350.52,203.2,0,0,bom=False)
     x.add('#FLG06','FLAG','PWR_FLAG','',{'1':'X10A_GND'},375.92,203.2,0,0,bom=False)
@@ -451,12 +442,12 @@ def make_circuit():
     for part in parts:
         if part['ref'] in placement:
             part['x'],part['y']=placement[part['ref']]
-    from usb_isolation import adjust_placement
+    from c6_controller import adjust_placement
     adjust_placement(parts)
     from schematic_layout import apply_layout
-    for sheet in [c,p,x,o,u]:
+    for sheet in [c,p,x,o]:
         apply_layout(sheet, symbols, parts)
-    c.save([p,x,o,u]); p.save(); x.save(); o.save(); u.save()
+    c.save([p,x,o]); p.save(); x.save(); o.save()
     (OUT/'design.json').write_text(json.dumps(parts,indent=2)+'\n')
     with (OUT/'review/bom.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=['Reference','Value','Footprint','Datasheet'])
@@ -477,26 +468,13 @@ def update_controller():
     c = Sheet('controller', 'Controller and pump control', 1)
     populate(c)
     apply_layout(c, symbols, peripheral_parts + parts)
-    from usb_isolation import populate as populate_usb
-    u=Sheet('usb','Isolated USB data and power',5)
-    populate_usb(u)
-    apply_layout(u,symbols,[p for p in peripheral_parts if p['sheet']!='usb'] + parts)
-    u.save()
-    # Keep the existing peripheral sheets and append USB once.
-    existing=children(original,'sheet')
-    c.save([] if any(prop(s,'Sheetfile')[2]=='usb.kicad_sch' for s in existing) else [u])
+    # Preserve the manually edited peripheral sheet instances.
+    c.save()
     updated = parse((OUT/'altherma.kicad_sch').read_text())
-    for s in children(updated,'sheet'):
-        if prop(s,'Sheetfile')[2]=='usb.kicad_sch':
-            child(s,'at')[1:]=[A('50'),A('250')]
-            child(prop(s,'Sheetname'),'at')[1:3]=[A('50'),A('249')]
-            child(prop(s,'Sheetfile'),'at')[1:3]=[A('50'),A('276')]
-            for instance in children(child(s,'instances'),'project'):
-                for path in children(instance,'path'):child(path,'page')[1]='5'
     updated.extend(copy.deepcopy(children(original, 'sheet')))
     (OUT/'altherma.kicad_sch').write_text(dump(updated)+'\n')
-    combined = [p for p in peripheral_parts if p['sheet']!='usb'] + parts
-    from usb_isolation import adjust_placement
+    combined = peripheral_parts + parts
+    from c6_controller import adjust_placement
     adjust_placement(combined)
     (OUT/'design.json').write_text(json.dumps(combined, indent=2)+'\n')
     with (OUT/'review/bom.csv').open('w') as f:

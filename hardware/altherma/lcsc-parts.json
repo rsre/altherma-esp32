@@ -27,7 +27,7 @@
         "Sensitivity": "-99.2dBm;-96.8dBm;-93.6dBm",
         "Receive  Current": "78mA;82mA",
         "Interface": "UART;SPI;I2C",
-        "Operating Temperature": "-40\u2103~+105\u2103",
+        "Operating Temperature": "-40℃~+105℃",
         "Current Of Transmitting": "382mA;316mA;295mA;280mA"
       },
       "evidence_sha256": "0a66714fd76b5c4cc6db6a60e777174ac1d886851987e73feef56e90f2444a0c",
@@ -59,7 +59,7 @@
         "Output Type": "Open-drain",
         "Number of Bits per Element": "-",
         "Channel Type": "Bidirectional",
-        "Operating Temperature": "-40\u2103~+105\u2103",
+        "Operating Temperature": "-40℃~+105℃",
         "Number of Elements": "-",
         "Quiescent Supply Current": "5mA",
         "Propagation Delay": "1us"
@@ -85,7 +85,7 @@
       "minimum_order": 1,
       "order_multiple": 1,
       "specifications": {
-        "Operating Temperature": "-40\u2103~+85\u2103@(TA)",
+        "Operating Temperature": "-40℃~+85℃@(TA)",
         "Frequency - Switching": "1.1MHz",
         "Function": "Step-down type",
         "Number of Outputs": "1",
@@ -123,7 +123,7 @@
         "Number of Forward Channels": "1",
         "Voltage - Supply": "-;-",
         "Number of Reverse Channels": "1",
-        "Operating Temperature": "-40\u2103~+125\u2103",
+        "Operating Temperature": "-40℃~+125℃",
         "Isolation Voltage(Vrms)": "3000",
         "Data Rate(Max)": "50Mbps",
         "Default Output": "High Level"
@@ -148,7 +148,7 @@
       "specifications": {
         "Output Voltage": "3.3V",
         "Number of Outputs": "1",
-        "Operating Temperature": "-40\u2103~+85\u2103@(Ta)",
+        "Operating Temperature": "-40℃~+85℃@(Ta)",
         "Supply Current (Iq)": "65uA",
         "Output Configuration": "Positive",
         "Output Current": "1A",
@@ -159,34 +159,6 @@
       "evidence_sha256": "f57d2550a087500d87a83aa4a8ba20b77a4043d8a37dfd2ee41aec956bafe51d",
       "value": "AP2114H-3.3TRG1",
       "note": "H pinout: 1 GND, 2/tab OUT, 3 IN. HA has a different pinout and is not an approved substitute.",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
-        "U8"
-      ],
-      "lcsc": "C7519",
-      "manufacturer": "ST",
-      "mpn": "USBLC6-2SC6",
-      "package": "SOT-23-6L",
-      "url": "https://www.lcsc.com/product-detail/C7519.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0d3a2ab954b34651a0695e7ccf534db0.pdf?productCode=C7519",
-      "stock": 27365,
-      "minimum_order": 5,
-      "order_multiple": 5,
-      "specifications": {
-        "Clamping Voltage": "17V",
-        "Operating Temperature": "-40\u2103~+125\u2103",
-        "Peak Pulse Current (Ipp)": "5A",
-        "Number of Channels": "2",
-        "Voltage - Breakdown": "6V",
-        "type": "ESD",
-        "Reverse Leakage Current (Ir)": "150nA",
-        "Polarity": "Unidirectional",
-        "Reverse Stand-Off Voltage (Vrwm)": "5.25V"
-      },
-      "evidence_sha256": "964a064a89d6eab0a323f0fac20581b0dae8acf2e3e6cc879d8384959f6c33a8",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },
@@ -206,7 +178,7 @@
       "minimum_order": 20,
       "order_multiple": 20,
       "specifications": {
-        "Operating Temperature": "-65\u2103~+150\u2103",
+        "Operating Temperature": "-65℃~+150℃",
         "Current - Collector Cutoff": "50nA",
         "Transition frequency(fT)": "300MHz",
         "Collector - Emitter Voltage VCEO": "40V",
@@ -231,7 +203,6 @@
         "D2",
         "D3",
         "D4",
-        "D10",
         "D11"
       ],
       "lcsc": "C2480",
@@ -244,7 +215,7 @@
       "minimum_order": 50,
       "order_multiple": 50,
       "specifications": {
-        "Operating Junction Temperature Range": "-55\u2103~+150\u2103",
+        "Operating Junction Temperature Range": "-55℃~+150℃",
         "Voltage - DC Reverse (Vr) (Max)": "40V",
         "Diode Configuration": "Standalone",
         "Pd - Power Dissipation": "-",
@@ -272,7 +243,7 @@
       "order_multiple": 10,
       "specifications": {
         "Clamping Voltage": "26V",
-        "Operating Temperature": "-65\u2103~+150\u2103",
+        "Operating Temperature": "-65℃~+150℃",
         "Peak Pulse Current (Ipp)": "23.1A",
         "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
         "Number of Channels": "Single-channel",
@@ -304,7 +275,7 @@
       "order_multiple": 20,
       "specifications": {
         "Clamping Voltage": "9.2V",
-        "Operating Temperature": "-65\u2103~+150\u2103",
+        "Operating Temperature": "-65℃~+150℃",
         "Peak Pulse Current (Ipp)": "43.5A",
         "Peak Pulse Power Dissipation (Ppp)": "400W@10/1000us",
         "Number of Channels": "Single-channel",
@@ -334,9 +305,9 @@
       "specifications": {
         "Current Rating": "3.4A",
         "Inductance": "4.7uH",
-        "Tolerance": "\u00b120%",
+        "Tolerance": "±20%",
         "Current - Saturation(Isat)": "3.3A",
-        "DC Resistance(DCR)": "32m\u03a9",
+        "DC Resistance(DCR)": "32mΩ",
         "Magnetic Core": "Ferrite",
         "Type": "Magnetic Shielded Inductor",
         "Application Grade": "Consumer grade"
@@ -344,7 +315,7 @@
       "evidence_sha256": "618d9951611d07f095768101be048f0d02362a729aae721a2c8b39c6a8e21d3b",
       "value": "4.7uH MNR6028T4R7MT",
       "footprint": "L_MNR6028",
-      "note": "4.7uH \u00b120%, Isat >=3.0A, Irms >=3.08A, DCR <=39mohm.",
+      "note": "4.7uH ±20%, Isat >=3.0A, Irms >=3.08A, DCR <=39mohm.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },
@@ -367,7 +338,7 @@
       "specifications": {
         "Capacitance": "22uF",
         "Temperature Coefficient": "X7R",
-        "Tolerance": "\u00b110%",
+        "Tolerance": "±10%",
         "Voltage Rating": "50V"
       },
       "evidence_sha256": "a88760f9baed76669a83ed621395c72550e45c4528d767c767b366f82733bb6a",
@@ -384,14 +355,7 @@
         "C12",
         "C21",
         "C23",
-        "C31",
-        "C37",
-        "C42",
-        "C43",
-        "C46",
-        "C47",
-        "C48",
-        "C50"
+        "C31"
       ],
       "lcsc": "C49678",
       "manufacturer": "YAGEO",
@@ -405,7 +369,7 @@
       "specifications": {
         "Capacitance": "100nF",
         "Temperature Coefficient": "X7R",
-        "Tolerance": "\u00b110%",
+        "Tolerance": "±10%",
         "Voltage Rating": "50V"
       },
       "evidence_sha256": "baf33a6672cae6e2bda18ad47b917e8a45808a0d570632e6d01ddb0c7d90b760",
@@ -417,8 +381,7 @@
       "references": [
         "C7",
         "C9",
-        "C36",
-        "C49"
+        "C36"
       ],
       "lcsc": "C126592",
       "manufacturer": "muRata",
@@ -432,7 +395,7 @@
       "specifications": {
         "Capacitance": "1uF",
         "Temperature Coefficient": "X7R",
-        "Tolerance": "\u00b110%",
+        "Tolerance": "±10%",
         "Voltage Rating": "50V"
       },
       "evidence_sha256": "47868f2b02ee74116e04e9322faeb62f12e27fe7ecec85b3d8a63ca1893c0d4e",
@@ -454,15 +417,15 @@
       "minimum_order": 5,
       "order_multiple": 5,
       "specifications": {
-        "Tolerance": "\u00b120%",
+        "Tolerance": "±20%",
         "Voltage Rating": "35V",
-        "Lifetime": "10000hrs@105\u2103",
+        "Lifetime": "10000hrs@105℃",
         "Capacitance": "330uF",
         "Ripple Current": "1.33A@100kHz",
         "Pin Spacing": "5mm",
         "Polarity type": "Polarized",
-        "Operating Temperature": "-40\u2103~+105\u2103",
-        "Equivalent Series Resistance(ESR)": "39m\u03a9@100kHz",
+        "Operating Temperature": "-40℃~+105℃",
+        "Equivalent Series Resistance(ESR)": "39mΩ@100kHz",
         "Height - Seated (Max)": "12.5mm",
         "Diameter": "10mm"
       },
@@ -473,8 +436,7 @@
     {
       "references": [
         "C20",
-        "C32",
-        "C44"
+        "C32"
       ],
       "lcsc": "C2182156",
       "manufacturer": "Taiyo Yuden",
@@ -488,7 +450,7 @@
       "specifications": {
         "Capacitance": "10uF",
         "Temperature Coefficient": "X7R",
-        "Tolerance": "\u00b110%",
+        "Tolerance": "±10%",
         "Voltage Rating": "16V"
       },
       "evidence_sha256": "4818f6bfe2ed26db8bcbf34ab4e1239e88caa305d296246515af4f9d85400d12",
@@ -512,7 +474,7 @@
       "specifications": {
         "Capacitance": "10uF",
         "Temperature Coefficient": "X7R",
-        "Tolerance": "\u00b110%",
+        "Tolerance": "±10%",
         "Voltage Rating": "50V"
       },
       "evidence_sha256": "3fc03808016188b805db28526afb9a15cd52224856a125c6c9f875f351cc6b46",
@@ -524,7 +486,6 @@
         "C13",
         "C14",
         "C35",
-        "C45",
         "C10"
       ],
       "lcsc": "C309062",
@@ -539,7 +500,7 @@
       "specifications": {
         "Capacitance": "22uF",
         "Temperature Coefficient": "X7R",
-        "Tolerance": "\u00b110%",
+        "Tolerance": "±10%",
         "Voltage Rating": "25V"
       },
       "evidence_sha256": "adddea31843577cc29ebd206ff93e25ddee29ccae9e274e037b7451d180b9b3d",
@@ -563,15 +524,15 @@
       "minimum_order": 5,
       "order_multiple": 5,
       "specifications": {
-        "Tolerance": "\u00b120%",
+        "Tolerance": "±20%",
         "Voltage Rating": "16V",
         "Capacitance": "470uF",
-        "Lifetime": "8000hrs@105\u2103",
+        "Lifetime": "8000hrs@105℃",
         "Ripple Current": "945mA@100kHz",
         "Pin Spacing": "3.5mm",
         "Polarity type": "Polarized",
-        "Operating Temperature": "-40\u2103~+105\u2103",
-        "Equivalent Series Resistance(ESR)": "56m\u03a9@100kHz",
+        "Operating Temperature": "-40℃~+105℃",
+        "Equivalent Series Resistance(ESR)": "56mΩ@100kHz",
         "Height - Seated (Max)": "11.5mm",
         "Diameter": "8mm"
       },
@@ -582,9 +543,7 @@
     },
     {
       "references": [
-        "C34",
-        "C40",
-        "C41"
+        "C34"
       ],
       "lcsc": "C163186",
       "manufacturer": "Taiyo Yuden",
@@ -598,7 +557,7 @@
       "specifications": {
         "Capacitance": "4.7uF",
         "Temperature Coefficient": "X7R",
-        "Tolerance": "\u00b110%",
+        "Tolerance": "±10%",
         "Voltage Rating": "25V"
       },
       "evidence_sha256": "b27967036dbc17f5c58fd1682db7d628bb76e66a01d71be77f775164cf5a7558",
@@ -620,12 +579,12 @@
       "minimum_order": 5,
       "order_multiple": 5,
       "specifications": {
-        "Resistance": "1\u03a9",
+        "Resistance": "1Ω",
         "Power(Watts)": "750mW",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "f14914ff139cbed36962ac2ec117e9306ca6d52d3eeb9f188dc225ca30238379",
       "value": "1R 1% 0.75W pulse-rated",
@@ -648,12 +607,12 @@
       "order_multiple": 20,
       "specifications": {
         "Power(Watts)": "500mW",
-        "Resistance": "4.7\u03a9",
+        "Resistance": "4.7Ω",
         "Voltage Rating": "200V",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "1108a095b628922eaf2812c3935afdd76b1076789eda286579528583b9b6f83b",
       "value": "4.7R 1% 0.5W anti-surge",
@@ -676,12 +635,12 @@
       "order_multiple": 100,
       "specifications": {
         "Power(Watts)": "125mW",
-        "Resistance": "180k\u03a9",
+        "Resistance": "180kΩ",
         "Voltage Rating": "150V",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "deab298e45784ca1ae0c3db20cf22caa672e710928102ba3cbf1d512a8cdc138",
       "value": "180k 1%",
@@ -703,12 +662,12 @@
       "order_multiple": 100,
       "specifications": {
         "Power(Watts)": "125mW",
-        "Resistance": "62k\u03a9",
+        "Resistance": "62kΩ",
         "Voltage Rating": "150V",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "616e0206c827dc60a9bb52db6641c6c25abe1f213d60badcfef4f0dbaf058867",
       "lifecycle": "normal",
@@ -728,13 +687,13 @@
       "minimum_order": 100,
       "order_multiple": 100,
       "specifications": {
-        "Resistance": "27k\u03a9",
+        "Resistance": "27kΩ",
         "Power(Watts)": "125mW",
         "Voltage Rating": "150V",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "ba817df02eade7fc8da54a532e3b547000c5085f7b982136fee004f14dc21d0d",
       "lifecycle": "normal",
@@ -755,12 +714,12 @@
       "order_multiple": 100,
       "specifications": {
         "Power(Watts)": "125mW",
-        "Resistance": "4.3k\u03a9",
+        "Resistance": "4.3kΩ",
         "Voltage Rating": "150V",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "6c4be9882d2f305cbdbe52f3e336e661498138e53bfda6988a2358761c8a3ac1",
       "lifecycle": "normal",
@@ -768,11 +727,7 @@
     },
     {
       "references": [
-        "R8",
-        "R70",
-        "R71",
-        "R85",
-        "R87"
+        "R8"
       ],
       "lcsc": "C4328",
       "manufacturer": "UNI-ROYAL",
@@ -785,12 +740,12 @@
       "order_multiple": 100,
       "specifications": {
         "Power(Watts)": "125mW",
-        "Resistance": "20k\u03a9",
+        "Resistance": "20kΩ",
         "Voltage Rating": "150V",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "94c4c40409478568ffbd47667505d4692db503434b3cc514d662c8e227ab3839",
       "lifecycle": "normal",
@@ -811,12 +766,12 @@
       "order_multiple": 100,
       "specifications": {
         "Power(Watts)": "125mW",
-        "Resistance": "82\u03a9",
+        "Resistance": "82Ω",
         "Voltage Rating": "150V",
         "Type": "Thick Film Resistor",
-        "Tolerance": "\u00b11%",
-        "Temperature Coefficient": "\u00b1200ppm/\u2103",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Tolerance": "±1%",
+        "Temperature Coefficient": "±200ppm/℃",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "8059245006c3d7822cf407861d63a1d462d9048814420dc78cb25be32304f6b7",
       "lifecycle": "normal",
@@ -838,12 +793,12 @@
       "order_multiple": 100,
       "specifications": {
         "Power(Watts)": "125mW",
-        "Resistance": "4.7k\u03a9",
+        "Resistance": "4.7kΩ",
         "Voltage Rating": "150V",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "c4b12016304e50d581efbda0cd46ece19dfd84b28db49ca7a9b7f625a58c2698",
       "lifecycle": "normal",
@@ -858,12 +813,7 @@
         "R32",
         "R33",
         "R34",
-        "R51",
-        "R72",
-        "R73",
-        "R77",
-        "R84",
-        "R86"
+        "R51"
       ],
       "lcsc": "C17414",
       "manufacturer": "UNI-ROYAL",
@@ -876,12 +826,12 @@
       "order_multiple": 100,
       "specifications": {
         "Power(Watts)": "125mW",
-        "Resistance": "10k\u03a9",
+        "Resistance": "10kΩ",
         "Voltage Rating": "150V",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "37e776f561eff88857619f9492b0214a2398d5531f61e05b413b21c2c28808a7",
       "lifecycle": "normal",
@@ -890,64 +840,9 @@
     },
     {
       "references": [
-        "R35",
-        "R36"
-      ],
-      "lcsc": "C27834",
-      "manufacturer": "UNI-ROYAL",
-      "mpn": "0805W8F5101T5E",
-      "package": "0805",
-      "url": "https://www.lcsc.com/product-detail/C27834.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C27834",
-      "stock": 437500,
-      "minimum_order": 100,
-      "order_multiple": 100,
-      "specifications": {
-        "Power(Watts)": "125mW",
-        "Resistance": "5.1k\u03a9",
-        "Voltage Rating": "150V",
-        "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
-      },
-      "evidence_sha256": "f4bbc40e36ef58c9cbe597b33ecede29b9e795b00878152eed127dac900f20c4",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
-        "R37",
-        "R38"
-      ],
-      "lcsc": "C17561",
-      "manufacturer": "UNI-ROYAL",
-      "mpn": "0805W8F220JT5E",
-      "package": "0805",
-      "url": "https://www.lcsc.com/product-detail/C17561.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17561",
-      "stock": 419800,
-      "minimum_order": 100,
-      "order_multiple": 100,
-      "specifications": {
-        "Power(Watts)": "125mW",
-        "Resistance": "22\u03a9",
-        "Voltage Rating": "150V",
-        "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
-      },
-      "evidence_sha256": "02c2a7239b7d7f0a0aa65765254b317c3b3e1f5350732345974a91c19b4aa284",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
         "R49",
         "R52",
-        "R54",
-        "R78"
+        "R54"
       ],
       "lcsc": "C17513",
       "manufacturer": "UNI-ROYAL",
@@ -960,12 +855,12 @@
       "order_multiple": 100,
       "specifications": {
         "Power(Watts)": "125mW",
-        "Resistance": "1k\u03a9",
+        "Resistance": "1kΩ",
         "Voltage Rating": "150V",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "42f8e38f949c126bbd5494570068c5bbf52733ed8e543589e88992fa2ec04588",
       "lifecycle": "normal",
@@ -976,9 +871,7 @@
       "references": [
         "R50",
         "R53",
-        "R55",
-        "R76",
-        "R75"
+        "R55"
       ],
       "lcsc": "C149504",
       "manufacturer": "UNI-ROYAL",
@@ -991,12 +884,12 @@
       "order_multiple": 100,
       "specifications": {
         "Power(Watts)": "125mW",
-        "Resistance": "100k\u03a9",
+        "Resistance": "100kΩ",
         "Voltage Rating": "150V",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "f333992c6c9ae255cc664ddf21e7846eb6c196edb344650eca935d82220f7d85",
       "lifecycle": "normal",
@@ -1022,12 +915,12 @@
       "order_multiple": 100,
       "specifications": {
         "Power(Watts)": "125mW",
-        "Resistance": "100\u03a9",
+        "Resistance": "100Ω",
         "Voltage Rating": "150V",
         "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
       },
       "evidence_sha256": "94c2e6e55bb37867b6765273976da49305d7e3f321e5e97ea97227a1798797ab",
       "lifecycle": "normal",
@@ -1058,7 +951,7 @@
         "Pitch": "2.5mm",
         "Flame Retardant Rating": "UL94V-0",
         "Current Rating": "3A",
-        "Operating Temperature": "-25\u2103~+85\u2103",
+        "Operating Temperature": "-25℃~+85℃",
         "Contact Plating": "Tin",
         "Number of PINs": "2P",
         "Plastic Material": "PA66",
@@ -1095,7 +988,7 @@
         "Flame Retardant Rating": "UL94V-0",
         "Current Rating": "3A",
         "Supplementary Features": "Kinked Pin",
-        "Operating Temperature": "-25\u2103~+85\u2103",
+        "Operating Temperature": "-25℃~+85℃",
         "Contact Plating": "Tin",
         "Number of PINs": "5P",
         "Plastic Material": "PA66",
@@ -1137,7 +1030,7 @@
         "Flame Retardant Rating": "UL94V-0",
         "Current Rating": "3A",
         "Supplementary Features": "Kinked Pin",
-        "Operating Temperature": "-25\u2103~+85\u2103",
+        "Operating Temperature": "-25℃~+85℃",
         "Contact Plating": "Tin",
         "Number of PINs": "3P",
         "Plastic Material": "PA66",
@@ -1174,7 +1067,7 @@
         "Insulation Height": "2.54mm",
         "Length of Mating Pin": "6mm",
         "Number of PINs": "4P",
-        "Operating Temperature": "-40\u2103~+105\u2103",
+        "Operating Temperature": "-40℃~+105℃",
         "Length of End Connection Pin": "3mm",
         "Contact Plating": "Gold",
         "Color": "Black",
@@ -1209,7 +1102,7 @@
         "Insulation Height": "2.54mm",
         "Length of Mating Pin": "6mm",
         "Number of PINs": "2P",
-        "Operating Temperature": "-40\u2103~+105\u2103",
+        "Operating Temperature": "-40℃~+105℃",
         "Length of End Connection Pin": "3mm",
         "Contact Plating": "Gold",
         "Color": "Black",
@@ -1217,39 +1110,6 @@
         "Row Spacing": "-"
       },
       "evidence_sha256": "23e4affdd60ca00acf5a6cd144e2d2a73e5958c56accc7808fb9aac672b2d075",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
-        "J14"
-      ],
-      "lcsc": "C2765186",
-      "manufacturer": "SHOU HAN",
-      "mpn": "TYPE-C 16PIN 2MD(073)",
-      "package": "SMD",
-      "url": "https://www.lcsc.com/product-detail/C2765186.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/2d53d8d8199c9dd6666d9bc9ac7c3a1e.pdf?productCode=C2765186",
-      "stock": 932180,
-      "minimum_order": 20,
-      "order_multiple": 20,
-      "specifications": {
-        "Protocol Standard": "-",
-        "Number of Ports": "1",
-        "Supplementary Features": "-",
-        "Number of Contacts": "16P",
-        "Connector Type": "Type-C",
-        "Center Height": "-",
-        "Voltage Rating": "5V",
-        "Operating Temperature": "-25\u2103~+85\u2103",
-        "Length": "7.35mm",
-        "Mounting Type": "Surface Mount, Right Angle",
-        "Gender": "Female"
-      },
-      "evidence_sha256": "363264803fbc819d81b51e35272decd368d73dd22d95084f571c11d15803a85a",
-      "value": "TYPE-C 16PIN 2MD(073)",
-      "footprint": "USB_C_SH_2MD073",
-      "note": "Manufacturer drawing checked against the cloned USB4105 land pattern: contact mapping, locating holes and shell slots.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },
@@ -1274,7 +1134,7 @@
         "Operating Force": "1.6N",
         "Voltage Rating": "12V",
         "Switching Life": "100,000 Cycles",
-        "Operating Temperature": "-20\u2103~+80\u2103",
+        "Operating Temperature": "-20℃~+80℃",
         "Width": "5.15mm",
         "Termination Style": "Gull Wing",
         "Actuator Style": "Round Button",
@@ -1289,297 +1149,6 @@
       "note": "1/2 on top are common; 3/4 on bottom are common. Footprint numbers these two switch poles 1 and 2.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
-        "U9"
-      ],
-      "lcsc": "C284149",
-      "manufacturer": "ADI",
-      "mpn": "ADUM3160BRWZ-RL",
-      "package": "SOIC-16-300mil",
-      "url": "https://www.lcsc.com/product-detail/C284149.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/90b94b324bdbd899e4eef96225f4febb.pdf?productCode=C284149",
-      "stock": 7456,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "specifications": {
-        "CMTI(kV/us)": "-",
-        "Features": "USB rate adaptation;USB transparent isolation;Low-Power Consumption;Integrated isolated power supply",
-        "Voltage - Supply": "-",
-        "Operating Temperature": "-",
-        "Isolation Voltage(Vrms)": "2500",
-        "Data Rate(Max)": "12Mbps",
-        "Protocol": "USB 2.0"
-      },
-      "evidence_sha256": "11d32623a14a85548a2580bdae53bb003533537b1fca553f9ddc3812ea53f3d3",
-      "value": "ADUM3160BRWZ-RL",
-      "footprint": "SOIC16W",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-28T00:18:22+00:00"
-    },
-    {
-      "references": [
-        "U4"
-      ],
-      "lcsc": "C7500948",
-      "manufacturer": "EVISUN",
-      "mpn": "WRB0505S-3WR2",
-      "package": "SIP-7",
-      "url": "https://www.lcsc.com/product-detail/C7500948.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/08fd7b83ad91c04d627149051a92544b.pdf?productCode=C7500948",
-      "stock": 42,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "specifications": {
-        "Output Voltage": "5V",
-        "Ripple Noise": "35mVp-p",
-        "Operating Temperature": "-40\u2103~+85\u2103",
-        "Voltage - Supply": "4.5V~9V",
-        "Capacitive Load(Max)": "2200uF",
-        "Number of Outputs": "-",
-        "Iout": "600mA",
-        "Height": "9.2mm",
-        "Frequency - Switching": "250kHz",
-        "Isolation Voltage(Vrms)": "1.5kV",
-        "Features": "Short Circuit Protection;Automatic fault recovery",
-        "Conversion Efficiency": "76%",
-        "Output Power": "3W",
-        "Length": "21.9mm",
-        "Width": "11.2mm"
-      },
-      "evidence_sha256": "a0b47ec17dfef5b172a0f04c0f4cc87157503da03fe885dcbf6a2e84a9bc36b9",
-      "value": "WRB0505S-3WR2",
-      "footprint": "EVISUN_WRB_S3WR2",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-28T00:18:22+00:00"
-    },
-    {
-      "references": [
-        "U10"
-      ],
-      "lcsc": "C2866330",
-      "manufacturer": "TI",
-      "mpn": "LM393LVDR",
-      "package": "SOIC-8",
-      "url": "https://www.lcsc.com/product-detail/C2866330.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/42901b1c801563fa937c632b18230203.pdf?productCode=C2866330",
-      "stock": 5050,
-      "minimum_order": 5,
-      "order_multiple": 5,
-      "specifications": {
-        "Number of Channels": "2",
-        "Input Offset Current(Ios)": "1pA",
-        "Output Mode": "CMOS;TTL;LVDS",
-        "Operating Temperature": "-40\u2103~+125\u2103",
-        "Dual Supply": "-",
-        "Features": "Fail-safe function;ESD Protection",
-        "Ib - Input Bias Current": "5pA",
-        "Input Offset Voltage Drift(Vos TC)": "1.5uV/\u2103",
-        "Output Type": "Open-drain",
-        "Propagation Delay(tpd)": "600ns",
-        "Common Mode Rejection Ratio(CMRR)": "65dB",
-        "Input Hysteresis Voltage (Vhys)": "-",
-        "Quiescent Current(Iq)": "25uA",
-        "Vos - Input Offset Voltage": "400uV",
-        "Maximum Power Supply Range (Vdd-Vss)": "-",
-        "Rail to Rail": "Rail-to-rail input",
-        "Input Offset Current Drift (Ios TC)": "-",
-        "Response Time (tr)": "-",
-        "Single Supply": "1.65V~5.5V"
-      },
-      "evidence_sha256": "dc835c339ddc09e1dc3ace25563dc4f75aec4171a615aae2957bf6143dfe6cb7",
-      "value": "LM393LVDR",
-      "footprint": "SOIC8",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-28T00:31:23+00:00"
-    },
-    {
-      "references": [
-        "U11"
-      ],
-      "lcsc": "C51118",
-      "manufacturer": "DIODES",
-      "mpn": "AP2112K-3.3TRG1",
-      "package": "SOT-25-5",
-      "url": "https://www.lcsc.com/product-detail/C51118.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/5b29baebdc4332b382a530ff21092301.pdf?productCode=C51118",
-      "stock": 30855,
-      "minimum_order": 5,
-      "order_multiple": 5,
-      "specifications": {
-        "Output Voltage": "3.3V",
-        "Number of Outputs": "1",
-        "Operating Temperature": "-40\u2103~+85\u2103@(Ta)",
-        "Supply Current (Iq)": "55uA",
-        "Output Configuration": "Positive",
-        "Operating Voltage": "6V",
-        "Output Current": "600mA",
-        "Features": "Enable control;Output discharge;Short Circuit Protection;Thermal shutdown;Over Current Protection",
-        "Output Type": "Fixed"
-      },
-      "evidence_sha256": "4772ee930355d0591916db586d9720e4a23ac1888f2581f7827bcc4956b2b867",
-      "value": "AP2112K-3.3TRG1",
-      "footprint": "SOT23_5",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-28T00:18:22+00:00"
-    },
-    {
-      "references": [
-        "U12"
-      ],
-      "lcsc": "C46506",
-      "manufacturer": "TI",
-      "mpn": "TPS2552DBVR",
-      "package": "SOT-23-6",
-      "url": "https://www.lcsc.com/product-detail/C46506.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/3f52aa0e50da4026aed12c215a8c407a.pdf?productCode=C46506",
-      "stock": 8549,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "specifications": {
-        "Operating Temperature": "-40\u2103~+150\u2103",
-        "Features": "Overcurrent Protection;Short-Circuit  Protection;Over temperature protection;Reverse voltage protection;Under-voltage lockout;Soft-start;Integrated charge pump;Latch protection",
-        "number of channels": "1",
-        "Control Input Logic": "Active Low",
-        "Maximum Continuous Current": "1.5A",
-        "RDS(on)": "85m\u03a9",
-        "Operating Voltage": "2.5V~6.5V",
-        "Type": "High Side Switch"
-      },
-      "evidence_sha256": "0db6f99089031a40d18f5fd690edd6da6744257137dc5c97beb7b239268d84b8",
-      "value": "TPS2552DBVR",
-      "footprint": "SOT23_6",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-28T00:18:22+00:00"
-    },
-    {
-      "references": [
-        "R74"
-      ],
-      "lcsc": "C17552",
-      "manufacturer": "UNI-ROYAL",
-      "mpn": "0805W8F2212T5E",
-      "package": "0805",
-      "url": "https://www.lcsc.com/product-detail/C17552.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17552",
-      "stock": 14200,
-      "minimum_order": 100,
-      "order_multiple": 100,
-      "specifications": {
-        "Power(Watts)": "125mW",
-        "Resistance": "22.1k\u03a9",
-        "Voltage Rating": "150V",
-        "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
-      },
-      "evidence_sha256": "95ad325ebbef4abbd61c2d8b2018370fe86dfc1845e2fdd453e3dfa200ce649a",
-      "value": "22.1k 1%",
-      "footprint": "R0805",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-28T00:18:22+00:00"
-    },
-    {
-      "references": [
-        "R80",
-        "R81",
-        "R82",
-        "R83"
-      ],
-      "lcsc": "C17576",
-      "manufacturer": "UNI-ROYAL",
-      "mpn": "0805W8F240JT5E",
-      "package": "0805",
-      "url": "https://www.lcsc.com/product-detail/C17576.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17576",
-      "stock": 66400,
-      "minimum_order": 100,
-      "order_multiple": 100,
-      "specifications": {
-        "Power(Watts)": "125mW",
-        "Resistance": "24\u03a9",
-        "Voltage Rating": "150V",
-        "Type": "Thick Film Resistor",
-        "Tolerance": "\u00b11%",
-        "Temperature Coefficient": "\u00b1200ppm/\u2103",
-        "Operating Temperature": "-55\u2103~+155\u2103"
-      },
-      "evidence_sha256": "f1bd914d1bc3bd907cad2b7375b8ca4a7fd082294b566a6092ef5b7009ed9596",
-      "value": "24R 1%",
-      "footprint": "R0805",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-28T00:18:22+00:00"
-    },
-    {
-      "references": [
-        "R79"
-      ],
-      "lcsc": "C965062",
-      "manufacturer": "UNI-ROYAL",
-      "mpn": "NQ06W4F1500T5E",
-      "package": "1206",
-      "url": "https://www.lcsc.com/product-detail/C965062.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/d0e2bf20b057685ecbd7986b762e82e9.pdf?productCode=C965062",
-      "stock": 4800,
-      "minimum_order": 50,
-      "order_multiple": 50,
-      "specifications": {
-        "Power(Watts)": "250mW",
-        "Resistance": "150\u03a9",
-        "Voltage Rating": "200V",
-        "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
-      },
-      "evidence_sha256": "0577293646dcda241bb2f6ab8dcf09cd43788f1e4aa9bdb46ffb40e3b26c752d",
-      "value": "150R 1% 0.25W",
-      "footprint": "R1206",
-      "note": "5V/150ohm =33mA and 0.167W; permanent load for U4 even when D9 is reverse biased.",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
-        "U13"
-      ],
-      "lcsc": "C24584",
-      "manufacturer": "TI",
-      "mpn": "TPS3808G09DBVR",
-      "package": "SOT-23-6",
-      "url": "https://www.lcsc.com/product-detail/C24584.html",
-      "datasheet": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
-      "stock": 6612,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "specifications": {},
-      "evidence_sha256": "f7ec6aeed10886e644643929ffee3833a1e33e2d5a12e32dc0fab1d95352ce04",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-28T10:37:21.395078+00:00",
-      "value": "TPS3808G09DBVR",
-      "footprint": "SOT23_6"
-    },
-    {
-      "references": [
-        "U14"
-      ],
-      "lcsc": "C7834",
-      "manufacturer": "TI",
-      "mpn": "SN74LVC1G126DBVR",
-      "package": "SOT-23-5",
-      "url": "https://www.lcsc.com/product-detail/C7834.html",
-      "datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf",
-      "stock": 68930,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "specifications": {},
-      "evidence_sha256": "72806212643f7f04eca6335a5de49efe6caa7cc23be8a469ca6180df4bd475d9",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-28T10:23:37.199668+00:00",
-      "value": "SN74LVC1G126DBVR",
-      "footprint": "SOT23_5"
     }
   ],
   "accessories": [

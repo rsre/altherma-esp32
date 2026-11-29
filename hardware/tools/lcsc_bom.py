@@ -60,10 +60,6 @@ def configure_footprints(fps):
         at=child(pad,'at');at[1]=A('-3.05' if float(at[1])<0 else '3.05')
         at[2]=A('-1.85' if float(at[2])<0 else '1.85')
         child(pad,'size')[1:]=[A('1.3'),A('.9')]
-    # The SHOU HAN drawing uses the same 0.5mm contact pitch, pin assignment,
-    # 5.78mm locating-hole centres and 8.64mm shell-slot centres as USB4105.
-    fp=fps['USB_C_SH_2MD073']
-    child(fp,'descr')[1]='SHOU HAN TYPE-C 16PIN 2MD(073); checked manufacturer drawing; USB4105-compatible land pattern'
 
 
 def replace_node(text,node,new):
@@ -95,7 +91,7 @@ def update_project():
     data=catalog(); selections={r:p for p in data['parts'] for r in p['references']}
     library=parse((OUT/'lib/Altherma.kicad_sym').read_text())
     symbols={s[1]:s for s in children(library,'symbol')}
-    for path in [OUT/'altherma.kicad_sch',*[OUT/(s+'.kicad_sch') for s in ['p1p2','x10a','io','usb']]]:
+    for path in [OUT/'altherma.kicad_sch',*[OUT/(s+'.kicad_sch') for s in ['p1p2','x10a','io']]]:
         text=path.read_text(); sch=parse(text)
         used=set()
         for node in children(sch,'symbol'):

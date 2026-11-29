@@ -12,7 +12,7 @@ import pcbnew as pcb
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/'hardware/altherma'
-USB_POWER_NETS = ['USB_H_VBUS', 'USB_H_SW5V', 'USB_ISO_5V', '+5V_MCU']
+POWER_NETS = ['+5V_SYS', '+5V_MCU', '+3V3']
 
 
 def sync_dsn_netclasses(path,aliases=None):
@@ -21,7 +21,7 @@ def sync_dsn_netclasses(path,aliases=None):
     import re
     from sexpr import Atom, parse, dump, child
     aliases=aliases or {}
-    power_nets=[aliases.get(name,name) for name in USB_POWER_NETS]
+    power_nets=[aliases.get(name,name) for name in POWER_NETS]
     source=path.read_text().replace('(clearance 200)', '(clearance 150)')
     start=source.index('(class kicad_default ')
     depth=0
@@ -35,7 +35,7 @@ def sync_dsn_netclasses(path,aliases=None):
     original=parse(source[start:end])
     assert set(power_nets).issubset(set(n for n in original[2:] if not isinstance(n,list)))
     default=[n for n in original if isinstance(n,list) or n not in power_nets]
-    power=[Atom('class'),Atom('USB_Power')]+power_nets
+    power=[Atom('class'),Atom('Power')]+power_nets
     power.extend(copy.deepcopy(n) for n in original if isinstance(n,list))
     child(child(power,'rule'),'width')[1]=Atom('650')
     path.write_text(source[:start]+dump(default)+'\n    '+dump(power)+source[end:])
@@ -138,13 +138,7 @@ def main():
             if field.GetName() in ['Manufacturer','MPN','LCSC','LCSC URL']:
                 field.SetVisible(False)
         fp.Value().SetVisible(False)
-        # The narrow USB computer-side island has little silkscreen room;
-        # keep its SMD reference designators readable on the back instead.
-        if part['sheet']=='usb' and part['ref'] not in ['J14','U4']:
-            fp.Reference().SetLayer(pcb.B_SilkS)
-            fp.Reference().SetMirrored(True)
-            fp.Reference().SetPosition(v(part['x'],part['y']))
-        if part['ref'] in ['C23','R37','R38']:
+        if part['ref'] in ['C23']:
             fp.Reference().SetLayer(pcb.B_SilkS)
             fp.Reference().SetMirrored(True)
             fp.Reference().SetPosition(v(part['x'],part['y']))
@@ -176,13 +170,8 @@ def main():
               [(80,67),(90.2,67),(90.2,70),(80,70)],
               [(87.8,70),(90.2,70),(90.2,82),(87.8,82)],
               [(50,82),(90.2,82),(90.2,85),(50,85)]]
-    usb_barriers=[[(92.3,45),(95.3,45),(95.3,108.5),(92.3,108.5)],
-                  [(109.5,45),(112.5,45),(112.5,108.5),(109.5,108.5)],
-                  [(92.3,105.5),(112.5,105.5),(112.5,108.5),(92.3,108.5)]]
     for layer in [pcb.F_Cu,pcb.B_Cu]:
         for poly in barriers:
-            polygon_zone(board,poly,layer,keepout=True)
-        for poly in usb_barriers:
             polygon_zone(board,poly,layer,keepout=True)
         # Keep the raw P1/P2 conductors and their coupling capacitors off planes.
         raw=polygon_zone(board,[(55,86),(75,86),(75,118),(55,118)],layer,keepout=True)
@@ -190,13 +179,11 @@ def main():
 
     text(board,'ALTHERMA / ESP32-C6',133,118,1.8)
     text(board,'REV 0.6 — ENGINEERING DRAFT',133,121,1)
-    text(board,'POWER: P1/P2 OR ISOLATED USB',131,125,.9)
+    text(board,'POWER: P1/P2',131,125,.9)
     text(board,'X10A / ISOLATED',65,69,.8)
     text(board,'P1 / P2',58,105,.9)
     text(board,'DAIKIN POWER JP3',117,82,.8)
     text(board,'RESET',128,73,.8); text(board,'BOOT',140,69,.8)
-    text(board,'USB ISOLATED',101,108.8,.8,pcb.B_SilkS)
-    text(board,'TYPE-C 1.5A+',102,104,.8)
     text(board,'UART0',154,85.5,.8)
     text(board,'TEMP 1',150,66,.8); text(board,'TEMP 3',164,65,.8)
     text(board,'TEMP 5',176,66,.8)
@@ -219,17 +206,16 @@ def main():
                  min_copper_edge_clearance=.5,min_through_hole_diameter=.3,
                  min_hole_clearance=.15,min_via_diameter=.6)
     project['net_settings']['classes'][0].update(clearance=.15,track_width=.2)
-    # The isolated USB converter can draw about 1A. Keep its supply routes
-    # wider than signal tracks; local pad neck-down is handled by the router.
+    # Keep controller supply routes wider than signal tracks.
     import copy
     classes=project['net_settings']['classes']
-    power=next((c for c in classes if c['name']=='USB_Power'),None)
+    power=next((c for c in classes if c['name']=='Power'),None)
     if power is None:
-        power=copy.deepcopy(classes[0]);power['name']='USB_Power';classes.append(power)
+        power=copy.deepcopy(classes[0]);power['name']='Power';classes.append(power)
     power.update(clearance=.15,track_width=.65)
     patterns=project['net_settings'].setdefault('netclass_patterns',[])
-    patterns[:]=[p for p in patterns if p.get('netclass')!='USB_Power']
-    patterns.extend({'netclass':'USB_Power','pattern':aliases.get(name,name)} for name in USB_POWER_NETS)
+    patterns[:]=[p for p in patterns if p.get('netclass')!='Power']
+    patterns.extend({'netclass':'Power','pattern':aliases.get(name,name)} for name in POWER_NETS)
     project['schematic']['top_level_sheets']=[{'filename':'altherma.kicad_sch','name':'altherma','uuid':uid('controller')}]
     from sexpr import parse, children, child, prop
     sheets=children(parse((OUT/'altherma.kicad_sch').read_text()), 'sheet')
@@ -239,24 +225,11 @@ def main():
     primary_names=[aliases[n] for n in ['X10A_5V','X10A_GND','DAIKIN_TX','DAIKIN_RX']]+['unconnected-(J2-Pin_4-Pad4)']
     primary='('+' || '.join("A.NetName == '"+n+"'" for n in primary_names)+')'
     other=primary.replace('A.NetName','B.NetName')
-    host_aliases={actual for logical,actual in aliases.items() if logical.startswith('USB_H_')}
-    host_names=[n for n in names if n in host_aliases or n.startswith('unconnected-(U11-')
-                or n.startswith('unconnected-(U12-') or n.startswith('unconnected-(U13-')
-                or n.startswith('unconnected-(J14-') or n=='unconnected-(U4-CTRL-Pad3)']
-    usb='('+' || '.join("A.NetName == '"+n+"'" for n in host_names)+')'
-    usb_other=usb.replace('A.NetName','B.NetName')
     (OUT/'altherma.kicad_dru').write_text('(version 1)\n(rule "X10A functional isolation"\n'
         f'  (condition "(({primary} && !{other}) || ({other} && !{primary})) && A.NetName != \'\' && B.NetName != \'\'")\n'
         '  (constraint clearance (min 3mm)))\n'
-        '(rule "USB functional isolation"\n'
-        f'  (condition "(({usb} && !{usb_other}) || ({usb_other} && !{usb})) && A.NetName != \'\' && B.NetName != \'\'")\n'
-        '  (constraint clearance (min 3mm)))\n'
         '(rule "General hole clearance"\n'
-        '  (condition "!(A.memberOfFootprint(\'J14\') && B.memberOfFootprint(\'J14\'))")\n'
-        '  (constraint hole_clearance (min 0.25mm)))\n'
-        '(rule "USB connector alignment holes"\n'
-        '  (condition "A.memberOfFootprint(\'J14\') && B.memberOfFootprint(\'J14\')")\n'
-        '  (constraint hole_clearance (min 0.15mm)))\n')
+        '  (constraint hole_clearance (min 0.25mm)))\n')
     from c6_routing import preroute
     preroute(board,aliases)
     pcb.SaveBoard(str(OUT/'altherma.kicad_pcb'),board)

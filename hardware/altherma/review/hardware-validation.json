@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "connectivity": {
+    "barrier_crossing_components": [
+      "U5"
+    ],
+    "fitted_references": 85,
+    "purchasing_lines": 38,
+    "programming": "J15 UART0, 3.3 V logic",
+    "controller_power": "P1/P2 with JP3 fitted"
+  },
+  "isolation_drc_negative_control": {
+    "passed": true,
+    "required_clearance_mm": 3,
+    "deliberate_clearance_mm": 1.8,
+    "rule_report": "Infracci\u00f3n de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 1.8000 mm)"
+  }
+}

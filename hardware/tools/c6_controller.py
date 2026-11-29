@@ -7,14 +7,13 @@ def populate(c):
     ground = {str(i): 'GND' for i in [1,2,11,14,*range(36,54)]}
     pins = dict(ground, **{'3':'+3V3','6':'P1P2_ENABLE','8':'ESP_EN',
         '12':'P1P2_TX','13':'P1P2_RX',
-        '17':'ESP_USB_DM','18':'ESP_USB_DP','22':'BOOT_IO8','23':'BOOT_IO9',
+        '22':'BOOT_IO8','23':'BOOT_IO9',
         '24':'X10A_TX','25':'X10A_RX','26':'ONEWIRE','27':'PUMP_PWM',
         '28':'PUMP_RELAY','30':'UART0_RX','31':'UART0_TX'})
     def add(ref,sym,value,fp,nets,x,y,angle=0,bom=True):
         c.add(ref,sym,value,fp,nets,0,0,x,y,angle,bom)
     add('U1','ESP32_C6_MINI_1','ESP32-C6-MINI-1-H8','ESP32_C6_MINI_1',pins,120,51.2)
     add('JP3','J2','DAIKIN POWER ENABLE','Header2',{'1':'+5V_SYS','2':'DAIKIN_5V_FEED'},119,78,90)
-    add('D10','D','SS14','SMA',{'1':'+5V_MCU','2':'USB_ISO_5V'},126,106,90)
     add('D11','D','SS14','SMA',{'1':'+5V_MCU','2':'DAIKIN_5V_FEED'},130,74,90)
     add('U7','AP2114H','AP2114H-3.3TRG1','SOT223',{'1':'GND','2':'+3V3','3':'+5V_MCU'},130,86)
     add('C30','CP','470uF 10V low ESR','CP8',{'1':'+5V_SYS','2':'GND'},131,97)
@@ -28,16 +27,17 @@ def populate(c):
         add(ref,'R','10k 1%','R0805',pins,x,y,180 if ref=='R33' else 0)
     add('SW1','SW','RESET','SW_TS5215A',{'1':'ESP_EN','2':'GND'},128,68)
     add('SW2','SW','BOOT','SW_TS5215A',{'1':'GND','2':'BOOT_IO9'},140,64,180)
-    add('R37','R','22R 1%','R0805',{'1':'ESP_USB_DM','2':'USB_CTRL_DM'},117.6,59,270)
-    add('R38','R','22R 1%','R0805',{'1':'ESP_USB_DP','2':'USB_CTRL_DP'},120.6,59,270)
-    add('J15','J4','UART0 RECOVERY 3V3 LOGIC','Header4',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},144,85)
+    add('R10','R','4.7k 1%','R0805',{'1':'+3V3','2':'P1P2_RX'},142,94)
+    add('R12','R','10k 1%','R0805',{'1':'+3V3','2':'P1P2_TX'},137,111)
+    add('J15','J4','UART0 FLASH 3V3 LOGIC','Header4',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},144,85)
     for i,(net,x,y) in enumerate([('GND',138,88),('+3V3',104,81),('+5V_SYS',115,86),('P1P2_RX',103,99)]):
         add(f'TP{i+1}','TP',net,'TP1',{'1':net},x,y,bom=False)
     add('#FLG01','FLAG','PWR_FLAG','',{'1':'+5V_MCU'},0,0,bom=False)
+    add('#FLG02','FLAG','PWR_FLAG','',{'1':'GND'},0,0,bom=False)
 
 
 def layout(l):
-    l.note('ESP32-C6-MINI-1 — 3.3 V module, native USB and direct pump control',20.32,17.78,2)
+    l.note('ESP32-C6-MINI-1 — UART firmware installation and direct pump control',20.32,17.78,2)
     l.note('GPIO4/5/15 reserved; GPIO8/9 used only for boot. Hold BOOT, tap RESET, release BOOT to download.',20.32,27.94,1.1)
     l.place('U1',96.52,78.74)
     l.place('C31',43.18,44.45); l.place('C32',60.96,44.45)
@@ -60,11 +60,9 @@ def layout(l):
     l.place('TP4',132.08,69.85)
     l.note('C6 GPIO18/19: X10A TX/RX; GPIO21: inverted pump PWM; GPIO22: pump relay.',20.32,121.92,1.1)
 
-    l.note('POWER — P1/P2 or isolated USB; JP3 disconnects P1/P2; USB cannot feed +5V_SYS',20.32,132.08,1.4)
+    l.note('POWER — P1/P2 supply; fit JP3 to power the controller',20.32,132.08,1.4)
     l.place('JP3',40.64,148.59,mirror='y'); l.place('D11',73.66,151.13,180)
     l.join('JP3.2','D11.2')
-    l.place('D10',73.66,163.83,180)
-    l.join('D10.1','D11.1',(88.9,163.83),(88.9,151.13))
     l.place('U7',114.3,151.13); l.join('D11.1','U7.3')
     l.place('C34',96.52,175.26); l.join('C34.1','U7.3',(96.52,151.13))
     l.place('C35',139.7,175.26); l.join('C35.1','U7.2',(139.7,151.13))
@@ -72,11 +70,15 @@ def layout(l):
     l.place('C30',20.32,175.26); l.join('C30.1','JP3.1',(20.32,148.59))
     l.place('TP3',20.32,148.59)
     l.place('#FLG01',96.52,151.13)
+    l.place('#FLG02',96.52,179.07)
 
-    l.note('ISOLATED USB — data and power on sheet 5; controller remains P1/P2-referenced',132.08,43.18,1.1)
-    usb_series_resistors(l)
+    l.place('R10',55.88,35.56); l.place('R12',68.58,35.56)
+    l.join('R10.1','R12.1')
+    l.tag('+3V3',55.88,31.75)
+    l.join('R10.2','U1.13',(55.88,l.p('U1.13')[1]))
+    l.join('R12.2','U1.12',(68.58,l.p('U1.12')[1]))
     l.place('J15',365.76,151.13)
-    l.note('UART0 recovery: GND / TX / RX / 3V3 (reference only). Use a 3.3 V logic adapter.\nGPIO22 HIGH turns the pump relay on. Set its output LOW before enabling output; R50 keeps the relay off during MCU reset.',20.32,198.12,1.05)
+    l.note('UART0 firmware install: GND / TX / RX / 3V3 (reference only). Cross adapter TX/RX.\nUse 3.3 V logic; power the board from P1/P2 with JP3 fitted.\nGPIO22 HIGH turns the pump relay on. Set its output LOW before enabling output; R50 keeps the relay off during MCU reset.',20.32,198.12,1.05)
 
     # Keep regulator and power-flag fields clear of wires and neighbouring parts.
     from sexpr import prop, parse
@@ -100,14 +102,13 @@ def layout(l):
                 field[-1]=parse(l.effects(1))
 
 
-def usb_series_resistors(l):
-    """Keep the USB series resistors wired directly to the module."""
-    x,dm=l.p('U1.17');_,dp=l.p('U1.18')
-    l.place('R37',x+27.94,dm,90)
-    l.place('R38',x+27.94,dp+7.62,90)
-    l.join('U1.17','R37.1')
-    l.join('U1.18','R38.1',(x+10.16,dp),(x+10.16,dp+7.62))
-    for ref in ['R37','R38']:
-        px,py=l.p(ref+'.2')
-        l.wire(l.net(ref+'.2'),(px,py),(x+48.26,py))
-        l.tag(l.net(ref+'.2'),x+48.26,py,180)
+def adjust_placement(parts):
+    """Retain reviewed PCB positions and orientations during regeneration."""
+    import json
+    from build_design import OUT
+    path=OUT/'design.json'
+    existing={p['ref']:p for p in json.loads(path.read_text())} if path.exists() else {}
+    for part in parts:
+        if part['ref'] in existing:
+            for key in ['x','y','angle']:
+                part[key]=existing[part['ref']][key]

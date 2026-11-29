@@ -2,26 +2,25 @@
 
 The selected family is **D6V7**.
 
-The editable schematic has five sheets:
+The editable schematic has four sheets:
 
 - controller
 - P1/P2 and bus power
 - isolated X10A
 - external I/O
-- isolated USB
 
 ## Review files
 
-- `review/schematic.pdf`: all five sheets.
+- `review/schematic.pdf`: all four sheets.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 52 grouped LCSC purchasing lines for 129 fitted references.
+- `review/lcsc-bom.csv`: 38 grouped LCSC purchasing lines for 85 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
-- `review/usb-validation.json`: actual isolation connectivity, CC-threshold
-  corners, startup interlock bounds, P1/P2 protection connectivity and a deliberately failing 1.8 mm clearance control.
+- `review/hardware-validation.json`: UART and power connectivity, X10A isolation,
+  P1/P2 protection connectivity and a deliberately failing 1.8 mm clearance control.
 - PCB SVG/PNG previews in `review/` show the current routing and placement.
-- `review/footprints/`: SVG drawings of the C6 module, USB connector, CA-IF42088, USB isolation/power packages and RS logo footprints.
+- `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints.
 - `design.json`: input to the board placement script.
 
 These checks establish file/connectivity and geometric consistency, not measured
@@ -50,72 +49,26 @@ overshoot still require measurement.
 
 X10A is an **isolated UART data interface**. J2 pin 1 supplies the Daikin
 side of **ISO6721BDR**, its decoupling and RX pull-up only. The controller
-side uses 3.3 V from P1/P2 or USB. No DC/DC converter or other power-transfer
+side uses 3.3 V from P1/P2. No DC/DC converter or other power-transfer
 path connects X10A to the controller supply. The isolator translates between
 5 V and 3.3 V and defaults high for UART idle. `X10A_GND` stays separate from
 `GND`, with a 3 mm functional-isolation rule and copper exclusions. This is
 not a mains isolation or mains switching board.
 
-The AP63205's 5 V output directly supplies `+5V_SYS`. JP3 enables the P1/P2
-supply through D11. USB supplies `+5V_MCU` through the **isolated** U4 converter
-and D10. D10/D11 prevent backfeeding either supply. JP3 may remain fitted with
-USB connected; remove it for USB bench power independent of the P1/P2 feed.
-U7 AP2114H-3.3TRG1 supplies 3.3 V to the ESP32-C6-MINI-1-H8 and peripherals.
-The module has 8 MB flash and a −40 to +105 °C ambient rating; the complete
-board's temperature range still requires validation.
-The GPIO map, native Serial/JTAG and BOOT/RESET procedure remain unchanged.
-U1 moves to (129, 51.2) mm to preserve its antenna exclusion beside the USB port.
+The AP63205's 5 V output supplies `+5V_SYS`. Fit JP3 to feed the
+controller through D11; U7 AP2114H-3.3TRG1 regulates that supply to 3.3 V for
+the ESP32-C6-MINI-1-H8 and peripherals. C30 remains on `+5V_SYS`.
+Removing JP3 disconnects controller power. USB power and data circuitry have
+been removed; GPIO12/13 are unconnected.
 
-USB data crosses **U9 ADuM3160BRWZ-RL**, configured for 12 Mbit/s full speed.
-Each of its four data pins has a 24 Ω series resistor; the C6 retains its
-22 Ω resistors. USB connector ground/shield, CC resistors, U8 ESD protection,
-U10/U11/U12 and the input side of U4 use `USB_H_GND`. They are separate from
-controller `GND` and `X10A_GND`. U4 and U9 are the only USB barrier-crossing
-components. Board rules and copper exclusions maintain **3 mm functional
-clearance**, with explicit millimetre units and unused connector pins assigned
-to the computer domain.
-
-U4 WRB0505S-3WR2 supplies regulated 5 V / 600 mA. R79 = 150 Ω / 0.25 W provides
-its minimum load (about 33 mA / 0.17 W), including when P1/P2 power holds D10 off.
-USB-only operation budgets **550 mA total on 3.3 V**, including sensors and the
-isolator. Converter input voltage must stay at least 4.5 V; require **4.75 V
-at the loaded USB connector** to leave power-switch/trace-drop margin.
-
-U10 LM393LV continuously compares both CC voltages with a nominal **0.66 V**
-reference from U11's host-side 3.3 V supply. Either CC exceeding the threshold
-pulls `USB_H_CC_OK_N` low. U14 passes that signal to U12 TPS2552 only after the startup
-interlock releases. U12's 22.1 kΩ ILIM resistor sets
-approximately **1.17 A** input current limiting and controlled startup. The
-USB power nets use a 0.65 mm routing class, with local pad neck-downs. The
-startup interlock uses U13 TPS3808G09 and U14 SN74LVC1G126. R77 pulls the
-switch enable high while U14 is disabled. R73 now pulls the comparator output
-to host 3.3 V. No MCU firmware is needed for qualification.
-C40/C41 are 4.7 µF / 25 V parts to retain capacitance margin for U11.
-This is a 5 V sink with passive Rd resistors; it does not request a PD voltage.
-
-U13 senses VBUS through R85 + R87 (20 kΩ each) and R86 (10 kΩ),
-with a 4.20 V nominal threshold. CT is left open for a 12–28 ms release delay. U14 has active-high output enable and a ground pull-down. Its output stays high impedance before release, leaving R77 to
-disable U12. R78 = 1 kΩ and C49 = 1 µF slow U13's supply rise; R75 pulls READY
-to that filtered supply, with R76 + R84 pulling it down. This holds READY low
-during early power-up, including before the supervisor can assert RESET.
-The analytical check bounds reference settling at 3.65 ms, supply rise at
-≥107 µs/V (15 µs/V required), early READY below 0.8 V and released READY above
-2.0 V. These bounds use the documented rail, capacitor and leakage assumptions.
-The bounded VBUS thresholds are ≥3.963 V falling and ≤4.556 V rising,
-including tolerance, hysteresis and sense loading. This leaves the host LDO
-regulated before the 12 ms interval begins, even on a slow input ramp.
-Verify power-up, brownout and source-current changes on hardware.
-
-- **Type-C source advertising 1.5 A or 3 A:** isolated USB power and data.
-- **USB-A/default-current source:** isolated USB data while P1/P2 powers the board;
-  the isolated converter stays off. A USB-C connector alone does not imply 1.5 A.
-- **USB without P1/P2:** powers/programs the controller on a qualified source;
-  the P1/P2 transceiver remains unpowered and bus communication is unavailable.
-
-The ESP32, sensors, relay controls and J15 recovery header remain P1/P2-referenced.
-An ordinary USB-UART adapter at J15, grounded test equipment or other external
-wiring can bypass the isolation provided at J14. Use J14 for isolated programming.
-See the [C6 reference](../../docs/esp32-c6/esp32-c6-mini-1.md).
+Firmware installation uses J15 UART0 with 3.3 V logic. Connect adapter GND to
+pin 1, adapter RX to pin 2 (ESP TX), and adapter TX to pin 3 (ESP RX). Pin 4 is
+a 3.3 V reference; leave the adapter's power output disconnected. Power the
+board from P1/P2 with JP3 fitted. Hold BOOT, tap RESET, then release BOOT to
+enter ROM download mode. J15 has no automatic DTR/RTS reset circuit.
+The UART header shares controller/P1/P2 ground; use an isolated UART adapter
+when isolation from the programming computer is required. X10A remains a
+separate ground domain with 3 mm functional clearance and copper exclusions.
 
 ESP32 GPIO22 (module pad 28) drives the NPN relay-input sink for the pump
 through R49 and Q4. The external relay module takes power from `VRELAY_EXT`, supplied at J11,
@@ -139,9 +92,8 @@ All five probes use powered three-wire operation, without parasite power.
 | J10 | 1 VRELAY_EXT, 2 CTRL, 3 GND | Pump relay module |
 | J11 | 1 VRELAY_EXT, 2 GND | External relay-module supply, nominal 5 V |
 | J12 | 1 PWM open collector, 2 GND | Pump signal; external pull-up required |
-| JP3 | 1 +5V_SYS, 2 DAIKIN_5V_FEED | Fit a shunt for P1/P2 power; diode-isolated from USB |
-| J14 | USB-C | Isolated full-speed Serial/JTAG; isolated power with Type-C ≥1.5 A source |
-| J15 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART0 recovery; 3.3 V logic adapter |
+| JP3 | 1 +5V_SYS, 2 DAIKIN_5V_FEED | Fit a shunt for P1/P2 controller power |
+| J15 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART0 firmware installation; 3.3 V logic adapter |
 
 J10 is a **logic connection to a separately powered pump relay module**. It
 is not a dry contact, coil driver or mains terminal. Use an active-low module
@@ -171,8 +123,8 @@ and signal-ground requirements before using it.
 | 20 | DS18B20 1-Wire |
 | 4 / 5 / 15 | Reserved strapping pins; no application loads |
 | 8 / 9 | Boot pull-ups; GPIO9 has the BOOT button |
-| 12 / 13 | Native USB D− / D+ |
-| 16 / 17 | UART0 TX / RX recovery header |
+| 12 / 13 | Unused; USB pins marked unconnected |
+| 16 / 17 | UART0 TX / RX firmware installation header |
 
 R50, the 100 kΩ base pull-down, keeps Q4 and the pump relay off while GPIO22
 is high impedance during reset. Set the GPIO22 output latch LOW before enabling
@@ -187,11 +139,10 @@ UART symbols. Firmware protocol support for the exact unit must be confirmed.
 
 The CA-IF42088 active-inductor output has a 300 mA ceiling at VRAW,
 minus internal current. This is not a guarantee of the Daikin bus's available
-current. P1/P2 supplies the buck, controller and sensors during normal
-operation. X10A supplies only its own side of the UART isolator. Qualified Type-C USB can
-power the controller for programming and bench use; UART communication still
-requires the X10A interface supply to be present. External relay modules
-retain their separate supply at J11.
+current. P1/P2 supplies the buck, controller and sensors, including during firmware
+installation. X10A supplies only its own side of the UART isolator; X10A
+communication requires that interface supply to be present. External relay
+modules retain their separate supply at J11.
 
 The analog threshold corner calculation assumes a measured host 3.3 V error
 within ±2%; its regulator and startup/temperature behavior still require bench
@@ -199,14 +150,12 @@ validation.
 
 ## Libraries and provenance
 
-The CA-IF42088, ADuM3160, LM393LV, TPS2552, TPS3808, LVC1G126 and WRB symbols are project
-definitions with physical pin numbering from manufacturer datasheets. The
-WRB footprint follows its manufacturer drawing; SOIC16W and SOT23-5 use
-standard KiCad lands.
+The CA-IF42088 and ISO6721 symbols use physical pin numbering from their
+manufacturer datasheets.
 The C6 footprint uses the standard 53-pad land pattern with only its off-board
 silkscreen clipped; the antenna keepout is preserved. The AP2114H symbol
 uses the pin-compatible LD1117 drawing, with its own manufacturer datasheet.
-The CA QFN, MNR inductor and SHOU HAN switch/USB lands are checked against
+The CA QFN, MNR inductor and SHOU HAN switch lands are checked against
 manufacturer drawings; the new coupling capacitors use standard 1812 lands.
 Other footprints/symbols are derived from the installed
 KiCad 10 libraries, preserving their geometry and standard 3D-model references.
@@ -229,8 +178,7 @@ and [MetalLions MNR6028 drawing, page 1](../../docs/lcsc/MNR6028.pdf):
 
 The models show package envelopes and terminals; cosmetic details are
 illustrative. The PCB also embeds its available KiCad 10 standard models for
-portability. The project-local WRB footprint has no 3D model; its body outline
-and dimensions are present on the fabrication/courtyard layers.
+portability.
 
 `Altherma:RS_Logo_12mm_SilkScreen` is generated from [extra/RS.svg](../../extra/RS.svg)
 as filled vector polygons. LOGO1 is placed at (170, 55) mm in the upper-right
@@ -241,13 +189,13 @@ Checked references:
 
 - [ESP32-C6 reference and module pin map](../../docs/esp32-c6/esp32-c6-mini-1.md),
   including local copies of Espressif's module datasheet and DevKitM-1 schematic,
-  and the regulator datasheet. The controller reset/boot, decoupling and native
-  USB circuit are adapted from Espressif's reference, with P1/P2/USB diode power OR.
+  and the regulator datasheet. The controller reset/boot and decoupling are
+  adapted from Espressif's reference; P1/P2 supplies the controller and J15
+  provides UART firmware installation.
   Old [C3 SuperMini documentation](../../docs/esp32-c3/esp32-c3-supermini-pinout.md)
   is retained only as historical reference.
 - [LCSC sourcing notes and manufacturer PDFs](SOURCING.md): CA-IF42088,
-  AP2114H, ADuM3160, WRB0505S-3WR2, LM393LV, AP2112, TPS2552,
-  TPS3808, SN74LVC1G126, the inductor,
+  AP2114H, ISO6721, the inductor,
   connectors, switches and passives.
 - [AP63205 datasheet](https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf),
   5 V fixed-output reference circuit.

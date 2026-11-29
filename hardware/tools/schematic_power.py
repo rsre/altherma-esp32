@@ -1,9 +1,9 @@
-"""Ground power symbols with distinct names for the three electrical domains."""
+"""Ground power symbols with distinct names for the two electrical domains."""
 import copy
 from sexpr import child, children, parse, prop
 
 
-GROUND_NAMES={'GND','USB_H_GND','X10A_GND'}
+GROUND_NAMES={'GND','X10A_GND'}
 
 
 def ground_definitions(standard_ground):
@@ -20,7 +20,7 @@ def ground_definitions(standard_ground):
 
 def ground_symbols(items, sheet_name, sheet_uuid, root_uuid):
     from build_design import effects, uid
-    page={'controller':1,'p1p2':2,'x10a':3,'io':4,'usb':5}[sheet_name]
+    page={'controller':1,'p1p2':2,'x10a':3,'io':4}[sheet_name]
     labels=[n for n in items if n[0] in ['global_label','label']]
     grounds=sorted((n for n in labels if str(n[1]) in GROUND_NAMES),
                    key=lambda n:str(child(n,'uuid')[1]))

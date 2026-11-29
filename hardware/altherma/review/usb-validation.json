@@ -1,6 +1,0 @@
-{
-  "status": "failed",
-  "check": "schematic_connectivity",
-  "error": "Boundary net P1 was renamed to Net-(D1-A)",
-  "remaining_checks": "Not run because schematic connectivity validation failed."
-}

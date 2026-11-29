@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Validate the current UART-only design and optional isolation DRC control.
+
+Run after exporting review/netlist.xml. The negative control uses KiCad's
+Python and a temporary board; it never modifies the design.
+"""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import xml.etree.ElementTree as ET
+
+OUT=Path(__file__).resolve().parents[1]/'altherma'
+
+
+def check_netlist():
+    from circuit_nets import verified_netlist
+    design=json.loads((OUT/'design.json').read_text())
+    aliases,pins=verified_netlist(design,OUT/'review/netlist.xml')
+    logical={actual:name for name,actual in aliases.items()}
+    nets={pin:logical.get(name,name) for pin,name in pins.items()}
+    expected={
+        ('J15','1'):'GND',('J15','2'):'UART0_TX',('J15','3'):'UART0_RX',('J15','4'):'+3V3',
+        ('U1','30'):'UART0_RX',('U1','31'):'UART0_TX',
+        ('U1','6'):'P1P2_ENABLE',('U1','12'):'P1P2_TX',('U1','13'):'P1P2_RX',
+        ('U1','28'):'PUMP_RELAY',('U1','26'):'ONEWIRE',
+        ('JP3','1'):'+5V_SYS',('JP3','2'):'DAIKIN_5V_FEED',
+        ('D11','2'):'DAIKIN_5V_FEED',('D11','1'):'+5V_MCU',
+        ('U7','1'):'GND',('U7','2'):'+3V3',('U7','3'):'+5V_MCU',
+        ('J1','1'):'P1',('J1','2'):'P2',
+        ('D1','1'):'P1',('D1','2'):'BUS_NEG',('D2','1'):'P2',('D2','2'):'BUS_NEG',
+        ('D3','1'):'BUS_POS',('D3','2'):'P1',('D4','1'):'BUS_POS',('D4','2'):'P2',
+        ('D5','1'):'BUS_POS',('D5','2'):'BUS_NEG',
+        ('R1','1'):'BUS_POS',('R1','2'):'HBS_HP',('U2','10'):'HBS_HP',('U2','8'):'BUS_NEG',
+        ('D6','1'):'HBS_AC_A',('D6','2'):'GND',('D7','1'):'HBS_AC_B',('D7','2'):'GND',
+        ('R2','1'):'HBS_AC_A',('R2','2'):'HBS_AIO',('R3','1'):'HBS_AC_B',('R3','2'):'HBS_BIO',
+        ('U2','24'):'HBS_DTA',('R15','2'):'HBS_DTA',('R15','1'):'GND',
+        ('Q6','2'):'GND',('Q6','3'):'HBS_RST',('R11','1'):'HBS_VCC',('R11','2'):'HBS_RST',
+        ('J2','1'):'X10A_5V',('J2','5'):'X10A_GND',
+        ('U5','1'):'X10A_5V',('U5','2'):'DAIKIN_RX',('U5','3'):'DAIKIN_TX',('U5','4'):'X10A_GND',
+        ('U5','5'):'GND',('U5','6'):'X10A_RX',('U5','7'):'X10A_TX',('U5','8'):'+3V3',
+    }
+    for pin,net in expected.items():
+        assert nets.get(pin)==net,(pin,nets.get(pin),net)
+    for pin in ['17','18']:
+        assert nets['U1',pin].startswith('unconnected-'),('USB pin connected',pin)
+    domains={}
+    for (ref,pin),name in nets.items():
+        if name.startswith('unconnected-'):continue
+        domains.setdefault(ref,set()).add('x10a' if name in ['X10A_5V','X10A_GND','DAIKIN_TX','DAIKIN_RX'] else 'controller')
+    crossing={ref for ref,sides in domains.items() if len(sides)>1}
+    assert crossing=={'U5'},crossing
+    assert aliases['X10A_GND']!=aliases['GND']
+    assert not any('USB' in name for name in aliases),aliases
+    assert not any(p['sheet']=='usb' for p in design)
+    manifest=json.loads((OUT/'lcsc-parts.json').read_text())
+    fitted={ref for line in manifest['parts'] for ref in line['references']}
+    assert fitted=={p['ref'] for p in design if not p['ref'].startswith('TP')}
+    values={c.get('ref'):c.findtext('value') for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
+    for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R15':'180k 1%',
+                      'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8'}.items():
+        assert values[ref]==value,(ref,values[ref])
+    return dict(barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
+                purchasing_lines=len(manifest['parts']),programming='J15 UART0, 3.3 V logic',
+                controller_power='P1/P2 with JP3 fitted')
+
+
+def negative_control(cli):
+    import pcbnew as pcb
+    from sexpr import parse,dump,child
+    from circuit_nets import verified_netlist
+    aliases,_=verified_netlist(json.loads((OUT/'design.json').read_text()),OUT/'review/netlist.xml')
+    with tempfile.TemporaryDirectory(prefix='altherma-x10a-drc-') as folder:
+        folder=Path(folder)
+        for ext in ['kicad_pro','kicad_dru']:
+            shutil.copyfile(OUT/('altherma.'+ext),folder/('altherma.'+ext))
+        tree=parse((OUT/'altherma.kicad_pcb').read_text())
+        tree=[node for node in tree if not (isinstance(node,list) and node and
+              (node[0] in ['segment','via','arc'] or
+               (node[0]=='zone' and child(node,'keepout') is None)))]
+        path=folder/'altherma.kicad_pcb';path.write_text(dump(tree)+'\n')
+        board=pcb.LoadBoard(str(path));ids=[]
+        for name,y in [('X10A_GND',155),('GND',157)]:
+            t=pcb.PCB_TRACK(board);t.SetNet(board.FindNet(aliases[name]));t.SetLayer(pcb.F_Cu)
+            t.SetWidth(pcb.FromMM(.2));t.SetStart(pcb.VECTOR2I(pcb.FromMM(160),pcb.FromMM(y)))
+            t.SetEnd(pcb.VECTOR2I(pcb.FromMM(165),pcb.FromMM(y)));ids.append(t.m_Uuid.AsString());board.Add(t)
+        pcb.SaveBoard(str(path),board)
+        result=subprocess.run([cli,'pcb','drc',str(path),'--format','json','-o',str(folder/'drc.json')],capture_output=True,text=True)
+        assert result.returncode==0,result.stdout+result.stderr
+        report=json.loads((folder/'drc.json').read_text())
+        matches=[v for v in report['violations'] if v['type']=='clearance' and set(ids).issubset({i['uuid'] for i in v['items']})]
+        assert matches,'X10A 3mm rule failed to reject the injected 1.8mm clearance'
+        return dict(passed=True,required_clearance_mm=3,deliberate_clearance_mm=1.8,rule_report=matches[0]['description'])
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--negative-control',action='store_true')
+    parser.add_argument('--kicad-cli',default='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli')
+    args=parser.parse_args()
+    report=dict(status='passed',connectivity=check_netlist())
+    if args.negative_control:report['isolation_drc_negative_control']=negative_control(args.kicad_cli)
+    (OUT/'review/hardware-validation.json').write_text(json.dumps(report,indent=2)+'\n')
+    print(json.dumps(report,indent=2))
+
+
+if __name__=='__main__':main()

@@ -1,11 +1,11 @@
 # LCSC sourcing
 
-All **129 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **52 purchasing lines**. The selections
+All **85 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **38 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). New USB and H8 module selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). H8 module selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -16,7 +16,7 @@ JLCPCB assembly availability or assembly-service eligibility.
 
 The five temperature branches use J3–J7 with R61–R65. The two
 additional branches reuse the existing JST EH connector and 100 Ω resistor
-selections, keeping the purchasing-line count at 52.
+selections, sharing the existing purchasing lines.
 
 The pump relay now uses ESP32 GPIO22 directly through its existing transistor
 driver. U6, R30, R31, C33 and J13 are omitted from the BOM.
@@ -30,7 +30,6 @@ driver. U6, R30, R31, C33 and J13 are omitted from the BOM.
 | U7 | Diodes AP2114H-3.3TRG1 | [C150716](https://www.lcsc.com/product-detail/C150716.html) | Low-dropout 3.3 V / 1 A regulator; H pinout 1 GND, 2/tab OUT, 3 IN; C35 increased to 22 µF |
 | D5 | MDD SMBJ16A | [C2993982](https://www.lcsc.com/product-detail/C2993982.html) | Replaces SMBJ24A; 16 V standoff / 26 V tabulated clamp for the CA part’s 28 V absolute maximum |
 | L1 | MetalLions MNR6028T4R7MT | [C18222083](https://www.lcsc.com/product-detail/C18222083.html) | 4.7 µH ±20%, Isat ≥3 A, DCR ≤39 mΩ; manufacturer land dimensions |
-| J14 | SHOU HAN TYPE-C 16PIN 2MD(073) | [C2765186](https://www.lcsc.com/product-detail/C2765186.html) | Replaces unavailable GCT connector; pin mapping, locating holes and shell slots checked against drawing |
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | New manufacturer-sized lands; top two contacts common, bottom two contacts common |
 | C1–C4 | PSA FS43X226K500ERG | [C22388553](https://www.lcsc.com/product-detail/C22388553.html) | Retains 22 µF / 50 V X7R; footprint grows from 1210 to 1812 |
 | C30 | Rubycon 16ZLH470MEFC8X11.5 | [C109066](https://www.lcsc.com/product-detail/C109066.html) | 470 µF rating increased from 10 V to 16 V; same 8 mm body and 3.5 mm lead pitch |
@@ -38,7 +37,6 @@ driver. U6, R30, R31, C33 and J13 are omitted from the BOM.
 
 U3 AP63205WU-7 ([C2071056](https://www.lcsc.com/product-detail/C2071056.html))
 U5 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
-U8 USBLC6-2SC6 ([C7519](https://www.lcsc.com/product-detail/C7519.html))
 
 ## Electrical checks behind the selections
 
@@ -67,42 +65,16 @@ confirm this on the exact unit. Measure actual clamp voltage, temperature
 effects and layout overshoot against the 28 V limit. The tabulated TVS value
 alone does not establish protection for every surge waveform.
 
-P1/P2 controller power and isolated X10A data. The X10A converter reference **U4 is now a USB-powered converter**, and R79 is its minimum load. U9 ADuM3160BRWZ-RL ([C284149](https://www.lcsc.com/product-detail/C284149.html))
-isolates USB data. U4 WRB0505S-3WR2 ([C7500948](https://www.lcsc.com/product-detail/C7500948.html))
-provides regulated isolated 5 V / 600 mA, with R79 providing at least the 30 mA
-minimum load. R80–R83 are 24 Ω / 1% per ADI's full-speed reference circuit.
-
-U10 LM393LVDR ([C2866330](https://www.lcsc.com/product-detail/C2866330.html)) monitors
-both CC pins with open-drain outputs tied together. U11 AP2112K-3.3TRG1
-([C51118](https://www.lcsc.com/product-detail/C51118.html)) powers host-side USB
-logic and the threshold divider. U12 TPS2552DBVR ([C46506](https://www.lcsc.com/product-detail/C46506.html))
-has **active-low enable** and a 22.1 kΩ ILIM resistor (nominal ~1.17 A).
-
-U13 TPS3808G09DBVR ([C24584](https://www.lcsc.com/product-detail/C24584.html))
-and U14 SN74LVC1G126DBVR ([C7834](https://www.lcsc.com/product-detail/C7834.html)).
-The supervisor monitors VBUS at 4.20 V nominal through a 40 kΩ / 10 kΩ
-divider and releases its reset after at least 12 ms.
-This also covers slow input ramps.
-The active-high-OE buffer isolates the CC decision from the power switch during
-startup. R75 = 100 kΩ pulls READY to the filtered supervisor supply; R76 + R84
-provide 110 kΩ to ground. R78 = 1 kΩ / C49 = 1 µF slow that supply's rise and
-R77 = 10 kΩ holds the switch disabled when U14 is high impedance. These parts
-retain continuous current-advertisement monitoring; no host-side MCU is used.
-
-USB-only power requires a source advertising at least 1.5 A and ≥4.75 V at the
-loaded connector. The switched converter must receive ≥4.5 V.
-
-Budget 550 mA total on the controller's 3.3 V rail; allow ~34 mA for R79 and regulator quiescent
-current within the converter's 600 mA output limit.
-Nominal input demand is about 0.9 A at this load under conservative efficiency assumptions, below the switch limit and 1.5 A advertisement.
-
-USB-A/default-current ports can carry isolated data while P1/P2 powers the controller; U4 remains off.
+P1/P2 powers the controller; X10A supplies only its isolated UART side.
+The USB connector, isolated converter, USB data isolator and qualification
+circuits have been removed from the schematic, PCB and purchasing lists.
+Firmware installation uses J15 UART0 with a 3.3 V logic adapter.
 
 AP2114**H** uses the existing SOT223 pad assignment. AP2114**HA** has a different
 pinout and must not be fitted. Its output requires at least 4.7 µF effective
 capacitance; C35 uses 22 µF / 25 V X7R in 1210 to leave bias/tolerance margin.
 
-The USB/P1/P2 diode OR and regulator copper spreader remain.
+JP3 and D11 retain the P1/P2 controller feed; the regulator copper spreader remains.
 
 R1 uses Vishay's pulse-withstanding 0.75 W CRCW1206-HP series; R2/R3 use the
 0.5 W UNI-ROYAL PS06 anti-surge series. D6/D7 remain SMAJ5.0A on the AC
@@ -134,9 +106,8 @@ External assemblies not implied by the PCB order list:
 ## Source documents and maintenance
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
-AP2114, USB connector, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
-USB isolation references also include ADuM3160, LM393LV, AP2112, TPS2552,
-TPS3808, SN74LVC1G126 and the EVISUN WRB package/power specification for the USB power path.
+AP2114, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
+PDFs for removed USB components are retained as historical references.
 
 LCSC part pages and datasheet URLs for every other selected line are in the
 manifest. This design uses these manufacturer documents for electrical and

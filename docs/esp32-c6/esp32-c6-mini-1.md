@@ -18,23 +18,12 @@ header numbers or ESP32 chip-package pins.
   [Official source](https://dl.espressif.com/dl/schematics/esp32-c6-devkitm-1-schematics.pdf).
 - [Espressif hardware schematic checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/schematic-checklist.html)
   and [PCB checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html).
-- [AP2114 manufacturer datasheet, local PDF](lcsc/AP2114.pdf): regulator pinout,
+- [AP2114 manufacturer datasheet, local PDF](../lcsc/AP2114.pdf): regulator pinout,
   ceramic-capacitor stability, dropout and thermal requirements.
-- [ST USBLC6-2 datasheet](https://www.st.com/resource/en/datasheet/usblc6-2.pdf):
-  SOT23-6 pinout and ESD routing.
-- [SHOU HAN connector drawing, local PDF](lcsc/TYPE-C-16PIN-2MD073.pdf):
-  TYPE-C 16PIN 2MD(073), checked against the USB4105-compatible land pattern.
-
-The controller circuit follows these references; it is adapted to this
-board's P1/P2 and USB supplies and is not a verbatim copy of the DevKit. U7 is an
-AP2114H-3.3TRG1 rather than the DevKit's SGM2212. The [LCSC sourcing](../hardware/altherma/SOURCING.md) also replaces the HBS transceiver and power regulator.
-
-- [ADuM3160 manufacturer datasheet, local LCSC PDF](lcsc/ADuM3160-LCSC.pdf),
-  [official English datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM3160.pdf): pinout, full-speed termination and local 3.3 V supplies.
-- [LM393LV](lcsc/LM393LV.pdf), [AP2112](lcsc/AP2112.pdf),
-  [TPS2552](lcsc/TPS2552.pdf), [TPS3808](lcsc/TPS3808.pdf),
-  [SN74LVC1G126](lcsc/SN74LVC1G126.pdf) and [WRB0505S-3WR2](lcsc/WRB0505S-3WR2-EVISUN.pdf):
-  USB power qualification, current limit, regulation and package drawings.
+The controller supply, reset and boot circuitry follow Espressif's references,
+adapted for P1/P2 power and UART0 firmware installation. U7 is an
+AP2114H-3.3TRG1 rather than the DevKit's SGM2212. See the
+[LCSC sourcing notes](../../hardware/altherma/SOURCING.md).
 
 ## GPIO assignment
 
@@ -47,8 +36,8 @@ AP2114H-3.3TRG1 rather than the DevKit's SGM2212. The [LCSC sourcing](../hardwar
 | 6 | GPIO3 | P1P2_ENABLE; high enables the Q6 reset sink |
 | 15 | GPIO6 | Unused |
 | 16 | GPIO7 | Unused |
-| 17 | GPIO12 | ESP_USB_DM, through R37 = 22 Ω |
-| 18 | GPIO13 | ESP_USB_DP, through R38 = 22 Ω |
+| 17 | GPIO12 | Unused; marked unconnected |
+| 18 | GPIO13 | Unused; marked unconnected |
 | 22 | GPIO8 | BOOT_IO8, 10 kΩ pull-up; no external load |
 | 23 | GPIO9 | BOOT_IO9, 10 kΩ pull-up and SW2 to GND |
 | 24 | GPIO18 | X10A_TX to isolated UART |
@@ -56,8 +45,8 @@ AP2114H-3.3TRG1 rather than the DevKit's SGM2212. The [LCSC sourcing](../hardwar
 | 26 | GPIO20 | ONEWIRE, five powered DS18B20 connectors (J3–J7) |
 | 27 | GPIO21 | PUMP_PWM, inverted by Q5 |
 | 28 | GPIO22 | PUMP_RELAY, through R49/Q4; HIGH turns the relay on |
-| 30 | GPIO17 / RXD0 | UART0_RX, recovery header J15 pin 3 |
-| 31 | GPIO16 / TXD0 | UART0_TX, recovery header J15 pin 2; ROM logging allowed |
+| 30 | GPIO17 / RXD0 | UART0_RX, firmware installation header J15 pin 3 |
+| 31 | GPIO16 / TXD0 | UART0_TX, firmware installation header J15 pin 2; ROM logging allowed |
 | 5, 19, 29 | GPIO2, GPIO14, GPIO23 | Unused |
 | 9, 10, 20 | GPIO4, GPIO5, GPIO15 | Reserved strapping pins; no application load |
 | 1, 2, 11, 14, 36–53 | GND, including exposed pad 49 | All connected to GND |
@@ -65,33 +54,18 @@ AP2114H-3.3TRG1 rather than the DevKit's SGM2212. The [LCSC sourcing](../hardwar
 
 ## Power and programming
 
-The P1/P2-derived AP63205 buck directly supplies +5V_SYS. JP3 feeds that rail
-through D11 to +5V_MCU. U4 converts USB power across an isolation barrier;
-its USB_ISO_5V output feeds +5V_MCU through D10. U7 regulates +5V_MCU to +3V3.
-D10/D11 prevent backfeeding. C30's 470 µF reservoir stays on +5V_SYS, behind
-D11 relative to USB.
+The P1/P2-derived AP63205 buck supplies +5V_SYS. Fit JP3 to feed that rail
+through D11 to the controller supply; U7 regulates it to +3V3. C30's 470 µF
+reservoir remains on +5V_SYS. USB power and data circuitry have been removed.
+X10A retains its separate UART isolation. J15, sensors and pump controls share
+controller/P1/P2 ground. Use an isolated UART adapter when the programming
+computer needs to remain isolated from that ground.
 
-Fit JP3 for normal P1/P2 power. It may remain fitted with USB connected;
-removing it disconnects the P1/P2 supply feed for bench operation. J14 USB
-power and data are now galvanically isolated from controller/P1/P2 ground.
-The connector shield, CC and ESD networks use USB_H_GND; only U4 power and
-U9 data cross to controller ground. X10A retains its separate UART isolation.
-J15 UART0, sensors and relay controls remain controller/P1/P2-referenced.
-
-- **J14:** native USB Serial/JTAG through ADuM3160 at 12 Mbit/s. No USB-UART
-  bridge is used. Both sides of the isolator use their local 3.3 V supply.
-- **USB-only power:** requires Type-C ≥1.5 A advertisement and ≥4.75 V loaded
-  VBUS. Qualification is automatic and independent of firmware. The U13/U14 interlock
-  blocks converter startup until VBUS is valid and the reference settles. Default-current
-  USB/USB-A ports carry isolated data when P1/P2 supplies the controller, with
-  the USB converter disabled. See [USB circuit and power budget](../hardware/altherma/README.md).
-- **USB-only operation:** the ESP32 can be flashed and run; the unpowered
-  P1/P2 transceiver cannot communicate until bus power is present.
 - **SW1 RESET** pulls EN low. **SW2 BOOT** pulls GPIO9 low; GPIO8 stays high.
   Hold BOOT, tap RESET, then release BOOT to force ROM download mode.
 - **J15**: 1 GND, 2 ESP TX/GPIO16, 3 ESP RX/GPIO17, 4 +3V3 reference.
   Cross TX/RX to a **3.3 V logic** USB-UART adapter. Power the board through
-  USB or its P1/P2 feed; leave the adapter's power output disconnected.
+  P1/P2 with JP3 fitted; leave the adapter's power output disconnected.
   J15 has no DTR/RTS automatic-reset circuit; use the buttons for recovery.
 - Firmware must target ESP32-C6 and configure 8 MB flash with a matching
   partition table to use the full capacity. Set GPIO22 LOW before enabling it as an
@@ -107,14 +81,9 @@ silkscreen outline is clipped. U1 is at (129, 51.2) mm; its antenna overhangs
 the upper PCB edge at y = 45 mm. Keep the enclosure, cables and metal clear
 of the antenna too. Ground pours and four ground vias serve the module body.
 
-USB has separate host and controller segments divided by U9. Main paired
-runs use 0.20 mm tracks with a 0.16 mm edge gap, with short fanouts and
-crossover vias. R80–R83 are 24 Ω at the isolator and R37/R38 remain 22 Ω at
-the C6. Verify actual stackup, 90 Ω impedance, skew, both plug orientations,
-ROM flashing, Serial/JTAG enumeration and resets before release. The USB
-alignment holes retain their local 0.15 mm rule; other holes use 0.25 mm.
-Three ground domains and 3 mm functional-isolation rules/exclusions are
-present; the board has no certified mains isolation rating.
+GND and X10A_GND are separate domains with a 3 mm functional-isolation
+rule and copper exclusions. General hole clearance is 0.25 mm. Verify UART
+ROM flashing and reset/boot operation on hardware before release.
 
 Espressif recommends a 3.3 V source capable of at least 500 mA. U7 is rated
 1 A.

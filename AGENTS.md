@@ -11,8 +11,7 @@ Local circuit blocks use orthogonal wires and junction dots, including the
 bridge, converters, pump relay driver, sensor bus and direct GPIO pump control.
 Use net labels only between different pages or distinct logical units. Draw
 internal connections with wires and junctions, without naming every node.
-Ground references use power symbols; preserve `GND`, `USB_H_GND` and
-`X10A_GND` as three separate electrical domains.
+Ground references use power symbols; preserve `GND` and `X10A_GND` as two separate electrical domains.
 
 `circuit_nets.py` defines the logical units and verifies complete pin groups
 when KiCad assigns automatic names to unlabelled internal nets. The board and
@@ -52,11 +51,11 @@ python3 hardware/tools/build_design.py --controller-only
 python3 hardware/tools/build_board.py
 ```
 
-`--controller-only` rebuilds the controller and USB sheets while preserving
+`--controller-only` rebuilds the controller sheet while preserving
 the edited P1/P2, X10A and I/O sheets. Omitting
-it regenerates all five sheets from the recipes and discards manual layouts.
-`c6_controller.py` defines the controller; `usb_isolation.py` defines USB; `c6_routing.py` pre-routes USB and
-the main regulator connections before general routing.
+it regenerates all four sheets from the recipes and discards manual layouts.
+`c6_controller.py` defines the controller; `c6_routing.py` pre-routes the
+main regulator connections before general routing.
 
 `KICAD_SHARE` can override the installed symbol/footprint root; `KICAD_CLI`
 can select the CLI executable. On this Mac, KiCad Python is at
@@ -75,13 +74,13 @@ kicad-cli pcb drc hardware/altherma/altherma.kicad_pcb \
 
 Review all regenerated geometry and repeat the electrical/layout checks.
 
-USB validation can be repeated after exporting the KiCad XML netlist. The
+Hardware validation can be repeated after exporting the KiCad XML netlist. The
 negative control uses a temporary board and leaves the design unchanged. It also
-checks USB pair separation, the startup interlock, and the P1/P2 protection path:
+checks UART connectivity, X10A isolation and the P1/P2 protection path:
 
 ```sh
 # Use KiCad's Python for the temporary-board DRC control:
-python3 hardware/tools/check_usb_isolation.py --negative-control
+python3 hardware/tools/check_hardware.py --negative-control
 ```
 
 The clearance values in `altherma.kicad_dru` include explicit `mm` units.
