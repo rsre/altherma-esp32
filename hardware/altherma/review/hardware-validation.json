@@ -4,7 +4,7 @@
     "barrier_crossing_components": [
       "U5"
     ],
-    "fitted_references": 88,
+    "fitted_references": 85,
     "purchasing_lines": 36,
     "programming": "J15 UART0, 3.3 V logic",
     "controller_power": "P1/P2, AP63203 single-stage 3.3 V buck, JP3 disconnect",
@@ -13,6 +13,7 @@
       "U16"
     ],
     "hbs_isolator_default_output": "HIGH: DIN idle, RST transmit disabled",
+    "hbs_transmit_enable": "GPIO3 directly to U15.3; active LOW; R11=10k pull-up",
     "hbs_whole_board_galvanic_isolation": false,
     "shared_power_return": "GND"
   },

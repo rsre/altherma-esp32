@@ -1,6 +1,6 @@
 # LCSC sourcing
 
-All **88 fitted PCB component references** have an exact manufacturer part
+All **85 fitted PCB component references** have an exact manufacturer part
 number and LCSC order code, grouped into **36 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
@@ -33,7 +33,7 @@ driver. U6, R30, R31, C33 and J13 are omitted from the BOM.
 | L1 | MetalLions MNR6028T4R7MT | [C18222083](https://www.lcsc.com/product-detail/C18222083.html) | 4.7 µH ±20%, Isat ≥3 A, DCR ≤39 mΩ; manufacturer land dimensions |
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | New manufacturer-sized lands; top two contacts common, bottom two contacts common |
 | C1–C4 | PSA FS43X226K500ERG | [C22388553](https://www.lcsc.com/product-detail/C22388553.html) | Retains 22 µF / 50 V X7R; footprint grows from 1210 to 1812 |
-| Q4–Q6 | Nexperia PMBT3904,215 | [C8667](https://www.lcsc.com/product-detail/C8667.html) | Pump relay, pump PWM and HBS enable; same SOT23 base/emitter/collector mapping as the previous MMBT3904 |
+| Q4, Q5 | Nexperia PMBT3904,215 | [C8667](https://www.lcsc.com/product-detail/C8667.html) | Pump relay and pump PWM; same SOT23 base/emitter/collector mapping as the previous MMBT3904 |
 
 U5 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
 
@@ -63,8 +63,10 @@ SOIC8 pin map (1 VDDA, 2 VI1, 3 VI2, 4 GNDA, 5 GNDB, 6 VO2, 7 VO1, 8 VDDB),
 2.5–5.5 V supplies and HIGH default outputs on input-power loss. U15 carries
 DIN and RST toward U2; U16 carries DOUT back to the MCU, with its spare input
 grounded and spare output unconnected. C15-C18 are 100 nF local bypasses.
-R16 = 20 kΩ pulls DOUT up to HBS_VCC. R11 now uses 3.3 V and Q6 retains the
-existing GPIO3 HIGH = enable convention. The existing power return joins
+R16 = 20 kΩ pulls DOUT up to HBS_VCC. GPIO3 now directly drives U15 pin 3,
+with R11 = 10 kΩ pulling the input up to 3.3 V during reset. Q6, R54 and R55
+are removed. LOW enables transmission; HIGH disables it. Firmware must
+initialize GPIO3 HIGH before enabling its output. The existing power return joins
 both isolator grounds; this is not whole-board galvanic isolation.
 The manifest records the new part's own stock timestamp and source hash.
 

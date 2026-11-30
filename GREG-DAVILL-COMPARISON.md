@@ -38,7 +38,7 @@ a separate ground domain. Both designs leave the native USB pins unconnected.
 | Signal protection | 5.6 V clamps on the IC side of the 4.7 Ω series resistors | SMAJ5.0A TVSs on the coupling side of those resistors |
 | VRAW reservoir | 220 µF | 330 µF / 35 V |
 | Transceiver VCC reservoir | 10 µF plus 1 µF | 22 µF plus 1 µF |
-| Transmit enable | RST driven through the fitted isolator, with a pull-up | Q6 pulls the 3.3 V isolator input low; U15 then drives RST low. GPIO3 HIGH still enables transmission |
+| Transmit enable | GPIO drives the fitted isolator directly; 20 kΩ input pull-up | Same direct active-low control path; R11 is a 10 kΩ input pull-up. GPIO3 LOW enables transmission |
 | DTA configuration | No dedicated DTA resistor shown | R15, 180 kΩ, configures the CA-IF42088 termination interval |
 
 ## Firmware differences

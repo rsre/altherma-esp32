@@ -14,7 +14,7 @@ The editable schematic has five sheets:
 
 - `review/schematic.pdf`: all five sheets.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 36 grouped LCSC purchasing lines for 88 fitted references.
+- `review/lcsc-bom.csv`: 36 grouped LCSC purchasing lines for 85 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
@@ -35,9 +35,10 @@ supplies its own circuit; it is not the ESP32 power source. U15/U16 CA-IS3720HS 
 fitted two-isolator arrangement. U15 translates transmit and reset from 3.3 V
 to transceiver VCC; U16 returns receive data at 3.3 V. R16 pulls the
 transceiver's open-drain DOUT up to HBS_VCC; R10 remains on the MCU receive
-side. R11 now pulls the U15 reset input up to 3.3 V. Q6 pulls that input low
-only when firmware drives GPIO3 high, preserving HIGH = transmit enabled.
-Its base pull-down holds transmission disabled during MCU reset. The HS
+side. GPIO3 directly drives U15 pin 3; R11 pulls this input up to 3.3 V.
+**LOW enables transmission; HIGH disables it.** Initialize GPIO3 HIGH before
+enabling its output. R11 keeps transmission disabled while GPIO3 is high
+impedance during reset. Q6, R54 and R55 are removed. The HS
 parts default HIGH on input-power loss, keeping DIN idle and RST disabled. R15 = 180 kΩ
 sets the CA-IF42088 DTA termination interval for the 9.6 kbit/s target. Coupling capacitors are paralleled to allow for DC bias;
 their effective capacitance and the 9600-bit/s receive/transmit margins need
@@ -126,7 +127,7 @@ and signal-ground requirements before using it.
 | --- | --- |
 | 0 | P1/P2 transmit |
 | 1 | P1/P2 receive |
-| 3 | P1/P2 enable: high pulls U15 reset input low through Q6; U15 drives CA-IF42088 RST low |
+| 3 | P1/P2 enable: active LOW, directly drives U15 pin 3; R11 pulls up to 3.3 V; initialize HIGH |
 | 18 | X10A transmit |
 | 19 | X10A receive |
 | 6 / 7 | Unused |

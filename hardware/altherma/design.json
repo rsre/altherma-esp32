@@ -636,14 +636,14 @@
     "footprint": "R0805",
     "nets": {
       "1": "+3V3",
-      "2": "HBS_RST_CTRL"
+      "2": "P1P2_ENABLE"
     },
-    "x": 142.0,
-    "y": 98.0,
+    "x": 99,
+    "y": 73,
     "angle": 0,
     "uuid": "93f7e3d9-bc62-514d-83fc-e65b0df35936",
-    "sheet": "p1p2",
-    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "sheet": "hbs",
+    "sheet_uuid": "cc699dbe-f0ba-5775-9401-58a327f3bc51",
     "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414",
     "manufacturer": "UNI-ROYAL",
     "mpn": "0805W8F1002T5E",
@@ -670,70 +670,6 @@
     "mpn": "0805W8F1002T5E",
     "lcsc": "C17414",
     "url": "https://www.lcsc.com/product-detail/C17414.html"
-  },
-  {
-    "ref": "Q6",
-    "symbol": "NPN",
-    "value": "PMBT3904,215",
-    "footprint": "SOT23",
-    "nets": {
-      "2": "GND",
-      "1": "HBS_ENABLE_BASE",
-      "3": "HBS_RST_CTRL"
-    },
-    "x": 112.0,
-    "y": 112.0,
-    "angle": 0,
-    "uuid": "c43b2d9b-1203-59c5-908c-9dac7a52fa89",
-    "sheet": "p1p2",
-    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f1f21de9af9a3906d81205cadea09879.pdf?productCode=C8667",
-    "manufacturer": "Nexperia",
-    "mpn": "PMBT3904,215",
-    "lcsc": "C8667",
-    "url": "https://www.lcsc.com/product-detail/C8667.html"
-  },
-  {
-    "ref": "R54",
-    "symbol": "R",
-    "value": "1k 1%",
-    "footprint": "R0805",
-    "nets": {
-      "2": "HBS_ENABLE_BASE",
-      "1": "P1P2_ENABLE"
-    },
-    "x": 108.0,
-    "y": 116.0,
-    "angle": 0,
-    "uuid": "88225efb-8259-53cb-85f7-106d6eba4528",
-    "sheet": "p1p2",
-    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17513",
-    "manufacturer": "UNI-ROYAL",
-    "mpn": "0805W8F1001T5E",
-    "lcsc": "C17513",
-    "url": "https://www.lcsc.com/product-detail/C17513.html"
-  },
-  {
-    "ref": "R55",
-    "symbol": "R",
-    "value": "100k 1%",
-    "footprint": "R0805",
-    "nets": {
-      "2": "GND",
-      "1": "HBS_ENABLE_BASE"
-    },
-    "x": 116.0,
-    "y": 115.0,
-    "angle": 90.0,
-    "uuid": "fda52a56-2700-50c2-8c1e-c2cb2c89b551",
-    "sheet": "p1p2",
-    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504",
-    "manufacturer": "UNI-ROYAL",
-    "mpn": "0805W8F1003T5E",
-    "lcsc": "C149504",
-    "url": "https://www.lcsc.com/product-detail/C149504.html"
   },
   {
     "ref": "U3",
@@ -1850,7 +1786,7 @@
     "nets": {
       "1": "+3V3",
       "2": "P1P2_TX",
-      "3": "HBS_RST_CTRL",
+      "3": "P1P2_ENABLE",
       "4": "GND",
       "8": "HBS_VCC",
       "7": "HBS_DIN",

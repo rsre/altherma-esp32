@@ -26,7 +26,7 @@ def check_netlist():
         ('U1','30'):'UART0_RX',('U1','31'):'UART0_TX',
         ('U1','6'):'P1P2_ENABLE',('U1','12'):'P1P2_TX',('U1','13'):'P1P2_RX',
         ('U2','1'):'HBS_DOUT',('U2','2'):'HBS_DIN',('U2','3'):'HBS_RST',
-        ('U15','1'):'+3V3',('U15','2'):'P1P2_TX',('U15','3'):'HBS_RST_CTRL',('U15','4'):'GND',
+        ('U15','1'):'+3V3',('U15','2'):'P1P2_TX',('U15','3'):'P1P2_ENABLE',('U15','4'):'GND',
         ('U15','8'):'HBS_VCC',('U15','7'):'HBS_DIN',('U15','6'):'HBS_RST',('U15','5'):'GND',
         ('U16','1'):'HBS_VCC',('U16','2'):'HBS_DOUT',('U16','3'):'GND',('U16','4'):'GND',
         ('U16','8'):'+3V3',('U16','7'):'P1P2_RX',('U16','5'):'GND',
@@ -46,7 +46,7 @@ def check_netlist():
         ('D6','1'):'HBS_AC_A',('D6','2'):'GND',('D7','1'):'HBS_AC_B',('D7','2'):'GND',
         ('R2','1'):'HBS_AC_A',('R2','2'):'HBS_AIO',('R3','1'):'HBS_AC_B',('R3','2'):'HBS_BIO',
         ('U2','24'):'HBS_DTA',('R15','2'):'HBS_DTA',('R15','1'):'GND',
-        ('Q6','2'):'GND',('Q6','3'):'HBS_RST_CTRL',('R11','1'):'+3V3',('R11','2'):'HBS_RST_CTRL',
+        ('R11','1'):'+3V3',('R11','2'):'P1P2_ENABLE',
         ('J2','1'):'X10A_5V',('J2','5'):'X10A_GND',
         ('U5','1'):'X10A_5V',('U5','2'):'DAIKIN_RX',('U5','3'):'DAIKIN_TX',('U5','4'):'X10A_GND',
         ('U5','5'):'GND',('U5','6'):'X10A_RX',('U5','7'):'X10A_TX',('U5','8'):'+3V3',
@@ -56,6 +56,7 @@ def check_netlist():
     for pin in ['17','18']:
         assert nets['U1',pin].startswith('unconnected-'),('USB pin connected',pin)
     assert nets['U16','6'].startswith('unconnected-')
+    assert {pin for pin,net in nets.items() if net=='P1P2_ENABLE'}=={('U1','6'),('U15','3'),('R11','2')}
     for ref,power in [('C15','+3V3'),('C16','HBS_VCC'),('C17','HBS_VCC'),('C18','+3V3')]:
         assert nets[ref,'1']==power and nets[ref,'2']=='GND',(ref,'isolator bypass')
     domains={}
@@ -67,7 +68,7 @@ def check_netlist():
     assert aliases['X10A_GND']!=aliases['GND']
     assert not any('USB' in name for name in aliases),aliases
     assert not any(p['sheet']=='usb' for p in design)
-    assert not ({p['ref'] for p in design} & {'U7','D11','C30','C34'})
+    assert not ({p['ref'] for p in design} & {'U7','D11','C30','C34','Q6','R54','R55'})
     assert aliases['+3V3_BUCK'] != aliases['+3V3'], 'JP3 must disconnect the controller'
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())
     fitted={ref for line in manifest['parts'] for ref in line['references']}
@@ -75,12 +76,13 @@ def check_netlist():
     values={c.get('ref'):c.findtext('value') for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
     for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R15':'180k 1%',
                       'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
-                      'U15':'CA-IS3720HS','U16':'CA-IS3720HS','U3':'AP63203WU-7'}.items():
+                      'U15':'CA-IS3720HS','U16':'CA-IS3720HS','U3':'AP63203WU-7','R11':'10k 1%'}.items():
         assert values[ref]==value,(ref,values[ref])
     return dict(barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
                 purchasing_lines=len(manifest['parts']),programming='J15 UART0, 3.3 V logic',
                 controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP3 disconnect',hbs_signal_isolators=['U15','U16'],
                 hbs_isolator_default_output='HIGH: DIN idle, RST transmit disabled',
+                hbs_transmit_enable='GPIO3 directly to U15.3; active LOW; R11=10k pull-up',
                 hbs_whole_board_galvanic_isolation=False,shared_power_return='GND')
 
 

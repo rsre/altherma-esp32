@@ -137,8 +137,7 @@
     {
       "references": [
         "Q4",
-        "Q5",
-        "Q6"
+        "Q5"
       ],
       "lcsc": "C8667",
       "manufacturer": "Nexperia",
@@ -762,8 +761,7 @@
     {
       "references": [
         "R49",
-        "R52",
-        "R54"
+        "R52"
       ],
       "lcsc": "C17513",
       "manufacturer": "UNI-ROYAL",
@@ -791,8 +789,7 @@
     {
       "references": [
         "R50",
-        "R53",
-        "R55"
+        "R53"
       ],
       "lcsc": "C149504",
       "manufacturer": "UNI-ROYAL",

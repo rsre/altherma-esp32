@@ -3,7 +3,7 @@ ESP32-C6-MINI-1-H8,U1,Altherma:ESP32_C6_MINI_1,C42403058,ESPRESSIF,ESP32-C6-MINI
 CA-IF42088,U2,Altherma:CA_IF42088_QFN24,C39673499,Chipanalog,CA-IF42088,1,3865,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C39673499.html
 AP63203WU-7,U3,Altherma:TSOT26,C780769,DIODES,AP63203WU-7,1,0,1,2026-11-29T23:56:17+00:00,https://www.lcsc.com/product-detail/C780769.html
 ISO6721BDR,U5,Altherma:SOIC8,C5216430,TI,ISO6721BDR,1,2540,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C5216430.html
-"PMBT3904,215","Q4,Q5,Q6",Altherma:SOT23,C8667,Nexperia,"PMBT3904,215",3,6580,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C8667.html
+"PMBT3904,215","Q4,Q5",Altherma:SOT23,C8667,Nexperia,"PMBT3904,215",2,6580,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C8667.html
 SS14,"D1,D2,D3,D4",Altherma:SMA,C2480,MDD(Microdiode Semiconductor),SS14,4,513150,50,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C2480.html
 SMBJ16A,D5,Altherma:SMB,C2993982,MDD(Microdiode Semiconductor),SMBJ16A,1,700,10,2026-11-27T23:45:22+00:00,https://www.lcsc.com/product-detail/C2993982.html
 SMAJ5.0A,"D6,D7",Altherma:SMA,C113952,MDD(Microdiode Semiconductor),SMAJ5.0A,2,339700,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C113952.html
@@ -25,8 +25,8 @@ SMAJ5.0A,"D6,D7",Altherma:SMA,C113952,MDD(Microdiode Semiconductor),SMAJ5.0A,2,3
 82R 1%,R9,Altherma:R0805,C17841,UNI-ROYAL,0805W8F820JT5E,1,59100,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17841.html
 4.7k 1%,"R10,R60",Altherma:R0805,C17673,UNI-ROYAL,0805W8F4701T5E,2,1137800,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17673.html
 10k 1%,"R11,R12,R20,R21,R32,R33,R34,R51",Altherma:R0805,C17414,UNI-ROYAL,0805W8F1002T5E,8,30923500,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17414.html
-1k 1%,"R49,R52,R54",Altherma:R0805,C17513,UNI-ROYAL,0805W8F1001T5E,3,30447800,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17513.html
-100k 1%,"R50,R53,R55",Altherma:R0805,C149504,UNI-ROYAL,0805W8F1003T5E,3,561400,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C149504.html
+1k 1%,"R49,R52",Altherma:R0805,C17513,UNI-ROYAL,0805W8F1001T5E,2,30447800,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17513.html
+100k 1%,"R50,R53",Altherma:R0805,C149504,UNI-ROYAL,0805W8F1003T5E,2,561400,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C149504.html
 100R 1%,"R61,R63,R65,R62,R64",Altherma:R0805,C17408,UNI-ROYAL,0805W8F1000T5E,5,3246200,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17408.html
 P1 / P2,"J1,J11,J12",Altherma:JST_EH_2,C160262,JST,B2B-EH-A(LF)(SN),3,79180,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C160262.html
 X10A 5-pin EH,J2,Altherma:JST_EH_5,C160256,JST,B5B-EH-A(LF)(SN),1,51150,10,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C160256.html

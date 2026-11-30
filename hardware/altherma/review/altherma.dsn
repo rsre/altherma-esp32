@@ -84,10 +84,9 @@
       (place R53 175000 -119000 front 0 (PN "100k 1%"))
       (place R16 99800 -87000 front 0 (PN "20k 1%"))
       (place R63 160000 -84000 front 0 (PN "100R 1%"))
-      (place R54 108000 -116000 front 0 (PN "1k 1%"))
       (place R20 78000 -78000 front 0 (PN "10k 1%"))
       (place R51 176000 -150000 front 0 (PN "10k 1%"))
-      (place R11 142000 -98000 front 0 (PN "10k 1%"))
+      (place R11 99000 -73000 front 0 (PN "10k 1%"))
       (place R9 98000 -109500 front 0 (PN "82R 1%"))
       (place R7 82500 -105000 front 0 (PN "4.3k 1%"))
       (place R12 137000 -111000 front 0 (PN "10k 1%"))
@@ -149,7 +148,6 @@
     (component Altherma:SOT23
       (place Q5 175000 -125000 front 0 (PN PMBT3904,215))
       (place Q4 172000 -150000 front 0 (PN PMBT3904,215))
-      (place Q6 112000 -112000 front 0 (PN PMBT3904,215))
     )
     (component Altherma:TSOT26
       (place U3 101000 -126000 front 0 (PN "AP63203WU-7"))
@@ -211,9 +209,6 @@
     )
     (component Altherma:RS_Logo_12mm_SilkScreen
       (place LOGO1 170000 -55000 front 0 (PN RS_Logo_12mm_SilkScreen))
-    )
-    (component Altherma:R0805::2
-      (place R55 116000 -115000 front 90 (PN "100k 1%"))
     )
   )
   (library
@@ -1036,14 +1031,6 @@
     (image Altherma:RS_Logo_12mm_SilkScreen
       (outline (polygon signal 0  5873 -6243.8  -5873 -6243.8  -5873 6243.8  5873 6243.8))
     )
-    (image Altherma:R0805::2
-      (outline (polygon signal 0  -1675 -945  -1675 945  1675 945  1675 -945))
-      (outline (path signal 120  -227.064 735  227.064 735))
-      (outline (path signal 120  -227.064 -735  227.064 -735))
-      (outline (path signal 100  -1000 625  -1000 -625  1000 -625  1000 625  -1000 625))
-      (pin RoundRect[T]Pad_1025.000000x1400.000000_250.951000_um_0.000000_0 1 -912.5 0)
-      (pin RoundRect[T]Pad_1025.000000x1400.000000_250.951000_um_0.000000_0 2 912.5 0)
-    )
     (padstack Round[T]Pad_1500.000000_um
       (shape (circle F.Cu 1500))
       (attach off)
@@ -1273,8 +1260,8 @@
         U2-25 U5-5 R53-2 SW2-1 SW2-1@1 D7-2 U1-1 U1-2 U1-11 U1-14 U1-36 U1-37 U1-38
         U1-39 U1-40 U1-41 U1-42 U1-43 U1-44 U1-45 U1-46 U1-47 U1-48 U1-49 U1-49@1
         U1-49@2 U1-49@3 U1-49@4 U1-49@5 U1-49@6 U1-49@7 U1-49@8 U1-50 U1-51 U1-52
-        U1-53 D6-2 J7-3 C16-2 Q4-2 C32-2 J3-3 J5-3 C10-2 J12-2 C31-2 C14-2 R5-2 Q6-2
-        R8-2 C17-2 R50-2 J4-3 R55-2 TP1-1 C36-2)
+        U1-53 D6-2 J7-3 C16-2 Q4-2 C32-2 J3-3 J5-3 C10-2 J12-2 C31-2 C14-2 R5-2 R8-2
+        C17-2 R50-2 J4-3 TP1-1 C36-2)
     )
     (net "unconnected-(U16-VO2-Pad6)"
       (pins U16-6)
@@ -1292,8 +1279,8 @@
     (net P1P2_TX
       (pins U15-2 U1-12 R12-2)
     )
-    (net HBS_RST_CTRL
-      (pins U15-3 R11-2 Q6-3)
+    (net P1P2_ENABLE
+      (pins U15-3 U1-6 R11-2)
     )
     (net HBS_RST
       (pins U15-6 U2-3)
@@ -1439,9 +1426,6 @@
     (net "unconnected-(U1-IO2-Pad5)"
       (pins U1-5)
     )
-    (net P1P2_ENABLE
-      (pins U1-6 R54-1)
-    )
     (net "unconnected-(U1-NC-Pad7)"
       (pins U1-7)
     )
@@ -1496,16 +1480,13 @@
     (net "Net-(J5-Pin_2)"
       (pins R63-2 J5-2)
     )
-    (net "Net-(Q6-B)"
-      (pins R54-2 Q6-1 R55-1)
-    )
     (net "Net-(J3-Pin_2)"
       (pins J3-2 R61-2)
     )
     (net "Net-(J4-Pin_2)"
       (pins R62-2 J4-2)
     )
-    (class kicad_default GND HBS_DIN HBS_DOUT HBS_RST HBS_RST_CTRL HBS_VCC HBS_VRAW "Net-(C7-Pad1)" "Net-(D1-A)" "Net-(D1-K)" "Net-(D2-K)" "Net-(D3-K)" "Net-(D6-A1)" "Net-(D7-A1)" "Net-(J10-Pin_2)" "Net-(J12-Pin_1)" "Net-(J2-Pin_1)" "Net-(J2-Pin_2)" "Net-(J2-Pin_3)" "Net-(J3-Pin_2)" "Net-(J4-Pin_2)" "Net-(J5-Pin_2)" "Net-(J6-Pin_2)" "Net-(J7-Pin_2)" "Net-(Q4-B)" "Net-(Q5-B)" "Net-(Q6-B)" "Net-(U1-EN)" "Net-(U1-IO8)" "Net-(U1-IO9)" "Net-(U2-AIO)" "Net-(U2-BIO)" "Net-(U2-CAPN)" "Net-(U2-CAPP)" "Net-(U2-DTA)" "Net-(U2-HNA)" "Net-(U2-HP)" "Net-(U2-HPA)" "Net-(U2-SRA)" "Net-(U2-TERM)" "Net-(U2-TVL)" "Net-(U2-TVT)" "Net-(U3-BST)" "Net-(U3-SW)" ONEWIRE P1P2_ENABLE P1P2_RX P1P2_TX PUMP_PWM PUMP_RELAY UART0_RX UART0_TX VRELAY_EXT X10A_GND X10A_RX X10A_TX "unconnected-(J2-Pin_4-Pad4)" "unconnected-(U1-IO12-Pad17)" "unconnected-(U1-IO13-Pad18)" "unconnected-(U1-IO14-Pad19)" "unconnected-(U1-IO15-Pad20)" "unconnected-(U1-IO2-Pad5)" "unconnected-(U1-IO23-Pad29)" "unconnected-(U1-IO4-Pad9)" "unconnected-(U1-IO5-Pad10)" "unconnected-(U1-IO6-Pad15)" "unconnected-(U1-IO7-Pad16)" "unconnected-(U1-NC-Pad21)" "unconnected-(U1-NC-Pad32)" "unconnected-(U1-NC-Pad33)" "unconnected-(U1-NC-Pad34)" "unconnected-(U1-NC-Pad35)" "unconnected-(U1-NC-Pad4)" "unconnected-(U1-NC-Pad7)" "unconnected-(U16-VO2-Pad6)" "unconnected-(U2-NC-Pad13)" "unconnected-(U2-NC-Pad6)"
+    (class kicad_default GND HBS_DIN HBS_DOUT HBS_RST HBS_VCC HBS_VRAW "Net-(C7-Pad1)" "Net-(D1-A)" "Net-(D1-K)" "Net-(D2-K)" "Net-(D3-K)" "Net-(D6-A1)" "Net-(D7-A1)" "Net-(J10-Pin_2)" "Net-(J12-Pin_1)" "Net-(J2-Pin_1)" "Net-(J2-Pin_2)" "Net-(J2-Pin_3)" "Net-(J3-Pin_2)" "Net-(J4-Pin_2)" "Net-(J5-Pin_2)" "Net-(J6-Pin_2)" "Net-(J7-Pin_2)" "Net-(Q4-B)" "Net-(Q5-B)" "Net-(U1-EN)" "Net-(U1-IO8)" "Net-(U1-IO9)" "Net-(U2-AIO)" "Net-(U2-BIO)" "Net-(U2-CAPN)" "Net-(U2-CAPP)" "Net-(U2-DTA)" "Net-(U2-HNA)" "Net-(U2-HP)" "Net-(U2-HPA)" "Net-(U2-SRA)" "Net-(U2-TERM)" "Net-(U2-TVL)" "Net-(U2-TVT)" "Net-(U3-BST)" "Net-(U3-SW)" ONEWIRE P1P2_ENABLE P1P2_RX P1P2_TX PUMP_PWM PUMP_RELAY UART0_RX UART0_TX VRELAY_EXT X10A_GND X10A_RX X10A_TX "unconnected-(J2-Pin_4-Pad4)" "unconnected-(U1-IO12-Pad17)" "unconnected-(U1-IO13-Pad18)" "unconnected-(U1-IO14-Pad19)" "unconnected-(U1-IO15-Pad20)" "unconnected-(U1-IO2-Pad5)" "unconnected-(U1-IO23-Pad29)" "unconnected-(U1-IO4-Pad9)" "unconnected-(U1-IO5-Pad10)" "unconnected-(U1-IO6-Pad15)" "unconnected-(U1-IO7-Pad16)" "unconnected-(U1-NC-Pad21)" "unconnected-(U1-NC-Pad32)" "unconnected-(U1-NC-Pad33)" "unconnected-(U1-NC-Pad34)" "unconnected-(U1-NC-Pad35)" "unconnected-(U1-NC-Pad4)" "unconnected-(U1-NC-Pad7)" "unconnected-(U16-VO2-Pad6)" "unconnected-(U2-NC-Pad13)" "unconnected-(U2-NC-Pad6)"
   (circuit
     (use_via "Via[0-1]_600:300_um"))
   (rule
@@ -1780,7 +1761,6 @@
     (wire (path B.Cu 200  123806 -70200  124983 -69023.6)(net P1P2_RX)(type route))
     (wire (path B.Cu 200  133690 -113722  138053 -109359)(net P1P2_RX)(type route))
     (wire (path B.Cu 200  123806 -70200  123806 -79515.9)(net P1P2_RX)(type route))
-    (wire (path F.Cu 650  141088 -95336  141088 -98000)(net +3V3)(type route))
     (wire (path F.Cu 200  136088 -111000  134399 -112689)(net +3V3)(type route))
     (wire (path F.Cu 800  125000 -88800  125000 -86000)(net +3V3)(type fix))
     (wire (path F.Cu 200  137000 -93000  140088 -93000)(net +3V3)(type route))
@@ -1789,13 +1769,11 @@
     (wire (path F.Cu 200  117748 -117334  118989 -116093)(net +3V3)(type route))
     (wire (path F.Cu 200  150000 -97620  144708 -97620)(net +3V3)(type route))
     (wire (path F.Cu 650  102587 -67157.4  102525 -67095)(net +3V3)(type route))
-    (wire (path F.Cu 650  141348 -94574.7  141348 -95075)(net +3V3)(type route))
     (wire (path F.Cu 800  120550 -86000  119000 -86000)(net +3V3)(type fix))
     (wire (path F.Cu 650  103083 -67157.4  102587 -67157.4)(net +3V3)(type route))
     (wire (path F.Cu 250  136800 -47500  138050 -47500)(net +3V3)(type fix))
     (wire (path F.Cu 200  140088 -93000  141088 -94000)(net +3V3)(type route))
     (wire (path F.Cu 200  137588 -58500  141088 -58500)(net +3V3)(type route))
-    (wire (path F.Cu 650  141506 -94417.6  141348 -94574.7)(net +3V3)(type route))
     (wire (path F.Cu 200  126947 -93000  126668 -92720.6)(net +3V3)(type route))
     (wire (path F.Cu 200  134399 -112689  121922 -112689)(net +3V3)(type route))
     (wire (path F.Cu 200  126668 -91333.6  128135 -89866.5)(net +3V3)(type route))
@@ -1806,7 +1784,6 @@
     (wire (path F.Cu 200  133150 -86000  138088 -86000)(net +3V3)(type route))
     (wire (path F.Cu 200  117276 -117334  117748 -117334)(net +3V3)(type route))
     (wire (path F.Cu 200  99950 -66000  100750 -66000)(net +3V3)(type route))
-    (wire (path F.Cu 650  141348 -95075  141088 -95336)(net +3V3)(type route))
     (wire (path F.Cu 200  144050 -101000  144050 -101912)(net +3V3)(type route))
     (wire (path F.Cu 200  136000 -60000  137588 -58500)(net +3V3)(type route))
     (wire (path F.Cu 200  176000 -75000  160000 -75000  144000 -75000)(net +3V3)(type route))
@@ -1891,17 +1868,7 @@
     (wire (path B.Cu 200  122826 -67438.2  122826 -59400.6  117867 -64359.6)(net P1P2_TX)(type route))
     (wire (path B.Cu 200  117867 -87807.1  137184 -107124)(net P1P2_TX)(type route))
     (wire (path B.Cu 200  121916 -68348.7  122826 -67438.2)(net P1P2_TX)(type route))
-    (wire (path F.Cu 200  113192 -110006  114062 -110876)(net HBS_RST_CTRL)(type route))
-    (wire (path F.Cu 200  141763 -99149.7  125788 -99149.7)(net HBS_RST_CTRL)(type route))
-    (wire (path F.Cu 200  142912 -98000  141763 -99149.7)(net HBS_RST_CTRL)(type route))
-    (wire (path F.Cu 200  105835 -72649.3  105835 -82314.8)(net HBS_RST_CTRL)(type route))
-    (wire (path F.Cu 200  114062 -110876  112938 -112000)(net HBS_RST_CTRL)(type route))
-    (wire (path F.Cu 200  105835 -82314.8  106579 -83059.1)(net HBS_RST_CTRL)(type route))
-    (wire (path F.Cu 200  125788 -99149.7  114062 -110876)(net HBS_RST_CTRL)(type route))
-    (wire (path F.Cu 200  106579 -83059.1  112927 -83059.1  113972 -84103.8)(net HBS_RST_CTRL)(type route))
-    (wire (path F.Cu 200  102525 -69635  102820 -69635  105835 -72649.3)(net HBS_RST_CTRL)(type route))
-    (wire (path B.Cu 200  113972 -109226  113192 -110006)(net HBS_RST_CTRL)(type route))
-    (wire (path B.Cu 200  113972 -84103.8  113972 -109226)(net HBS_RST_CTRL)(type route))
+    (wire (path F.Cu 200  102525 -69635  102820 -69635  105857 -72671.6)(net P1P2_ENABLE)(type route))
     (wire (path F.Cu 200  105903 -108400  107198 -107105)(net HBS_RST)(type route))
     (wire (path F.Cu 200  108445 -69635  107475 -69635)(net HBS_RST)(type route))
     (wire (path F.Cu 200  86045 -107250  84571.6 -107250)(net HBS_RST)(type route))
@@ -2279,14 +2246,7 @@
     (wire (path F.Cu 200  136083 -61448.3  136950 -61448.3)(net "Net-(U1-IO9)")(type route))
     (wire (path F.Cu 200  133000 -56100  133000 -56751.7)(net "Net-(U1-IO9)")(type route))
     (wire (path F.Cu 200  135274 -60638.8  136083 -61448.3)(net "Net-(U1-IO9)")(type route))
-    (wire (path F.Cu 200  113896 -116492  113436 -116952)(net P1P2_ENABLE)(type route))
-    (wire (path F.Cu 200  108039 -116952  107088 -116000)(net P1P2_ENABLE)(type route))
-    (wire (path F.Cu 200  113436 -116952  108039 -116952)(net P1P2_ENABLE)(type route))
-    (wire (path B.Cu 200  118372 -95375.6  117257 -94261.2)(net P1P2_ENABLE)(type route))
-    (wire (path B.Cu 200  118372 -112016  118372 -95375.6)(net P1P2_ENABLE)(type route))
-    (wire (path B.Cu 200  117257 -94261.2  117257 -57042.9)(net P1P2_ENABLE)(type route))
-    (wire (path B.Cu 200  113896 -116492  118372 -112016)(net P1P2_ENABLE)(type route))
-    (wire (path B.Cu 200  117257 -57042.9  123100 -51200)(net P1P2_ENABLE)(type route))
+    (wire (path B.Cu 200  117257 -64267.5  117257 -57042.9  123100 -51200)(net P1P2_ENABLE)(type route))
     (wire (path F.Cu 200  133912 -60000  132200 -58287.5  132200 -56100)(net "Net-(U1-IO8)")(type route))
     (wire (path B.Cu 200  176000 -72500  176000 -73601.7)(net "Net-(J7-Pin_2)")(type route))
     (wire (path B.Cu 200  176912 -84000  177277 -83635.7)(net "Net-(J7-Pin_2)")(type route))
@@ -2298,10 +2258,6 @@
     (wire (path B.Cu 200  161277 -83635.7  161277 -74166.9)(net "Net-(J5-Pin_2)")(type route))
     (wire (path B.Cu 200  160912 -84000  161277 -83635.7)(net "Net-(J5-Pin_2)")(type route))
     (wire (path B.Cu 200  161277 -74166.9  160712 -73601.7)(net "Net-(J5-Pin_2)")(type route))
-    (wire (path F.Cu 200  111062 -111050  110043 -112070)(net "Net-(Q6-B)")(type route))
-    (wire (path F.Cu 200  109000 -115912  110043 -115912)(net "Net-(Q6-B)")(type route))
-    (wire (path F.Cu 200  108912 -116000  109000 -115912)(net "Net-(Q6-B)")(type route))
-    (wire (path F.Cu 200  110043 -112070  110043 -115912  116000 -115912)(net "Net-(Q6-B)")(type route))
     (wire (path B.Cu 200  146912 -75802.6  144712 -73601.7  144000 -73601.7)(net "Net-(J3-Pin_2)")(type route))
     (wire (path B.Cu 200  144000 -72500  144000 -73601.7)(net "Net-(J3-Pin_2)")(type route))
     (wire (path B.Cu 200  146912 -84000  146912 -75802.6)(net "Net-(J3-Pin_2)")(type route))
@@ -2311,6 +2267,21 @@
     (wire (path F.Cu 200  131277 -163412  130291 -164398)(net "Net-(J4-Pin_2)")(type route))
     (wire (path F.Cu 200  131277 -154364  131277 -163412)(net "Net-(J4-Pin_2)")(type route))
     (wire (path B.Cu 800  131540 -78000  131540 -82000  127540 -86000)(net +3V3)(type route))
+    (wire (path F.Cu 250  98087.5 -73000  97000 -71912.5  97000 -69500)(net +3V3)(type route))
+    (wire (path F.Cu 250  99950 -66550  99950 -66000)(net +3V3)(type route))
+    (wire (path F.Cu 250  97000 -69500  99950 -66550)(net +3V3)(type route))
+    (wire (path F.Cu 200  122509 -68577.8  121652 -69435.2)(net P1P2_ENABLE)(type route))
+    (wire (path F.Cu 200  118680 -62090.9  122509 -65920)(net P1P2_ENABLE)(type route))
+    (wire (path F.Cu 200  102230 -69635  101885 -69290)(net P1P2_ENABLE)(type route))
+    (wire (path F.Cu 200  110550 -72671.6  105857 -72671.6)(net P1P2_ENABLE)(type route))
+    (wire (path F.Cu 200  102525 -69635  102230 -69635)(net P1P2_ENABLE)(type route))
+    (wire (path F.Cu 200  121652 -69435.2  113786 -69435.2)(net P1P2_ENABLE)(type route))
+    (wire (path F.Cu 200  122509 -65920  122509 -68577.8)(net P1P2_ENABLE)(type route))
+    (wire (path F.Cu 200  113786 -69435.2  110550 -72671.6)(net P1P2_ENABLE)(type route))
+    (wire (path B.Cu 200  118680 -62844.8  118680 -62090.9)(net P1P2_ENABLE)(type route))
+    (wire (path B.Cu 200  101885 -69290  99912.5 -71262.5)(net P1P2_ENABLE)(type route))
+    (wire (path B.Cu 200  117257 -64267.5  118680 -62844.8)(net P1P2_ENABLE)(type route))
+    (wire (path B.Cu 200  99912.5 -71262.5  99912.5 -73000)(net P1P2_ENABLE)(type route))
     (via "Via[0-1]_600:300_um"  97525 -115000 (net HBS_VCC)(type route))
     (via "Via[0-1]_600:300_um"  88550 -117000 (net HBS_VCC)(type route))
     (via "Via[0-1]_600:300_um"  90015.4 -105614 (net HBS_VCC)(type route))
@@ -2365,8 +2336,6 @@
     (via "Via[0-1]_600:300_um"  121916 -68348.7 (net P1P2_TX)(type route))
     (via "Via[0-1]_600:300_um"  137184 -107124 (net P1P2_TX)(type route))
     (via "Via[0-1]_600:300_um"  122826 -59400.6 (net P1P2_TX)(type route))
-    (via "Via[0-1]_600:300_um"  113972 -84103.8 (net HBS_RST_CTRL)(type route))
-    (via "Via[0-1]_600:300_um"  113192 -110006 (net HBS_RST_CTRL)(type route))
     (via "Via[0-1]_600:300_um"  83586.7 -106265 (net HBS_RST)(type route))
     (via "Via[0-1]_600:300_um"  98533.9 -110882 (net HBS_RST)(type route))
     (via "Via[0-1]_600:300_um"  107198 -107105 (net HBS_RST)(type route))
@@ -2425,10 +2394,13 @@
     (via "Via[0-1]_600:300_um"  65718.6 -119040 (net "Net-(D6-A1)")(type route))
     (via "Via[0-1]_600:300_um"  168088 -122000 (net PUMP_PWM)(type route))
     (via "Via[0-1]_600:300_um"  137809 -55691.1 (net PUMP_PWM)(type route))
-    (via "Via[0-1]_600:300_um"  113896 -116492 (net P1P2_ENABLE)(type route))
     (via "Via[0-1]_600:300_um"  123100 -51200 (net P1P2_ENABLE)(type route))
     (via "Via[0-1]_600:300_um"  176912 -84000 (net "Net-(J7-Pin_2)")(type route))
     (via "Via[0-1]_600:300_um"  160912 -84000 (net "Net-(J5-Pin_2)")(type route))
     (via "Via[0-1]_600:300_um"  146912 -84000 (net "Net-(J3-Pin_2)")(type route))
+    (via "Via[0-1]_600:300_um"  108500 -71250 (net GND)(type route))
+    (via "Via[0-1]_600:300_um"  99912.5 -73000 (net P1P2_ENABLE)(type route))
+    (via "Via[0-1]_600:300_um"  101885 -69290 (net P1P2_ENABLE)(type route))
+    (via "Via[0-1]_600:300_um"  118680 -62090.9 (net P1P2_ENABLE)(type route))
   )
 )

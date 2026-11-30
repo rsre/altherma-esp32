@@ -337,13 +337,7 @@ def p1p2(l):
         l.join(first+'.2',r+'.1')
         l.join(d+'.1',r+'.1',(99.06,yy))
         l.tag(bus,48.26,yy); l.tag(ac,81.28,yy)
-    # Startup transmitter inhibit. The ESP32 drives Q6, never the 5V RST node.
-    l.place('Q6',208.28,170.18); l.place('R54',175.26,170.18,90)
-    l.place('R55',193.04,187.96); l.place('R11',210.82,144.78)
-    l.join('R54.2','Q6.1'); l.join('R55.1','Q6.1',(193.04,170.18))
-    l.join('R11.2','Q6.3')
-    l.join('R55.2','Q6.2',(193.04,198.12),(210.82,198.12))
-    l.tag('HBS_RST_CTRL',210.82,157.48); l.tag('HBS_ENABLE_BASE',193.04,180.34); l.tag('GND',193.04,198.12)
+    # GPIO3 and its reset pull-up connect directly to U15 on the HBS sheet.
     hbs_local_parts(l)
     # Buck output: input bypass, bootstrap loop, inductor, feedback and output bank.
     l.note('3.3V BUCK — powered from VRAW',119.38,208.28,1.5)

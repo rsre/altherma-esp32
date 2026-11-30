@@ -3,3 +3,13 @@
 ## Libraries
 
 - [analogdevicesinc/max22x88-driver/](https://github.com/analogdevicesinc/max22x88-driver/)
+
+## HBS transmit control
+
+GPIO3 (`P1P2_ENABLE`) connects directly to U15 pin 3. Configure the firmware
+for active-low transmit enable: drive LOW to transmit and HIGH to disable the
+transmitter. Initialize the output latch HIGH before enabling the GPIO output.
+R11 pulls the input up to 3.3 V while the GPIO is high impedance during reset.
+The previous Q6 inverter and its R54/R55 base resistors have been removed;
+firmware written for the former HIGH-to-enable convention must invert its
+control polarity. No firmware implementation is currently included here.

@@ -352,13 +352,9 @@ def make_circuit():
         ('R7','R','4.3k 1%','R0805','HBS_TVL','HBS_TVT',373.38,152.4,79,109),
         ('R8','R','20k 1%','R0805','HBS_TVT','GND',33.02,175.26,79,113),
         ('R9','R','82R 1%','R0805','HBS_TERM','HBS_BIO',73.66,175.26,89,105),
-        ('R11','R','10k 1%','R0805','+3V3','HBS_RST_CTRL',154.94,175.26,95,97),
     ]
     for ref,symbol,value,fp,a,b,sx_,sy,bx,by in passives:
         p.add(ref,symbol,value,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    p.add('Q6','NPN','MMBT3904','SOT23',{'1':'HBS_ENABLE_BASE','2':'GND','3':'HBS_RST_CTRL'},284.48,175.26,105,103)
-    p.add('R54','R','1k 1%','R0805',{'1':'P1P2_ENABLE','2':'HBS_ENABLE_BASE'},251.46,175.26,105,107)
-    p.add('R55','R','100k 1%','R0805',{'1':'HBS_ENABLE_BASE','2':'GND'},332.74,175.26,109,104,90)
     p.add('R15','R','180k 1%','R0805',{'1':'GND','2':'HBS_DTA'},233.68,139.7,100,112)
     p.note('BUS POWER — buck from VRAW; CA-IF42088 VCC powers the transceiver only',20,196,1.5)
     p.add('U3','AP63203','AP63203WU-7','TSOT26',
@@ -370,7 +366,7 @@ def make_circuit():
         ('C13','C','22uF 10V X7R','C1210','+3V3_BUCK','GND',241.3,224.79,104,132),
         ('C14','C','22uF 10V X7R','C1210','+3V3_BUCK','GND',281.94,224.79,109,132),
     ]: p.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nR11 pulls HBS_RST_CTRL to 3.3V: GPIO3 HIGH enables TX through Q6 and U15; LOW or floating disables TX.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
+    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nGPIO3 drives U15 directly: LOW enables TX; HIGH or high-impedance disables TX through R11.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)
     p.add('#FLG04','FLAG','PWR_FLAG','',{'1':'HBS_HP'},388.62,224.79,0,0,bom=False)
 
@@ -428,8 +424,8 @@ def make_circuit():
         'R6':(82.5,101),'R7':(82.5,105),'R8':(82.5,109),
         'C5':(94,109),'C6':(86,112),'C7':(94,113),'R4':(94,117),'C8':(85,130),
         'C9':(94,103),'C10':(94,99),'R5':(86,116),'R9':(94,106),
-        'R10':(120,102),'R11':(120,106),'R12':(120,110),
-        'Q6':(112,112),'R54':(108,116),'R55':(116,115),'R15':(99,114),
+        'R10':(120,102),'R11':(99,73),'R12':(120,110),
+        'R15':(99,114),
         'U3':(101,126),'C11':(95,124),'C12':(100,121),'L1':(108,126),
         'C13':(106,133),'C14':(113,133),
         'TP1':(138,88),'TP2':(104,81),'TP3':(115,86),'TP4':(103,99),
