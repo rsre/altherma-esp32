@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/ricardo/Documents/GitHub/altherma-esp32/hardware/altherma/altherma.kicad_sch</source>
-    <date>2026-11-30T10:29:50</date>
+    <date>2026-11-30T11:08:27</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -526,54 +526,6 @@
       </units>
     </comp>
     <comp ref="TP1">
-      <value>GND</value>
-      <footprint>Altherma:TP1</footprint>
-      <fields>
-        <field name="Footprint">Altherma:TP1</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="TP" description="test point"/>
-      <property name="Sheetname" value="altherma"/>
-      <property name="Sheetfile" value="altherma.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>fefac00a-97dc-5681-a05a-e0b9112481bf</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="TP2">
-      <value>+3V3</value>
-      <footprint>Altherma:TP1</footprint>
-      <fields>
-        <field name="Footprint">Altherma:TP1</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="TP" description="test point"/>
-      <property name="Sheetname" value="altherma"/>
-      <property name="Sheetfile" value="altherma.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>ae16fa45-3a30-59e2-a1e4-1aebc7601268</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="TP3">
       <value>+3V3_BUCK</value>
       <footprint>Altherma:TP1</footprint>
       <fields>
@@ -597,7 +549,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="TP4">
+    <comp ref="TP2">
       <value>P1P2_RX</value>
       <footprint>Altherma:TP1</footprint>
       <fields>
@@ -3540,7 +3492,6 @@
       <node ref="R33" pin="2" pintype="passive"/>
       <node ref="R34" pin="1" pintype="passive"/>
       <node ref="R60" pin="1" pintype="passive"/>
-      <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="3" pinfunction="3V3_3" pintype="power_in"/>
       <node ref="U15" pin="1" pinfunction="VDDA_1" pintype="power_in"/>
       <node ref="U16" pin="8" pinfunction="VDDB_8" pintype="power_in"/>
@@ -3551,7 +3502,7 @@
       <node ref="C14" pin="1" pintype="passive"/>
       <node ref="JP3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="TP3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U3" pin="1" pinfunction="FB_1" pintype="input"/>
     </net>
     <net code="3" name="GND" class="Default">
@@ -3590,7 +3541,6 @@
       <node ref="R8" pin="2" pintype="passive"/>
       <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="SW2" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="1" pinfunction="GND_1" pintype="power_in"/>
       <node ref="U1" pin="11" pinfunction="GND_11" pintype="passive"/>
       <node ref="U1" pin="14" pinfunction="GND_14" pintype="passive"/>
@@ -3847,7 +3797,7 @@
     </net>
     <net code="47" name="P1P2_RX" class="Default">
       <node ref="R10" pin="2" pintype="passive"/>
-      <node ref="TP4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="13" pinfunction="IO1_13" pintype="bidirectional"/>
       <node ref="U16" pin="7" pinfunction="VO1_7" pintype="output"/>
     </net>

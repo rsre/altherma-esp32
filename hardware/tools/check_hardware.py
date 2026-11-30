@@ -22,6 +22,7 @@ def check_netlist():
     logical={actual:name for name,actual in aliases.items()}
     nets={pin:logical.get(name,name) for pin,name in pins.items()}
     expected={
+        ('TP1','1'):'+3V3_BUCK',('TP2','1'):'P1P2_RX',
         ('J15','1'):'GND',('J15','2'):'UART0_TX',('J15','3'):'UART0_RX',('J15','4'):'+3V3',
         ('U1','30'):'UART0_RX',('U1','31'):'UART0_TX',
         ('U1','6'):'P1P2_ENABLE',('U1','12'):'P1P2_TX',('U1','13'):'P1P2_RX',
@@ -36,7 +37,7 @@ def check_netlist():
         ('U3','1'):'+3V3_BUCK',('U3','2'):'HBS_VRAW',('U3','3'):'HBS_VRAW',
         ('U3','4'):'GND',('U3','5'):'BUCK_SW',('U3','6'):'BUCK_BST',
         ('L1','1'):'BUCK_SW',('L1','2'):'+3V3_BUCK',
-        ('C13','1'):'+3V3_BUCK',('C14','1'):'+3V3_BUCK',('TP3','1'):'+3V3_BUCK',
+        ('C13','1'):'+3V3_BUCK',('C14','1'):'+3V3_BUCK',
         ('C35','1'):'+3V3',('C35','2'):'GND',
         ('J1','1'):'P1',('J1','2'):'P2',
         ('D1','1'):'P1',('D1','2'):'BUS_NEG',('D2','1'):'P2',('D2','2'):'BUS_NEG',
@@ -69,6 +70,7 @@ def check_netlist():
     assert not any('USB' in name for name in aliases),aliases
     assert not any(p['sheet']=='usb' for p in design)
     assert not ({p['ref'] for p in design} & {'U7','D11','C30','C34','Q6','R54','R55'})
+    assert {p['ref'] for p in design if p['ref'].startswith('TP')}=={'TP1','TP2'}
     assert aliases['+3V3_BUCK'] != aliases['+3V3'], 'JP3 must disconnect the controller'
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())
     fitted={ref for line in manifest['parts'] for ref in line['references']}
@@ -83,7 +85,9 @@ def check_netlist():
                 controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP3 disconnect',hbs_signal_isolators=['U15','U16'],
                 hbs_isolator_default_output='HIGH: DIN idle, RST transmit disabled',
                 hbs_transmit_enable='GPIO3 directly to U15.3; active LOW; R11=20k pull-up',
-                hbs_whole_board_galvanic_isolation=False,shared_power_return='GND')
+                hbs_whole_board_galvanic_isolation=False,shared_power_return='GND',
+                test_points={'TP1':'+3V3_BUCK before JP3','TP2':'P1P2_RX after U16'},
+                supply_probe_access='J15.1 GND; J15.4 +3V3 after JP3')
 
 
 def negative_control(cli):

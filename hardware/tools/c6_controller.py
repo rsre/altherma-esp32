@@ -26,8 +26,8 @@ def populate(c):
     add('R10','R','4.7k 1%','R0805',{'1':'+3V3','2':'P1P2_RX'},142,94)
     add('R12','R','10k 1%','R0805',{'1':'+3V3','2':'P1P2_TX'},137,111)
     add('J15','J4','UART0 FLASH 3V3 LOGIC','Header4',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},144,85)
-    for i,(net,x,y) in enumerate([('GND',138,88),('+3V3',104,81),('+3V3_BUCK',115,86),('P1P2_RX',103,99)]):
-        add(f'TP{i+1}','TP',net,'TP1',{'1':net},x,y,bom=False)
+    for ref,net,x,y in [('TP1','+3V3_BUCK',115,86),('TP2','P1P2_RX',103,99)]:
+        add(ref,'TP',net,'TP1',{'1':net},x,y,bom=False)
     add('#FLG01','FLAG','PWR_FLAG','',{'1':'+3V3'},0,0,bom=False)
     add('#FLG02','FLAG','PWR_FLAG','',{'1':'GND'},0,0,bom=False)
 
@@ -52,15 +52,14 @@ def layout(l):
     l.join('U1.22','R33.1',(76.2,83.82),(76.2,124.46),(139.7,124.46))
     l.join('U1.23','R34.2',(73.66,86.36),(73.66,127),(157.48,127))
     l.join('SW2.2','R34.2',(165.1,104.14),(165.1,97.79),(157.48,97.79))
-    l.place('TP1',58.42,111.76); l.place('TP2',60.96,40.64)
-    l.place('TP4',132.08,69.85)
+    l.place('TP2',132.08,69.85)
     l.note('C6 GPIO18/19: X10A TX/RX; GPIO21: inverted pump PWM; GPIO22: pump relay.',20.32,121.92,1.1)
 
     l.note('POWER — P1/P2 supply; fit JP3 to power the controller',20.32,132.08,1.4)
     l.place('JP3',40.64,148.59,mirror='y')
     l.place('C35',96.52,175.26)
     l.join('JP3.2','C35.1',(96.52,151.13))
-    l.place('TP3',20.32,148.59); l.join('TP3.1','JP3.1')
+    l.place('TP1',20.32,148.59); l.join('TP1.1','JP3.1')
     l.place('#FLG01',96.52,151.13)
     l.place('#FLG02',96.52,179.07)
 

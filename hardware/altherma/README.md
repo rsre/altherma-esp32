@@ -121,6 +121,18 @@ envelope is an external pull-up of at most 24 V and sink current at most 10 mA.
 Confirm the pump's voltage, PWM frequency, polarity, stopped-duty convention
 and signal-ground requirements before using it.
 
+## Test points
+
+| Point | Connection | Purpose |
+| --- | --- | --- |
+| TP1 | +3V3_BUCK, before JP3 | Check the buck output independently of the controller, including with JP3 open |
+| TP2 | P1P2_RX, after U16 | Inspect the HBS receive pulses delivered to the ESP32 |
+
+J15 pin 1 provides controller/HBS GND and pin 4 provides +3V3 after JP3.
+The dedicated points cover the buck output and HBS receive signal; supply
+and ground probe access uses J15. These exposed copper pads require no
+purchased components. J15 remains the programming UART interface.
+
 ## GPIO and startup
 
 | ESP32 GPIO | Use |

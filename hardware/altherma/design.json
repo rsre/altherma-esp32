@@ -1631,38 +1631,6 @@
   {
     "ref": "TP1",
     "symbol": "TP",
-    "value": "GND",
-    "footprint": "TP1",
-    "nets": {
-      "1": "GND"
-    },
-    "x": 138.0,
-    "y": 88.0,
-    "angle": 0,
-    "uuid": "fefac00a-97dc-5681-a05a-e0b9112481bf",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "TP2",
-    "symbol": "TP",
-    "value": "+3V3",
-    "footprint": "TP1",
-    "nets": {
-      "1": "+3V3"
-    },
-    "x": 137.0,
-    "y": 93.0,
-    "angle": 0,
-    "uuid": "ae16fa45-3a30-59e2-a1e4-1aebc7601268",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "TP3",
-    "symbol": "TP",
     "value": "+3V3_BUCK",
     "footprint": "TP1",
     "nets": {
@@ -1677,7 +1645,7 @@
     "datasheet": ""
   },
   {
-    "ref": "TP4",
+    "ref": "TP2",
     "symbol": "TP",
     "value": "P1P2_RX",
     "footprint": "TP1",

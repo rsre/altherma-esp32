@@ -163,7 +163,9 @@ BOOT/RESET buttons provide a convenient installation interface on our board.
 Use 3.3 V logic, cross TX/RX, and power the board through P1/P2 with JP3 fitted;
 J15's 3.3 V pin is a reference. There is no automatic DTR/RTS reset circuit.
 The programming ground shares HBS ground, so this header does not isolate a
-connected computer. See the [programming procedure](docs/esp32-c6/esp32-c6-mini-1.md).
+connected computer. J15 also provides GND and controller +3V3 probe access,
+so separate ground/controller-supply pads are omitted. TP1 provides access
+to the buck output before JP3; TP2 exposes HBS receive after U16. See the [programming procedure](docs/esp32-c6/esp32-c6-mini-1.md).
 
 ### 12. Rectifier
 

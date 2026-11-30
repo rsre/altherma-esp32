@@ -168,10 +168,8 @@
       (place J12 180000 -112000 front 90 (PN "PUMP PWM / GND"))
     )
     (component Altherma:TP1
-      (place TP4 136000 -115000 front 0 (PN P1P2_RX))
-      (place TP2 137000 -93000 front 0 (PN +3V3))
-      (place TP3 115000 -86000 front 0 (PN +3V3_BUCK))
-      (place TP1 138000 -88000 front 0 (PN GND))
+      (place TP2 136000 -115000 front 0 (PN P1P2_RX))
+      (place TP1 115000 -86000 front 0 (PN +3V3_BUCK))
     )
     (component Altherma:CP10
       (place C8 85000 -130000 front 0 (PN "330uF 35V low ESR"))
@@ -1261,20 +1259,20 @@
         U1-39 U1-40 U1-41 U1-42 U1-43 U1-44 U1-45 U1-46 U1-47 U1-48 U1-49 U1-49@1
         U1-49@2 U1-49@3 U1-49@4 U1-49@5 U1-49@6 U1-49@7 U1-49@8 U1-50 U1-51 U1-52
         U1-53 D6-2 J7-3 C16-2 Q4-2 C32-2 J3-3 J5-3 C10-2 J12-2 C31-2 C14-2 R5-2 R8-2
-        C17-2 R50-2 J4-3 TP1-1 C36-2)
+        C17-2 R50-2 J4-3 C36-2)
     )
     (net "unconnected-(U16-VO2-Pad6)"
       (pins U16-6)
     )
     (net P1P2_RX
-      (pins U16-7 R10-2 TP4-1 U1-13)
+      (pins U16-7 R10-2 TP2-1 U1-13)
     )
     (net +3V3
       (pins U16-8 JP3-2 U15-1 R60-1 C23-1 J15-4 J6-1 C35-1 R10-1 C15-1 C18-1 R32-1
-        U5-8 U1-3 J7-1 C32-1 R11-1 J3-1 J5-1 R12-1 TP2-1 C31-1 R33-2 R34-1 J4-1 R21-1)
+        U5-8 U1-3 J7-1 C32-1 R11-1 J3-1 J5-1 R12-1 C31-1 R33-2 R34-1 J4-1 R21-1)
     )
     (net +3V3_BUCK
-      (pins JP3-1 U3-1 L1-2 C13-1 C14-1 TP3-1)
+      (pins JP3-1 U3-1 L1-2 C13-1 C14-1 TP1-1)
     )
     (net P1P2_TX
       (pins U15-2 U1-12 R12-2)

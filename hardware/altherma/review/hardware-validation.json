@@ -15,7 +15,12 @@
     "hbs_isolator_default_output": "HIGH: DIN idle, RST transmit disabled",
     "hbs_transmit_enable": "GPIO3 directly to U15.3; active LOW; R11=20k pull-up",
     "hbs_whole_board_galvanic_isolation": false,
-    "shared_power_return": "GND"
+    "shared_power_return": "GND",
+    "test_points": {
+      "TP1": "+3V3_BUCK before JP3",
+      "TP2": "P1P2_RX after U16"
+    },
+    "supply_probe_access": "J15.1 GND; J15.4 +3V3 after JP3"
   },
   "isolation_drc_negative_control": {
     "passed": true,

@@ -12,142 +12,211 @@
 	)
 	(lib_symbols
 		(symbol "Altherma:AP63203"
-  (exclude_from_sim no)
-  (in_bom yes)
-  (on_board yes)
-  (in_pos_files yes)
-  (duplicate_pin_numbers_are_jumpers no)
-  (property "Reference" "U"
-    (at -7.62 6.35 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Value" "AP63203WU"
-    (at 2.54 6.35 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
-    (at 0 -22.86 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Description" "2A, 1.1MHz Buck DC/DC Converter, fixed 3.3V output voltage, TSOT-23-6"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "ki_keywords" "2A Buck DC/DC"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "ki_fp_filters" "TSOT?23*"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (symbol "AP63203_0_1"
-    (rectangle
-      (start -7.62 5.08)
-      (end 7.62 -5.08)
-      (stroke
-        (width 0.254)
-        (type default))
-      (fill
-        (type background))))
-  (symbol "AP63203_1_1"
-    (pin input line
-      (at 10.16 -2.54 180)
-      (length 2.54)
-      (name "FB"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "1"
-        (effects
-          (font
-            (size 1.27 1.27)))))
-    (pin input line
-      (at -10.16 -2.54 0)
-      (length 2.54)
-      (name "EN"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "2"
-        (effects
-          (font
-            (size 1.27 1.27)))))
-    (pin power_in line
-      (at -10.16 2.54 0)
-      (length 2.54)
-      (name "IN"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "3"
-        (effects
-          (font
-            (size 1.27 1.27)))))
-    (pin power_in line
-      (at 0 -7.62 90)
-      (length 2.54)
-      (name "GND"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "4"
-        (effects
-          (font
-            (size 1.27 1.27)))))
-    (pin output line
-      (at 10.16 2.54 180)
-      (length 2.54)
-      (name "SW"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "5"
-        (effects
-          (font
-            (size 1.27 1.27)))))
-    (pin passive line
-      (at 10.16 0 180)
-      (length 2.54)
-      (name "BST"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "6"
-        (effects
-          (font
-            (size 1.27 1.27))))))
-  (embedded_fonts no))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -7.62 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "AP63203WU"
+				(at 2.54 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+				(at 0 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "2A, 1.1MHz Buck DC/DC Converter, fixed 3.3V output voltage, TSOT-23-6"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "2A Buck DC/DC"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TSOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AP63203_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "AP63203_1_1"
+				(pin input line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "FB"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "EN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "SW"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "BST"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Altherma:C"
 			(pin_numbers
 				(hide yes)
@@ -2344,13 +2413,6 @@
 		(uuid "28d43351-e9c6-5510-9fde-009ac9e080d4")
 	)
 	(junction
-		(at 107.95 86.36)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2b875988-c752-4956-9363-d6080e96618e")
-	)
-
-	(junction
 		(at 280.67 125.73)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2380,7 +2442,6 @@
 		(color 0 0 0 0)
 		(uuid "62f359f5-4ad4-4d8f-9243-b44517c89d1e")
 	)
-
 	(junction
 		(at 255.27 210.82)
 		(diameter 0)
@@ -2429,7 +2490,6 @@
 		(color 0 0 0 0)
 		(uuid "8e23bb27-27ec-4a1a-bfe8-24b8a38f2e39")
 	)
-
 	(junction
 		(at 134.62 223.52)
 		(diameter 0)
@@ -2574,8 +2634,6 @@
 		)
 		(uuid "0a284725-dfae-4ef6-bab1-eb9e995d003e")
 	)
-
-
 	(wire
 		(pts
 			(xy 266.7 210.82) (xy 266.7 222.25)
@@ -2726,7 +2784,6 @@
 		)
 		(uuid "2299bd24-aeb7-4638-b5e1-8f522c0a3b03")
 	)
-
 	(wire
 		(pts
 			(xy 151.13 132.08) (xy 156.21 132.08)
@@ -2837,7 +2894,6 @@
 		)
 		(uuid "4007e03a-8c62-4e8b-b376-0e478aa610cd")
 	)
-
 	(wire
 		(pts
 			(xy 146.05 134.62) (xy 146.05 147.32)
@@ -2908,7 +2964,6 @@
 		)
 		(uuid "4cfcdff2-2aa0-4134-b4d4-9dfa56f9fea7")
 	)
-
 	(wire
 		(pts
 			(xy 134.62 156.21) (xy 146.05 156.21)
@@ -2929,8 +2984,6 @@
 		)
 		(uuid "4e3c95e2-4c75-55de-94cb-2365a9cb3ef0")
 	)
-
-
 	(wire
 		(pts
 			(xy 134.62 223.52) (xy 134.62 227.33)
@@ -3012,13 +3065,15 @@
 		(uuid "5cb072f5-d0d4-560a-98bd-45f4eaf81c4f")
 	)
 	(wire
-  (pts
-    (xy 91.44 86.36)
-    (xy 107.95 86.36))
-  (stroke
-    (width 0)
-    (type default))
-  (uuid "5ded2195-8a2e-4ae8-8504-187e446c010e"))
+		(pts
+			(xy 91.44 86.36) (xy 107.95 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ded2195-8a2e-4ae8-8504-187e446c010e")
+	)
 	(wire
 		(pts
 			(xy 134.62 158.75) (xy 134.62 156.21)
@@ -3209,7 +3264,6 @@
 		)
 		(uuid "86f3f929-376e-4c01-82cc-16b604774432")
 	)
-
 	(wire
 		(pts
 			(xy 118.11 134.62) (xy 118.11 142.24)
@@ -3320,7 +3374,6 @@
 		)
 		(uuid "99748dbb-bd01-4291-912c-2197211b7daa")
 	)
-
 	(wire
 		(pts
 			(xy 184.15 210.82) (xy 194.31 210.82)
@@ -3380,6 +3433,16 @@
 			(type default)
 		)
 		(uuid "a042211f-e50f-4b6c-935a-66fe17b17abf")
+	)
+	(wire
+		(pts
+			(xy 151.13 116.84) (xy 156.21 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2512a3e-3951-53e1-a9f1-bdf129063972")
 	)
 	(wire
 		(pts
@@ -3691,7 +3754,6 @@
 		)
 		(uuid "c9367de8-3c9f-4bb3-b5d3-038925a03f84")
 	)
-
 	(wire
 		(pts
 			(xy 302.26 113.03) (xy 302.26 99.06)
@@ -3832,7 +3894,6 @@
 		)
 		(uuid "e7fd44f1-2374-4f02-9fa7-355105297e73")
 	)
-
 	(wire
 		(pts
 			(xy 227.33 210.82) (xy 256.54 210.82)
@@ -3933,7 +3994,6 @@
 		)
 		(uuid "f93af634-caad-5194-832b-4bbc12c5e8d8")
 	)
-
 	(wire
 		(pts
 			(xy 191.77 124.46) (xy 223.52 124.46)
@@ -4011,21 +4071,27 @@
 		)
 	)
 	(global_label "HBS_DIN"
-  (shape input)
-  (at 151.13 114.3 180)
-  (effects
-    (font
-      (size 0.9 0.9))
-    (justify right))
-  (uuid "43eaa145-d9bb-57e6-a6f4-6645b1cdf428")
-  (property "Intersheetrefs" "${INTERSHEET_REFS}"
-    (at 151.13 114.3 0)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 0.8 0.8)))))
+		(shape input)
+		(at 151.13 114.3 180)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify right)
+		)
+		(uuid "43eaa145-d9bb-57e6-a6f4-6645b1cdf428")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 151.13 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+	)
 	(global_label "HBS_VCC"
 		(shape input)
 		(at 124.46 209.55 90)
@@ -4070,23 +4136,28 @@
 			)
 		)
 	)
-
 	(global_label "+3V3_BUCK"
-  (shape input)
-  (at 275.59 205.74 90)
-  (effects
-    (font
-      (size 0.9 0.9))
-    (justify left))
-  (uuid "a26f2409-44b6-5374-9301-d1704dd8c48b")
-  (property "Intersheetrefs" "${INTERSHEET_REFS}"
-    (at 275.59 205.74 90)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 0.8 0.8)))))
+		(shape input)
+		(at 275.59 205.74 90)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify left)
+		)
+		(uuid "a26f2409-44b6-5374-9301-d1704dd8c48b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 275.59 205.74 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+	)
 	(global_label "HBS_VCC"
 		(shape input)
 		(at 107.95 81.28 90)
@@ -4109,22 +4180,50 @@
 			)
 		)
 	)
+	(global_label "HBS_RST"
+		(shape input)
+		(at 151.13 116.84 180)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify right)
+		)
+		(uuid "d19cac8e-82b6-5e88-82fd-6c5ac9e1779e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 151.13 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+	)
 	(global_label "HBS_DOUT"
-  (shape input)
-  (at 151.13 119.38 180)
-  (effects
-    (font
-      (size 0.9 0.9))
-    (justify right))
-  (uuid "e530d6db-97d3-51ea-8234-ccdb70db0f5f")
-  (property "Intersheetrefs" "${INTERSHEET_REFS}"
-    (at 151.13 119.38 0)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 0.8 0.8)))))
+		(shape input)
+		(at 151.13 119.38 180)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify right)
+		)
+		(uuid "e530d6db-97d3-51ea-8234-ccdb70db0f5f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 151.13 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+	)
 	(global_label "HBS_VRAW"
 		(shape input)
 		(at 184.15 205.74 90)
@@ -4764,102 +4863,139 @@
 		)
 	)
 	(symbol
-  (lib_id "Altherma:AP63203")
-  (at 217.17 213.36 0)
-  (unit 1)
-  (body_style 1)
-  (exclude_from_sim no)
-  (in_bom yes)
-  (on_board yes)
-  (in_pos_files yes)
-  (dnp no)
-  (uuid "39a6f2aa-b842-5d3b-a9a9-5c82d6574a95")
-  (property "Reference" "U3"
-    (at 217.17 204.47 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))))
-  (property "Value" "AP63203WU-7"
-    (at 217.17 207.01 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))))
-  (property "Footprint" "Altherma:TSOT26"
-    (at 105.41 205.74 0)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))))
-  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/94820cc9e44613233ddcc1a15801eca3.pdf?productCode=C780769"
-    (at 105.41 205.74 0)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))))
-  (property "Description" ""
-    (at 217.17 213.36 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Manufacturer" "DIODES"
-    (at 217.17 213.36 0)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))))
-  (property "MPN" "AP63203WU-7"
-    (at 217.17 213.36 0)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC" "C780769"
-    (at 217.17 213.36 0)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C780769.html"
-    (at 217.17 213.36 0)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1 1))))
-  (pin "1"
-    (uuid "1834fa5d-d916-5433-bb95-4d6b7937893c"))
-  (pin "2"
-    (uuid "95129c35-fdb6-5205-9f28-00b0fb95bfd0"))
-  (pin "3"
-    (uuid "a4c18112-2eaf-567e-aeb4-6ed8d793ceb1"))
-  (pin "4"
-    (uuid "e338a090-23ec-5abd-a1d9-7207d3144609"))
-  (pin "5"
-    (uuid "5e5e95d0-f792-5925-9560-8e0e29eef351"))
-  (pin "6"
-    (uuid "49bfb6e8-187e-5431-8505-a38fdb586cf9"))
-  (instances
-    (project "altherma"
-      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/73f3f36f-8c64-5959-8665-d4b0d01e21b2"
-        (reference "U3")
-        (unit 1)))))
+		(lib_id "Altherma:AP63203")
+		(at 217.17 213.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "39a6f2aa-b842-5d3b-a9a9-5c82d6574a95")
+		(property "Reference" "U3"
+			(at 217.17 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "AP63203WU-7"
+			(at 217.17 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Altherma:TSOT26"
+			(at 105.41 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/94820cc9e44613233ddcc1a15801eca3.pdf?productCode=C780769"
+			(at 105.41 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 217.17 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DIODES"
+			(at 217.17 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "AP63203WU-7"
+			(at 217.17 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "LCSC" "C780769"
+			(at 217.17 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "LCSC URL" "https://www.lcsc.com/product-detail/C780769.html"
+			(at 217.17 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1834fa5d-d916-5433-bb95-4d6b7937893c")
+		)
+		(pin "2"
+			(uuid "95129c35-fdb6-5205-9f28-00b0fb95bfd0")
+		)
+		(pin "3"
+			(uuid "a4c18112-2eaf-567e-aeb4-6ed8d793ceb1")
+		)
+		(pin "4"
+			(uuid "e338a090-23ec-5abd-a1d9-7207d3144609")
+		)
+		(pin "5"
+			(uuid "5e5e95d0-f792-5925-9560-8e0e29eef351")
+		)
+		(pin "6"
+			(uuid "49bfb6e8-187e-5431-8505-a38fdb586cf9")
+		)
+		(instances
+			(project "altherma"
+				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/73f3f36f-8c64-5959-8665-d4b0d01e21b2"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Altherma:C")
 		(at 184.15 218.44 0)
@@ -6604,9 +6740,6 @@
 			)
 		)
 	)
-
-
-
 	(symbol
 		(lib_id "Altherma:R")
 		(at 212.09 129.54 90)
@@ -7951,7 +8084,6 @@
 			)
 		)
 	)
-
 	(symbol
 		(lib_id "Altherma:C")
 		(at 207.01 143.51 180)
@@ -9120,33 +9252,4 @@
 			)
 		)
 	)
-
-
-(wire
-  (pts
-    (xy 151.13 116.84)
-    (xy 156.21 116.84))
-  (stroke
-    (width 0)
-    (type default))
-  (uuid "a2512a3e-3951-53e1-a9f1-bdf129063972"))
-(global_label "HBS_RST"
-  (shape input)
-  (at 151.13 116.84 180)
-  (effects
-    (font
-      (size 0.9 0.9))
-    (justify right))
-  (uuid "d19cac8e-82b6-5e88-82fd-6c5ac9e1779e")
-  (property "Intersheetrefs" "${INTERSHEET_REFS}"
-    (at 151.13 116.84 0)
-    (hide yes)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 0.8 0.8)))))
-
-
-
 )
