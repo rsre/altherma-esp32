@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 BLOCKS = {
     'controller': [
         {'U1','R32','R33','R34','C31','C32','C36','SW1','SW2','TP4','R10','R12'},
-        {'JP3','D11','C30','TP3'}, {'U7','C34','C35','TP1','TP2'},
+        {'JP3','TP3','C35','TP1','TP2'},
         {'J15'},
     ],
     'p1p2': [

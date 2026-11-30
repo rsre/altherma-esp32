@@ -115,21 +115,18 @@ def setup_libraries():
     for name, source in {
         'R': 'Device:R', 'C': 'Device:C', 'CP': 'Device:C_Polarized',
         'D': 'Device:D_Schottky', 'TVS': 'Device:D_TVS', 'L': 'Device:L',
-        'NPN': 'Transistor_BJT:MMBT3904', 'AP63205': 'Regulator_Switching:AP63205WU',
+        'NPN': 'Transistor_BJT:MMBT3904', 'AP63203': 'Regulator_Switching:AP63203WU',
         'ISO6721': 'Isolator:ISO6721BD',
         'J2': 'Connector_Generic:Conn_01x02', 'J3': 'Connector_Generic:Conn_01x03',
         'J4': 'Connector_Generic:Conn_01x04', 'J5': 'Connector_Generic:Conn_01x05',
         'TP': 'Connector:TestPoint', 'FLAG': 'power:PWR_FLAG', 'GND': 'power:GND',
         'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
-        'AP2114H': 'Regulator_Linear:LD1117S33TR_SOT223',
         'AP2112K': 'Regulator_Linear:AP2112K-3.3',
         'SW': 'Switch:SW_Push',
     }.items():
         standard(name, source)
     from schematic_power import ground_definitions
     symbols.update(ground_definitions(symbols['GND']))
-    prop(symbols['AP2114H'], 'Datasheet')[2] = 'https://www.diodes.com/assets/Datasheets/AP2114.pdf'
-    prop(symbols['AP2114H'], 'Description')[2] = 'AP2114H-3.3TRG1; 1A CMOS LDO; H pinout 1 GND, 2 OUT, 3 IN; ceramic Cout >=4.7uF'
     for name, source in {
         'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
         'SOT223': 'Package_TO_SOT_SMD:SOT-223-3_TabPin2',
@@ -364,14 +361,14 @@ def make_circuit():
     p.add('R55','R','100k 1%','R0805',{'1':'HBS_ENABLE_BASE','2':'GND'},332.74,175.26,109,104,90)
     p.add('R15','R','180k 1%','R0805',{'1':'GND','2':'HBS_DTA'},233.68,139.7,100,112)
     p.note('BUS POWER — buck from VRAW; CA-IF42088 VCC powers the transceiver only',20,196,1.5)
-    p.add('U3','AP63205','AP63205WU-7','TSOT26',
-          {'1':'+5V_SYS','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
+    p.add('U3','AP63203','AP63203WU-7','TSOT26',
+          {'1':'+3V3_BUCK','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
         ('C11','C','10uF 50V X7R','C1210','HBS_VRAW','GND',119.38,224.79,92,124),
         ('C12','C','100nF 50V','C0805','BUCK_BST','BUCK_SW',160.02,224.79,97,122),
-        ('L1','L','4.7uH MNR6028T4R7MT','L_MNR6028','BUCK_SW','+5V_SYS',200.66,224.79,103,126),
-        ('C13','C','22uF 10V X7R','C1210','+5V_SYS','GND',241.3,224.79,104,132),
-        ('C14','C','22uF 10V X7R','C1210','+5V_SYS','GND',281.94,224.79,109,132),
+        ('L1','L','4.7uH MNR6028T4R7MT','L_MNR6028','BUCK_SW','+3V3_BUCK',200.66,224.79,103,126),
+        ('C13','C','22uF 10V X7R','C1210','+3V3_BUCK','GND',241.3,224.79,104,132),
+        ('C14','C','22uF 10V X7R','C1210','+3V3_BUCK','GND',281.94,224.79,109,132),
     ]: p.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
     p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nR11 pulls HBS_RST_CTRL to 3.3V: GPIO3 HIGH enables TX through Q6 and U15; LOW or floating disables TX.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)

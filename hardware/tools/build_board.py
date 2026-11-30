@@ -12,7 +12,7 @@ import pcbnew as pcb
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/'hardware/altherma'
-POWER_NETS = ['+5V_SYS', '+5V_MCU', '+3V3']
+POWER_NETS = ['+3V3_BUCK', '+3V3']
 
 
 def sync_dsn_netclasses(path,aliases=None):

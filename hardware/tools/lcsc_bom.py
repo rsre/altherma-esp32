@@ -13,7 +13,7 @@ from sexpr import Atom as A, parse, dump, child, children, prop
 
 OUT=Path(__file__).resolve().parents[1]/'altherma'
 MANIFEST=OUT/'lcsc-parts.json'
-TYPE_CHANGES={'U2':'CA_IF42088','U7':'AP2114H'}
+TYPE_CHANGES={'U2':'CA_IF42088','U3':'AP63203'}
 
 
 def catalog():
@@ -68,9 +68,8 @@ def replace_node(text,node,new):
     hit=text.index('"'+ident+'"')
     # Instance symbols have a lib_id; their cached definitions do not.
     kind=str(node[0])
-    matches=list(re.finditer(r'\n[ \t]+\('+re.escape(kind)+r'(?=[\s)])',text[:hit]))
-    start=matches[-1].start()+1
-    while text[start].isspace():start+=1
+    matches=list(re.finditer(r'(?:^|\n)[ \t]*\('+re.escape(kind)+r'(?=[\s)])',text[:hit]))
+    start=text.index('(',matches[-1].start())
     depth=0; quoted=False;escaped=False;end=None
     for i in range(start,len(text)):
         c=text[i]

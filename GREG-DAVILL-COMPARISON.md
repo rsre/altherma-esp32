@@ -12,8 +12,8 @@ and [ESP32 controller r1p1](https://github.com/gregdavill/daikin-esp/blob/main/p
 | Board arrangement | Separate HBS breakout and ESP32 controller | One board containing the controller, HBS, X10A and pump/sensor interfaces |
 | HBS transceiver | MAX22088 | Chipanalog CA-IF42088 |
 | Isolation location | Two fitted CA-IS3720HS devices on transmit, receive and reset signals | Same two fitted CA-IS3720HS devices; additional X10A isolation |
-| Controller supply | AOZ1280 buck converts VRAW directly to 3.3 V | AP63205 converts VRAW to 5 V; AP2114H regulates that to 3.3 V |
-| Supply selection | Controller powered through its VRAW header | P1/P2 supply through JP3 and D11 to the 3.3 V regulator |
+| Controller supply | AOZ1280 buck converts VRAW directly to 3.3 V | AP63203 converts VRAW directly to 3.3 V |
+| Supply selection | Controller powered through its VRAW header | P1/P2 supply through the 3.3 V buck; JP3 disconnects controller power |
 | X10A | No interface | Isolated UART using ISO6721, including 5 V/3.3 V translation |
 | Temperature sensors | No dedicated connections | Five powered DS18B20 connectors sharing one 1-Wire bus |
 | Pump control | No dedicated outputs | One external relay-module control and one open-collector PWM output |

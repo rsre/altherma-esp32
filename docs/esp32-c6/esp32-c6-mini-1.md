@@ -18,11 +18,11 @@ header numbers or ESP32 chip-package pins.
   [Official source](https://dl.espressif.com/dl/schematics/esp32-c6-devkitm-1-schematics.pdf).
 - [Espressif hardware schematic checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/schematic-checklist.html)
   and [PCB checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html).
-- [AP2114 manufacturer datasheet, local PDF](../lcsc/AP2114.pdf): regulator pinout,
-  ceramic-capacitor stability, dropout and thermal requirements.
+- [AP63203 manufacturer datasheet, local PDF](../lcsc/AP63203.pdf): regulator pinout,
+  output filter, soft start and thermal requirements.
 The controller supply, reset and boot circuitry follow Espressif's references,
-adapted for P1/P2 power and UART0 firmware installation. U7 is an
-AP2114H-3.3TRG1 rather than the DevKit's SGM2212. See the
+adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
+3.3 V directly from VRAW through JP3. See the
 [LCSC sourcing notes](../../hardware/altherma/SOURCING.md).
 
 ## GPIO assignment
@@ -54,9 +54,11 @@ AP2114H-3.3TRG1 rather than the DevKit's SGM2212. See the
 
 ## Power and programming
 
-The P1/P2-derived AP63205 buck supplies +5V_SYS. Fit JP3 to feed that rail
-through D11 to the controller supply; U7 regulates it to +3V3. C30's 470 µF
-reservoir remains on +5V_SYS. USB power and data circuitry have been removed.
+The P1/P2-derived AP63203 buck supplies +3V3_BUCK directly. JP3 connects
+that rail to +3V3. Feedback and the two 22 µF output capacitors remain before
+JP3, so opening the jumper disconnects the controller without opening feedback.
+U7, D11, C30 and C34 are removed; C35 remains as 22 µF local decoupling.
+USB power and data circuitry have been removed.
 U15/U16 CA-IS3720HS carry the HBS logic signals between 3.3 V and HBS VCC.
 Their grounds remain joined by the existing power return; the ESP32 is not
 galvanically isolated from P1/P2. GPIO3 HIGH still enables TX through Q6 and U15.
@@ -88,5 +90,5 @@ GND and X10A_GND are separate domains with a 3 mm functional-isolation
 rule and copper exclusions. General hole clearance is 0.25 mm. Verify UART
 ROM flashing and reset/boot operation on hardware before release.
 
-Espressif recommends a 3.3 V source capable of at least 500 mA. U7 is rated
-1 A.
+Espressif recommends a 3.3 V source capable of at least 500 mA. U3 is rated
+2 A; the upstream bus/active-inductor power budget still limits available load.

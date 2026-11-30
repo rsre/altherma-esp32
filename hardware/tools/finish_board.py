@@ -31,10 +31,6 @@ def main():
     for layer in [pcb.F_Cu,pcb.B_Cu]:
         polygon_zone(board,mainpoly,layer,ground)
         polygon_zone(board,primarypoly,layer,primary)
-    # Copper spreader on the LDO's +3V3 output tab, above the ground pours.
-    sink=polygon_zone(board,[(127.5,81),(136,81),(136,90),(127.5,90)],
-                      pcb.F_Cu,board.FindNet('+3V3'))
-    sink.SetAssignedPriority(1); sink.SetPadConnection(pcb.ZONE_CONNECTION_FULL)
     # C21 lies beside the isolation exclusion; use a solid primary-ground
     # connection rather than leaving a single narrow thermal spoke.
     for footprint in board.GetFootprints():
@@ -48,8 +44,6 @@ def main():
             # The sensor connector sits beside the long 3V3 feed; a solid
             # join keeps its bottom ground land attached to the main plane.
             footprint.FindPadByNumber('3').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
-        if footprint.GetReference()=='C30':
-            footprint.FindPadByNumber('2').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
         # The C6 perimeter ground lands are small; join them directly to the
         # plane instead of forcing two thermal spokes between signal traces.
         if footprint.GetReference()=='U1':

@@ -14,7 +14,7 @@ The editable schematic has five sheets:
 
 - `review/schematic.pdf`: all five sheets.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 39 grouped LCSC purchasing lines for 92 fitted references.
+- `review/lcsc-bom.csv`: 36 grouped LCSC purchasing lines for 88 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
@@ -30,7 +30,7 @@ electrical performance or compatibility with every unit in the family.
 ## Circuit
 
 P1/P2 feeds a Schottky bridge and the CA-IF42088 active inductor. A separate
-AP63205 buck converts VRAW to 5 V. The transceiver's internal VCC regulator
+AP63203 buck converts VRAW directly to 3.3 V. The transceiver's internal VCC regulator
 supplies its own circuit; it is not the ESP32 power source. U15/U16 CA-IS3720HS devices carry DIN, RST and DOUT, matching Greg Davill's
 fitted two-isolator arrangement. U15 translates transmit and reset from 3.3 V
 to transceiver VCC; U16 returns receive data at 3.3 V. R16 pulls the
@@ -66,10 +66,11 @@ path connects X10A to the controller supply. The isolator translates between
 `GND`, with a 3 mm functional-isolation rule and copper exclusions. This is
 not a mains isolation or mains switching board.
 
-The AP63205's 5 V output supplies `+5V_SYS`. Fit JP3 to feed the
-controller through D11; U7 AP2114H-3.3TRG1 regulates that supply to 3.3 V for
-the ESP32-C6-MINI-1-H8 and peripherals. C30 remains on `+5V_SYS`.
-Removing JP3 disconnects controller power. USB power and data circuitry have
+U3 AP63203WU-7 supplies `+3V3_BUCK` directly from VRAW. Fit JP3 to connect
+that output to `+3V3` for the ESP32-C6-MINI-1-H8 and peripherals. Removing
+JP3 disconnects controller power; U3 feedback and C13/C14 remain connected
+before the jumper. U7, D11, C30 and C34 are removed. C35 remains as local
+22 µF decoupling on the switched rail. USB power and data circuitry have
 been removed; GPIO12/13 are unconnected.
 
 Firmware installation uses J15 UART0 with 3.3 V logic. Connect adapter GND to
@@ -103,7 +104,7 @@ All five probes use powered three-wire operation, without parasite power.
 | J10 | 1 VRELAY_EXT, 2 CTRL, 3 GND | Pump relay module |
 | J11 | 1 VRELAY_EXT, 2 GND | External relay-module supply, nominal 5 V |
 | J12 | 1 PWM open collector, 2 GND | Pump signal; external pull-up required |
-| JP3 | 1 +5V_SYS, 2 DAIKIN_5V_FEED | Fit a shunt for P1/P2 controller power |
+| JP3 | 1 +3V3_BUCK, 2 +3V3 | Fit a shunt for P1/P2 controller power |
 | J15 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART0 firmware installation; 3.3 V logic adapter |
 
 J10 is a **logic connection to a separately powered pump relay module**. It
@@ -164,8 +165,8 @@ validation.
 The CA-IF42088, CA-IS3720 and ISO6721 symbols use physical pin numbering from their
 manufacturer datasheets.
 The C6 footprint uses the standard 53-pad land pattern with only its off-board
-silkscreen clipped; the antenna keepout is preserved. The AP2114H symbol
-uses the pin-compatible LD1117 drawing, with its own manufacturer datasheet.
+silkscreen clipped; the antenna keepout is preserved. The AP63203 uses
+the fixed-3.3 V KiCad regulator symbol and manufacturer pin assignment.
 The CA QFN, MNR inductor and SHOU HAN switch lands are checked against
 manufacturer drawings; the new coupling capacitors use standard 1812 lands.
 Other footprints/symbols are derived from the installed
@@ -206,10 +207,10 @@ Checked references:
   Old [C3 SuperMini documentation](../../docs/esp32-c3/esp32-c3-supermini-pinout.md)
   is retained only as historical reference.
 - [LCSC sourcing notes and manufacturer PDFs](SOURCING.md): CA-IF42088,
-  AP2114H, CA-IS3720HS, ISO6721, the inductor,
+  AP63203, CA-IS3720HS, ISO6721, the inductor,
   connectors, switches and passives.
-- [AP63205 datasheet](https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf),
-  5 V fixed-output reference circuit.
+- [AP63203 datasheet](../../docs/lcsc/AP63203.pdf),
+  3.3 V fixed-output circuit and inductor/output-capacitor selection.
 - [ISO6721 manufacturer datasheet](https://www.ti.com/lit/ds/symlink/iso6721.pdf).
 - [ESPAltherma](https://github.com/raomin/ESPAltherma), five-pin X10A convention,
   and [Greg Davill's HBS project](https://gregdavill.com/posts/daikin-esp-001/),

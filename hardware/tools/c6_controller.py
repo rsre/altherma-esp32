@@ -13,13 +13,9 @@ def populate(c):
     def add(ref,sym,value,fp,nets,x,y,angle=0,bom=True):
         c.add(ref,sym,value,fp,nets,0,0,x,y,angle,bom)
     add('U1','ESP32_C6_MINI_1','ESP32-C6-MINI-1-H8','ESP32_C6_MINI_1',pins,120,51.2)
-    add('JP3','J2','DAIKIN POWER ENABLE','Header2',{'1':'+5V_SYS','2':'DAIKIN_5V_FEED'},119,78,90)
-    add('D11','D','SS14','SMA',{'1':'+5V_MCU','2':'DAIKIN_5V_FEED'},130,74,90)
-    add('U7','AP2114H','AP2114H-3.3TRG1','SOT223',{'1':'GND','2':'+3V3','3':'+5V_MCU'},130,86)
-    add('C30','CP','470uF 10V low ESR','CP8',{'1':'+5V_SYS','2':'GND'},131,97)
+    add('JP3','J2','DAIKIN POWER ENABLE','Header2',{'1':'+3V3_BUCK','2':'+3V3'},119,78,90)
     add('C31','C','100nF 16V','C0805',{'1':'+3V3','2':'GND'},130,47.5)
     add('C32','C','10uF 10V X7R','C0805',{'1':'+3V3','2':'GND'},130,51)
-    add('C34','C','4.7uF 10V X7R','C0805',{'1':'+5V_MCU','2':'GND'},126.5,92)
     add('C35','C','22uF 25V X7R','C1210',{'1':'+3V3','2':'GND'},122,86)
     add('C36','C','1uF 10V X7R','C0805',{'1':'ESP_EN','2':'GND'},130,54.5)
     for ref,net,x,y in [('R32','ESP_EN',133,58.5),('R33','BOOT_IO8',125,60),('R34','BOOT_IO9',129,60)]:
@@ -30,9 +26,9 @@ def populate(c):
     add('R10','R','4.7k 1%','R0805',{'1':'+3V3','2':'P1P2_RX'},142,94)
     add('R12','R','10k 1%','R0805',{'1':'+3V3','2':'P1P2_TX'},137,111)
     add('J15','J4','UART0 FLASH 3V3 LOGIC','Header4',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},144,85)
-    for i,(net,x,y) in enumerate([('GND',138,88),('+3V3',104,81),('+5V_SYS',115,86),('P1P2_RX',103,99)]):
+    for i,(net,x,y) in enumerate([('GND',138,88),('+3V3',104,81),('+3V3_BUCK',115,86),('P1P2_RX',103,99)]):
         add(f'TP{i+1}','TP',net,'TP1',{'1':net},x,y,bom=False)
-    add('#FLG01','FLAG','PWR_FLAG','',{'1':'+5V_MCU'},0,0,bom=False)
+    add('#FLG01','FLAG','PWR_FLAG','',{'1':'+3V3'},0,0,bom=False)
     add('#FLG02','FLAG','PWR_FLAG','',{'1':'GND'},0,0,bom=False)
 
 
@@ -61,14 +57,10 @@ def layout(l):
     l.note('C6 GPIO18/19: X10A TX/RX; GPIO21: inverted pump PWM; GPIO22: pump relay.',20.32,121.92,1.1)
 
     l.note('POWER — P1/P2 supply; fit JP3 to power the controller',20.32,132.08,1.4)
-    l.place('JP3',40.64,148.59,mirror='y'); l.place('D11',73.66,151.13,180)
-    l.join('JP3.2','D11.2')
-    l.place('U7',114.3,151.13); l.join('D11.1','U7.3')
-    l.place('C34',96.52,175.26); l.join('C34.1','U7.3',(96.52,151.13))
-    l.place('C35',139.7,175.26); l.join('C35.1','U7.2',(139.7,151.13))
-    l.join('C34.2','C35.2'); l.join('U7.1','C34.2',(114.3,179.07),(96.52,179.07))
-    l.place('C30',20.32,175.26); l.join('C30.1','JP3.1',(20.32,148.59))
-    l.place('TP3',20.32,148.59)
+    l.place('JP3',40.64,148.59,mirror='y')
+    l.place('C35',96.52,175.26)
+    l.join('JP3.2','C35.1',(96.52,151.13))
+    l.place('TP3',20.32,148.59); l.join('TP3.1','JP3.1')
     l.place('#FLG01',96.52,151.13)
     l.place('#FLG02',96.52,179.07)
 
@@ -96,10 +88,7 @@ def layout(l):
             for name,y in [('Reference',139.7),('Value',142.24)]:
                 field=prop(item,name);field[3]=parse(f'(at 43.18 {y} 0)')
                 field[-1]=parse(l.effects(1))
-        elif ref[2]=='U7':
-            for name,y in [('Reference',139.7),('Value',142.24)]:
-                field=prop(item,name);field[3]=parse(f'(at 114.3 {y} 0)')
-                field[-1]=parse(l.effects(1))
+
 
 
 def adjust_placement(parts):

@@ -32,9 +32,12 @@ def check_netlist():
         ('U16','8'):'+3V3',('U16','7'):'P1P2_RX',('U16','5'):'GND',
         ('R16','1'):'HBS_VCC',('R16','2'):'HBS_DOUT',
         ('U1','28'):'PUMP_RELAY',('U1','26'):'ONEWIRE',
-        ('JP3','1'):'+5V_SYS',('JP3','2'):'DAIKIN_5V_FEED',
-        ('D11','2'):'DAIKIN_5V_FEED',('D11','1'):'+5V_MCU',
-        ('U7','1'):'GND',('U7','2'):'+3V3',('U7','3'):'+5V_MCU',
+        ('JP3','1'):'+3V3_BUCK',('JP3','2'):'+3V3',
+        ('U3','1'):'+3V3_BUCK',('U3','2'):'HBS_VRAW',('U3','3'):'HBS_VRAW',
+        ('U3','4'):'GND',('U3','5'):'BUCK_SW',('U3','6'):'BUCK_BST',
+        ('L1','1'):'BUCK_SW',('L1','2'):'+3V3_BUCK',
+        ('C13','1'):'+3V3_BUCK',('C14','1'):'+3V3_BUCK',('TP3','1'):'+3V3_BUCK',
+        ('C35','1'):'+3V3',('C35','2'):'GND',
         ('J1','1'):'P1',('J1','2'):'P2',
         ('D1','1'):'P1',('D1','2'):'BUS_NEG',('D2','1'):'P2',('D2','2'):'BUS_NEG',
         ('D3','1'):'BUS_POS',('D3','2'):'P1',('D4','1'):'BUS_POS',('D4','2'):'P2',
@@ -64,17 +67,19 @@ def check_netlist():
     assert aliases['X10A_GND']!=aliases['GND']
     assert not any('USB' in name for name in aliases),aliases
     assert not any(p['sheet']=='usb' for p in design)
+    assert not ({p['ref'] for p in design} & {'U7','D11','C30','C34'})
+    assert aliases['+3V3_BUCK'] != aliases['+3V3'], 'JP3 must disconnect the controller'
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())
     fitted={ref for line in manifest['parts'] for ref in line['references']}
     assert fitted=={p['ref'] for p in design if not p['ref'].startswith('TP')}
     values={c.get('ref'):c.findtext('value') for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
     for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R15':'180k 1%',
                       'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
-                      'U15':'CA-IS3720HS','U16':'CA-IS3720HS'}.items():
+                      'U15':'CA-IS3720HS','U16':'CA-IS3720HS','U3':'AP63203WU-7'}.items():
         assert values[ref]==value,(ref,values[ref])
     return dict(barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
                 purchasing_lines=len(manifest['parts']),programming='J15 UART0, 3.3 V logic',
-                controller_power='P1/P2 with JP3 fitted',hbs_signal_isolators=['U15','U16'],
+                controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP3 disconnect',hbs_signal_isolators=['U15','U16'],
                 hbs_isolator_default_output='HIGH: DIN idle, RST transmit disabled',
                 hbs_whole_board_galvanic_isolation=False,shared_power_return='GND')
 

@@ -1,11 +1,11 @@
 # LCSC sourcing
 
-All **92 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **39 purchasing lines**. The selections
+All **88 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **36 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). H8 module and HBS isolator selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). H8 module, HBS isolator and AP63203 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -28,15 +28,13 @@ driver. U6, R30, R31, C33 and J13 are omitted from the BOM.
 | U1 | Espressif ESP32-C6-MINI-1-H8 | [C42403058](https://www.lcsc.com/product-detail/C42403058.html) | 8 MB flash; −40 to +105 °C module rating; same MINI-1 pinout, footprint and GPIO map |
 | U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | Replaces MAX22088; verified QFN24 land pattern; R15 = 180 kΩ on DTA pin 24 |
 | U15, U16 | Chipanalog CA-IS3720HS | [C428882](https://www.lcsc.com/product-detail/C428882.html) | Same fitted two-channel parts as Greg Davill; default HIGH, 2.5–5.5 V supplies; separate 3.3 V and HBS VCC supply pins |
-| U7 | Diodes AP2114H-3.3TRG1 | [C150716](https://www.lcsc.com/product-detail/C150716.html) | Low-dropout 3.3 V / 1 A regulator; H pinout 1 GND, 2/tab OUT, 3 IN; C35 increased to 22 µF |
+| U3 | Diodes AP63203WU-7 | [C780769](https://www.lcsc.com/product-detail/C780769.html) | Fixed 3.3 V buck replaces the 5 V buck plus LDO; same TSOT26 pinout and land pattern |
 | D5 | MDD SMBJ16A | [C2993982](https://www.lcsc.com/product-detail/C2993982.html) | Replaces SMBJ24A; 16 V standoff / 26 V tabulated clamp for the CA part’s 28 V absolute maximum |
 | L1 | MetalLions MNR6028T4R7MT | [C18222083](https://www.lcsc.com/product-detail/C18222083.html) | 4.7 µH ±20%, Isat ≥3 A, DCR ≤39 mΩ; manufacturer land dimensions |
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | New manufacturer-sized lands; top two contacts common, bottom two contacts common |
 | C1–C4 | PSA FS43X226K500ERG | [C22388553](https://www.lcsc.com/product-detail/C22388553.html) | Retains 22 µF / 50 V X7R; footprint grows from 1210 to 1812 |
-| C30 | Rubycon 16ZLH470MEFC8X11.5 | [C109066](https://www.lcsc.com/product-detail/C109066.html) | 470 µF rating increased from 10 V to 16 V; same 8 mm body and 3.5 mm lead pitch |
 | Q4–Q6 | Nexperia PMBT3904,215 | [C8667](https://www.lcsc.com/product-detail/C8667.html) | Pump relay, pump PWM and HBS enable; same SOT23 base/emitter/collector mapping as the previous MMBT3904 |
 
-U3 AP63205WU-7 ([C2071056](https://www.lcsc.com/product-detail/C2071056.html))
 U5 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
 
 ## Electrical checks behind the selections
@@ -82,11 +80,20 @@ The USB connector, isolated converter, USB data isolator and qualification
 circuits have been removed from the schematic, PCB and purchasing lists.
 Firmware installation uses J15 UART0 with a 3.3 V logic adapter.
 
-AP2114**H** uses the existing SOT223 pad assignment. AP2114**HA** has a different
-pinout and must not be fitted. Its output requires at least 4.7 µF effective
-capacitance; C35 uses 22 µF / 25 V X7R in 1210 to leave bias/tolerance margin.
+U3 now uses AP63203WU-7 for direct 3.3 V conversion. U7, D11, C30 and C34
+and the LDO copper spreader are removed. JP3 connects +3V3_BUCK to +3V3;
+feedback stays on +3V3_BUCK before the jumper. C13/C14 retain 2 × 22 µF
+ceramic output capacitance, with C35 providing 22 µF local bypass after JP3.
+The existing 4.7 µH inductor is within the manufacturer’s 2.2–10 µH application
+range; Table 2 gives 3.9 µH as a typical AP63203 choice. At 24 V input,
+4.7 µH gives about 0.55 A nominal ripple at 1.1 MHz. The 4 ms soft start
+charges 76 µF nominal combined output/MCU bulk capacitance at about 63 mA
+before load current (bias and tolerance reduce actual capacitance). Verify
+startup, ripple and Wi-Fi/sensor load transients on hardware.
 
-JP3 and D11 retain the P1/P2 controller feed; the regulator copper spreader remains.
+LCSC’s live product page reported **zero immediate stock** for C780769 at the
+new record’s timestamp. Recheck or obtain that exact MPN before ordering;
+the older selection timestamps remain unchanged.
 
 R1 uses Vishay's pulse-withstanding 0.75 W CRCW1206-HP series; R2/R3 use the
 0.5 W UNI-ROYAL PS06 anti-surge series. D6/D7 remain SMAJ5.0A on the AC
@@ -118,8 +125,8 @@ External assemblies not implied by the PCB order list:
 ## Source documents and maintenance
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
-AP2114, CA-IS3720, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
-PDFs for removed USB components are retained as historical references.
+AP63203, CA-IS3720, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
+PDFs for removed USB components and the former LDO are retained as historical references.
 
 LCSC part pages and datasheet URLs for every other selected line are in the
 manifest. This design uses these manufacturer documents for electrical and

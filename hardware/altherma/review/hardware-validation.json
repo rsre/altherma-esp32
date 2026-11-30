@@ -4,10 +4,10 @@
     "barrier_crossing_components": [
       "U5"
     ],
-    "fitted_references": 92,
-    "purchasing_lines": 39,
+    "fitted_references": 88,
+    "purchasing_lines": 36,
     "programming": "J15 UART0, 3.3 V logic",
-    "controller_power": "P1/P2 with JP3 fitted",
+    "controller_power": "P1/P2, AP63203 single-stage 3.3 V buck, JP3 disconnect",
     "hbs_signal_isolators": [
       "U15",
       "U16"

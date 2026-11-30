@@ -737,11 +737,11 @@
   },
   {
     "ref": "U3",
-    "symbol": "AP63205",
-    "value": "AP63205WU-7",
+    "symbol": "AP63203",
+    "value": "AP63203WU-7",
     "footprint": "TSOT26",
     "nets": {
-      "1": "+5V_SYS",
+      "1": "+3V3_BUCK",
       "4": "GND",
       "2": "HBS_VRAW",
       "3": "HBS_VRAW",
@@ -754,11 +754,11 @@
     "uuid": "39a6f2aa-b842-5d3b-a9a9-5c82d6574a95",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/94820cc9e44613233ddcc1a15801eca3.pdf?productCode=C2071056",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/94820cc9e44613233ddcc1a15801eca3.pdf?productCode=C780769",
     "manufacturer": "DIODES",
-    "mpn": "AP63205WU-7",
-    "lcsc": "C2071056",
-    "url": "https://www.lcsc.com/product-detail/C2071056.html"
+    "mpn": "AP63203WU-7",
+    "lcsc": "C780769",
+    "url": "https://www.lcsc.com/product-detail/C780769.html"
   },
   {
     "ref": "C11",
@@ -808,7 +808,7 @@
     "value": "4.7uH MNR6028T4R7MT",
     "footprint": "L_MNR6028",
     "nets": {
-      "2": "+5V_SYS",
+      "2": "+3V3_BUCK",
       "1": "BUCK_SW"
     },
     "x": 108.0,
@@ -829,7 +829,7 @@
     "value": "22uF 25V X7R",
     "footprint": "C1210",
     "nets": {
-      "1": "+5V_SYS",
+      "1": "+3V3_BUCK",
       "2": "GND"
     },
     "x": 106.0,
@@ -850,7 +850,7 @@
     "value": "22uF 25V X7R",
     "footprint": "C1210",
     "nets": {
-      "1": "+5V_SYS",
+      "1": "+3V3_BUCK",
       "2": "GND"
     },
     "x": 113.0,
@@ -1465,8 +1465,8 @@
     "value": "DAIKIN POWER ENABLE",
     "footprint": "Header2",
     "nets": {
-      "1": "+5V_SYS",
-      "2": "DAIKIN_5V_FEED"
+      "1": "+3V3_BUCK",
+      "2": "+3V3"
     },
     "x": 129.0,
     "y": 78.0,
@@ -1479,70 +1479,6 @@
     "mpn": "B-2100S02P-A110",
     "lcsc": "C124375",
     "url": "https://www.lcsc.com/product-detail/C124375.html"
-  },
-  {
-    "ref": "D11",
-    "symbol": "D",
-    "value": "SS14",
-    "footprint": "SMA",
-    "nets": {
-      "2": "DAIKIN_5V_FEED",
-      "1": "+5V_MCU"
-    },
-    "x": 138.0,
-    "y": 75.0,
-    "angle": 90.0,
-    "uuid": "337e9673-f35f-5c22-9262-ca11ae64ef15",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480",
-    "manufacturer": "MDD(Microdiode Semiconductor)",
-    "mpn": "SS14",
-    "lcsc": "C2480",
-    "url": "https://www.lcsc.com/product-detail/C2480.html"
-  },
-  {
-    "ref": "U7",
-    "symbol": "AP2114H",
-    "value": "AP2114H-3.3TRG1",
-    "footprint": "SOT223",
-    "nets": {
-      "2": "+3V3",
-      "1": "GND",
-      "3": "+5V_MCU"
-    },
-    "x": 130.0,
-    "y": 86.0,
-    "angle": 0,
-    "uuid": "f2578609-3da0-5405-9379-ddc82916f672",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/11925722caecb155eb3f8664b8021015.pdf?productCode=C150716",
-    "manufacturer": "DIODES",
-    "mpn": "AP2114H-3.3TRG1",
-    "lcsc": "C150716",
-    "url": "https://www.lcsc.com/product-detail/C150716.html"
-  },
-  {
-    "ref": "C30",
-    "symbol": "CP",
-    "value": "470uF 16V low ESR",
-    "footprint": "CP8",
-    "nets": {
-      "1": "+5V_SYS",
-      "2": "GND"
-    },
-    "x": 131.0,
-    "y": 97.0,
-    "angle": 0,
-    "uuid": "b220d342-0f15-547b-9673-f629cf21a178",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/50f3a841f85dfb5d88741d8067095ef9.pdf?productCode=C109066",
-    "manufacturer": "Rubycon",
-    "mpn": "16ZLH470MEFC8X11.5",
-    "lcsc": "C109066",
-    "url": "https://www.lcsc.com/product-detail/C109066.html"
   },
   {
     "ref": "C31",
@@ -1585,27 +1521,6 @@
     "mpn": "EMK212BB7106KG-T",
     "lcsc": "C2182156",
     "url": "https://www.lcsc.com/product-detail/C2182156.html"
-  },
-  {
-    "ref": "C34",
-    "symbol": "C",
-    "value": "4.7uF 25V X7R",
-    "footprint": "C0805",
-    "nets": {
-      "2": "GND",
-      "1": "+5V_MCU"
-    },
-    "x": 126.5,
-    "y": 92.0,
-    "angle": 0,
-    "uuid": "ad5a2932-73d8-527e-abc9-6009e07a043b",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/2bb1e856846d4073dcd403f55084177c.pdf?productCode=C163186",
-    "manufacturer": "Taiyo Yuden",
-    "mpn": "TMK212AB7475KG-T",
-    "lcsc": "C163186",
-    "url": "https://www.lcsc.com/product-detail/C163186.html"
   },
   {
     "ref": "C35",
@@ -1812,10 +1727,10 @@
   {
     "ref": "TP3",
     "symbol": "TP",
-    "value": "+5V_SYS",
+    "value": "+3V3_BUCK",
     "footprint": "TP1",
     "nets": {
-      "1": "+5V_SYS"
+      "1": "+3V3_BUCK"
     },
     "x": 115.0,
     "y": 86.0,

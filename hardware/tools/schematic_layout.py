@@ -346,7 +346,7 @@ def p1p2(l):
     l.tag('HBS_RST_CTRL',210.82,157.48); l.tag('HBS_ENABLE_BASE',193.04,180.34); l.tag('GND',193.04,198.12)
     hbs_local_parts(l)
     # Buck output: input bypass, bootstrap loop, inductor, feedback and output bank.
-    l.note('5V BUCK — powered from VRAW',119.38,208.28,1.5)
+    l.note('3.3V BUCK — powered from VRAW',119.38,208.28,1.5)
     l.place('U3',180.34,232.41); l.place('C11',134.62,237.49)
     l.place('C12',218.44,246.38,90); l.place('L1',248.92,229.87,90)
     l.place('C13',281.94,237.49); l.place('C14',314.96,237.49)
@@ -357,13 +357,13 @@ def p1p2(l):
     l.join('C12.2','U3.5',(233.68,246.38),(233.68,229.87))
     l.join('L1.2','C14.1',(314.96,229.87))
     for pin in ['C13.1','C14.1']:
-        p=l.p(pin); l.wire('+5V_SYS',p,(p[0],229.87))
+        p=l.p(pin); l.wire('+3V3_BUCK',p,(p[0],229.87))
     l.join('U3.1','C13.1',(198.12,234.95),(198.12,248.92),(266.7,248.92),(266.7,229.87),(281.94,229.87))
     l.join('C11.2','U3.4',(134.62,251.46),(180.34,251.46))
     l.join('C13.2','C14.2',(281.94,251.46),(314.96,251.46))
     l.wire('GND',(180.34,251.46),(314.96,251.46))
     l.tag('HBS_VRAW',134.62,229.87); l.tag('GND',134.62,251.46)
-    l.tag('+5V_SYS',281.94,229.87)
+    l.tag('+3V3_BUCK',281.94,229.87)
 
 
 def hbs_local_parts(l):
