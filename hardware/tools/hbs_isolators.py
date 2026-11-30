@@ -13,7 +13,7 @@ def setup_symbols(custom):
 
 
 def populate(h):
-    h.add('R11','R','10k 1%','R0805',{'1':'+3V3','2':'P1P2_ENABLE'},0,0,99,73)
+    h.add('R11','R','20k 1%','R0805',{'1':'+3V3','2':'P1P2_ENABLE'},0,0,99,73)
     h.add('U15','CA_IS3720','CA-IS3720HS','SOIC8',
           {'1':'+3V3','2':'P1P2_TX','3':'P1P2_ENABLE','4':'GND',
            '8':'HBS_VCC','7':'HBS_DIN','6':'HBS_RST','5':'GND'},0,0,105,69)
@@ -57,4 +57,4 @@ def layout(l):
         l.join(cap+'.2',ground,(xx,175.26),(gx,175.26),(gx,l.p(ground)[1]))
         l.tag(l.net(power),xx,l.p(power)[1]);l.tag('GND',xx,175.26)
     l.join('U16.3','U16.4',(124.46,l.p('U16.3')[1]),(124.46,l.p('U16.4')[1]))
-    l.note('HS suffix: default HIGH on input-power loss. U15 keeps DIN idle and RST disabled.\nGPIO3 directly drives U15 pin 3: LOW = TX enabled; HIGH/high-impedance = disabled via R11.\nInitialize GPIO3 HIGH before enabling its output; R11 is the 10k pull-up to 3.3 V.\nR16 pulls the open-drain HBS DOUT up to transceiver VCC. U16 unused input is grounded; unused output is NC.\nC15-C18 bypass each local supply. UART firmware installation remains on J15.',20.32,203.2,1.1)
+    l.note('HS suffix: default HIGH on input-power loss. U15 keeps DIN idle and RST disabled.\nGPIO3 directly drives U15 pin 3: LOW = TX enabled; HIGH/high-impedance = disabled via R11.\nInitialize GPIO3 HIGH before enabling its output; R11 is the 20k pull-up to 3.3 V.\nR16 pulls the open-drain HBS DOUT up to transceiver VCC. U16 unused input is grounded; unused output is NC.\nC15-C18 bypass each local supply. UART firmware installation remains on J15.',20.32,203.2,1.1)

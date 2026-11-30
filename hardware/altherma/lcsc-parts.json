@@ -647,6 +647,7 @@
     {
       "references": [
         "R8",
+        "R11",
         "R16"
       ],
       "lcsc": "C4328",
@@ -669,7 +670,8 @@
       },
       "evidence_sha256": "94c4c40409478568ffbd47667505d4692db503434b3cc514d662c8e227ab3839",
       "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
+      "checked_at": "2026-11-27T23:30:26+00:00",
+      "value": "20k 1%"
     },
     {
       "references": [
@@ -726,7 +728,6 @@
     },
     {
       "references": [
-        "R11",
         "R12",
         "R20",
         "R21",

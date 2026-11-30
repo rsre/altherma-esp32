@@ -35,7 +35,7 @@ supplies its own circuit; it is not the ESP32 power source. U15/U16 CA-IS3720HS 
 fitted two-isolator arrangement. U15 translates transmit and reset from 3.3 V
 to transceiver VCC; U16 returns receive data at 3.3 V. R16 pulls the
 transceiver's open-drain DOUT up to HBS_VCC; R10 remains on the MCU receive
-side. GPIO3 directly drives U15 pin 3; R11 pulls this input up to 3.3 V.
+side. GPIO3 directly drives U15 pin 3; R11 is a 20 kΩ pull-up to 3.3 V, matching Greg’s value.
 **LOW enables transmission; HIGH disables it.** Initialize GPIO3 HIGH before
 enabling its output. R11 keeps transmission disabled while GPIO3 is high
 impedance during reset. Q6, R54 and R55 are removed. The HS

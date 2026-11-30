@@ -936,7 +936,7 @@
       (uuid "2c5d4200-3bd8-58c5-b282-b2f62dc73787"))
     (pin "2"
       (uuid "fb92d72d-4ebb-5d59-ba59-88955c1d3ae5")))
-  (text "HS suffix: default HIGH on input-power loss. U15 keeps DIN idle and RST disabled.\nGPIO3 directly drives U15 pin 3: LOW = TX enabled; HIGH/high-impedance = disabled via R11.\nInitialize GPIO3 HIGH before enabling its output; R11 is the 10k pull-up to 3.3 V.\nR16 pulls the open-drain HBS DOUT up to transceiver VCC. U16 unused input is grounded; unused output is NC.\nC15-C18 bypass each local supply. UART firmware installation remains on J15."
+  (text "HS suffix: default HIGH on input-power loss. U15 keeps DIN idle and RST disabled.\nGPIO3 directly drives U15 pin 3: LOW = TX enabled; HIGH/high-impedance = disabled via R11.\nInitialize GPIO3 HIGH before enabling its output; R11 is the 20k pull-up to 3.3 V.\nR16 pulls the open-drain HBS DOUT up to transceiver VCC. U16 unused input is grounded; unused output is NC.\nC15-C18 bypass each local supply. UART firmware installation remains on J15."
   (at 20.32 203.2 0)
   (effects
     (font
@@ -1556,7 +1556,7 @@
       (font
         (size 1 1))
       (justify right)))
-  (property "Value" "10k 1%"
+  (property "Value" "20k 1%"
     (at 107.95 82.55 0)
     (show_name no)
     (do_not_autoplace no)
@@ -1572,7 +1572,7 @@
     (effects
       (font
         (size 1 1))))
-  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414"
+  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328"
     (at 55.88 120.65 0)
     (hide yes)
     (show_name no)
@@ -1595,7 +1595,7 @@
     (effects
       (font
         (size 1 1))))
-  (property "MPN" "0805W8F1002T5E"
+  (property "MPN" "0805W8F2002T5E"
     (at 111.76 90.17 0)
     (hide yes)
     (show_name no)
@@ -1603,7 +1603,7 @@
     (effects
       (font
         (size 1 1))))
-  (property "LCSC" "C17414"
+  (property "LCSC" "C4328"
     (at 111.76 90.17 0)
     (hide yes)
     (show_name no)
@@ -1611,7 +1611,7 @@
     (effects
       (font
         (size 1 1))))
-  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17414.html"
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C4328.html"
     (at 111.76 90.17 0)
     (hide yes)
     (show_name no)

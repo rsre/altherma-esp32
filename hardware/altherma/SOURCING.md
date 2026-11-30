@@ -64,7 +64,7 @@ SOIC8 pin map (1 VDDA, 2 VI1, 3 VI2, 4 GNDA, 5 GNDB, 6 VO2, 7 VO1, 8 VDDB),
 DIN and RST toward U2; U16 carries DOUT back to the MCU, with its spare input
 grounded and spare output unconnected. C15-C18 are 100 nF local bypasses.
 R16 = 20 kΩ pulls DOUT up to HBS_VCC. GPIO3 now directly drives U15 pin 3,
-with R11 = 10 kΩ pulling the input up to 3.3 V during reset. Q6, R54 and R55
+with R11 = 20 kΩ pulling the input up to 3.3 V during reset. Q6, R54 and R55
 are removed. LOW enables transmission; HIGH disables it. Firmware must
 initialize GPIO3 HIGH before enabling its output. The existing power return joins
 both isolator grounds; this is not whole-board galvanic isolation.

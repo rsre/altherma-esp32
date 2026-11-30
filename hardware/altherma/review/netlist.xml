@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/ricardo/Documents/GitHub/altherma-esp32/hardware/altherma/altherma.kicad_sch</source>
-    <date>2026-11-30T09:37:53</date>
+    <date>2026-11-30T10:29:50</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -2959,23 +2959,23 @@
       </units>
     </comp>
     <comp ref="R11">
-      <value>10k 1%</value>
+      <value>20k 1%</value>
       <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</datasheet>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</datasheet>
       <fields>
         <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F1002T5E</field>
-        <field name="LCSC">C17414</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17414.html</field>
+        <field name="MPN">0805W8F2002T5E</field>
+        <field name="LCSC">C4328</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C4328.html</field>
         <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Altherma" part="R" description="Resistor"/>
       <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F1002T5E"/>
-      <property name="LCSC" value="C17414"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17414.html"/>
+      <property name="MPN" value="0805W8F2002T5E"/>
+      <property name="LCSC" value="C4328"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C4328.html"/>
       <property name="Sheetname" value="HBS digital signal interface"/>
       <property name="Sheetfile" value="hbs.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>

@@ -63,7 +63,7 @@ U15/U16 CA-IS3720HS carry the HBS logic signals between 3.3 V and HBS VCC.
 Their grounds remain joined by the existing power return; the ESP32 is not
 galvanically isolated from P1/P2. GPIO3 directly drives U15: LOW enables TX,
 HIGH disables it. Initialize the output latch HIGH before enabling the output;
-R11 is a 10 kΩ pull-up to 3.3 V and disables TX while GPIO3 is high impedance.
+R11 is a 20 kΩ pull-up to 3.3 V and disables TX while GPIO3 is high impedance.
 Q6, R54 and R55 are removed. Firmware must use this active-low convention.
 X10A retains its separate UART isolation. J15, sensors and pump controls share
 controller/P1/P2 ground. Use an isolated UART adapter when the programming

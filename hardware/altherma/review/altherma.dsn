@@ -86,7 +86,7 @@
       (place R63 160000 -84000 front 0 (PN "100R 1%"))
       (place R20 78000 -78000 front 0 (PN "10k 1%"))
       (place R51 176000 -150000 front 0 (PN "10k 1%"))
-      (place R11 99000 -73000 front 0 (PN "10k 1%"))
+      (place R11 99000 -73000 front 0 (PN "20k 1%"))
       (place R9 98000 -109500 front 0 (PN "82R 1%"))
       (place R7 82500 -105000 front 0 (PN "4.3k 1%"))
       (place R12 137000 -111000 front 0 (PN "10k 1%"))
