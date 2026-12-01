@@ -13,7 +13,7 @@ from sexpr import Atom as A, parse, dump, child, children, prop
 
 OUT=Path(__file__).resolve().parents[1]/'altherma'
 MANIFEST=OUT/'lcsc-parts.json'
-TYPE_CHANGES={'U2':'CA_IF42088','U3':'AP63203'}
+TYPE_CHANGES={'U2':'CA_IF42088','U3':'AP63203','Q4':'NMOS','J10':'J2'}
 
 
 def catalog():

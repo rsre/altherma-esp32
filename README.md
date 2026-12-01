@@ -11,7 +11,8 @@ Targeting a Daikin D6V7.
 
 - 5 pin JST EH 2.5mm connector for X10A.
 - 5 powered DS18B20 temperature sensor connections on one shared bus.
-- 1 relay and PWM to handle external pump.
+- 1 onboard high-inrush relay for the WITA Delta MIDI 40 pump mains, plus a separate PWM output.
+  See [relay wiring and external protection](hardware/altherma/PUMP-RELAY.md).
 
 ## Notes
 

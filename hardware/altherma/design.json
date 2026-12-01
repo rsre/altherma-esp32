@@ -957,134 +957,6 @@
     "url": "https://www.lcsc.com/product-detail/C17414.html"
   },
   {
-    "ref": "Q4",
-    "symbol": "NPN",
-    "value": "PMBT3904,215",
-    "footprint": "SOT23",
-    "nets": {
-      "2": "GND",
-      "3": "CTRL_4",
-      "1": "BASE_4"
-    },
-    "x": 172.0,
-    "y": 150.0,
-    "angle": 0,
-    "uuid": "7eaffb52-d3b6-5ac1-87e0-76c79376b36f",
-    "sheet": "io",
-    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f1f21de9af9a3906d81205cadea09879.pdf?productCode=C8667",
-    "manufacturer": "Nexperia",
-    "mpn": "PMBT3904,215",
-    "lcsc": "C8667",
-    "url": "https://www.lcsc.com/product-detail/C8667.html"
-  },
-  {
-    "ref": "R49",
-    "symbol": "R",
-    "value": "1k 1%",
-    "footprint": "R0805",
-    "nets": {
-      "2": "BASE_4",
-      "1": "PUMP_RELAY"
-    },
-    "x": 168.0,
-    "y": 144.0,
-    "angle": 0,
-    "uuid": "5c582db8-a129-5c2f-b9ed-45920c642300",
-    "sheet": "io",
-    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17513",
-    "manufacturer": "UNI-ROYAL",
-    "mpn": "0805W8F1001T5E",
-    "lcsc": "C17513",
-    "url": "https://www.lcsc.com/product-detail/C17513.html"
-  },
-  {
-    "ref": "R50",
-    "symbol": "R",
-    "value": "100k 1%",
-    "footprint": "R0805",
-    "nets": {
-      "2": "GND",
-      "1": "BASE_4"
-    },
-    "x": 173.0,
-    "y": 143.0,
-    "angle": 0,
-    "uuid": "e2ed3b18-b9d4-5682-865e-4b52506a66e1",
-    "sheet": "io",
-    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504",
-    "manufacturer": "UNI-ROYAL",
-    "mpn": "0805W8F1003T5E",
-    "lcsc": "C149504",
-    "url": "https://www.lcsc.com/product-detail/C149504.html"
-  },
-  {
-    "ref": "R51",
-    "symbol": "R",
-    "value": "10k 1%",
-    "footprint": "R0805",
-    "nets": {
-      "2": "CTRL_4",
-      "1": "VRELAY_EXT"
-    },
-    "x": 176.0,
-    "y": 150.0,
-    "angle": 0,
-    "uuid": "9224cc65-cfe1-577f-9aef-407201332e24",
-    "sheet": "io",
-    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414",
-    "manufacturer": "UNI-ROYAL",
-    "mpn": "0805W8F1002T5E",
-    "lcsc": "C17414",
-    "url": "https://www.lcsc.com/product-detail/C17414.html"
-  },
-  {
-    "ref": "J10",
-    "symbol": "J3",
-    "value": "Pump relay",
-    "footprint": "JST_EH_3",
-    "nets": {
-      "3": "GND",
-      "2": "CTRL_4",
-      "1": "VRELAY_EXT"
-    },
-    "x": 170.0,
-    "y": 168.0,
-    "angle": 90.0,
-    "uuid": "20091a15-a61b-5b93-919b-b3f085cc3d26",
-    "sheet": "io",
-    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259",
-    "manufacturer": "JST",
-    "mpn": "B3B-EH-A(LF)(SN)",
-    "lcsc": "C160259",
-    "url": "https://www.lcsc.com/product-detail/C160259.html"
-  },
-  {
-    "ref": "J11",
-    "symbol": "J2",
-    "value": "EXTERNAL RELAY SUPPLY",
-    "footprint": "JST_EH_2",
-    "nets": {
-      "2": "GND",
-      "1": "VRELAY_EXT"
-    },
-    "x": 178.0,
-    "y": 145.0,
-    "angle": 90.0,
-    "uuid": "3f6a5708-79e7-595d-8b67-2889f08afa0b",
-    "sheet": "io",
-    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160262",
-    "manufacturer": "JST",
-    "mpn": "B2B-EH-A(LF)(SN)",
-    "lcsc": "C160262",
-    "url": "https://www.lcsc.com/product-detail/C160262.html"
-  },
-  {
     "ref": "Q5",
     "symbol": "NPN",
     "value": "PMBT3904,215",
@@ -1903,5 +1775,199 @@
     "mpn": "0805W8F2002T5E",
     "lcsc": "C4328",
     "url": "https://www.lcsc.com/product-detail/C4328.html"
+  },
+  {
+    "ref": "Q4",
+    "symbol": "NMOS",
+    "value": "AO3400A",
+    "footprint": "SOT23",
+    "nets": {
+      "1": "RELAY_GATE",
+      "2": "GND",
+      "3": "RELAY_COIL_LOW"
+    },
+    "x": 125,
+    "y": 155,
+    "angle": 0,
+    "uuid": "7eaffb52-d3b6-5ac1-87e0-76c79376b36f",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf",
+    "manufacturer": "Alpha & Omega Semiconductor",
+    "mpn": "AO3400A",
+    "lcsc": "C20917",
+    "url": "https://www.lcsc.com/product-detail/C20917.html"
+  },
+  {
+    "ref": "R49",
+    "symbol": "R",
+    "value": "100R 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "PUMP_RELAY",
+      "2": "RELAY_GATE"
+    },
+    "x": 132,
+    "y": 145,
+    "angle": 0,
+    "uuid": "5c582db8-a129-5c2f-b9ed-45920c642300",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17408",
+    "manufacturer": "UNI-ROYAL",
+    "mpn": "0805W8F1000T5E",
+    "lcsc": "C17408",
+    "url": "https://www.lcsc.com/product-detail/C17408.html"
+  },
+  {
+    "ref": "R50",
+    "symbol": "R",
+    "value": "100k 1%",
+    "footprint": "R0805",
+    "nets": {
+      "1": "RELAY_GATE",
+      "2": "GND"
+    },
+    "x": 126,
+    "y": 149,
+    "angle": 0,
+    "uuid": "e2ed3b18-b9d4-5682-865e-4b52506a66e1",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504",
+    "manufacturer": "UNI-ROYAL",
+    "mpn": "0805W8F1003T5E",
+    "lcsc": "C149504",
+    "url": "https://www.lcsc.com/product-detail/C149504.html"
+  },
+  {
+    "ref": "K1",
+    "symbol": "G5RL",
+    "value": "G5RL-1A-E-HR-DC5",
+    "footprint": "G5RL_1A_E_HR",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "8": "RELAY_COIL_LOW",
+      "3": "PUMP_L_IN",
+      "6": "PUMP_L_IN",
+      "4": "PUMP_L_OUT",
+      "5": "PUMP_L_OUT"
+    },
+    "x": 116,
+    "y": 151,
+    "angle": 0,
+    "uuid": "8a7155aa-b8ca-5b2d-be97-bf5a07680be6",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5rl.pdf",
+    "manufacturer": "OMRON",
+    "mpn": "G5RL-1A-E-HR-DC5",
+    "lcsc": "C113250",
+    "url": "https://www.lcsc.com/product-detail/C113250.html"
+  },
+  {
+    "ref": "D8",
+    "symbol": "D",
+    "value": "SS14",
+    "footprint": "SMA",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "RELAY_COIL_LOW"
+    },
+    "x": 123,
+    "y": 163,
+    "angle": 90,
+    "uuid": "5a60671d-d3cd-5c50-808a-7dc5703d7e2e",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480",
+    "manufacturer": "MDD(Microdiode Semiconductor)",
+    "mpn": "SS14",
+    "lcsc": "C2480",
+    "url": "https://www.lcsc.com/product-detail/C2480.html"
+  },
+  {
+    "ref": "J10",
+    "symbol": "J2",
+    "value": "PUMP LIVE IN / OUT",
+    "footprint": "KF128_7.62_2P",
+    "nets": {
+      "1": "PUMP_L_IN",
+      "2": "PUMP_L_OUT"
+    },
+    "x": 74,
+    "y": 168,
+    "angle": 0,
+    "uuid": "20091a15-a61b-5b93-919b-b3f085cc3d26",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/2bd9ccda2e0f72df8237e78ea70a6d85.pdf?productCode=C474956",
+    "manufacturer": "Cixi Kefa Elec",
+    "mpn": "KF128-7.62-2P",
+    "lcsc": "C474956",
+    "url": "https://www.lcsc.com/product-detail/C474956.html"
+  },
+  {
+    "ref": "J11",
+    "symbol": "J2",
+    "value": "EXTERNAL 5V COIL SUPPLY",
+    "footprint": "JST_EH_2",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "GND"
+    },
+    "x": 125,
+    "y": 172,
+    "angle": 90,
+    "uuid": "3f6a5708-79e7-595d-8b67-2889f08afa0b",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160262",
+    "manufacturer": "JST",
+    "mpn": "B2B-EH-A(LF)(SN)",
+    "lcsc": "C160262",
+    "url": "https://www.lcsc.com/product-detail/C160262.html"
+  },
+  {
+    "ref": "C40",
+    "symbol": "C",
+    "value": "22uF 25V X7R",
+    "footprint": "C1210",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "GND"
+    },
+    "x": 119,
+    "y": 173.5,
+    "angle": 90,
+    "uuid": "8a89248f-3c6c-52d3-8896-635752eb2fc6",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL32B226KAJNNNE",
+    "lcsc": "C309062",
+    "url": "https://www.lcsc.com/product-detail/C309062.html"
+  },
+  {
+    "ref": "C41",
+    "symbol": "C",
+    "value": "100nF 50V X7R",
+    "footprint": "C0805",
+    "nets": {
+      "1": "VRELAY_EXT",
+      "2": "GND"
+    },
+    "x": 120,
+    "y": 167,
+    "angle": 90,
+    "uuid": "e2f907c3-c4fc-58a2-984a-47cd5dad733c",
+    "sheet": "io",
+    "sheet_uuid": "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0805KRX7R9BB104",
+    "lcsc": "C49678",
+    "url": "https://www.lcsc.com/product-detail/C49678.html"
   }
 ]

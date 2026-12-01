@@ -22,6 +22,17 @@ def check_netlist():
     logical={actual:name for name,actual in aliases.items()}
     nets={pin:logical.get(name,name) for pin,name in pins.items()}
     expected={
+        ('Q4','1'):'RELAY_GATE',('Q4','2'):'GND',('Q4','3'):'RELAY_COIL_LOW',
+        ('R49','1'):'PUMP_RELAY',('R49','2'):'RELAY_GATE',
+        ('R50','1'):'RELAY_GATE',('R50','2'):'GND',
+        ('K1','1'):'VRELAY_EXT',('K1','8'):'RELAY_COIL_LOW',
+        ('K1','3'):'PUMP_L_IN',('K1','6'):'PUMP_L_IN',
+        ('K1','4'):'PUMP_L_OUT',('K1','5'):'PUMP_L_OUT',
+        ('D8','1'):'VRELAY_EXT',('D8','2'):'RELAY_COIL_LOW',
+        ('J10','1'):'PUMP_L_IN',('J10','2'):'PUMP_L_OUT',
+        ('J11','1'):'VRELAY_EXT',('J11','2'):'GND',
+        ('C40','1'):'VRELAY_EXT',('C40','2'):'GND',
+        ('C41','1'):'VRELAY_EXT',('C41','2'):'GND',
         ('TP1','1'):'+3V3_BUCK',('TP2','1'):'P1P2_RX',
         ('J15','1'):'GND',('J15','2'):'UART0_TX',('J15','3'):'UART0_RX',('J15','4'):'+3V3',
         ('U1','30'):'UART0_RX',('U1','31'):'UART0_TX',
@@ -69,18 +80,27 @@ def check_netlist():
     assert aliases['X10A_GND']!=aliases['GND']
     assert not any('USB' in name for name in aliases),aliases
     assert not any(p['sheet']=='usb' for p in design)
-    assert not ({p['ref'] for p in design} & {'U7','D11','C30','C34','Q6','R54','R55'})
+    assert not ({p['ref'] for p in design} & {'U7','D11','C30','C34','Q6','R54','R55','R51'})
     assert {p['ref'] for p in design if p['ref'].startswith('TP')}=={'TP1','TP2'}
     assert aliases['+3V3_BUCK'] != aliases['+3V3'], 'JP3 must disconnect the controller'
+    mains={aliases[n] for n in ['PUMP_L_IN','PUMP_L_OUT']}
+    assert mains.isdisjoint({aliases[n] for n in ['GND','X10A_GND','+3V3','VRELAY_EXT']})
+    assert {ref for (ref,pin),name in pins.items() if name in mains}=={'K1','J10'}
+    assert {pin for pin,name in nets.items() if name=='VRELAY_EXT'}=={('J11','1'),('K1','1'),('D8','1'),('C40','1'),('C41','1')}
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())
     fitted={ref for line in manifest['parts'] for ref in line['references']}
     assert fitted=={p['ref'] for p in design if not p['ref'].startswith('TP')}
     values={c.get('ref'):c.findtext('value') for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
     for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R15':'180k 1%',
                       'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
-                      'U15':'CA-IS3720HS','U16':'CA-IS3720HS','U3':'AP63203WU-7','R11':'20k 1%'}.items():
+                      'U15':'CA-IS3720HS','U16':'CA-IS3720HS','U3':'AP63203WU-7','R11':'20k 1%',
+                      'K1':'G5RL-1A-E-HR-DC5','Q4':'AO3400A','R49':'100R 1%','R50':'100k 1%'}.items():
         assert values[ref]==value,(ref,values[ref])
-    return dict(barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
+    return dict(pump_relay='K1 normally open; GPIO22 HIGH energizes; R50 pulls gate LOW during reset',
+                pump_coil_supply='J11 external regulated 5V >=150mA; no Daikin coil-power feed',
+                pump_mains='J10.1 fused live in; J10.2 switched live out; neutral/PE off board',
+                pump_restart_minimum_off_seconds=60,
+                barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
                 purchasing_lines=len(manifest['parts']),programming='J15 UART0, 3.3 V logic',
                 controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP3 disconnect',hbs_signal_isolators=['U15','U16'],
                 hbs_isolator_default_output='HIGH: DIN idle, RST transmit disabled',
@@ -90,7 +110,7 @@ def check_netlist():
                 supply_probe_access='J15.1 GND; J15.4 +3V3 after JP3')
 
 
-def negative_control(cli):
+def negative_control(cli,mains=False):
     import pcbnew as pcb
     from sexpr import parse,dump,child
     from circuit_nets import verified_netlist
@@ -105,7 +125,10 @@ def negative_control(cli):
                (node[0]=='zone' and child(node,'keepout') is None)))]
         path=folder/'altherma.kicad_pcb';path.write_text(dump(tree)+'\n')
         board=pcb.LoadBoard(str(path));ids=[]
-        for name,y in [('X10A_GND',155),('GND',157)]:
+        pair=[('PUMP_L_IN',145),('GND',150)] if mains else [('X10A_GND',155),('GND',157)]
+        minimum=8 if mains else 3
+        gap=4.8 if mains else 1.8
+        for name,y in pair:
             t=pcb.PCB_TRACK(board);t.SetNet(board.FindNet(aliases[name]));t.SetLayer(pcb.F_Cu)
             t.SetWidth(pcb.FromMM(.2));t.SetStart(pcb.VECTOR2I(pcb.FromMM(160),pcb.FromMM(y)))
             t.SetEnd(pcb.VECTOR2I(pcb.FromMM(165),pcb.FromMM(y)));ids.append(t.m_Uuid.AsString());board.Add(t)
@@ -114,8 +137,9 @@ def negative_control(cli):
         assert result.returncode==0,result.stdout+result.stderr
         report=json.loads((folder/'drc.json').read_text())
         matches=[v for v in report['violations'] if v['type']=='clearance' and set(ids).issubset({i['uuid'] for i in v['items']})]
-        assert matches,'X10A 3mm rule failed to reject the injected 1.8mm clearance'
-        return dict(passed=True,required_clearance_mm=3,deliberate_clearance_mm=1.8,rule_report=matches[0]['description'])
+        assert matches,('Clearance rule failed to reject the injected gap',minimum,gap)
+        assert f'{minimum}.0000 mm' in matches[0]['description'],matches[0]
+        return dict(passed=True,required_clearance_mm=minimum,deliberate_clearance_mm=gap,rule_report=matches[0]['description'])
 
 
 def main():
@@ -124,7 +148,9 @@ def main():
     parser.add_argument('--kicad-cli',default='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli')
     args=parser.parse_args()
     report=dict(status='passed',connectivity=check_netlist())
-    if args.negative_control:report['isolation_drc_negative_control']=negative_control(args.kicad_cli)
+    if args.negative_control:
+        report['isolation_drc_negative_control']=negative_control(args.kicad_cli)
+        report['pump_mains_drc_negative_control']=negative_control(args.kicad_cli,mains=True)
     (OUT/'review/hardware-validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

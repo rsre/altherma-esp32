@@ -77,8 +77,10 @@ computer needs to remain isolated from that ground.
   J15 has no DTR/RTS automatic-reset circuit; use the buttons for recovery.
 - Firmware must target ESP32-C6 and configure 8 MB flash with a matching
   partition table to use the full capacity. Set GPIO22 LOW before enabling it as an
-  output; HIGH energizes the pump relay at J10 through R49/Q4. R50 holds the
-  driver off while the MCU resets. No I²C expander initialization is required.
+  output; HIGH energizes onboard K1 through the R49/Q4 MOSFET driver. R50 holds the
+  driver off while the MCU resets. Enforce a 60-second OFF interval before
+  restart, including after boot (WITA manual §2.9). J11 supplies the 5 V coil;
+  J10 carries mains live IN/OUT. See [relay wiring](../../hardware/altherma/PUMP-RELAY.md). No I²C expander initialization is required.
 
 ## PCB and validation limits
 

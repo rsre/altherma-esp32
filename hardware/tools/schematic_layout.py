@@ -184,32 +184,9 @@ def controller(l):
     layout(l)
 
 
-def relay_channel(l,ox,index):
-    q=f'Q{index+1}'; rb=f'R{40+3*index}'; rd=f'R{41+3*index}'; rp=f'R{42+3*index}'; j=f'J{index+7}'
-    l.place(q,ox+35.56,99.06); l.place(rb,ox+12.7,99.06,90)
-    l.place(rd,ox+25.4,116.84); l.place(rp,ox+50.8,68.58)
-    l.place(j,ox+71.12,81.28)
-    l.join(rb+'.2',q+'.1')
-    l.join(rd+'.1',q+'.1',(ox+25.4,99.06))
-    l.join(q+'.3',j+'.2',(ox+38.1,81.28))
-    l.join(rp+'.2',j+'.2',(ox+50.8,81.28))
-    l.join(rp+'.1',j+'.1',(ox+50.8,58.42),(ox+60.96,58.42),(ox+60.96,78.74))
-    l.join(q+'.2',rd+'.2',(ox+38.1,130.81),(ox+25.4,130.81))
-    l.join(j+'.3',rd+'.2',(ox+60.96,83.82),(ox+60.96,130.81),(ox+25.4,130.81))
-    l.tag('VRELAY_EXT',ox+50.8,58.42)
-    l.tag('GND',ox+25.4,130.81)
-    l.tag(f'BASE_{index+1}',ox+25.4,113.03)
-    l.tag(f'CTRL_{index+1}',ox+38.1,86.36)
-
-
 def io(l):
-    l.note('PUMP RELAY CONTROL — one active-low input sink',22.86,20.32,2)
-    l.note('External relay power enters J11. J10 carries VRELAY_EXT / CTRL / GND; no relay coils or mains wiring.',22.86,31.75)
-    l.note('Pump relay (ESP32 GPIO22)',22.86,45.72,1.5)
-    relay_channel(l,22.86,3)
-    l.note('RELAY SUPPLY',25.4,166.37,1.5)
-    l.place('J11',60.96,195.58)
-    l.note('Separately powered pump relay module.\nLogic high turns the sink ON.',25.4,220.98)
+    from pump_relay import layout
+    layout(l)
     l.note('PUMP PWM — external pull-up',114.3,166.37,1.5)
     l.place('Q5',160.02,208.28); l.place('R52',129.54,208.28,90)
     l.place('R53',147.32,228.6); l.place('J12',210.82,195.58)
@@ -269,7 +246,7 @@ def x10a(l):
     l.tag('+3V3',220.98,127); l.tag('GND',200.66,200.66)
     l.note('ISOLATION BARRIER\nOnly UART data crosses through U5.',276.86,104.14,1.5)
     l.note('X10A pin 1 powers only the Daikin-side isolator and pull-up.\nThe ESP32 is powered from P1/P2.\nISO6721BDR defaults to HIGH when input power is lost.',276.86,142.24)
-    l.note('X10A_GND and GND are separate domains.\nFunctional isolation; no mains switching on this PCB.',25.4,238.76,1.3)
+    l.note('X10A_GND and GND are separate domains.\nFunctional isolation; pump mains contacts on sheet 4.',25.4,238.76,1.3)
 
 
 def p1p2(l):

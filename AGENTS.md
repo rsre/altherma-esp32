@@ -30,7 +30,7 @@ python3 hardware/tools/logo_footprint.py --place
 
 ### Regeneration and validation
 
-U2 and L1 use local STEP package models generated from the manufacturer
+U2, L1, K1 and J10 use local STEP package models generated from the manufacturer
 drawings. To rebuild only these models, use Python with `OCP` (`cadquery-ocp`)
 installed:
 
@@ -39,7 +39,7 @@ python3 hardware/tools/build_component_models.py
 ```
 
 Keep their `${KIPRJMOD}/lib/3dmodels/` references in the footprint library,
-the placed PCB footprints and `lcsc_bom.py` consistent. The ESP32 model is an
+the placed PCB footprints and library generators consistent. The ESP32 model is an
 unchanged manufacturer file; its path and alignment are set in `build_design.py`.
 
 The KiCad files are ordinary editable sources. **Do not regenerate over manual
@@ -90,3 +90,14 @@ python3 hardware/tools/check_hardware.py --negative-control
 The clearance values in `altherma.kicad_dru` include explicit `mm` units.
 Do not remove those units: the negative control must report a 3 mm minimum
 against its intentionally inserted 1.8 mm gap.
+
+### Pump mains section
+
+`pump_relay.py` defines K1, its external 5 V coil driver and J10 live contacts.
+Preserve the 8 mm mains-to-low-voltage rule, both-layer keepouts and notched
+GND pours, 3 mm open-contact and board-edge spacing, and 1.5 mm mains tracks.
+J10 is live IN / OUT; neutral and PE bypass the board. Keep J11 coil power
+separate from Daikin power. Read `hardware/altherma/PUMP-RELAY.md` before
+changing this circuit. `check_hardware.py --negative-control` must reject
+both the existing 1.8 mm X10A gap and a 4.8 mm mains/GND gap. Firmware
+requirements include WITA's 60-second minimum OFF interval before restart.

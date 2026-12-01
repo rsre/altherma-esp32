@@ -6,3 +6,10 @@
 (rule "General hole clearance"
   (constraint hole_clearance
     (min 0.25mm)))
+(rule "Pump mains to low voltage"
+ (condition "(((A.NetName == 'Net-(J10-Pin_1)' || A.NetName == 'Net-(J10-Pin_2)') && !(B.NetName == 'Net-(J10-Pin_1)' || B.NetName == 'Net-(J10-Pin_2)')) || ((B.NetName == 'Net-(J10-Pin_1)' || B.NetName == 'Net-(J10-Pin_2)') && !(A.NetName == 'Net-(J10-Pin_1)' || A.NetName == 'Net-(J10-Pin_2)'))) && A.NetName != '' && B.NetName != ''")
+ (constraint clearance (min 8mm)))
+(rule "Pump open contacts" (condition "(A.NetName == 'Net-(J10-Pin_1)' || A.NetName == 'Net-(J10-Pin_2)') && (B.NetName == 'Net-(J10-Pin_1)' || B.NetName == 'Net-(J10-Pin_2)') && A.NetName != B.NetName")
+ (constraint clearance (min 3mm)))
+(rule "Pump mains track width" (condition "(A.NetName == 'Net-(J10-Pin_1)' || A.NetName == 'Net-(J10-Pin_2)')") (constraint track_width (min 1.5mm)))
+(rule "Pump mains board edge" (condition "(A.NetName == 'Net-(J10-Pin_1)' || A.NetName == 'Net-(J10-Pin_2)')") (constraint edge_clearance (min 3mm)))

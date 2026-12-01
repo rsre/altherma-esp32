@@ -854,7 +854,624 @@
 			)
 			(embedded_fonts no)
 		)
-	)
+
+(symbol "Altherma:C"
+  (pin_numbers
+    (hide yes))
+  (pin_names
+    (offset 0.254))
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (in_pos_files yes)
+  (duplicate_pin_numbers_are_jumpers no)
+  (property "Reference" "C"
+    (at 0.635 2.54 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left)))
+  (property "Value" "C"
+    (at 0.635 -2.54 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left)))
+  (property "Footprint" ""
+    (at 0.9652 -3.81 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Datasheet" ""
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Description" "Unpolarized capacitor"
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "ki_keywords" "cap capacitor"
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "ki_fp_filters" "C_*"
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (symbol "C_0_1"
+    (polyline
+      (pts
+        (xy -2.032 0.762)
+        (xy 2.032 0.762))
+      (stroke
+        (width 0.508)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy -2.032 -0.762)
+        (xy 2.032 -0.762))
+      (stroke
+        (width 0.508)
+        (type default))
+      (fill
+        (type none))))
+  (symbol "C_1_1"
+    (pin passive line
+      (at 0 3.81 270)
+      (length 2.794)
+      (name ""
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "1"
+        (effects
+          (font
+            (size 1.27 1.27)))))
+    (pin passive line
+      (at 0 -3.81 90)
+      (length 2.794)
+      (name ""
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "2"
+        (effects
+          (font
+            (size 1.27 1.27))))))
+  (embedded_fonts no))
+(symbol "Altherma:D"
+  (pin_numbers
+    (hide yes))
+  (pin_names
+    (offset 1.016)
+    (hide yes))
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (in_pos_files yes)
+  (duplicate_pin_numbers_are_jumpers no)
+  (property "Reference" "D"
+    (at 0 2.54 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Value" "D_Schottky"
+    (at 0 -2.54 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Footprint" ""
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Datasheet" ""
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Description" "Schottky diode"
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "ki_keywords" "diode Schottky"
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (symbol "D_0_1"
+    (polyline
+      (pts
+        (xy -1.905 0.635)
+        (xy -1.905 1.27)
+        (xy -1.27 1.27)
+        (xy -1.27 -1.27)
+        (xy -0.635 -1.27)
+        (xy -0.635 -0.635))
+      (stroke
+        (width 0.254)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 1.27 1.27)
+        (xy 1.27 -1.27)
+        (xy -1.27 0)
+        (xy 1.27 1.27))
+      (stroke
+        (width 0.254)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 1.27 0)
+        (xy -1.27 0))
+      (stroke
+        (width 0)
+        (type default))
+      (fill
+        (type none))))
+  (symbol "D_1_1"
+    (pin passive line
+      (at -3.81 0 0)
+      (length 2.54)
+      (name "K"
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "1"
+        (effects
+          (font
+            (size 1.27 1.27)))))
+    (pin passive line
+      (at 3.81 0 180)
+      (length 2.54)
+      (name "A"
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "2"
+        (effects
+          (font
+            (size 1.27 1.27))))))
+  (embedded_fonts no))
+(symbol "Altherma:G5RL"
+  (pin_names hide)
+  (in_bom yes)
+  (on_board yes)
+  (property "Reference" "K"
+    (at 0 10.16 0)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Value" "G5RL"
+    (at 0 12.7 0)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Footprint" "Altherma:G5RL_1A_E_HR"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5rl.pdf"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (symbol "G5RL_0_1"
+    (rectangle
+      (start -7.62 7.62)
+      (end 7.62 -7.62)
+      (stroke
+        (width .254)
+        (type default))
+      (fill
+        (type background)))
+    (rectangle
+      (start -5.08 2.54)
+      (end -2.54 -5.08)
+      (stroke
+        (width .254)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 5.08 5.08)
+        (xy 2.54 5.08)
+        (xy 2.54 2.54)
+        (xy 5.08 2.54))
+      (stroke
+        (width .254)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 5.08 -5.08)
+        (xy 2.54 -5.08)
+        (xy 2.54 -2.54)
+        (xy 5.08 -2.54))
+      (stroke
+        (width .254)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 2.54 -2.54)
+        (xy 0 1.27))
+      (stroke
+        (width .254)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy -2.54 -1.27)
+        (xy 1 -1.27))
+      (stroke
+        (width .15)
+        (type dash))
+      (fill
+        (type none))))
+  (symbol "G5RL_1_1"
+    (pin passive line
+      (at -10.16 2.54 0)
+      (length 5.08)
+      (name "COIL+"
+        (effects
+          (font
+            (size 1 1))))
+      (number "1"
+        (effects
+          (font
+            (size 1 1)))))
+    (pin passive line
+      (at -10.16 -5.08 0)
+      (length 5.08)
+      (name "COIL-"
+        (effects
+          (font
+            (size 1 1))))
+      (number "8"
+        (effects
+          (font
+            (size 1 1)))))
+    (pin passive line
+      (at 10.16 5.08 180)
+      (length 5.08)
+      (name "COM"
+        (effects
+          (font
+            (size 1 1))))
+      (number "3"
+        (effects
+          (font
+            (size 1 1)))))
+    (pin passive line
+      (at 10.16 2.54 180)
+      (length 5.08)
+      (name "COM"
+        (effects
+          (font
+            (size 1 1))))
+      (number "6"
+        (effects
+          (font
+            (size 1 1)))))
+    (pin passive line
+      (at 10.16 -2.54 180)
+      (length 5.08)
+      (name "NO"
+        (effects
+          (font
+            (size 1 1))))
+      (number "4"
+        (effects
+          (font
+            (size 1 1)))))
+    (pin passive line
+      (at 10.16 -5.08 180)
+      (length 5.08)
+      (name "NO"
+        (effects
+          (font
+            (size 1 1))))
+      (number "5"
+        (effects
+          (font
+            (size 1 1)))))))
+(symbol "Altherma:NMOS"
+  (pin_names
+    (offset 0)
+    (hide yes))
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (in_pos_files yes)
+  (duplicate_pin_numbers_are_jumpers no)
+  (property "Reference" "Q"
+    (at 5.08 1.905 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left)))
+  (property "Value" "AO3400A"
+    (at 5.08 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left)))
+  (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+    (at 5.08 -1.905 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+        (italic yes))
+      (justify left)))
+  (property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+    (at 5.08 -3.81 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left)))
+  (property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "ki_keywords" "N-Channel MOSFET"
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (symbol "NMOS_0_1"
+    (polyline
+      (pts
+        (xy 0.254 1.905)
+        (xy 0.254 -1.905))
+      (stroke
+        (width 0.254)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 0.254 0)
+        (xy -2.54 0))
+      (stroke
+        (width 0)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 0.762 2.286)
+        (xy 0.762 1.27))
+      (stroke
+        (width 0.254)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 0.762 0.508)
+        (xy 0.762 -0.508))
+      (stroke
+        (width 0.254)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 0.762 -1.27)
+        (xy 0.762 -2.286))
+      (stroke
+        (width 0.254)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 0.762 -1.778)
+        (xy 3.302 -1.778)
+        (xy 3.302 1.778)
+        (xy 0.762 1.778))
+      (stroke
+        (width 0)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 1.016 0)
+        (xy 2.032 0.381)
+        (xy 2.032 -0.381)
+        (xy 1.016 0))
+      (stroke
+        (width 0)
+        (type default))
+      (fill
+        (type outline)))
+    (circle
+      (center 1.651 0)
+      (radius 2.794)
+      (stroke
+        (width 0.254)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 2.54 2.54)
+        (xy 2.54 1.778))
+      (stroke
+        (width 0)
+        (type default))
+      (fill
+        (type none)))
+    (circle
+      (center 2.54 1.778)
+      (radius 0.254)
+      (stroke
+        (width 0)
+        (type default))
+      (fill
+        (type outline)))
+    (circle
+      (center 2.54 -1.778)
+      (radius 0.254)
+      (stroke
+        (width 0)
+        (type default))
+      (fill
+        (type outline)))
+    (polyline
+      (pts
+        (xy 2.54 -2.54)
+        (xy 2.54 0)
+        (xy 0.762 0))
+      (stroke
+        (width 0)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 2.921 0.381)
+        (xy 3.683 0.381))
+      (stroke
+        (width 0)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy 3.302 0.381)
+        (xy 2.921 -0.254)
+        (xy 3.683 -0.254)
+        (xy 3.302 0.381))
+      (stroke
+        (width 0)
+        (type default))
+      (fill
+        (type none))))
+  (symbol "NMOS_1_1"
+    (pin input line
+      (at -5.08 0 0)
+      (length 2.54)
+      (name "G"
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "1"
+        (effects
+          (font
+            (size 1.27 1.27)))))
+    (pin passive line
+      (at 2.54 -5.08 90)
+      (length 2.54)
+      (name "S"
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "2"
+        (effects
+          (font
+            (size 1.27 1.27)))))
+    (pin passive line
+      (at 2.54 5.08 270)
+      (length 2.54)
+      (name "D"
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "3"
+        (effects
+          (font
+            (size 1.27 1.27))))))
+  (embedded_fonts no)
+  (property "ki_fp_filters" "SOT?23*"
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27)))))
+)
 	(text "PUMP PWM — external pull-up"
 		(exclude_from_sim no)
 		(at 265.176 135.636 0)
@@ -888,28 +1505,8 @@
 		)
 		(uuid "23a642ef-e4ca-5944-a62c-86a9d40569fc")
 	)
-	(text "RELAY SUPPLY"
-		(exclude_from_sim no)
-		(at 183.642 137.16 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left)
-		)
-		(uuid "724e2cc0-f46a-5b2e-bd3c-699a9f3bb4b4")
-	)
-	(text "PUMP RELAY"
-		(exclude_from_sim no)
-		(at 86.614 135.89 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left)
-		)
-		(uuid "903bc104-cbb3-5055-9b2d-ee990f56c73b")
-	)
+
+
 	(junction
 		(at 294.64 160.02)
 		(diameter 0)
@@ -928,18 +1525,8 @@
 		(color 0 0 0 0)
 		(uuid "325947b8-a282-504a-bdce-66f4dde92b9a")
 	)
-	(junction
-		(at 121.92 181.61)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "349e6c88-e8da-4bb8-93a7-462dc78b98bf")
-	)
-	(junction
-		(at 109.22 162.56)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3ca8b904-085e-58f9-ad4b-ff8898617ef7")
-	)
+
+
 	(junction
 		(at 247.65 85.09)
 		(diameter 0)
@@ -994,28 +1581,14 @@
 		(color 0 0 0 0)
 		(uuid "eee2a94a-e478-4fa9-8a02-befdc61c2d67")
 	)
-	(junction
-		(at 134.62 154.94)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ef198e5f-1104-54c8-99c0-8080e8e2d307")
-	)
+
 	(junction
 		(at 209.55 102.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fe676fbf-010c-57c8-9b74-a80bda6b1ff1")
 	)
-	(wire
-		(pts
-			(xy 134.62 151.13) (xy 134.62 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0356692f-8531-5632-9905-74a26f675792")
-	)
+
 	(wire
 		(pts
 			(xy 209.55 90.17) (xy 210.82 90.17)
@@ -1086,16 +1659,7 @@
 		)
 		(uuid "1576d236-b3e3-4722-9f16-fafced461c79")
 	)
-	(wire
-		(pts
-			(xy 199.39 160.02) (xy 204.47 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "15b37c2e-78d9-5411-9f73-79acb6096705")
-	)
+
 	(wire
 		(pts
 			(xy 161.29 92.71) (xy 161.29 100.33)
@@ -1106,16 +1670,7 @@
 		)
 		(uuid "238b0790-afce-5d6b-8e2d-b44575f51b1a")
 	)
-	(wire
-		(pts
-			(xy 134.62 140.97) (xy 144.78 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2393d2a1-b4fe-5012-b147-52b0093900d2")
-	)
+
 	(wire
 		(pts
 			(xy 171.45 95.25) (xy 172.72 95.25)
@@ -1166,16 +1721,7 @@
 		)
 		(uuid "33fd6c1f-579b-57e1-9c9a-31c88ee0de1b")
 	)
-	(wire
-		(pts
-			(xy 109.22 162.56) (xy 109.22 168.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3519b654-774f-5ad3-8545-835c9603cb45")
-	)
+
 	(wire
 		(pts
 			(xy 285.75 95.25) (xy 285.75 102.87)
@@ -1196,26 +1742,8 @@
 		)
 		(uuid "372303a4-abba-5679-82de-6d85a54ac83a")
 	)
-	(wire
-		(pts
-			(xy 144.78 157.48) (xy 149.86 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ee91ac2-76cb-5737-a1f0-0bf6c13eb3a5")
-	)
-	(wire
-		(pts
-			(xy 144.78 140.97) (xy 144.78 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "402c45e2-cc7e-5664-a122-aadc19a6116b")
-	)
+
+
 	(wire
 		(pts
 			(xy 309.88 152.4) (xy 330.2 152.4)
@@ -1256,16 +1784,7 @@
 		)
 		(uuid "53c16ff6-2517-56ad-bea9-09a4ecfe22da")
 	)
-	(wire
-		(pts
-			(xy 121.92 181.61) (xy 144.78 181.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5c53c6aa-2e8a-5f23-8bed-16725e234bac")
-	)
+
 	(wire
 		(pts
 			(xy 132.08 92.71) (xy 134.62 92.71)
@@ -1296,16 +1815,7 @@
 		)
 		(uuid "600aa552-f350-52f4-8f83-758172a7eabd")
 	)
-	(wire
-		(pts
-			(xy 104.14 162.56) (xy 109.22 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61d4eabd-8467-5074-8a56-6b8c5cb8ffc3")
-	)
+
 	(wire
 		(pts
 			(xy 285.75 95.25) (xy 287.02 95.25)
@@ -1326,16 +1836,7 @@
 		)
 		(uuid "695f332c-759d-5e85-9c0f-11013a6f03e3")
 	)
-	(wire
-		(pts
-			(xy 91.44 162.56) (xy 96.52 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "71cc5b42-4f16-53c5-84d6-532c447c7d86")
-	)
+
 	(wire
 		(pts
 			(xy 285.75 85.09) (xy 285.75 90.17)
@@ -1356,16 +1857,7 @@
 		)
 		(uuid "76dec559-739f-585b-8128-724016d5360a")
 	)
-	(wire
-		(pts
-			(xy 109.22 181.61) (xy 109.22 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "78035749-d864-4597-bcaf-3707f39a09b8")
-	)
+
 	(wire
 		(pts
 			(xy 237.49 92.71) (xy 238.76 92.71)
@@ -1406,16 +1898,7 @@
 		)
 		(uuid "85fb3398-43b3-505c-9a3a-055247c0ba19")
 	)
-	(wire
-		(pts
-			(xy 121.92 154.94) (xy 134.62 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "86caf5be-24dd-5dbb-8f08-3ccda53cddd8")
-	)
+
 	(wire
 		(pts
 			(xy 133.35 85.09) (xy 133.35 90.17)
@@ -1446,16 +1929,7 @@
 		)
 		(uuid "8fb838f0-ef89-55fa-92f1-b0a34d66f763")
 	)
-	(wire
-		(pts
-			(xy 134.62 140.97) (xy 134.62 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "90a5edbe-489b-5ccf-9d9e-c84a678fce13")
-	)
+
 	(wire
 		(pts
 			(xy 199.39 92.71) (xy 199.39 100.33)
@@ -1466,16 +1940,7 @@
 		)
 		(uuid "95154544-3444-567a-93af-554edd1da3e9")
 	)
-	(wire
-		(pts
-			(xy 134.62 154.94) (xy 149.86 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9796fb69-8e37-5c0d-89fe-e3133a6cf490")
-	)
+
 	(wire
 		(pts
 			(xy 133.35 95.25) (xy 134.62 95.25)
@@ -1486,16 +1951,7 @@
 		)
 		(uuid "9a843c95-b34a-5cf4-bc6c-523441cda4e5")
 	)
-	(wire
-		(pts
-			(xy 199.39 157.48) (xy 204.47 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a0c13a30-4f58-51cf-9d90-6af72b2440d6")
-	)
+
 	(wire
 		(pts
 			(xy 275.59 160.02) (xy 280.67 160.02)
@@ -1566,16 +2022,7 @@
 		)
 		(uuid "c5b4cec9-c78b-599e-b3bf-30b0470b2161")
 	)
-	(wire
-		(pts
-			(xy 121.92 181.61) (xy 109.22 181.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c6688d7e-09d8-4018-aa76-cb25415c5947")
-	)
+
 	(wire
 		(pts
 			(xy 171.45 95.25) (xy 171.45 102.87)
@@ -1596,16 +2043,7 @@
 		)
 		(uuid "c83aae80-3635-5010-ac4c-196c27605290")
 	)
-	(wire
-		(pts
-			(xy 109.22 162.56) (xy 114.3 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ca368175-8582-56e7-aac9-9f796b405dfb")
-	)
+
 	(wire
 		(pts
 			(xy 133.35 90.17) (xy 134.62 90.17)
@@ -1626,26 +2064,8 @@
 		)
 		(uuid "cd2668a8-9430-590e-a578-d15a640d130d")
 	)
-	(wire
-		(pts
-			(xy 121.92 154.94) (xy 121.92 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce4b71d3-9f95-5af8-89d5-4ae3dfa30cd7")
-	)
-	(wire
-		(pts
-			(xy 144.78 152.4) (xy 149.86 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d35da41e-7aee-51b7-9434-1c9eb323333c")
-	)
+
+
 	(wire
 		(pts
 			(xy 171.45 90.17) (xy 172.72 90.17)
@@ -1676,16 +2096,7 @@
 		)
 		(uuid "d8f2fc40-228c-5c01-b5c9-b2692d6c475c")
 	)
-	(wire
-		(pts
-			(xy 121.92 167.64) (xy 121.92 181.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "de7ce9b1-f6c4-527e-a92a-bea366404a73")
-	)
+
 	(wire
 		(pts
 			(xy 247.65 95.25) (xy 247.65 102.87)
@@ -1716,26 +2127,8 @@
 		)
 		(uuid "f4b57093-d93a-524f-bfe6-a013d0206e56")
 	)
-	(wire
-		(pts
-			(xy 144.78 157.48) (xy 144.78 181.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4bfbaf9-675f-5aa5-808d-1bf884873635")
-	)
-	(wire
-		(pts
-			(xy 121.92 181.61) (xy 121.92 185.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f91dded1-9ec6-4254-9534-9b89f759c637")
-	)
+
+
 	(wire
 		(pts
 			(xy 199.39 92.71) (xy 200.66 92.71)
@@ -1766,72 +2159,9 @@
 		)
 		(uuid "fdb28e6a-0004-5cdf-840c-976a9bc42fe7")
 	)
-	(global_label "VRELAY_EXT"
-		(shape input)
-		(at 199.39 157.48 180)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify right)
-		)
-		(uuid "5aec665d-08e2-5c54-a30f-f336555c437e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 199.39 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
-	(global_label "PUMP_RELAY"
-		(shape input)
-		(at 91.44 162.56 180)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify right)
-		)
-		(uuid "614ec36b-74a5-5bfb-8cb7-75b6dddcc0d8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.44 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
-	(global_label "VRELAY_EXT"
-		(shape input)
-		(at 134.62 140.97 180)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify right)
-		)
-		(uuid "be366baa-10fa-55f1-80cd-b52f4bc65ac4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 134.62 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+
+
+
 	(global_label "ONEWIRE"
 		(shape input)
 		(at 102.87 100.33 180)
@@ -2023,132 +2353,70 @@
 		)
 	)
 	(symbol
-		(lib_id "Altherma:J3")
-		(at 154.94 154.94 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "20091a15-a61b-5b93-919b-b3f085cc3d26")
-		(property "Reference" "J10"
-			(at 161.29 153.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Pump relay"
-			(at 161.29 156.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Altherma:JST_EH_3"
-			(at 60.96 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259"
-			(at 60.96 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 154.94 154.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "JST"
-			(at 60.96 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "MPN" "B3B-EH-A(LF)(SN)"
-			(at 60.96 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C160259"
-			(at 60.96 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C160259.html"
-			(at 60.96 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7f2ba779-3770-527b-b795-c273a28304b2")
-		)
-		(pin "2"
-			(uuid "4018b8be-e959-5a0f-816f-f4b8f191c4d9")
-		)
-		(pin "3"
-			(uuid "96707e24-f852-5932-818f-8a0399fb852e")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
-					(reference "J10")
-					(unit 1)
-				)
-			)
-		)
-	)
+  (lib_id "Altherma:J2")
+  (at 157.48 205.74 0)
+  (unit 1)
+  (in_bom yes)
+  (on_board yes)
+  (dnp no)
+  (uuid "20091a15-a61b-5b93-919b-b3f085cc3d26")
+  (property "Reference" "J10"
+    (at 163.83 204.47 0)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (property "Value" "PUMP LIVE IN / OUT"
+    (at 163.83 207.01 0)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (property "Footprint" "Altherma:KF128_7.62_2P"
+    (at 157.48 205.74 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/2bd9ccda2e0f72df8237e78ea70a6d85.pdf?productCode=C474956"
+    (at 157.48 205.74 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+        (reference "J10")
+        (unit 1))))
+  (property "Manufacturer" "Cixi Kefa Elec"
+    (at 157.48 205.74 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "KF128-7.62-2P"
+    (at 157.48 205.74 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C474956"
+    (at 157.48 205.74 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C474956.html"
+    (at 157.48 205.74 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "7f2ba779-3770-527b-b795-c273a28304b2"))
+  (pin "2"
+    (uuid "4018b8be-e959-5a0f-816f-f4b8f191c4d9")))
 	(symbol
 		(lib_id "Altherma:NPN")
 		(at 307.34 160.02 0)
@@ -2404,251 +2672,133 @@
 		)
 	)
 	(symbol
-		(lib_id "Altherma:J2")
-		(at 209.55 157.48 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3f6a5708-79e7-595d-8b67-2889f08afa0b")
-		(property "Reference" "J11"
-			(at 215.9 156.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "EXTERNAL RELAY SUPPLY"
-			(at 215.9 158.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Altherma:JST_EH_2"
-			(at 148.59 -38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160262"
-			(at 148.59 -38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 209.55 157.48 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "JST"
-			(at 148.59 -38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "MPN" "B2B-EH-A(LF)(SN)"
-			(at 148.59 -38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C160262"
-			(at 148.59 -38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C160262.html"
-			(at 148.59 -38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "10f866a2-f355-53bb-bf03-ced69a772bdc")
-		)
-		(pin "2"
-			(uuid "1cd16e30-9f19-5dc5-b841-5173b7c709ee")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
-					(reference "J11")
-					(unit 1)
-				)
-			)
-		)
-	)
+  (lib_id "Altherma:J2")
+  (at 83.82 165.1 0)
+  (unit 1)
+  (in_bom yes)
+  (on_board yes)
+  (dnp no)
+  (uuid "3f6a5708-79e7-595d-8b67-2889f08afa0b")
+  (property "Reference" "J11"
+    (at 83.82 144.78 0)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (property "Value" "EXTERNAL 5V COIL SUPPLY"
+    (at 83.82 147.32 0)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (property "Footprint" "Altherma:JST_EH_2"
+    (at 83.82 165.1 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160262"
+    (at 83.82 165.1 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+        (reference "J11")
+        (unit 1))))
+  (property "Manufacturer" "JST"
+    (at 83.82 165.1 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "B2B-EH-A(LF)(SN)"
+    (at 83.82 165.1 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C160262"
+    (at 83.82 165.1 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C160262.html"
+    (at 83.82 165.1 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "10f866a2-f355-53bb-bf03-ced69a772bdc"))
+  (pin "2"
+    (uuid "1cd16e30-9f19-5dc5-b841-5173b7c709ee")))
 	(symbol
-		(lib_id "Altherma:R")
-		(at 100.33 162.56 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5c582db8-a129-5c2f-b9ed-45920c642300")
-		(property "Reference" "R49"
-			(at 100.33 157.48 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "1k 1%"
-			(at 100.33 160.02 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "Altherma:R0805"
-			(at 64.77 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17513"
-			(at 64.77 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 100.33 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 64.77 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "MPN" "0805W8F1001T5E"
-			(at 64.77 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C17513"
-			(at 64.77 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17513.html"
-			(at 64.77 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "36ef0c55-fab6-510c-829c-4bd68e2435f6")
-		)
-		(pin "2"
-			(uuid "fd85d1d4-3af0-5af1-8dae-2757dfb628ce")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
-					(reference "R49")
-					(unit 1)
-				)
-			)
-		)
-	)
+  (lib_id "Altherma:R")
+  (at 81.28 208.28 90)
+  (unit 1)
+  (in_bom yes)
+  (on_board yes)
+  (dnp no)
+  (uuid "5c582db8-a129-5c2f-b9ed-45920c642300")
+  (property "Reference" "R49"
+    (at 81.28 203.2 90)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Value" "100R 1%"
+    (at 81.28 205.74 90)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Footprint" "Altherma:R0805"
+    (at 81.28 208.28 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17408"
+    (at 81.28 208.28 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+        (reference "R49")
+        (unit 1))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 81.28 208.28 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1000T5E"
+    (at 81.28 208.28 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17408"
+    (at 81.28 208.28 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17408.html"
+    (at 81.28 208.28 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "36ef0c55-fab6-510c-829c-4bd68e2435f6"))
+  (pin "2"
+    (uuid "fd85d1d4-3af0-5af1-8dae-2757dfb628ce")))
 	(symbol
 		(lib_id "Altherma:R")
 		(at 242.57 92.71 90)
@@ -2771,83 +2921,7 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Altherma:GND")
-		(at 199.39 160.02 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "67e6a7ec-e98b-585c-8ba8-b5b6db7eb1fa")
-		(property "Reference" "#PWR0401"
-			(at 199.39 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 199.39 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 199.39 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 199.39 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 199.39 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f77a3fbb-3201-5e36-a954-26aaf3d2d50c")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
-					(reference "#PWR0401")
-					(unit 1)
-				)
-			)
-		)
-	)
+
 	(symbol
 		(lib_id "Altherma:R")
 		(at 284.48 160.02 90)
@@ -3222,132 +3296,72 @@
 		)
 	)
 	(symbol
-		(lib_id "Altherma:NPN")
-		(at 119.38 162.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7eaffb52-d3b6-5ac1-87e0-76c79376b36f")
-		(property "Reference" "Q4"
-			(at 125.73 161.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PMBT3904,215"
-			(at 125.73 163.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Altherma:SOT23"
-			(at 60.96 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f1f21de9af9a3906d81205cadea09879.pdf?productCode=C8667"
-			(at 60.96 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 119.38 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 60.96 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "MPN" "PMBT3904,215"
-			(at 60.96 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C8667"
-			(at 60.96 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C8667.html"
-			(at 60.96 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c4519ece-d657-53f5-ae96-598c99779fc7")
-		)
-		(pin "2"
-			(uuid "bf31bf19-febd-5457-8dd9-c90de6d624da")
-		)
-		(pin "3"
-			(uuid "f926f2e5-6697-524b-b44b-124194749814")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
-					(reference "Q4")
-					(unit 1)
-				)
-			)
-		)
-	)
+  (lib_id "Altherma:NMOS")
+  (at 101.6 208.28 0)
+  (unit 1)
+  (in_bom yes)
+  (on_board yes)
+  (dnp no)
+  (uuid "7eaffb52-d3b6-5ac1-87e0-76c79376b36f")
+  (property "Reference" "Q4"
+    (at 106.68 207.01 0)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (property "Value" "AO3400A"
+    (at 106.68 209.55 0)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (property "Footprint" "Altherma:SOT23"
+    (at 101.6 208.28 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" "https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf"
+    (at 101.6 208.28 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+        (reference "Q4")
+        (unit 1))))
+  (property "Manufacturer" "Alpha & Omega Semiconductor"
+    (at 101.6 208.28 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "AO3400A"
+    (at 101.6 208.28 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C20917"
+    (at 101.6 208.28 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C20917.html"
+    (at 101.6 208.28 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "c4519ece-d657-53f5-ae96-598c99779fc7"))
+  (pin "2"
+    (uuid "bf31bf19-febd-5457-8dd9-c90de6d624da"))
+  (pin "3"
+    (uuid "f926f2e5-6697-524b-b44b-124194749814")))
 	(symbol
 		(lib_id "Altherma:R")
 		(at 204.47 92.71 90)
@@ -3547,130 +3561,7 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Altherma:R")
-		(at 134.62 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9224cc65-cfe1-577f-9aef-407201332e24")
-		(property "Reference" "R51"
-			(at 137.16 145.796 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k 1%"
-			(at 137.668 148.082 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Altherma:R0805"
-			(at 60.96 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414"
-			(at 60.96 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 134.62 147.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 60.96 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "MPN" "0805W8F1002T5E"
-			(at 60.96 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C17414"
-			(at 60.96 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17414.html"
-			(at 60.96 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4190e03c-6649-5ff7-8fdc-932a434e9c5f")
-		)
-		(pin "2"
-			(uuid "21dc66fe-45b8-5ca8-b3f8-6fedd8503868")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
-					(reference "R51")
-					(unit 1)
-				)
-			)
-		)
-	)
+
 	(symbol
 		(lib_id "Altherma:J3")
 		(at 139.7 92.71 0)
@@ -4171,83 +4062,7 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Altherma:GND")
-		(at 121.92 185.42 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cdf0d763-0955-57b8-a9c6-ab1e3eefd18a")
-		(property "Reference" "#PWR0404"
-			(at 121.92 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 121.92 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 121.92 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 121.92 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 121.92 185.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ed1d4079-3a55-5014-a525-9612d1d85ee7")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
-					(reference "#PWR0404")
-					(unit 1)
-				)
-			)
-		)
-	)
+
 	(symbol
 		(lib_id "Altherma:R")
 		(at 280.67 92.71 90)
@@ -4371,129 +4186,70 @@
 		)
 	)
 	(symbol
-		(lib_id "Altherma:R")
-		(at 109.22 172.72 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e2ed3b18-b9d4-5682-865e-4b52506a66e1")
-		(property "Reference" "R50"
-			(at 111.76 170.688 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k 1%"
-			(at 111.76 173.482 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Altherma:R0805"
-			(at 60.96 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504"
-			(at 60.96 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 109.22 172.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 60.96 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "MPN" "0805W8F1003T5E"
-			(at 60.96 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C149504"
-			(at 60.96 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
-			(at 60.96 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ed1ab965-3c62-530e-b085-1b2761940d84")
-		)
-		(pin "2"
-			(uuid "6778e97b-0869-5de6-a235-eb54e551a8b8")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
-					(reference "R50")
-					(unit 1)
-				)
-			)
-		)
-	)
+  (lib_id "Altherma:R")
+  (at 91.44 224.79 0)
+  (unit 1)
+  (in_bom yes)
+  (on_board yes)
+  (dnp no)
+  (uuid "e2ed3b18-b9d4-5682-865e-4b52506a66e1")
+  (property "Reference" "R50"
+    (at 96.52 223.52 0)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (property "Value" "100k 1%"
+    (at 96.52 226.06 0)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (property "Footprint" "Altherma:R0805"
+    (at 91.44 224.79 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504"
+    (at 91.44 224.79 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+        (reference "R50")
+        (unit 1))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 91.44 224.79 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "0805W8F1003T5E"
+    (at 91.44 224.79 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C149504"
+    (at 91.44 224.79 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C149504.html"
+    (at 91.44 224.79 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "ed1ab965-3c62-530e-b085-1b2761940d84"))
+  (pin "2"
+    (uuid "6778e97b-0869-5de6-a235-eb54e551a8b8")))
 	(symbol
 		(lib_id "Altherma:J3")
 		(at 177.8 92.71 0)
@@ -4820,4 +4576,803 @@
 			)
 		)
 	)
+
+(text "ONBOARD PUMP RELAY — WITA Delta MIDI 40 / 230VAC"
+  (at 73.66 121.92 0)
+  (effects
+    (font
+      (size 2 2))
+    (justify left))
+  (uuid "c70273d5-35ef-5044-bccd-cd32c5adbb38"))
+
+(text "J10 switches LIVE only. Neutral and PE bypass the PCB. External fuse / enclosed installation required."
+  (at 73.66 133.35 0)
+  (effects
+    (font
+      (size 1.27 1.27))
+    (justify left))
+  (uuid "65e3e721-39ea-5cb8-adbd-ab6b9f9576b9"))
+
+(symbol
+  (lib_id "Altherma:G5RL")
+  (at 129.54 177.8 0)
+  (unit 1)
+  (in_bom yes)
+  (on_board yes)
+  (dnp no)
+  (uuid "8a7155aa-b8ca-5b2d-be97-bf5a07680be6")
+  (property "Reference" "K1"
+    (at 129.54 166.37 0)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Value" "G5RL-1A-E-HR-DC5"
+    (at 129.54 168.91 0)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Footprint" "Altherma:G5RL_1A_E_HR"
+    (at 129.54 177.8 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5rl.pdf"
+    (at 129.54 177.8 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+        (reference "K1")
+        (unit 1))))
+  (property "Manufacturer" "OMRON"
+    (at 129.54 177.8 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "G5RL-1A-E-HR-DC5"
+    (at 129.54 177.8 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C113250"
+    (at 129.54 177.8 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C113250.html"
+    (at 129.54 177.8 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "fb028c16-24fc-5cce-8e85-6b8a66cd6307"))
+  (pin "8"
+    (uuid "99e12b20-6105-5886-b972-69e08c1fade0"))
+  (pin "3"
+    (uuid "0fff29af-5188-59e5-b434-b11c111a8f50"))
+  (pin "6"
+    (uuid "d2309303-a694-569f-9613-94884af0a6f2"))
+  (pin "4"
+    (uuid "e1a47743-21d8-525d-8a6d-b028095241f7"))
+  (pin "5"
+    (uuid "e12181d6-aa7c-535c-bfd5-d1fddd52ea1e")))
+
+(symbol
+  (lib_id "Altherma:D")
+  (at 111.76 190.5 270)
+  (unit 1)
+  (in_bom yes)
+  (on_board yes)
+  (dnp no)
+  (uuid "5a60671d-d3cd-5c50-808a-7dc5703d7e2e")
+  (property "Reference" "D8"
+    (at 116.84 189.23 90)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Value" "SS14"
+    (at 116.84 191.77 90)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Footprint" "Altherma:SMA"
+    (at 111.76 190.5 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480"
+    (at 111.76 190.5 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+        (reference "D8")
+        (unit 1))))
+  (property "Manufacturer" "MDD(Microdiode Semiconductor)"
+    (at 111.76 190.5 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "SS14"
+    (at 111.76 190.5 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C2480"
+    (at 111.76 190.5 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C2480.html"
+    (at 111.76 190.5 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "1e6a3a5c-c69f-505b-99f5-e41803bb1731"))
+  (pin "2"
+    (uuid "4d1080fb-96b8-5b24-b5d0-0c7811d53a4e")))
+
+(symbol
+  (lib_id "Altherma:C")
+  (at 91.44 180.34 0)
+  (unit 1)
+  (in_bom yes)
+  (on_board yes)
+  (dnp no)
+  (uuid "8a89248f-3c6c-52d3-8896-635752eb2fc6")
+  (property "Reference" "C40"
+    (at 96.52 185.42 0)
+    (effects
+      (font
+        (size 0.8 0.8))
+      (justify left)))
+  (property "Value" "22uF 25V X7R"
+    (at 96.52 187.96 0)
+    (effects
+      (font
+        (size 0.7 0.7))
+      (justify left)))
+  (property "Footprint" "Altherma:C1210"
+    (at 91.44 180.34 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062"
+    (at 91.44 180.34 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+        (reference "C40")
+        (unit 1))))
+  (property "Manufacturer" "Samsung Electro-Mechanics"
+    (at 91.44 180.34 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "CL32B226KAJNNNE"
+    (at 91.44 180.34 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C309062"
+    (at 91.44 180.34 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C309062.html"
+    (at 91.44 180.34 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "52f1e613-3ec5-5570-9576-785c688c5d98"))
+  (pin "2"
+    (uuid "e0aedd2a-67e7-5bd5-a017-115991b57a95")))
+
+(symbol
+  (lib_id "Altherma:C")
+  (at 106.68 180.34 0)
+  (unit 1)
+  (in_bom yes)
+  (on_board yes)
+  (dnp no)
+  (uuid "e2f907c3-c4fc-58a2-984a-47cd5dad733c")
+  (property "Reference" "C41"
+    (at 104.14 168.91 0)
+    (effects
+      (font
+        (size 0.8 0.8))
+      (justify right)))
+  (property "Value" "100nF 50V X7R"
+    (at 104.14 171.45 0)
+    (effects
+      (font
+        (size 0.7 0.7))
+      (justify right)))
+  (property "Footprint" "Altherma:C0805"
+    (at 101.6 180.34 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678"
+    (at 101.6 180.34 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+        (reference "C41")
+        (unit 1))))
+  (property "Manufacturer" "YAGEO"
+    (at 101.6 180.34 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "CC0805KRX7R9BB104"
+    (at 101.6 180.34 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C49678"
+    (at 101.6 180.34 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C49678.html"
+    (at 101.6 180.34 0)
+    (hide yes)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "91105a3b-520b-5b9a-9b26-358efd3c15ce"))
+  (pin "2"
+    (uuid "72fe1e7f-a973-5955-a493-fc254a324f89")))
+
+(text "1: LIVE IN (fused)\n2: SWITCHED LIVE to pump"
+  (at 129.54 222.25 0)
+  (effects
+    (font
+      (size 0.9 0.9))
+    (justify left))
+  (uuid "17876340-e160-5058-826c-7b4259bb307a"))
+
+(text "HIGH = ON; reset = OFF. J11: regulated 5V, >=150mA.\nWait >=60 seconds after OFF before restart (WITA manual 2.9)."
+  (at 73.66 247.65 0)
+  (effects
+    (font
+      (size 1 1))
+    (justify left))
+  (uuid "681d2de4-5856-5727-a467-3a7935f6266f"))
+
+(wire
+  (pts
+    (xy 76.2 167.64)
+    (xy 76.2 193.04))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "2bb01fbc-ae69-5d11-9ba2-5b29ad03359c"))
+
+(wire
+  (pts
+    (xy 76.2 167.64)
+    (xy 78.74 167.64))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "7522f26d-f671-5c70-8424-e598947ae682"))
+
+(wire
+  (pts
+    (xy 76.2 193.04)
+    (xy 91.44 193.04))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "27a43137-caa5-5d6d-a938-2e559f2aac4d"))
+
+(wire
+  (pts
+    (xy 91.44 184.15)
+    (xy 91.44 193.04))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "4ea341fb-63b4-5501-bf28-67dbc364b24a"))
+
+(wire
+  (pts
+    (xy 91.44 193.04)
+    (xy 106.68 193.04))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "e58cf5f7-f757-57b7-9217-5cf1a8700024"))
+
+(wire
+  (pts
+    (xy 91.44 228.6)
+    (xy 91.44 237.49))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "4731f5b0-4aee-548f-8a3d-d9ac03011814"))
+
+(wire
+  (pts
+    (xy 91.44 237.49)
+    (xy 104.14 237.49))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "d3316b2c-1804-5479-a2da-6119767f09ec"))
+
+(wire
+  (pts
+    (xy 104.14 213.36)
+    (xy 104.14 237.49))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "c05dd2e1-a451-56ab-aa77-d83ee8913518"))
+
+(wire
+  (pts
+    (xy 106.68 184.15)
+    (xy 106.68 193.04))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "4f96a396-787a-5679-89f2-54f71142e8d8"))
+
+(wire
+  (pts
+    (xy 139.7 172.72)
+    (xy 144.78 172.72))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "df7280be-e657-507c-b827-7d8644c4ca0e"))
+
+(wire
+  (pts
+    (xy 139.7 175.26)
+    (xy 144.78 175.26))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "b1125f91-2566-5ed5-80a1-f0e9918da1e7"))
+
+(wire
+  (pts
+    (xy 144.78 172.72)
+    (xy 144.78 175.26))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "53b248ca-c9e1-511f-8f8c-b6b7d018fb01"))
+
+(wire
+  (pts
+    (xy 144.78 175.26)
+    (xy 147.32 175.26))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "829ff7b5-2720-5e5a-a12b-1071cb95f1ac"))
+
+(wire
+  (pts
+    (xy 147.32 175.26)
+    (xy 147.32 205.74))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "228f56ac-af03-536c-b4a4-7e9258387932"))
+
+(wire
+  (pts
+    (xy 147.32 205.74)
+    (xy 152.4 205.74))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "2877d170-1af5-5af3-ab7c-9f7c68809ba9"))
+
+(wire
+  (pts
+    (xy 139.7 180.34)
+    (xy 142.24 180.34))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "bf250c63-684d-53e2-8f1d-b7eeab194d4b"))
+
+(wire
+  (pts
+    (xy 139.7 182.88)
+    (xy 142.24 182.88))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "1df48eb3-ed9d-5560-bb79-3e452dc810ed"))
+
+(wire
+  (pts
+    (xy 142.24 180.34)
+    (xy 142.24 182.88))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "8eb29b21-d925-50a7-9c85-8fb6c106ebc3"))
+
+(wire
+  (pts
+    (xy 142.24 182.88)
+    (xy 144.78 182.88))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "ea6d0da1-d5a5-54a3-bfeb-f5b26a31564d"))
+
+(wire
+  (pts
+    (xy 144.78 182.88)
+    (xy 144.78 208.28))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "4d97a5d6-54ae-5ea0-b757-ea1416a90bdf"))
+
+(wire
+  (pts
+    (xy 144.78 208.28)
+    (xy 152.4 208.28))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "be7099c5-99fd-586f-b5ab-12df106f0865"))
+
+(wire
+  (pts
+    (xy 72.39 208.28)
+    (xy 77.47 208.28))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "499f6053-f466-5345-9d4c-dfadd7a8c9cc"))
+
+(wire
+  (pts
+    (xy 104.14 199.39)
+    (xy 104.14 203.2))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "a40cd386-1fa9-53b0-81be-6d8630d3f64c"))
+
+(wire
+  (pts
+    (xy 104.14 199.39)
+    (xy 111.76 199.39))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "7e4804b9-bcb1-5908-b420-d6c62a154df8"))
+
+(wire
+  (pts
+    (xy 111.76 194.31)
+    (xy 111.76 199.39))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "f8a9413d-0044-5090-83c0-d4f98351bc43"))
+
+(wire
+  (pts
+    (xy 111.76 199.39)
+    (xy 119.38 199.39))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "2a0eaff3-fbc6-5bfb-b182-bdc00e52722f"))
+
+(wire
+  (pts
+    (xy 119.38 182.88)
+    (xy 119.38 199.39))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "1453bb50-5617-5406-a97f-43001f79e891"))
+
+(wire
+  (pts
+    (xy 85.09 208.28)
+    (xy 91.44 208.28))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "306f3883-f68c-5e99-8d80-c35eaef43683"))
+
+(wire
+  (pts
+    (xy 91.44 208.28)
+    (xy 91.44 220.98))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "93ac775b-db23-589f-a759-f67a670f7a9c"))
+
+(wire
+  (pts
+    (xy 91.44 208.28)
+    (xy 96.52 208.28))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "9130d956-0fd7-5c27-827e-cf2f26c0c9af"))
+
+(wire
+  (pts
+    (xy 73.66 154.94)
+    (xy 73.66 165.1))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "e5bb6ac7-53b5-5fab-b322-f82fc07bf87b"))
+
+(wire
+  (pts
+    (xy 73.66 154.94)
+    (xy 91.44 154.94))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "60e0d753-92a4-5179-b2ca-21698e229ea3"))
+
+(wire
+  (pts
+    (xy 73.66 165.1)
+    (xy 78.74 165.1))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "3fca7e0d-35a1-5001-909a-c936f538f67d"))
+
+(wire
+  (pts
+    (xy 91.44 154.94)
+    (xy 91.44 176.53))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "815a723d-7290-53e0-ab20-a46bed530333"))
+
+(wire
+  (pts
+    (xy 91.44 154.94)
+    (xy 106.68 154.94))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "fd51017d-799e-53cb-ab41-5723147281a3"))
+
+(wire
+  (pts
+    (xy 106.68 154.94)
+    (xy 106.68 176.53))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "f955fd56-0e70-55fa-b612-8f6dadedd457"))
+
+(wire
+  (pts
+    (xy 106.68 154.94)
+    (xy 119.38 154.94))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "ab9b0bc6-3195-548a-a64a-99391992ce81"))
+
+(wire
+  (pts
+    (xy 111.76 175.26)
+    (xy 111.76 186.69))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "1d812b4e-f893-5135-a342-ff1758760806"))
+
+(wire
+  (pts
+    (xy 111.76 175.26)
+    (xy 119.38 175.26))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "dfb90dec-5d5d-5476-9b94-1d69440d1dd0"))
+
+(wire
+  (pts
+    (xy 119.38 154.94)
+    (xy 119.38 175.26))
+  (stroke
+    (width 0)
+    (type default))
+  (uuid "2e5e039a-01c0-5f79-8438-e6b0f415d954"))
+
+(junction
+  (at 91.44 193.04)
+  (diameter 0)
+  (color 0 0 0 0)
+  (uuid "f9d38772-4f14-5aa8-ab3a-7ab51346f621"))
+
+(junction
+  (at 144.78 175.26)
+  (diameter 0)
+  (color 0 0 0 0)
+  (uuid "62c98c53-5607-54c2-93dc-010512e9625f"))
+
+(junction
+  (at 142.24 182.88)
+  (diameter 0)
+  (color 0 0 0 0)
+  (uuid "76e43993-a798-5e87-8e98-cc0e8801007f"))
+
+(junction
+  (at 111.76 199.39)
+  (diameter 0)
+  (color 0 0 0 0)
+  (uuid "3bfb7416-0aca-559e-9b84-e475a34600c8"))
+
+(junction
+  (at 91.44 208.28)
+  (diameter 0)
+  (color 0 0 0 0)
+  (uuid "674eb09d-f6dd-5f7c-b8dc-95525023b967"))
+
+(junction
+  (at 91.44 154.94)
+  (diameter 0)
+  (color 0 0 0 0)
+  (uuid "582b128e-66bb-5201-8b6a-89e0c24c3a58"))
+
+(junction
+  (at 106.68 154.94)
+  (diameter 0)
+  (color 0 0 0 0)
+  (uuid "f4ab72e5-6b43-5389-89e9-532a540a04c6"))
+
+(symbol
+  (lib_id "Altherma:GND")
+  (at 91.44 193.04 0)
+  (unit 1)
+  (exclude_from_sim no)
+  (in_bom no)
+  (on_board no)
+  (dnp no)
+  (uuid "ac27bed2-c0a0-5140-afaa-8a7496487d0d")
+  (property "Reference" "#PWR0441"
+    (at 91.44 193.04 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Value" "GND"
+    (at 91.44 198.12 0)
+    (effects
+      (font
+        (size 0.9 0.9))
+      (hide yes)))
+  (property "Footprint" ""
+    (at 91.44 193.04 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" ""
+    (at 91.44 193.04 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (pin "1"
+    (uuid "196c35ef-dfcf-50cc-b274-cd4a9ccd0ce8"))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+        (reference "#PWR0441")
+        (unit 1)))))
+
+(symbol
+  (lib_id "Altherma:GND")
+  (at 91.44 237.49 0)
+  (unit 1)
+  (exclude_from_sim no)
+  (in_bom no)
+  (on_board no)
+  (dnp no)
+  (uuid "42dd0ee3-1c1d-53da-8f25-068320ff4b5e")
+  (property "Reference" "#PWR0442"
+    (at 91.44 237.49 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Value" "GND"
+    (at 91.44 242.57 0)
+    (effects
+      (font
+        (size 0.9 0.9))
+      (hide yes)))
+  (property "Footprint" ""
+    (at 91.44 237.49 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (property "Datasheet" ""
+    (at 91.44 237.49 0)
+    (effects
+      (font
+        (size 1 1))
+      (hide yes)))
+  (pin "1"
+    (uuid "6c508284-e88a-5713-aca3-18be5241bd1e"))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/4b8e271a-88db-5193-8b6d-f9cdce8cd9ba"
+        (reference "#PWR0442")
+        (unit 1)))))
+
+(global_label "PUMP_RELAY"
+  (shape input)
+  (at 72.39 208.28 0)
+  (effects
+    (font
+      (size 0.9 0.9))
+    (justify right))
+  (uuid "eb8bb0d7-4e1b-521c-a3c0-a0b609995e84")
+  (property "Intersheetrefs" "${INTERSHEET_REFS}"
+    (at 72.39 208.28 0)
+    (effects
+      (font
+        (size 0.8 0.8))
+      (hide yes))))
 )

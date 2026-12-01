@@ -14,12 +14,13 @@ The editable schematic has five sheets:
 
 - `review/schematic.pdf`: all five sheets.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 36 grouped LCSC purchasing lines for 85 fitted references.
+- `review/lcsc-bom.csv`: 39 grouped LCSC purchasing lines for 88 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
 - `review/hardware-validation.json`: UART and power connectivity, X10A isolation,
-  P1/P2 protection connectivity and a deliberately failing 1.8 mm clearance control.
+  P1/P2 protection and pump-relay connectivity, plus deliberately failing
+  X10A (1.8 mm) and mains-to-low-voltage (4.8 mm) clearance controls.
 - PCB SVG/PNG previews in `review/` show the current routing and placement.
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints.
 - `design.json`: input to the board placement script.
@@ -64,8 +65,8 @@ side of **ISO6721BDR**, its decoupling and RX pull-up only. The controller
 side uses 3.3 V from P1/P2. No DC/DC converter or other power-transfer
 path connects X10A to the controller supply. The isolator translates between
 5 V and 3.3 V and defaults high for UART idle. `X10A_GND` stays separate from
-`GND`, with a 3 mm functional-isolation rule and copper exclusions. This is
-not a mains isolation or mains switching board.
+`GND`, with a 3 mm functional-isolation rule and copper exclusions. The X10A barrier is functional isolation; the separate pump mains section
+uses its own 8 mm clearance rule. See [pump relay design and wiring](PUMP-RELAY.md).
 
 U3 AP63203WU-7 supplies `+3V3_BUCK` directly from VRAW. Fit JP3 to connect
 that output to `+3V3` for the ESP32-C6-MINI-1-H8 and peripherals. Removing
@@ -83,10 +84,14 @@ The UART header shares controller/P1/P2 ground; use an isolated UART adapter
 when isolation from the programming computer is required. X10A remains a
 separate ground domain with 3 mm functional clearance and copper exclusions.
 
-ESP32 GPIO22 (module pad 28) drives the NPN relay-input sink for the pump
-through R49 and Q4. The external relay module takes power from `VRELAY_EXT`, supplied at J11,
-rather than from either Daikin interface. A separate transistor provides inverted,
-open-collector PWM from a native ESP32 GPIO.
+ESP32 GPIO22 (module pad 28) drives Q4, an AO3400A MOSFET, through
+R49 (100 Ω) to energize the onboard K1 pump relay. D8 provides coil flyback
+protection. J11 supplies its external regulated 5 V coil power; neither
+Daikin interface supplies the coil. J10 is a mains-rated screw terminal
+with fused live input and switched-live output. Neutral and PE bypass the
+PCB. The [pump relay notes](PUMP-RELAY.md) define wiring, external protection,
+PCB constraints and remaining hardware validation. Q5 still provides the
+separate inverted, open-collector PWM output.
 
 Five powered DS18B20 connectors share one 1-Wire bus on GPIO20. Each branch has a
 100 Ω series resistor, with one common 4.7 kΩ pull-up. Identify sensors by
@@ -102,19 +107,18 @@ All five probes use powered three-wire operation, without parasite power.
 | J1 | 1 P1, 2 P2 | Polarity-independent HBS data and power |
 | J2 | 1 +5 V, 2 Daikin TX, 3 Daikin RX, 4 NC, 5 X10A GND | Five-pin JST EH X10A carrier connector |
 | J3–J7 | 1 +3.3 V, 2 DQ, 3 GND | Temperature 1–5 DS18B20 |
-| J10 | 1 VRELAY_EXT, 2 CTRL, 3 GND | Pump relay module |
-| J11 | 1 VRELAY_EXT, 2 GND | External relay-module supply, nominal 5 V |
+| J10 | 1 fused live IN, 2 switched live OUT | K1 normally-open pump mains contacts |
+| J11 | 1 VRELAY_EXT, 2 GND | External regulated 5 V coil supply, ≥150 mA |
 | J12 | 1 PWM open collector, 2 GND | Pump signal; external pull-up required |
 | JP3 | 1 +3V3_BUCK, 2 +3V3 | Fit a shunt for P1/P2 controller power |
 | J15 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART0 firmware installation; 3.3 V logic adapter |
 
-J10 is a **logic connection to a separately powered pump relay module**. It
-is not a dry contact, coil driver or mains terminal. Use an active-low module
-input drawing at most 20 mA; the onboard 10 kΩ pull-up holds the control line
-inactive when Q4 is off. Relay contacts, contact ratings and pump power wiring
-are external to this PCB. The thermostat and SG1/SG2 relay channels have been
-removed; J10, Q4 and R49–R51 retain their reference numbers. J7 now identifies
-temperature input 5.
+J10 switches the WITA Delta MIDI 40's 230 V live conductor. K1 is an
+Omron G5RL-1A-E-HR-DC5 high-inrush relay. Keep neutral and protective earth
+off board. An external time-delay HBC fuse of at most 1 A, a suitable
+mains enclosure and a service disconnect are required; fuse coordination
+and actual pump startup/endurance remain unverified. R51 is removed;
+J10, J11, Q4, R49 and R50 retain their references. J7 is temperature input 5.
 
 J12 is a sinking output: GPIO high pulls PWM low. Its provisional design
 envelope is an external pull-up of at most 24 V and sink current at most 10 mA.
@@ -151,9 +155,10 @@ purchased components. J15 remains the programming UART interface.
 | 12 / 13 | Unused; USB pins marked unconnected |
 | 16 / 17 | UART0 TX / RX firmware installation header |
 
-R50, the 100 kΩ base pull-down, keeps Q4 and the pump relay off while GPIO22
+R50, the 100 kΩ gate pull-down, keeps Q4 and the pump relay off while GPIO22
 is high impedance during reset. Set the GPIO22 output latch LOW before enabling
-output mode, then drive HIGH to energize the active-low relay module. An MCU
+output mode, then drive HIGH to energize K1. Enforce at least 60 seconds OFF
+before each restart, including after boot/reset (WITA manual §2.9). An MCU
 reset turns the relay off. U6, R30, R31, C33 and the spare I/O connector J13 have
 been removed; GPIO6 and GPIO7 are available for future use.
 
@@ -166,8 +171,9 @@ The CA-IF42088 active-inductor output has a 300 mA ceiling at VRAW,
 minus internal current. This is not a guarantee of the Daikin bus's available
 current. P1/P2 supplies the buck, controller and sensors, including during firmware
 installation. X10A supplies only its own side of the UART isolator; X10A
-communication requires that interface supply to be present. External relay
-modules retain their separate supply at J11.
+communication requires that interface supply to be present. The onboard relay coil
+retains its separate 5 V supply at J11. Coil-supply interruption is not
+monitored; preserve the WITA one-minute restart delay after restoring it.
 
 The analog threshold corner calculation assumes a measured host 3.3 V error
 within ±2%; its regulator and startup/temperature behavior still require bench
@@ -182,7 +188,8 @@ silkscreen clipped; the antenna keepout is preserved. The AP63203 uses
 the fixed-3.3 V KiCad regulator symbol and manufacturer pin assignment.
 The CA QFN, MNR inductor and SHOU HAN switch lands are checked against
 manufacturer drawings; the new coupling capacitors use standard 1812 lands.
-Other footprints/symbols are derived from the installed
+K1 and J10 use local footprints checked against their manufacturer drawings;
+see [pump relay details](PUMP-RELAY.md). Other footprints/symbols are derived from the installed
 KiCad 10 libraries, preserving their geometry and standard 3D-model references.
 See the [KiCad library license](https://www.kicad.org/libraries/license/).
 The ESP32-C6-MINI-1 uses the project-local
@@ -193,13 +200,15 @@ the same model for portability.
 Its body and antenna align with the module footprint, including the antenna
 overhang.
 
-U2 and L1 also use project-local STEP models in `lib/3dmodels/`, assigned in
+U2, L1, K1 and J10 also use project-local STEP models in `lib/3dmodels/`, assigned in
 both the footprint library and the PCB. These are simplified package models
 based on the [CA-IF42088 drawing, page 22](../../docs/lcsc/CA-IF42088.pdf)
 and [MetalLions MNR6028 drawing, page 1](../../docs/lcsc/MNR6028.pdf):
 
 - U2: 4 × 4 mm QFN-24, 0.5 mm pin pitch, 2.7 mm exposed pad and 0.8 mm maximum height.
 - L1: 6 × 6 mm body, 2.8 mm maximum height, and two 1.55 × 4.9 mm bottom terminals.
+- K1: 29 × 12.7 × 15.7 mm maximum relay envelope and six through-hole terminals.
+- J10: 15.24 × 10.5 × 14.1 mm terminal envelope, two screws and 7.62 mm pin pitch.
 
 The models show package envelopes and terminals; cosmetic details are
 illustrative. The PCB also embeds its available KiCad 10 standard models for

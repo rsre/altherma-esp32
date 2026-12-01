@@ -25,8 +25,8 @@ def main():
         raise RuntimeError('Board already has pours; do not add them twice')
     ground=board.FindNet('GND')
     primary=board.FindNet(aliases['X10A_GND'])
-    mainpoly=[(50.5,85.5),(83,85.5),(83,45.5),(184.5,45.5),
-              (184.5,179.5),(50.5,179.5)]
+    from pump_relay import MAIN_GROUND_POLYGON
+    mainpoly=MAIN_GROUND_POLYGON
     primarypoly=[(50.5,45.5),(79.5,45.5),(79.5,70.5),(84.8,70.5),(84.8,81.5),(50.5,81.5)]
     for layer in [pcb.F_Cu,pcb.B_Cu]:
         polygon_zone(board,mainpoly,layer,ground)

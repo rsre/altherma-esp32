@@ -22,7 +22,7 @@ choices from possible further changes; proposals below have not been applied.
 | Supply connection | Controller powered through its VRAW header | P1/P2 supply through the 3.3 V buck; JP3 disconnects controller power |
 | X10A | No interface | Isolated UART using ISO6721, including 5 V/3.3 V translation |
 | Temperature sensors | No dedicated connections | Five powered DS18B20 connectors sharing one 1-Wire bus |
-| Pump control | No dedicated outputs | One external relay-module control and one open-collector PWM output |
+| Pump control | No dedicated outputs | Onboard high-inrush pump mains relay and one open-collector PWM output |
 | Indicators | Power and communication LEDs, with buffered activity indication | Those LEDs and their buffer are omitted |
 | Programming | UART test points and boot test point | UART0 header J15, BOOT and RESET buttons |
 
@@ -142,12 +142,20 @@ connectors do not establish unrestricted cable length or independent buses.
 
 ### 9. Pump control
 
-The relay output controls an external active-low relay module; its supply
-comes from J11. The PWM output is a separate open-collector signal requiring
-an external pull-up. These are additional Altherma application functions,
-not HBS requirements. The PCB does not contain pump-switching relay contacts
-or a mains output. The former port expander is removed; native GPIOs drive
-the existing transistor stages. See the [output specifications](hardware/altherma/README.md).
+Our board adds K1, an Omron G5RL-1A-E-HR-DC5 normally-open high-inrush
+relay, to switch the WITA Delta MIDI 40 pump's 230 V live conductor. GPIO22
+drives Q4 (AO3400A) through a 100 Ω gate resistor, with a 100 kΩ pull-down
+and SS14 flyback diode. The 5 V / 80 mA coil uses the external J11 supply;
+it adds no coil load to Greg's P1/P2 power topology. J10 is now a 7.62 mm
+mains screw terminal, with an 8 mm mains-to-low-voltage copper rule and
+segregated ground pours. Neutral, PE, fuse and service disconnect are external.
+
+These are additional Altherma application functions; Greg has no pump output.
+The PWM output remains a separate open-collector signal requiring an external
+pull-up. WITA requires at least one minute OFF before restarting. Actual pump
+inrush, contact endurance and external fuse coordination need bench testing;
+the relay's 16 A resistive rating does not rate this PCB for 16 A. The former
+port expander remains removed. See [pump relay design and limitations](hardware/altherma/PUMP-RELAY.md).
 
 ### 10. Indicators
 
