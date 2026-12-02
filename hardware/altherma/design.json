@@ -591,7 +591,7 @@
     "ref": "R9",
     "symbol": "R",
     "value": "82R 1%",
-    "footprint": "R0805",
+    "footprint": "R1206",
     "nets": {
       "2": "HBS_BIO",
       "1": "HBS_TERM"
@@ -602,11 +602,11 @@
     "uuid": "98ab5c93-eaf4-572e-bf26-d1c44dd7d101",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17841",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17980",
     "manufacturer": "UNI-ROYAL",
-    "mpn": "0805W8F820JT5E",
-    "lcsc": "C17841",
-    "url": "https://www.lcsc.com/product-detail/C17841.html"
+    "mpn": "1206W4F820JT5E",
+    "lcsc": "C17980",
+    "url": "https://www.lcsc.com/product-detail/C17980.html"
   },
   {
     "ref": "R10",

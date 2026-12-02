@@ -6701,129 +6701,96 @@
 		)
 	)
 	(symbol
-		(lib_id "Altherma:R")
-		(at 212.09 129.54 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "98ab5c93-eaf4-572e-bf26-d1c44dd7d101")
-		(property "Reference" "R9"
-			(at 211.328 131.572 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "82R 1%"
-			(at 215.138 133.096 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Altherma:R0805"
-			(at 298.45 358.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17841"
-			(at 298.45 358.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 257.81 259.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 257.81 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "MPN" "0805W8F820JT5E"
-			(at 257.81 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C17841"
-			(at 257.81 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17841.html"
-			(at 257.81 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "53153f6a-b032-5263-b81f-c21b207b045d")
-		)
-		(pin "2"
-			(uuid "65f5ca8f-c30a-5ef0-a3b2-c9f241b55e72")
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81/73f3f36f-8c64-5959-8665-d4b0d01e21b2"
-					(reference "R9")
-					(unit 1)
-				)
-			)
-		)
-	)
+  (lib_id "Altherma:R")
+  (at 212.09 129.54 90)
+  (unit 1)
+  (body_style 1)
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (in_pos_files yes)
+  (dnp no)
+  (uuid "98ab5c93-eaf4-572e-bf26-d1c44dd7d101")
+  (property "Reference" "R9"
+    (at 211.328 131.572 90)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (property "Value" "82R 1%"
+    (at 215.138 133.096 90)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (property "Footprint" "Altherma:R1206"
+    (at 298.45 358.14 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17980"
+    (at 298.45 358.14 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "Description" ""
+    (at 257.81 259.08 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Manufacturer" "UNI-ROYAL"
+    (at 257.81 259.08 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "MPN" "1206W4F820JT5E"
+    (at 257.81 259.08 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC" "C17980"
+    (at 257.81 259.08 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (property "LCSC URL" "https://www.lcsc.com/product-detail/C17980.html"
+    (at 257.81 259.08 0)
+    (hide yes)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))))
+  (pin "1"
+    (uuid "53153f6a-b032-5263-b81f-c21b207b045d"))
+  (pin "2"
+    (uuid "65f5ca8f-c30a-5ef0-a3b2-c9f241b55e72"))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81/73f3f36f-8c64-5959-8665-d4b0d01e21b2"
+        (reference "R9")
+        (unit 1)))))
 	(symbol
 		(lib_id "Altherma:R")
 		(at 118.11 130.81 0)

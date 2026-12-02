@@ -27,12 +27,21 @@ The existing stock snapshots for retained components are unchanged.
 | U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | Replaces MAX22088; verified QFN24 land pattern; R15 = 180 kΩ on DTA pin 24 |
 | U15, U16 | Chipanalog CA-IS3720HS | [C428882](https://www.lcsc.com/product-detail/C428882.html) | Same fitted two-channel parts as Greg Davill; default HIGH, 2.5–5.5 V supplies; separate 3.3 V and HBS VCC supply pins |
 | U3 | Diodes AP63203WU-7 | [C780769](https://www.lcsc.com/product-detail/C780769.html) | Fixed 3.3 V buck replaces the 5 V buck plus LDO; same TSOT26 pinout and land pattern |
+| R9 | UNI-ROYAL 1206W4F820JT5E | [C17980](https://www.lcsc.com/product-detail/C17980.html) | 82 Ω ±1%, 250 mW, 1206; larger pad gap for routing beneath the body |
 | D5 | MDD SMBJ16A | [C2993982](https://www.lcsc.com/product-detail/C2993982.html) | Replaces SMBJ24A; 16 V standoff / 26 V tabulated clamp for the CA part’s 28 V absolute maximum |
 | L1 | MetalLions MNR6028T4R7MT | [C18222083](https://www.lcsc.com/product-detail/C18222083.html) | 4.7 µH ±20%, Isat ≥3 A, DCR ≤39 mΩ; manufacturer land dimensions |
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | New manufacturer-sized lands; top two contacts common, bottom two contacts common |
 | C1–C4 | PSA FS43X226K500ERG | [C22388553](https://www.lcsc.com/product-detail/C22388553.html) | Retains 22 µF / 50 V X7R; footprint grows from 1210 to 1812 |
 
 U5 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
+
+R9 uses standard 1206 lands instead of 0805. Its copper pad gap is 1.8 mm,
+up from 0.8 mm, leaving more room for a trace between the pads under the
+body. Resistance and tolerance remain 82 Ω ±1%; the larger part is rated
+250 mW. The PCB position, orientation and existing routing are preserved.
+LCSC reported 56,800 immediately available at the new manifest timestamp on
+2 December 2026; this is a dated snapshot, not reserved stock. The R9 record
+and BOM row carry the new MPN, footprint, datasheet and source hash.
 
 ## Electrical checks behind the selections
 

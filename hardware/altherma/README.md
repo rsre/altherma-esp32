@@ -32,6 +32,16 @@ the source of truth for connectivity.
 These checks establish file/connectivity and geometric consistency, not measured
 electrical performance or compatibility with every unit in the family.
 
+## Open power-supply issue
+
+[HBS-001: VCC external loading with a VRAW buck](HBS-POWER-SUPPLY-ISSUE.md)
+records the manufacturer guidance, the same arrangement in Greg Davill's
+design, and the proposed move of the HBS-side isolators/DOUT pull-up to
+`+3V3_BUCK` before the controller jumper. The proposal is **not implemented**;
+transmit disable during supply transitions remains unresolved. The note uses
+the current consolidated schematic's references, including U5/U6 and JP1;
+some descriptions below retain the former references.
+
 ## Circuit
 
 P1/P2 feeds a Schottky bridge and the CA-IF42088 active inductor. A separate

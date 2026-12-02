@@ -643,27 +643,30 @@
       "references": [
         "R9"
       ],
-      "lcsc": "C17841",
+      "lcsc": "C17980",
       "manufacturer": "UNI-ROYAL",
-      "mpn": "0805W8F820JT5E",
-      "package": "0805",
-      "url": "https://www.lcsc.com/product-detail/C17841.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17841",
-      "stock": 59100,
+      "mpn": "1206W4F820JT5E",
+      "package": "1206",
+      "url": "https://www.lcsc.com/product-detail/C17980.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17980",
+      "stock": 56800,
       "minimum_order": 100,
       "order_multiple": 100,
       "specifications": {
-        "Power(Watts)": "125mW",
+        "Power(Watts)": "250mW",
         "Resistance": "82Ω",
-        "Voltage Rating": "150V",
+        "Voltage Rating": "200V",
         "Type": "Thick Film Resistor",
         "Tolerance": "±1%",
-        "Temperature Coefficient": "±200ppm/℃",
+        "Temperature Coefficient": "±100ppm/℃",
         "Operating Temperature": "-55℃~+155℃"
       },
-      "evidence_sha256": "8059245006c3d7822cf407861d63a1d462d9048814420dc78cb25be32304f6b7",
+      "evidence_sha256": "aedcaf93fd81bf57a1dd9ec640f5a303db64eb81ba54aa46ad0ef5e17c3a9fdf",
       "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
+      "checked_at": "2026-12-02T15:39:38+00:00",
+      "footprint": "R1206",
+      "value": "82R 1%",
+      "note": "R9 changed from 0805 to standard 1206 to allow routing between pads beneath the body. Same 82 ohm +/-1% termination value. Copper pad gap increases from 0.8mm to 1.8mm. No routing added."
     },
     {
       "references": [

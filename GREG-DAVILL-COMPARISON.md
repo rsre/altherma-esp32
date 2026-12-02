@@ -10,6 +10,17 @@ Our current circuit is recorded in the [schematic](hardware/altherma/review/sche
 The tables describe the fitted designs. The analysis distinguishes existing
 choices from possible further changes; proposals below have not been applied.
 
+## Shared open supply issue
+
+Both designs power HBS-side isolators from the transceiver's VCC while a
+buck converter uses VRAW, despite related guidance in both transceiver
+datasheets. [HBS-001](hardware/altherma/HBS-POWER-SUPPLY-ISSUE.md) records
+the evidence, current pin connections and proposed use of the existing
+3.3 V buck output for those loads. Startup/shutdown transmit-disable behavior
+still needs a hardware solution; the proposal is **not implemented**.
+The issue note also maps the consolidated schematic's renamed references
+to the older references used in this comparison.
+
 ## System differences
 
 | Area | Greg's design | Our design |
