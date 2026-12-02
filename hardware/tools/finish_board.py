@@ -25,8 +25,8 @@ def main():
         raise RuntimeError('Board already has pours; do not add them twice')
     ground=board.FindNet('GND')
     primary=board.FindNet(aliases['X10A_GND'])
-    from pump_relay import MAIN_GROUND_POLYGON
-    mainpoly=MAIN_GROUND_POLYGON
+    mainpoly=[(50.5,85.5),(83,85.5),(83,45.5),(184.5,45.5),
+              (184.5,179.5),(50.5,179.5)]
     primarypoly=[(50.5,45.5),(79.5,45.5),(79.5,70.5),(84.8,70.5),(84.8,81.5),(50.5,81.5)]
     for layer in [pcb.F_Cu,pcb.B_Cu]:
         polygon_zone(board,mainpoly,layer,ground)
@@ -40,10 +40,6 @@ def main():
             # Adjacent primary supply/signal pads can leave the bottom
             # thermal island detached; join the through-hole ground solidly.
             footprint.FindPadByNumber('5').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
-        if footprint.GetReference()=='J3':
-            # The sensor connector sits beside the long 3V3 feed; a solid
-            # join keeps its bottom ground land attached to the main plane.
-            footprint.FindPadByNumber('3').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
         # The C6 perimeter ground lands are small; join them directly to the
         # plane instead of forcing two thermal spokes between signal traces.
         if footprint.GetReference()=='U1':

@@ -8,8 +8,7 @@ def populate(c):
     pins = dict(ground, **{'3':'+3V3','6':'P1P2_ENABLE','8':'ESP_EN',
         '12':'P1P2_TX','13':'P1P2_RX',
         '22':'BOOT_IO8','23':'BOOT_IO9',
-        '24':'X10A_TX','25':'X10A_RX','26':'ONEWIRE','27':'PUMP_PWM',
-        '28':'PUMP_RELAY','30':'UART0_RX','31':'UART0_TX'})
+        '24':'X10A_TX','25':'X10A_RX','30':'UART0_RX','31':'UART0_TX'})
     def add(ref,sym,value,fp,nets,x,y,angle=0,bom=True):
         c.add(ref,sym,value,fp,nets,0,0,x,y,angle,bom)
     add('U1','ESP32_C6_MINI_1','ESP32-C6-MINI-1-H8','ESP32_C6_MINI_1',pins,120,51.2)
@@ -33,7 +32,7 @@ def populate(c):
 
 
 def layout(l):
-    l.note('ESP32-C6-MINI-1 — UART firmware installation and direct pump control',20.32,17.78,2)
+    l.note('ESP32-C6-MINI-1 — Daikin interfaces and UART firmware installation',20.32,17.78,2)
     l.note('GPIO4/5/15 reserved; GPIO8/9 used only for boot. Hold BOOT, tap RESET, release BOOT to download.',20.32,27.94,1.1)
     l.place('U1',96.52,78.74)
     l.place('C31',43.18,44.45); l.place('C32',60.96,44.45)
@@ -53,7 +52,7 @@ def layout(l):
     l.join('U1.23','R34.2',(73.66,86.36),(73.66,127),(157.48,127))
     l.join('SW2.2','R34.2',(165.1,104.14),(165.1,97.79),(157.48,97.79))
     l.place('TP2',132.08,69.85)
-    l.note('C6 GPIO18/19: X10A TX/RX; GPIO21: inverted pump PWM; GPIO22: pump relay.',20.32,121.92,1.1)
+    l.note('C6 GPIO18/19: X10A TX/RX; GPIO20/21/22 are unused.',20.32,121.92,1.1)
 
     l.note('POWER — P1/P2 supply; fit JP3 to power the controller',20.32,132.08,1.4)
     l.place('JP3',40.64,148.59,mirror='y')
@@ -69,7 +68,7 @@ def layout(l):
     l.join('R10.2','U1.13',(55.88,l.p('U1.13')[1]))
     l.join('R12.2','U1.12',(68.58,l.p('U1.12')[1]))
     l.place('J15',365.76,151.13)
-    l.note('UART0 firmware install: GND / TX / RX / 3V3 (reference only). Cross adapter TX/RX.\nUse 3.3 V logic; power the board from P1/P2 with JP3 fitted.\nGPIO22 HIGH turns the pump relay on. Set its output LOW before enabling output; R50 keeps the relay off during MCU reset.',20.32,198.12,1.05)
+    l.note('UART0 firmware install: GND / TX / RX / 3V3 (reference only). Cross adapter TX/RX.\nUse 3.3 V logic; power the board from P1/P2 with JP3 fitted.',20.32,198.12,1.05)
 
     # Keep regulator and power-flag fields clear of wires and neighbouring parts.
     from sexpr import prop, parse

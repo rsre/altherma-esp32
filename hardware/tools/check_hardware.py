@@ -22,17 +22,6 @@ def check_netlist():
     logical={actual:name for name,actual in aliases.items()}
     nets={pin:logical.get(name,name) for pin,name in pins.items()}
     expected={
-        ('Q4','1'):'RELAY_GATE',('Q4','2'):'GND',('Q4','3'):'RELAY_COIL_LOW',
-        ('R49','1'):'PUMP_RELAY',('R49','2'):'RELAY_GATE',
-        ('R50','1'):'RELAY_GATE',('R50','2'):'GND',
-        ('K1','1'):'VRELAY_EXT',('K1','8'):'RELAY_COIL_LOW',
-        ('K1','3'):'PUMP_L_IN',('K1','6'):'PUMP_L_IN',
-        ('K1','4'):'PUMP_L_OUT',('K1','5'):'PUMP_L_OUT',
-        ('D8','1'):'VRELAY_EXT',('D8','2'):'RELAY_COIL_LOW',
-        ('J10','1'):'PUMP_L_IN',('J10','2'):'PUMP_L_OUT',
-        ('J11','1'):'VRELAY_EXT',('J11','2'):'GND',
-        ('C40','1'):'VRELAY_EXT',('C40','2'):'GND',
-        ('C41','1'):'VRELAY_EXT',('C41','2'):'GND',
         ('TP1','1'):'+3V3_BUCK',('TP2','1'):'P1P2_RX',
         ('J15','1'):'GND',('J15','2'):'UART0_TX',('J15','3'):'UART0_RX',('J15','4'):'+3V3',
         ('U1','30'):'UART0_RX',('U1','31'):'UART0_TX',
@@ -43,7 +32,6 @@ def check_netlist():
         ('U16','1'):'HBS_VCC',('U16','2'):'HBS_DOUT',('U16','3'):'GND',('U16','4'):'GND',
         ('U16','8'):'+3V3',('U16','7'):'P1P2_RX',('U16','5'):'GND',
         ('R16','1'):'HBS_VCC',('R16','2'):'HBS_DOUT',
-        ('U1','28'):'PUMP_RELAY',('U1','26'):'ONEWIRE',
         ('JP3','1'):'+3V3_BUCK',('JP3','2'):'+3V3',
         ('U3','1'):'+3V3_BUCK',('U3','2'):'HBS_VRAW',('U3','3'):'HBS_VRAW',
         ('U3','4'):'GND',('U3','5'):'BUCK_SW',('U3','6'):'BUCK_BST',
@@ -65,8 +53,8 @@ def check_netlist():
     }
     for pin,net in expected.items():
         assert nets.get(pin)==net,(pin,nets.get(pin),net)
-    for pin in ['17','18']:
-        assert nets['U1',pin].startswith('unconnected-'),('USB pin connected',pin)
+    for pin in ['17','18','26','27','28']:
+        assert nets['U1',pin].startswith('unconnected-'),('Unused GPIO connected',pin)
     assert nets['U16','6'].startswith('unconnected-')
     assert {pin for pin,net in nets.items() if net=='P1P2_ENABLE'}=={('U1','6'),('U15','3'),('R11','2')}
     for ref,power in [('C15','+3V3'),('C16','HBS_VCC'),('C17','HBS_VCC'),('C18','+3V3')]:
@@ -79,27 +67,21 @@ def check_netlist():
     assert crossing=={'U5'},crossing
     assert aliases['X10A_GND']!=aliases['GND']
     assert not any('USB' in name for name in aliases),aliases
-    assert not any(p['sheet']=='usb' for p in design)
+    assert {p['sheet'] for p in design}=={'controller','p1p2','x10a','hbs'}
+    assert not any(name.startswith(('PUMP_','PWM_','TEMP_','RELAY_','VRELAY','ONEWIRE')) for name in aliases)
     assert not ({p['ref'] for p in design} & {'U7','D11','C30','C34','Q6','R54','R55','R51'})
     assert {p['ref'] for p in design if p['ref'].startswith('TP')}=={'TP1','TP2'}
     assert aliases['+3V3_BUCK'] != aliases['+3V3'], 'JP3 must disconnect the controller'
-    mains={aliases[n] for n in ['PUMP_L_IN','PUMP_L_OUT']}
-    assert mains.isdisjoint({aliases[n] for n in ['GND','X10A_GND','+3V3','VRELAY_EXT']})
-    assert {ref for (ref,pin),name in pins.items() if name in mains}=={'K1','J10'}
-    assert {pin for pin,name in nets.items() if name=='VRELAY_EXT'}=={('J11','1'),('K1','1'),('D8','1'),('C40','1'),('C41','1')}
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())
     fitted={ref for line in manifest['parts'] for ref in line['references']}
     assert fitted=={p['ref'] for p in design if not p['ref'].startswith('TP')}
     values={c.get('ref'):c.findtext('value') for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
+    assert set(values)=={p['ref'] for p in design}, 'Schematic and design component lists differ'
     for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R15':'180k 1%',
                       'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
-                      'U15':'CA-IS3720HS','U16':'CA-IS3720HS','U3':'AP63203WU-7','R11':'20k 1%',
-                      'K1':'G5RL-1A-E-HR-DC5','Q4':'AO3400A','R49':'100R 1%','R50':'100k 1%'}.items():
+                      'U15':'CA-IS3720HS','U16':'CA-IS3720HS','U3':'AP63203WU-7','R11':'20k 1%'}.items():
         assert values[ref]==value,(ref,values[ref])
-    return dict(pump_relay='K1 normally open; GPIO22 HIGH energizes; R50 pulls gate LOW during reset',
-                pump_coil_supply='J11 external regulated 5V >=150mA; no Daikin coil-power feed',
-                pump_mains='J10.1 fused live in; J10.2 switched live out; neutral/PE off board',
-                pump_restart_minimum_off_seconds=60,
+    return dict(scope='Daikin P1/P2 and X10A only',unused_gpios=[20,21,22],
                 barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
                 purchasing_lines=len(manifest['parts']),programming='J15 UART0, 3.3 V logic',
                 controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP3 disconnect',hbs_signal_isolators=['U15','U16'],
@@ -110,7 +92,7 @@ def check_netlist():
                 supply_probe_access='J15.1 GND; J15.4 +3V3 after JP3')
 
 
-def negative_control(cli,mains=False):
+def negative_control(cli):
     import pcbnew as pcb
     from sexpr import parse,dump,child
     from circuit_nets import verified_netlist
@@ -125,9 +107,9 @@ def negative_control(cli,mains=False):
                (node[0]=='zone' and child(node,'keepout') is None)))]
         path=folder/'altherma.kicad_pcb';path.write_text(dump(tree)+'\n')
         board=pcb.LoadBoard(str(path));ids=[]
-        pair=[('PUMP_L_IN',145),('GND',150)] if mains else [('X10A_GND',155),('GND',157)]
-        minimum=8 if mains else 3
-        gap=4.8 if mains else 1.8
+        pair=[('X10A_GND',155),('GND',157)]
+        minimum=3
+        gap=1.8
         for name,y in pair:
             t=pcb.PCB_TRACK(board);t.SetNet(board.FindNet(aliases[name]));t.SetLayer(pcb.F_Cu)
             t.SetWidth(pcb.FromMM(.2));t.SetStart(pcb.VECTOR2I(pcb.FromMM(160),pcb.FromMM(y)))
@@ -150,7 +132,6 @@ def main():
     report=dict(status='passed',connectivity=check_netlist())
     if args.negative_control:
         report['isolation_drc_negative_control']=negative_control(args.kicad_cli)
-        report['pump_mains_drc_negative_control']=negative_control(args.kicad_cli,mains=True)
     (OUT/'review/hardware-validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

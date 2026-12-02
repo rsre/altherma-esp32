@@ -1,11 +1,11 @@
 # LCSC sourcing
 
-All **88 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **39 purchasing lines**. The selections
+All **64 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **31 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). H8 module, HBS isolator, AP63203 and onboard pump-relay selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). H8 module, HBS isolator and AP63203 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -14,15 +14,10 @@ PCB footprints carry hidden `Manufacturer`, `MPN`, `LCSC` and `LCSC URL` fields.
 These selections concern LCSC's distributable parts; they do not establish
 JLCPCB assembly availability or assembly-service eligibility.
 
-The five temperature branches use J3–J7 with R61–R65. The two
-additional branches reuse the existing JST EH connector and 100 Ω resistor
-selections, sharing the existing purchasing lines.
-
-The onboard pump relay uses GPIO22 through a new AO3400A MOSFET driver.
-K1, Q4 and J10 were checked on 1 December 2026: immediate LCSC stock was
-57, 566345 and 1165 respectively. Their own UTC timestamps and source hashes
-are recorded in the manifest. C40/C41, D8 and R49 reuse existing selections.
-See [pump relay wiring and validation limits](PUMP-RELAY.md). U6, R30, R31, C33 and J13 are omitted from the BOM.
+The BOM covers the Daikin P1/P2 and X10A interfaces, controller and UART
+programming connection. The pump relay/PWM circuits and all five temperature
+sensor branches are removed from the schematic, PCB and purchasing lists.
+The existing stock snapshots for retained components are unchanged.
 
 ## Substitutions that affect the design
 
@@ -36,10 +31,6 @@ See [pump relay wiring and validation limits](PUMP-RELAY.md). U6, R30, R31, C33 
 | L1 | MetalLions MNR6028T4R7MT | [C18222083](https://www.lcsc.com/product-detail/C18222083.html) | 4.7 µH ±20%, Isat ≥3 A, DCR ≤39 mΩ; manufacturer land dimensions |
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | New manufacturer-sized lands; top two contacts common, bottom two contacts common |
 | C1–C4 | PSA FS43X226K500ERG | [C22388553](https://www.lcsc.com/product-detail/C22388553.html) | Retains 22 µF / 50 V X7R; footprint grows from 1210 to 1812 |
-| K1 | Omron G5RL-1A-E-HR-DC5 | [C113250](https://www.lcsc.com/product-detail/C113250.html) | 5 V / 80 mA coil, normally-open high-inrush contacts; six-pin manufacturer footprint |
-| Q4 | Alpha & Omega AO3400A | [C20917](https://www.lcsc.com/product-detail/C20917.html) | Logic-level MOSFET replaces the relay-input NPN; G/S/D = 1/2/3; R49 now 100 Ω, R50 remains 100 kΩ; R51 removed |
-| J10 | KEFA KF128-7.62-2P | [C474956](https://www.lcsc.com/product-detail/C474956.html) | 7.62 mm mains screw terminal replaces the three-pin relay-module connector; live input / switched-live output |
-| Q5 | Nexperia PMBT3904,215 | [C8667](https://www.lcsc.com/product-detail/C8667.html) | Pump PWM only; unchanged SOT23 base/emitter/collector mapping |
 
 U5 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
 
@@ -47,7 +38,8 @@ U5 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
 
 U1's H8 selection uses the same pin definitions and recommended land pattern
 as the N4 in the [Espressif module datasheet](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf).
-The 3.3 V supply, reset/boot circuitry, antenna exclusion and routing are retained.
+The 3.3 V supply, reset/boot circuitry and antenna exclusion are retained.
+The PCB is currently unrouted following manual placement edits.
 Firmware must configure 8 MB flash and a matching partition table to use the
 additional capacity. The higher module temperature rating does not establish
 the board's operating temperature range. LCSC's live product-page inventory
@@ -97,7 +89,7 @@ range; Table 2 gives 3.9 µH as a typical AP63203 choice. At 24 V input,
 4.7 µH gives about 0.55 A nominal ripple at 1.1 MHz. The 4 ms soft start
 charges 76 µF nominal combined output/MCU bulk capacitance at about 63 mA
 before load current (bias and tolerance reduce actual capacitance). Verify
-startup, ripple and Wi-Fi/sensor load transients on hardware.
+startup, ripple and Wi-Fi load transients on hardware.
 
 LCSC’s live product page reported **zero immediate stock** for C780769 at the
 new record’s timestamp. Recheck or obtain that exact MPN before ordering;
@@ -126,16 +118,11 @@ Test points, mounting holes and the RS logo are PCB features and do not require 
 External assemblies not implied by the PCB order list:
 
 - Cable housings/crimp contacts
-- DS18B20 probes
-- External regulated 5 V coil supply
-- Mains fuse/holder, disconnect, neutral/PE terminals, enclosure and strain relief
-- Pump
 
 ## Source documents and maintenance
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
-AP63203, CA-IS3720, TS5215A, MNR6028, SMBJ TVS, the 1812 capacitor, G5RL,
-AO3400A and KF128. The WITA manual is in [docs/pump](../../docs/pump/).
+AP63203, CA-IS3720, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
 PDFs for removed USB components and the former LDO are retained as historical references.
 
 LCSC part pages and datasheet URLs for every other selected line are in the

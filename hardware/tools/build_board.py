@@ -36,10 +36,7 @@ def sync_dsn_netclasses(path,aliases=None):
                 if depth==0:
                     end=start+token.end();break
         spans.append((start,end,parse(source[start:end])))
-    from pump_relay import MAINS_NETS
-    groups=[('Power',power_nets,650,150),
-            ('Relay coil',[aliases.get(n,n) for n in ['VRELAY_EXT','RELAY_COIL_LOW']],650,150),
-            ('Pump mains',[aliases.get(n,n) for n in MAINS_NETS],1500,3000)]
+    groups=[('Power',power_nets,650,150)]
     assigned={n for _,names,_,_ in groups for n in names}
     original=next(n for _,_,n in spans if n[1]=='kicad_default')
     members={n for _,_,c in spans for n in c[2:] if not isinstance(n,list)}
@@ -95,16 +92,6 @@ def polygon_zone(board, points, layer, net=None, keepout=False):
         pos=v(x,y); poly.Append(pos.x,pos.y)
     board.Add(zone)
     return zone
-
-
-def interface_legends(board):
-    for xx in [144,160,176]:
-        text(board,'1:3V3 2:DQ 3:G',xx,79.5,.8)
-    for xx in [130,150]:
-        text(board,'1:3V3 2:DQ 3:G',xx,159,.8)
-    text(board,'1:L IN  2:L OUT',78,175,.8)
-    text(board,'1:+5 2:G',125,177,.8)
-    text(board,'1:PWM 2:G',178,116,.8)
 
 
 def main():
@@ -199,10 +186,6 @@ def main():
         raw=polygon_zone(board,[(55,86),(75,86),(75,118),(55,118)],layer,keepout=True)
         raw.SetDoNotAllowTracks(False)
 
-    from pump_relay import BARRIERS
-    for layer in [pcb.F_Cu,pcb.B_Cu]:
-        for poly in BARRIERS: polygon_zone(board,poly,layer,keepout=True)
-
     text(board,'ALTHERMA / ESP32-C6',133,118,1.8)
     text(board,'REV 0.6 — ENGINEERING DRAFT',133,121,1)
     text(board,'POWER: P1/P2',131,125,.9)
@@ -211,17 +194,8 @@ def main():
     text(board,'DAIKIN POWER JP3',117,82,.8)
     text(board,'RESET',128,73,.8); text(board,'BOOT',140,69,.8)
     text(board,'UART0',154,85.5,.8)
-    text(board,'TEMP 1',150,66,.8); text(board,'TEMP 3',164,65,.8)
-    text(board,'TEMP 5',176,66,.8)
-    text(board,'TEMP 2',130,174,.8); text(board,'TEMP 4',150,174,.8)
-    text(board,'PWM / GND',176,104,.8)
-    text(board,'5V COIL SUPPLY',126,141,.8)
-    text(board,'PUMP 230VAC',77,158,.9)
-    text(board,'LIVE CONTACTS',77,145,.9)
-    text(board,'8mm MAINS / LV',109.5,166,.8,pcb.F_SilkS,90)
     text(board,'X10A_GND ISOLATED',68,80,.8,pcb.B_SilkS)
     text(board,'VERIFY PINOUTS AND CURRENT BUDGET BEFORE USE',114,60,.8,pcb.Dwgs_User)
-    interface_legends(board)
     from logo_footprint import add_logo
     add_logo(board)
     title=board.GetTitleBlock(); title.SetTitle('Altherma ESP32-C6 controller — engineering draft')
@@ -248,8 +222,6 @@ def main():
     sheets=children(parse((OUT/'altherma.kicad_sch').read_text()), 'sheet')
     project['sheets']=[[uid('controller'),'altherma']]+[
         [child(sheet,'uuid')[1],prop(sheet,'Sheetname')[2]] for sheet in sheets]
-    from pump_relay import configure_project
-    configure_project(project,aliases)
     project_path.write_text(json.dumps(project,indent=2)+'\n')
     primary_names=[aliases[n] for n in ['X10A_5V','X10A_GND','DAIKIN_TX','DAIKIN_RX']]+['unconnected-(J2-Pin_4-Pad4)']
     primary='('+' || '.join("A.NetName == '"+n+"'" for n in primary_names)+')'
@@ -259,9 +231,6 @@ def main():
         '  (constraint clearance (min 3mm)))\n'
         '(rule "General hole clearance"\n'
         '  (constraint hole_clearance (min 0.25mm)))\n')
-    from pump_relay import rules as pump_rules
-    rulepath=OUT/'altherma.kicad_dru'
-    rulepath.write_text(rulepath.read_text()+pump_rules(aliases))
     from c6_routing import preroute
     preroute(board,aliases)
     pcb.SaveBoard(str(OUT/'altherma.kicad_pcb'),board)

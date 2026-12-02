@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build simplified STEP package models for U2, L1, K1 and J10 from their datasheets.
+"""Build simplified STEP package models for U2 and L1 from their datasheets.
 
 Requires the OCP module (cadquery-ocp). Run from any directory with a Python
-interpreter that provides it. The four generated local STEP files are overwritten.
+interpreter that provides it. The two generated local STEP files are overwritten.
 These are package envelopes with terminals, not manufacturer assembly models.
 """
 from pathlib import Path
@@ -87,32 +87,6 @@ def mnr6028():
     return [('MNR6028_ferrite_body', body, FERRITE), *terminals]
 
 
-def g5rl():
-    # docs/lcsc/G5RL.pdf p5: 29 x 12.7 x 15.7 mm maximum envelope.
-    # Coordinates match the local TOP-view footprint, with 3D +Y reversed.
-    solids=[('G5RL_insulating_case',box(-26.7,-10.1,0,29,12.7,15.7),MOLD)]
-    for number,x,y in [('1',0,0),('8',0,-7.5),('3',-20,0),('6',-20,-7.5),('4',-25,0),('5',-25,-7.5)]:
-        width,depth=(.5,.5) if number in ['1','8'] else (.43,1)
-        solids.append((f'Pin_{number}',box(x-width/2,y-depth/2,-3.5,width,depth,3.5),TIN))
-    return solids
-
-
-def kf128():
-    # docs/lcsc/KF128-7.62.pdf: pitch 7.62, 15.24 x 10.5, height 14.1.
-    # Openings/screw appearance are illustrative; envelope/pins follow drawing.
-    body=box(-3.81,-5.2,0,15.24,10.5,14.1)
-    solids=[]
-    for number,x in [('1',0),('2',7.62)]:
-        body=BRepAlgoAPI_Cut(body,box(x-1.6,-5.3,3,3.2,3.5,4)).Shape()
-        solids.append((f'Pin_{number}',box(x-.45,-.4,-4.3,.9,.8,4.3),TIN))
-        recess=BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x,0,11.5),gp_Dir(0,0,1)),2,3).Shape()
-        body=BRepAlgoAPI_Cut(body,recess).Shape()
-        screw=BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x,0,12.6),gp_Dir(0,0,1)),1.6,1.5).Shape()
-        screw=BRepAlgoAPI_Cut(screw,box(x-2,-.25,13.7,4,.5,.5)).Shape()
-        solids.append((f'Screw_{number}',screw,TIN))
-    return [('KF128_insulating_body',body,(.08,.38,.16)),*solids]
-
-
 def write_step(path, solids):
     document = TDocStd_Document(TCollection_ExtendedString(path.stem))
     shapes = XCAFDoc_DocumentTool.ShapeTool_s(document.Main())
@@ -135,5 +109,3 @@ if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     write_step(OUT / 'CA-IF42088.step', qfn24())
     write_step(OUT / 'MNR6028.step', mnr6028())
-    write_step(OUT / 'G5RL-1A-E-HR.step', g5rl())
-    write_step(OUT / 'KF128-7.62-2P.step', kf128())

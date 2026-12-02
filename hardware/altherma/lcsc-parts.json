@@ -2,7 +2,7 @@
   "schema_version": 1,
   "checked_at": "2026-11-27T23:30:26+00:00",
   "stock_source": "LCSC product-detail __NEXT_DATA__.props.pageProps.webData.overseasStockVO.shipImmediately",
-  "scope": "PCB components only; copper test points, mounting holes and board logo need no component purchase. External relay modules, pump, sensors, cables and mating housings are not included.",
+  "scope": "Daikin controller PCB components only; copper test points, mounting holes and board logo need no component purchase. Cables and mating housings are not included.",
   "parts": [
     {
       "references": [
@@ -136,44 +136,10 @@
     },
     {
       "references": [
-        "Q5"
-      ],
-      "lcsc": "C8667",
-      "manufacturer": "Nexperia",
-      "mpn": "PMBT3904,215",
-      "package": "SOT-23",
-      "url": "https://www.lcsc.com/product-detail/C8667.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f1f21de9af9a3906d81205cadea09879.pdf?productCode=C8667",
-      "stock": 6580,
-      "minimum_order": 20,
-      "order_multiple": 20,
-      "specifications": {
-        "Operating Temperature": "-65℃~+150℃",
-        "Current - Collector Cutoff": "50nA",
-        "Transition frequency(fT)": "300MHz",
-        "Collector - Emitter Voltage VCEO": "40V",
-        "Emitter-Base Voltage VEBO": "6V",
-        "DC Current Gain": "100",
-        "Pd - Power Dissipation": "250mW",
-        "Current - Collector(Ic)": "200mA",
-        "Configuration": "Standalone",
-        "Number": "1 NPN",
-        "type": "NPN",
-        "Vce Saturation(VCE(sat))": "200mV"
-      },
-      "evidence_sha256": "1f7479ca6846d5aeffa0ace37bf2bfe12330b5e6239150dd909901c4150832a6",
-      "value": "PMBT3904,215",
-      "note": "SOT23: 1 base, 2 emitter, 3 collector; same circuit as the previous MMBT3904.",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
         "D1",
         "D2",
         "D3",
-        "D4",
-        "D8"
+        "D4"
       ],
       "lcsc": "C2480",
       "manufacturer": "MDD(Microdiode Semiconductor)",
@@ -329,8 +295,7 @@
         "C15",
         "C16",
         "C17",
-        "C18",
-        "C41"
+        "C18"
       ],
       "lcsc": "C49678",
       "manufacturer": "YAGEO",
@@ -461,8 +426,7 @@
         "C13",
         "C14",
         "C35",
-        "C10",
-        "C40"
+        "C10"
       ],
       "lcsc": "C309062",
       "manufacturer": "Samsung Electro-Mechanics",
@@ -703,8 +667,7 @@
     },
     {
       "references": [
-        "R10",
-        "R60"
+        "R10"
       ],
       "lcsc": "C17673",
       "manufacturer": "UNI-ROYAL",
@@ -762,95 +725,7 @@
     },
     {
       "references": [
-        "R52"
-      ],
-      "lcsc": "C17513",
-      "manufacturer": "UNI-ROYAL",
-      "mpn": "0805W8F1001T5E",
-      "package": "0805",
-      "url": "https://www.lcsc.com/product-detail/C17513.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17513",
-      "stock": 30447800,
-      "minimum_order": 100,
-      "order_multiple": 100,
-      "specifications": {
-        "Power(Watts)": "125mW",
-        "Resistance": "1kΩ",
-        "Voltage Rating": "150V",
-        "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "±100ppm/℃",
-        "Tolerance": "±1%",
-        "Operating Temperature": "-55℃~+155℃"
-      },
-      "evidence_sha256": "42f8e38f949c126bbd5494570068c5bbf52733ed8e543589e88992fa2ec04588",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00",
-      "value": "1k 1%"
-    },
-    {
-      "references": [
-        "R50",
-        "R53"
-      ],
-      "lcsc": "C149504",
-      "manufacturer": "UNI-ROYAL",
-      "mpn": "0805W8F1003T5E",
-      "package": "0805",
-      "url": "https://www.lcsc.com/product-detail/C149504.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504",
-      "stock": 561400,
-      "minimum_order": 100,
-      "order_multiple": 100,
-      "specifications": {
-        "Power(Watts)": "125mW",
-        "Resistance": "100kΩ",
-        "Voltage Rating": "150V",
-        "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "±100ppm/℃",
-        "Tolerance": "±1%",
-        "Operating Temperature": "-55℃~+155℃"
-      },
-      "evidence_sha256": "f333992c6c9ae255cc664ddf21e7846eb6c196edb344650eca935d82220f7d85",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00",
-      "value": "100k 1%"
-    },
-    {
-      "references": [
-        "R61",
-        "R63",
-        "R65",
-        "R62",
-        "R64",
-        "R49"
-      ],
-      "lcsc": "C17408",
-      "manufacturer": "UNI-ROYAL",
-      "mpn": "0805W8F1000T5E",
-      "package": "0805",
-      "url": "https://www.lcsc.com/product-detail/C17408.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17408",
-      "stock": 3246200,
-      "minimum_order": 100,
-      "order_multiple": 100,
-      "specifications": {
-        "Power(Watts)": "125mW",
-        "Resistance": "100Ω",
-        "Voltage Rating": "150V",
-        "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "±100ppm/℃",
-        "Tolerance": "±1%",
-        "Operating Temperature": "-55℃~+155℃"
-      },
-      "evidence_sha256": "94c2e6e55bb37867b6765273976da49305d7e3f321e5e97ea97227a1798797ab",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
-        "J1",
-        "J11",
-        "J12"
+        "J1"
       ],
       "lcsc": "C160262",
       "manufacturer": "JST",
@@ -918,47 +793,6 @@
         "Pin Structure": "1x5P"
       },
       "evidence_sha256": "c32b50ff7889a3eb3cabb1d3169fcc45b320b3d4ccb380aa075f54b819a97214",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
-        "J3",
-        "J5",
-        "J7",
-        "J4",
-        "J6"
-      ],
-      "lcsc": "C160259",
-      "manufacturer": "JST",
-      "mpn": "B3B-EH-A(LF)(SN)",
-      "package": "Through Hole,P=2.5mm",
-      "url": "https://www.lcsc.com/product-detail/C160259.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259",
-      "stock": 6900,
-      "minimum_order": 10,
-      "order_multiple": 10,
-      "specifications": {
-        "Connector Type": "Through Hole",
-        "Reference Series": "EH",
-        "Voltage Rating (Max)": "250V",
-        "Contact Material": "Brass",
-        "Number of PINs Per Row": "3",
-        "Number of Rows": "1",
-        "Pitch": "2.5mm",
-        "Flame Retardant Rating": "UL94V-0",
-        "Current Rating": "3A",
-        "Supplementary Features": "Kinked Pin",
-        "Operating Temperature": "-25℃~+85℃",
-        "Contact Plating": "Tin",
-        "Number of PINs": "3P",
-        "Plastic Material": "PA66",
-        "Color": "White",
-        "X-Length of Bottom Edge on Board (Spacing Line)": "10mm",
-        "Row Spacing": "-",
-        "Pin Structure": "1x3P"
-      },
-      "evidence_sha256": "d3b3a6614cb811403ecdcdd4abb1736d97310129c365d75c9c5b7aed59530747",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },
@@ -1095,63 +929,6 @@
         "Supply Voltage": "2.5V to 5.5V"
       },
       "note": "Same C428882 fitted as U1/U2 in Greg Davill hb-bob r1.0 assembly BOM. Default HIGH is required for DIN/RST startup. Shared P1/P2 supply return bypasses whole-board galvanic isolation."
-    },
-    {
-      "references": [
-        "K1"
-      ],
-      "lcsc": "C113250",
-      "manufacturer": "OMRON",
-      "mpn": "G5RL-1A-E-HR-DC5",
-      "package": "G5RL_1A_E_HR",
-      "url": "https://www.lcsc.com/product-detail/C113250.html",
-      "datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5rl.pdf",
-      "stock": 57,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "checked_at": "2026-12-01T15:08:32+00:00",
-      "evidence_sha256": "c743989f0b3817ad10f6732f636010d6b8692152165ae6a9b72d25a2b12bfa15",
-      "value": "G5RL-1A-E-HR-DC5",
-      "footprint": "G5RL_1A_E_HR",
-      "note": "5V 80mA coil; SPST NO; high-inrush model. Six physical pins: coil 1/8, COM 3/6, NO 4/5. Both pins of each contact wired. Relay ratings do not rate the assembled PCB."
-    },
-    {
-      "references": [
-        "Q4"
-      ],
-      "lcsc": "C20917",
-      "manufacturer": "Alpha & Omega Semiconductor",
-      "mpn": "AO3400A",
-      "package": "SOT23",
-      "url": "https://www.lcsc.com/product-detail/C20917.html",
-      "datasheet": "https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf",
-      "stock": 566345,
-      "minimum_order": 5,
-      "order_multiple": 1,
-      "checked_at": "2026-12-01T15:08:32+00:00",
-      "evidence_sha256": "c16772b0da31e21584bb1e9b3c91e14b1b2866ff281c2f2cc91623749e7280c0",
-      "value": "AO3400A",
-      "footprint": "SOT23",
-      "note": "G=1 S=2 D=3; 30V N-MOSFET, RDS(on) specified at 2.5V gate; drives 80mA coil from 3.3V GPIO through 100 ohms, with 100k pulldown."
-    },
-    {
-      "references": [
-        "J10"
-      ],
-      "lcsc": "C474956",
-      "manufacturer": "Cixi Kefa Elec",
-      "mpn": "KF128-7.62-2P",
-      "package": "KF128_7.62_2P",
-      "url": "https://www.lcsc.com/product-detail/C474956.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/2bd9ccda2e0f72df8237e78ea70a6d85.pdf?productCode=C474956",
-      "stock": 1165,
-      "minimum_order": 5,
-      "order_multiple": 1,
-      "checked_at": "2026-12-01T15:08:32+00:00",
-      "evidence_sha256": "74466cd8480bd35beae683e165d61c9f270b88f8da33835893d8a6237066073a",
-      "value": "PUMP LIVE IN / OUT",
-      "footprint": "KF128_7.62_2P",
-      "note": "7.62mm pitch, 1.4mm PCB drill. Manufacturer rating 300V/10A UL, 450V/24A IEC OVC III PD3. Pin1 fused LIVE IN, pin2 LIVE OUT. Neutral and PE bypass PCB."
     }
   ],
   "accessories": [

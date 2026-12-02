@@ -5,7 +5,7 @@
 	(uuid "a75c1872-2d39-547a-a2b5-d08d69772e81")
 	(paper "A3")
 	(title_block
-		(title "Altherma ESP32 — Controller and pump control")
+		(title "Altherma ESP32 — Daikin controller")
 		(date "2026-11-28")
 		(rev "0.6 DRAFT")
 		(comment 1 "Engineering prototype — verify on bench before connecting to heat pump")
@@ -3162,17 +3162,14 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "ESP32-C6-MINI-1 — UART firmware installation and direct pump control"
-		(exclude_from_sim no)
-		(at 20.32 17.78 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left)
-		)
-		(uuid "1eeb14c2-2f4d-548d-abf7-6e5372a32002")
-	)
+	(text "ESP32-C6-MINI-1 — Daikin interfaces and UART firmware installation"
+  (exclude_from_sim no)
+  (at 20.32 17.78 0)
+  (effects
+    (font
+      (size 2 2))
+    (justify left))
+  (uuid "1eeb14c2-2f4d-548d-abf7-6e5372a32002"))
 	(text "UART0 firmware install: GND / TX / RX / 3V3 (reference only). Use a 3.3 V logic adapter.\nBoard power comes from P1/P2 with JP3 fitted; cross adapter TX/RX."
 		(exclude_from_sim no)
 		(at 264.414 56.388 0)
@@ -3414,16 +3411,7 @@
 		)
 		(uuid "0328e643-8062-47c2-8e20-3fbc8387713c")
 	)
-	(wire
-		(pts
-			(xy 232.41 114.3) (xy 237.49 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0b8595a5-bf5c-51da-8c08-29a66c6b9561")
-	)
+
 	(wire
 		(pts
 			(xy 200.66 116.84) (xy 200.66 132.08)
@@ -3554,16 +3542,7 @@
 		)
 		(uuid "3f3c03ff-cdba-4607-b07b-894045653fd9")
 	)
-	(wire
-		(pts
-			(xy 232.41 119.38) (xy 237.49 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "400a15c2-df0f-540f-9187-f7fac14f14b2")
-	)
+
 	(wire
 		(pts
 			(xy 146.05 91.44) (xy 146.05 93.98)
@@ -3954,16 +3933,7 @@
 		)
 		(uuid "e250f240-70d1-5042-b5e8-af4503ebff97")
 	)
-	(wire
-		(pts
-			(xy 232.41 116.84) (xy 237.49 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eab83a25-bea6-5455-b4d9-6ce18a25f4ba")
-	)
+
 	(wire
 		(pts
 			(xy 161.29 71.12) (xy 181.61 71.12)
@@ -4148,28 +4118,7 @@
 			)
 		)
 	)
-	(global_label "ONEWIRE"
-		(shape input)
-		(at 237.49 114.3 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "7b3611d6-a527-50b5-b507-462f136648ac")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 237.49 114.3 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+
 	(global_label "+3V3"
 		(shape input)
 		(at 284.48 76.2 180)
@@ -4192,28 +4141,7 @@
 			)
 		)
 	)
-	(global_label "PUMP_PWM"
-		(shape input)
-		(at 237.49 116.84 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "8ac9cef1-3c96-542d-a17b-e3819f317c9e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 237.49 116.84 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+
 	(global_label "+3V3"
 		(shape input)
 		(at 217.17 66.04 90)
@@ -4302,28 +4230,7 @@
 			)
 		)
 	)
-	(global_label "PUMP_RELAY"
-		(shape input)
-		(at 237.49 119.38 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left)
-		)
-		(uuid "f15478ed-4578-564b-b635-2c6d9e9e1d16")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 237.49 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-	)
+
 	(global_label "X10A_TX"
 		(shape input)
 		(at 237.49 109.22 0)
@@ -6782,52 +6689,7 @@
 			)
 		)
 	)
-	(sheet
-		(at 270 215)
-		(size 90 25)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "4b8e271a-88db-5193-8b6d-f9cdce8cd9ba")
-		(property "Sheetname" "Pump relay, PWM and temperature sensors"
-			(at 270 214 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Sheetfile" "io.kicad_sch"
-			(at 270 241 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
-					(page "4")
-				)
-			)
-		)
-	)
+
 	(sheet
 		(at 50 215)
 		(size 90 25)
@@ -6875,51 +6737,39 @@
 		)
 	)
 	(sheet
-		(at 50 250)
-		(size 90 25)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "cc699dbe-f0ba-5775-9401-58a327f3bc51")
-		(property "Sheetname" "HBS digital signal interface"
-			(at 50 249 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Sheetfile" "hbs.kicad_sch"
-			(at 50 276 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(instances
-			(project "altherma"
-				(path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
-					(page "5")
-				)
-			)
-		)
-	)
+  (at 50 250)
+  (size 90 25)
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (dnp no)
+  (fields_autoplaced yes)
+  (stroke
+    (width 0.1524)
+    (type solid))
+  (fill
+    (color 0 0 0 0))
+  (uuid "cc699dbe-f0ba-5775-9401-58a327f3bc51")
+  (property "Sheetname" "HBS digital signal interface"
+    (at 50 249 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left)))
+  (property "Sheetfile" "hbs.kicad_sch"
+    (at 50 276 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects
+      (font
+        (size 1 1))
+      (justify left)))
+  (instances
+    (project "altherma"
+      (path "/a75c1872-2d39-547a-a2b5-d08d69772e81"
+        (page "4")))))
 	(sheet
 		(at 160 215)
 		(size 90 25)
@@ -6972,4 +6822,10 @@
 		)
 	)
 	(embedded_fonts no)
+
+  (no_connect (at 232.41 114.3) (uuid "e2b1f03c-c923-51fc-89fd-ba7f7fcfaea8"))
+
+  (no_connect (at 232.41 116.84) (uuid "fba3419b-b847-5afa-b992-ff753a05273a"))
+
+  (no_connect (at 232.41 119.38) (uuid "db4c02b5-a830-56f2-a9d2-879edc9e35aa"))
 )

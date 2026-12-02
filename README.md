@@ -1,6 +1,6 @@
 # Altherma ESP32 control
 
-Targeting a Daikin D6V7.
+Targeting a Daikin D6V7 through its P1/P2 and X10A interfaces.
 
 ## Features
 
@@ -10,9 +10,6 @@ Targeting a Daikin D6V7.
 - Connects also on port X10A for extra information.
 
 - 5 pin JST EH 2.5mm connector for X10A.
-- 5 powered DS18B20 temperature sensor connections on one shared bus.
-- 1 onboard high-inrush relay for the WITA Delta MIDI 40 pump mains, plus a separate PWM output.
-  See [relay wiring and external protection](hardware/altherma/PUMP-RELAY.md).
 
 ## Notes
 

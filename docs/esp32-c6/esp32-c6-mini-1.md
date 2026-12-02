@@ -42,9 +42,9 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 | 23 | GPIO9 | BOOT_IO9, 10 kΩ pull-up and SW2 to GND |
 | 24 | GPIO18 | X10A_TX to isolated UART |
 | 25 | GPIO19 | X10A_RX from isolated UART |
-| 26 | GPIO20 | ONEWIRE, five powered DS18B20 connectors (J3–J7) |
-| 27 | GPIO21 | PUMP_PWM, inverted by Q5 |
-| 28 | GPIO22 | PUMP_RELAY, through R49/Q4; HIGH turns the relay on |
+| 26 | GPIO20 | Unused; marked unconnected |
+| 27 | GPIO21 | Unused; marked unconnected |
+| 28 | GPIO22 | Unused; marked unconnected |
 | 30 | GPIO17 / RXD0 | UART0_RX, firmware installation header J15 pin 3 |
 | 31 | GPIO16 / TXD0 | UART0_TX, firmware installation header J15 pin 2; ROM logging allowed |
 | 5, 19, 29 | GPIO2, GPIO14, GPIO23 | Unused |
@@ -65,8 +65,7 @@ galvanically isolated from P1/P2. GPIO3 directly drives U15: LOW enables TX,
 HIGH disables it. Initialize the output latch HIGH before enabling the output;
 R11 is a 20 kΩ pull-up to 3.3 V and disables TX while GPIO3 is high impedance.
 Q6, R54 and R55 are removed. Firmware must use this active-low convention.
-X10A retains its separate UART isolation. J15, sensors and pump controls share
-controller/P1/P2 ground. Use an isolated UART adapter when the programming
+X10A retains its separate UART isolation. J15 shares controller/P1/P2 ground. Use an isolated UART adapter when the programming
 computer needs to remain isolated from that ground.
 
 - **SW1 RESET** pulls EN low. **SW2 BOOT** pulls GPIO9 low; GPIO8 stays high.
@@ -76,11 +75,8 @@ computer needs to remain isolated from that ground.
   P1/P2 with JP3 fitted; leave the adapter's power output disconnected.
   J15 has no DTR/RTS automatic-reset circuit; use the buttons for recovery.
 - Firmware must target ESP32-C6 and configure 8 MB flash with a matching
-  partition table to use the full capacity. Set GPIO22 LOW before enabling it as an
-  output; HIGH energizes onboard K1 through the R49/Q4 MOSFET driver. R50 holds the
-  driver off while the MCU resets. Enforce a 60-second OFF interval before
-  restart, including after boot (WITA manual §2.9). J11 supplies the 5 V coil;
-  J10 carries mains live IN/OUT. See [relay wiring](../../hardware/altherma/PUMP-RELAY.md). No I²C expander initialization is required.
+  partition table to use the full capacity. GPIO20/21/22 are unconnected;
+  there are no external pump or temperature-sensor circuits.
 
 ## PCB and validation limits
 
@@ -89,7 +85,8 @@ land pattern, including all 53 numbered pads, nine exposed-pad solder lands
 and the antenna exclusion on both copper layers. Only the off-board
 silkscreen outline is clipped. U1 is at (129, 51.2) mm; its antenna overhangs
 the upper PCB edge at y = 45 mm. Keep the enclosure, cables and metal clear
-of the antenna too. Ground pours and four ground vias serve the module body.
+of the antenna too. The current PCB has no routing or ground pours; restore its ground stitching
+and pours during layout completion before fabrication.
 
 GND and X10A_GND are separate domains with a 3 mm functional-isolation
 rule and copper exclusions. General hole clearance is 0.25 mm. Verify UART

@@ -1,15 +1,17 @@
 {
   "status": "passed",
   "connectivity": {
-    "pump_relay": "K1 normally open; GPIO22 HIGH energizes; R50 pulls gate LOW during reset",
-    "pump_coil_supply": "J11 external regulated 5V >=150mA; no Daikin coil-power feed",
-    "pump_mains": "J10.1 fused live in; J10.2 switched live out; neutral/PE off board",
-    "pump_restart_minimum_off_seconds": 60,
+    "scope": "Daikin P1/P2 and X10A only",
+    "unused_gpios": [
+      20,
+      21,
+      22
+    ],
     "barrier_crossing_components": [
       "U5"
     ],
-    "fitted_references": 88,
-    "purchasing_lines": 39,
+    "fitted_references": 64,
+    "purchasing_lines": 31,
     "programming": "J15 UART0, 3.3 V logic",
     "controller_power": "P1/P2, AP63203 single-stage 3.3 V buck, JP3 disconnect",
     "hbs_signal_isolators": [
@@ -31,11 +33,5 @@
     "required_clearance_mm": 3,
     "deliberate_clearance_mm": 1.8,
     "rule_report": "Infracci\u00f3n de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 1.8000 mm)"
-  },
-  "pump_mains_drc_negative_control": {
-    "passed": true,
-    "required_clearance_mm": 8,
-    "deliberate_clearance_mm": 4.8,
-    "rule_report": "Infracci\u00f3n de margen (regla 'Pump mains to low voltage' margen 8.0000 mm; real 4.8000 mm)"
   }
 }

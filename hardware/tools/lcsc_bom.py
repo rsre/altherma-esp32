@@ -13,7 +13,7 @@ from sexpr import Atom as A, parse, dump, child, children, prop
 
 OUT=Path(__file__).resolve().parents[1]/'altherma'
 MANIFEST=OUT/'lcsc-parts.json'
-TYPE_CHANGES={'U2':'CA_IF42088','U3':'AP63203','Q4':'NMOS','J10':'J2'}
+TYPE_CHANGES={'U2':'CA_IF42088','U3':'AP63203'}
 
 
 def catalog():
@@ -90,7 +90,7 @@ def update_project():
     data=catalog(); selections={r:p for p in data['parts'] for r in p['references']}
     library=parse((OUT/'lib/Altherma.kicad_sym').read_text())
     symbols={s[1]:s for s in children(library,'symbol')}
-    for path in [OUT/'altherma.kicad_sch',*[OUT/(s+'.kicad_sch') for s in ['p1p2','x10a','io','hbs']]]:
+    for path in [OUT/'altherma.kicad_sch',*[OUT/(s+'.kicad_sch') for s in ['p1p2','x10a','hbs']]]:
         text=path.read_text(); sch=parse(text)
         used=set()
         for node in children(sch,'symbol'):

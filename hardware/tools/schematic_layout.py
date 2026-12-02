@@ -184,37 +184,6 @@ def controller(l):
     layout(l)
 
 
-def io(l):
-    from pump_relay import layout
-    layout(l)
-    l.note('PUMP PWM — external pull-up',114.3,166.37,1.5)
-    l.place('Q5',160.02,208.28); l.place('R52',129.54,208.28,90)
-    l.place('R53',147.32,228.6); l.place('J12',210.82,195.58)
-    l.join('R52.2','Q5.1'); l.join('R53.1','Q5.1',(147.32,208.28))
-    l.join('Q5.3','J12.1',(162.56,195.58))
-    l.join('Q5.2','R53.2',(162.56,243.84),(147.32,243.84))
-    l.join('J12.2','R53.2',(200.66,198.12),(200.66,243.84),(147.32,243.84))
-    l.tag('GND',147.32,243.84); l.tag('PWM_BASE',147.32,220.98)
-    l.tag('PWM_OC',162.56,198.12)
-    l.note('Inverted PWM; external pull-up <=24V, sink <=10mA.\nConfirm pump frequency, polarity and stop duty.',114.3,260.35,1.0)
-    l.note('FIVE DS18B20 SENSORS — shared powered 1-Wire bus / GPIO20',119.38,45.72,1.5)
-    l.place('R60',119.38,91.44)
-    l.wire('+3V3',(119.38,58.42),(349.25,58.42))
-    l.wire('+3V3',l.p('R60.1'),(119.38,58.42)); l.tag('+3V3',119.38,58.42)
-    l.wire('ONEWIRE',l.p('R60.2'),(119.38,142.24),(323.85,142.24))
-    for i,(j,jx,jy) in enumerate([('J3',180.34,83.82),('J4',269.24,83.82),('J5',359.41,83.82),
-                                 ('J6',224.79,119.38),('J7',314.96,119.38)]):
-        r=f'R{i+61}'
-        l.place(j,jx,jy); l.place(r,jx-22.86,jy,90)
-        l.join(r+'.2',j+'.2')
-        l.wire('ONEWIRE',l.p(r+'.1'),(jx-35.56,jy),(jx-35.56,142.24))
-        l.wire('+3V3',l.p(j+'.1'),(jx-10.16,jy-2.54),(jx-10.16,58.42))
-        l.wire('GND',l.p(j+'.3'),(jx-10.16,jy+2.54),(jx-10.16,154.94))
-    l.wire('GND',(170.18,154.94),(349.25,154.94))
-    l.tag('ONEWIRE',119.38,142.24); l.tag('GND',170.18,154.94)
-    l.note('Powered sensors; identify each by ROM address. No parasite power.',22.86,273.05,1.0)
-
-
 def x10a(l):
     l.note('X10A — isolated UART; no controller power feed',25.4,20.32,2)
     l.note('Carrier J2 pin order: +5V / Daikin TX / Daikin RX / NC / X10A GND. Verify the cable mating orientation.',25.4,31.75)
@@ -246,7 +215,7 @@ def x10a(l):
     l.tag('+3V3',220.98,127); l.tag('GND',200.66,200.66)
     l.note('ISOLATION BARRIER\nOnly UART data crosses through U5.',276.86,104.14,1.5)
     l.note('X10A pin 1 powers only the Daikin-side isolator and pull-up.\nThe ESP32 is powered from P1/P2.\nISO6721BDR defaults to HIGH when input power is lost.',276.86,142.24)
-    l.note('X10A_GND and GND are separate domains.\nFunctional isolation; pump mains contacts on sheet 4.',25.4,238.76,1.3)
+    l.note('X10A_GND and GND are separate domains.\nFunctional isolation; no mains switching on this PCB.',25.4,238.76,1.3)
 
 
 def p1p2(l):
@@ -352,5 +321,5 @@ def apply_layout(sheet,symbols,parts=None):
         parts=json.loads((OUT/'design.json').read_text())
     layout=Layout(sheet,symbols,boundary_nets(parts))
     from hbs_isolators import layout as hbs
-    {'controller':controller,'p1p2':p1p2,'x10a':x10a,'io':io,'hbs':hbs}[sheet.name](layout)
+    {'controller':controller,'p1p2':p1p2,'x10a':x10a,'hbs':hbs}[sheet.name](layout)
     layout.finish()

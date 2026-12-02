@@ -115,9 +115,9 @@ def setup_libraries():
     for name, source in {
         'R': 'Device:R', 'C': 'Device:C', 'CP': 'Device:C_Polarized',
         'D': 'Device:D_Schottky', 'TVS': 'Device:D_TVS', 'L': 'Device:L',
-        'NPN': 'Transistor_BJT:MMBT3904', 'AP63203': 'Regulator_Switching:AP63203WU',
+        'AP63203': 'Regulator_Switching:AP63203WU',
         'ISO6721': 'Isolator:ISO6721BD',
-        'J2': 'Connector_Generic:Conn_01x02', 'J3': 'Connector_Generic:Conn_01x03',
+        'J2': 'Connector_Generic:Conn_01x02',
         'J4': 'Connector_Generic:Conn_01x04', 'J5': 'Connector_Generic:Conn_01x05',
         'TP': 'Connector:TestPoint', 'FLAG': 'power:PWR_FLAG', 'GND': 'power:GND',
         'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
@@ -142,14 +142,12 @@ def setup_libraries():
         'CP8': 'Capacitor_THT:CP_Radial_D8.0mm_P3.50mm',
         'CP10': 'Capacitor_THT:CP_Radial_D10.0mm_P5.00mm',
         'SMA': 'Diode_SMD:D_SMA', 'SMB': 'Diode_SMD:D_SMB',
-        'SOT23': 'Package_TO_SOT_SMD:SOT-23',
         'TSOT26': 'Package_TO_SOT_SMD:TSOT-23-6',
         'TSSOP16': 'Package_SO:TSSOP-16_4.4x5mm_P0.65mm',
         'SOIC8': 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
         'L_MNR6028': 'Inductor_SMD:L_Bourns-SRN6028',
         'CA_IF42088_QFN24': 'Package_DFN_QFN:TQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm',
         'JST_EH_2': 'Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical',
-        'JST_EH_3': 'Connector_JST:JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical',
         'JST_EH_5': 'Connector_JST:JST_EH_B5B-EH-A_1x05_P2.50mm_Vertical',
         'Header2': 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical',
         'Header4': 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',
@@ -197,10 +195,6 @@ def setup_libraries():
            'CA-IF42088; QFN24 4x4mm; DTA pin 24; exposed pad numbered 25 locally')
     from hbs_isolators import setup_symbols
     setup_symbols(custom)
-
-    import pump_relay
-    import sys
-    pump_relay.setup(sys.modules[__name__])
 
     from logo_footprint import NAME as LOGO_NAME, make_footprint
     footprints[LOGO_NAME]=make_footprint()
@@ -307,11 +301,10 @@ class Sheet:
 
 
 def make_circuit():
-    c=Sheet('controller','Controller and pump control',1)
+    c=Sheet('controller','Daikin controller',1)
     p=Sheet('p1p2','P1/P2 transceiver and bus power',2)
     x=Sheet('x10a','Isolated X10A UART',3)
-    o=Sheet('io','Relay controls, PWM and temperature sensors',4)
-    h=Sheet('hbs','HBS digital signal interface',5)
+    h=Sheet('hbs','HBS digital signal interface',4)
     from hbs_isolators import populate as populate_hbs
     populate_hbs(h)
 
@@ -388,25 +381,9 @@ def make_circuit():
         ('R21','R','10k 1%','R0805','+3V3','X10A_TX',294.64,203.2,99,72),
     ]: x.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
     x.note('ISO6721BDR: default HIGH (UART idle) when the opposite side loses power.\nX10A pin 1 supplies only the Daikin-side isolator and its pull-up.\nNo power crosses the isolation barrier to the ESP32 supply.\nThe controller-side isolator uses the P1/P2-derived 3.3V rail.',270,75,1.2)
-    x.note('ISOLATION: keep copper and test equipment grounds apart across the marked barrier.\nFunctional isolation for the Daikin interfaces; pump mains contacts are on sheet 4.',30,249,1.3)
+    x.note('ISOLATION: keep copper and test equipment grounds apart across the marked barrier.\nFunctional isolation for X10A; no mains switching on this PCB.',30,249,1.3)
     x.add('#FLG05','FLAG','PWR_FLAG','',{'1':'X10A_5V'},350.52,203.2,0,0,bom=False)
     x.add('#FLG06','FLAG','PWR_FLAG','',{'1':'X10A_GND'},375.92,203.2,0,0,bom=False)
-
-    from pump_relay import populate as populate_relay
-    populate_relay(o)
-    o.note('PUMP PWM — open collector; external pull-up',116,194,1.4)
-    o.add('Q5','NPN','MMBT3904','SOT23',{'1':'PWM_BASE','2':'GND','3':'PWM_OC'},154.94,220.98,155,115)
-    o.add('R52','R','1k 1%','R0805',{'1':'PUMP_PWM','2':'PWM_BASE'},124.46,254,149,113)
-    o.add('R53','R','100k 1%','R0805',{'1':'PWM_BASE','2':'GND'},165.1,254,155,110)
-    o.add('J12','J2','PUMP PWM / GND','JST_EH_2',{'1':'PWM_OC','2':'GND'},205.74,220.98,160,108,90)
-    o.note('PWM is inverted at J12; sink <=10mA, external pull-up <=24V.\nConfirm pump voltage, frequency and stop-duty convention.',110,272,1.0)
-    o.note('FIVE DS18B20 CONNECTIONS — powered 3-wire; shared 1-Wire bus',240,194,1.4)
-    for i in range(5):
-        ref=f'J{i+3}';label=f'Temperature {i+1}'
-        o.add(ref,'J3',label,'JST_EH_3',{'1':'+3V3','2':f'TEMP_DQ{i+1}','3':'GND'},256.54,220.98,130,80,90)
-        o.add(f'R{61+i}','R','100R 1%','R0805',{'1':'ONEWIRE','2':f'TEMP_DQ{i+1}'},256.54,254,132,89)
-    o.add('R60','R','4.7k 1%','R0805',{'1':'+3V3','2':'ONEWIRE'},226.06,254,127,93)
-    o.note('Sensors require unique ROM IDs in firmware. No parasite power.\nCable lengths and pull-up strength require bench validation.',240,272,1.0)
 
     # Review placement has generous working room; enclosure is intentionally TBD.
     placement = {
@@ -422,9 +399,6 @@ def make_circuit():
         'U3':(101,126),'C11':(95,124),'C12':(100,121),'L1':(108,126),
         'C13':(106,133),'C14':(113,133),
         'TP1':(115,86),'TP2':(103,99),
-        'J3':(144,75),'J4':(130,168),'J5':(160,75),'J6':(150,168),'J7':(176,75),
-        'R61':(146,84),'R62':(130,154),'R63':(160,84),'R64':(150,154),'R65':(176,84),'R60':(140,85),
-        'Q5':(175,125),'R52':(169,122),'R53':(175,119),'J12':(180,112),'J11':(125,172),
     }
     for part in parts:
         if part['ref'] in placement:
@@ -432,9 +406,9 @@ def make_circuit():
     from c6_controller import adjust_placement
     adjust_placement(parts)
     from schematic_layout import apply_layout
-    for sheet in [c,p,x,o,h]:
+    for sheet in [c,p,x,h]:
         apply_layout(sheet, symbols, parts)
-    c.save([p,x,o,h]); p.save(); x.save(); o.save(); h.save()
+    c.save([p,x,h]); p.save(); x.save(); h.save()
     (OUT/'design.json').write_text(json.dumps(parts,indent=2)+'\n')
     with (OUT/'review/bom.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=['Reference','Value','Footprint','Datasheet'])
@@ -452,7 +426,7 @@ def update_controller():
                         if p['sheet'] != 'controller']
     from c6_controller import populate
     from schematic_layout import apply_layout
-    c = Sheet('controller', 'Controller and pump control', 1)
+    c = Sheet('controller', 'Daikin controller', 1)
     populate(c)
     apply_layout(c, symbols, peripheral_parts + parts)
     # Preserve the manually edited peripheral sheet instances.

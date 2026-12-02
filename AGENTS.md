@@ -8,7 +8,7 @@ These instructions apply to `hardware/altherma/` and its supporting scripts in
 ### Schematic editing
 
 Local circuit blocks use orthogonal wires and junction dots, including the
-bridge, converters, pump relay driver, sensor bus and direct GPIO pump control.
+bridge, converters, controller and Daikin interfaces.
 Use net labels only between different pages or distinct logical units. Draw
 internal connections with wires and junctions, without naming every node.
 Ground references use power symbols; preserve `GND` and `X10A_GND` as two separate electrical domains.
@@ -30,7 +30,7 @@ python3 hardware/tools/logo_footprint.py --place
 
 ### Regeneration and validation
 
-U2, L1, K1 and J10 use local STEP package models generated from the manufacturer
+U2 and L1 use local STEP package models generated from the manufacturer
 drawings. To rebuild only these models, use Python with `OCP` (`cadquery-ocp`)
 installed:
 
@@ -52,8 +52,8 @@ python3 hardware/tools/build_board.py
 ```
 
 `--controller-only` rebuilds the controller sheet while preserving
-the edited P1/P2, X10A and I/O sheets. Omitting
-it regenerates all five sheets from the recipes and discards manual layouts.
+the edited P1/P2, X10A and HBS sheets. Omitting
+it regenerates all four sheets from the recipes and discards manual layouts.
 `c6_controller.py` defines the controller; `hbs_isolators.py` defines the fitted
 HBS signal isolators. Keep their two supply references on GND while the existing
 shared-ground P1/P2 power path is retained; do not claim whole-board galvanic
@@ -91,13 +91,11 @@ The clearance values in `altherma.kicad_dru` include explicit `mm` units.
 Do not remove those units: the negative control must report a 3 mm minimum
 against its intentionally inserted 1.8 mm gap.
 
-### Pump mains section
+### Daikin-only scope
 
-`pump_relay.py` defines K1, its external 5 V coil driver and J10 live contacts.
-Preserve the 8 mm mains-to-low-voltage rule, both-layer keepouts and notched
-GND pours, 3 mm open-contact and board-edge spacing, and 1.5 mm mains tracks.
-J10 is live IN / OUT; neutral and PE bypass the board. Keep J11 coil power
-separate from Daikin power. Read `hardware/altherma/PUMP-RELAY.md` before
-changing this circuit. `check_hardware.py --negative-control` must reject
-both the existing 1.8 mm X10A gap and a 4.8 mm mains/GND gap. Firmware
-requirements include WITA's 60-second minimum OFF interval before restart.
+The project contains the controller, P1/P2, X10A and HBS interface sheets.
+Pump relay/PWM and temperature sensor circuits are removed. GPIO20/21/22
+are unused and marked unconnected. Keep the 3 mm X10A isolation rules.
+Preserve manual PCB placements and the current unrouted state; do not route
+or add ground pours unless the user asks for that work. Checks should report
+unrouted connections honestly, while verifying ERC and schematic parity.

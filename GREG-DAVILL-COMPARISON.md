@@ -15,14 +15,14 @@ choices from possible further changes; proposals below have not been applied.
 | Area | Greg's design | Our design |
 | --- | --- | --- |
 | Controller | ESP32-C3-MINI-1 | ESP32-C6-MINI-1-H8, with a different GPIO assignment |
-| Board arrangement | Separate HBS breakout and ESP32 controller | One board containing the controller, HBS, X10A and pump/sensor interfaces |
+| Board arrangement | Separate HBS breakout and ESP32 controller | One board containing the controller, HBS and X10A interfaces |
 | HBS transceiver | MAX22088 | Chipanalog CA-IF42088 |
 | Isolation location | Two fitted CA-IS3720HS devices on transmit, receive and reset signals | Same two fitted CA-IS3720HS devices; additional X10A isolation |
 | Controller supply | AOZ1280 buck converts VRAW directly to 3.3 V | AP63203 converts VRAW directly to 3.3 V |
 | Supply connection | Controller powered through its VRAW header | P1/P2 supply through the 3.3 V buck; JP3 disconnects controller power |
 | X10A | No interface | Isolated UART using ISO6721, including 5 V/3.3 V translation |
-| Temperature sensors | No dedicated connections | Five powered DS18B20 connectors sharing one 1-Wire bus |
-| Pump control | No dedicated outputs | Onboard high-inrush pump mains relay and one open-collector PWM output |
+| Temperature sensors | No dedicated connections | No dedicated connections |
+| Pump control | No dedicated outputs | No dedicated outputs |
 | Indicators | Power and communication LEDs, with buffered activity indication | Those LEDs and their buffer are omitted |
 | Programming | UART test points and boot test point | UART0 header J15, BOOT and RESET buttons |
 
@@ -134,28 +134,17 @@ See the [interface and connector description](hardware/altherma/README.md).
 
 ### 8. Temperature sensors
 
-Our five connectors support powered, three-wire DS18B20 probes on one shared
-1-Wire bus. They add connectors, branch resistors and supply load absent from
-Greg's design. Firmware identifies probes by ROM address. Cable topology,
-length and pull-up strength need validation for the installation; five
-connectors do not establish unrestricted cable length or independent buses.
+Our board has no external thermometer connections. The five DS18B20
+branches, their pull-up and series resistors are removed. GPIO20 is unused.
+This now matches Greg's lack of dedicated external temperature connections;
+application telemetry comes through the Daikin interfaces.
 
 ### 9. Pump control
 
-Our board adds K1, an Omron G5RL-1A-E-HR-DC5 normally-open high-inrush
-relay, to switch the WITA Delta MIDI 40 pump's 230 V live conductor. GPIO22
-drives Q4 (AO3400A) through a 100 Ω gate resistor, with a 100 kΩ pull-down
-and SS14 flyback diode. The 5 V / 80 mA coil uses the external J11 supply;
-it adds no coil load to Greg's P1/P2 power topology. J10 is now a 7.62 mm
-mains screw terminal, with an 8 mm mains-to-low-voltage copper rule and
-segregated ground pours. Neutral, PE, fuse and service disconnect are external.
-
-These are additional Altherma application functions; Greg has no pump output.
-The PWM output remains a separate open-collector signal requiring an external
-pull-up. WITA requires at least one minute OFF before restarting. Actual pump
-inrush, contact endurance and external fuse coordination need bench testing;
-the relay's 16 A resistive rating does not rate this PCB for 16 A. The former
-port expander remains removed. See [pump relay design and limitations](hardware/altherma/PUMP-RELAY.md).
+Neither board provides external pump control. Our former onboard relay,
+MOSFET driver, PWM transistor, coil supply and pump connectors are removed.
+GPIO21/22 are unused. The board contains no pump mains circuit or associated
+mains-specific PCB rules; X10A retains its separate functional isolation.
 
 ### 10. Indicators
 
@@ -274,7 +263,7 @@ C8 is 330 µF rather than Greg's 220 µF. More capacitance provides more local
 charge for load transients at the same voltage, while increasing startup
 charging demand. It does not increase the bus's sustainable current or energy
 supply. Its interaction with the active inductor and buck startup needs
-measurement under the actual ESP32/sensor load; the larger value alone does
+measurement under the actual ESP32 load; the larger value alone does
 not establish improved stability. Our 35 V rating is recorded in the BOM.
 
 ### 17. Transceiver VCC reservoir
@@ -318,8 +307,7 @@ is currently included in this repository.
 ### 20. Firmware and target equipment
 
 Greg documents working ESPHome firmware for his ducted system, including FXMQ
-control messages. Our target is the Altherma D6V7, with additional sensors and
-pump functions. His working protocol implementation is useful reference
-material, but does not establish compatibility with this unit, our GPIO map
-or the added outputs. Firmware implementation and hardware integration tests
+control messages. Our target is the Altherma D6V7, using P1/P2 and X10A. His working
+protocol implementation is useful reference material, but does not establish
+compatibility with this unit or our GPIO map. Firmware implementation and hardware integration tests
 remain separate work. [Greg's project description](https://gregdavill.com/posts/daikin-esp-001/).
