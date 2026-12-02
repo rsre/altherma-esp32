@@ -287,7 +287,7 @@ def p1p2(l):
     l.place('R13',147.32,153.67)
     l.join('R13.1','R2.2',(147.32,134.62))
     l.join('R13.2','R3.2',(147.32,172.72))
-    # GPIO3 and its reset pull-up connect directly to U5 on the HBS sheet.
+    # GPIO0 and its reset pull-up connect directly to U5 on the HBS sheet.
     hbs_local_parts(l)
     # Buck output: input bypass, bootstrap loop, inductor, feedback and output bank.
     l.note('3.3V BUCK — powered from VRAW',119.38,208.28,1.5)

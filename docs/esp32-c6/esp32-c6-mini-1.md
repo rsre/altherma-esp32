@@ -31,10 +31,10 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 | --- | --- | --- |
 | 3 | 3V3 | +3V3 input; **never 5 V** |
 | 8 | EN | ESP_EN; 10 kΩ pull-up, 1 µF delay, SW1 reset |
-| 12 | GPIO0 | P1P2_TX to U5 |
-| 13 | GPIO1 | P1P2_RX from U6 |
-| 6 | GPIO3 | P1P2_ENABLE; directly drives U5 pin 3; LOW enables TX, HIGH disables; R11 pull-up |
-| 15 | GPIO6 | Unused |
+| 12 | GPIO0 | P1P2_ENABLE; directly drives U5 pin 3; LOW enables TX, HIGH disables; R11 pull-up |
+| 13 | GPIO1 | P1P2_TX to U5 |
+| 6 | GPIO3 | Unused; marked unconnected |
+| 15 | GPIO6 | P1P2_RX from U6 |
 | 16 | GPIO7 | Unused |
 | 17 | GPIO12 | Unused; marked unconnected |
 | 18 | GPIO13 | Unused; marked unconnected |
@@ -64,9 +64,9 @@ U5/U6 CA-IS3720HS carry HBS logic between switched +3V3 and +3V3_BUCK.
 U5 drives U2 DIN/RST directly; the added U7/U8 guard has been removed.
 VCC supplies only transceiver-local capacitors and receiver-threshold bias.
 Their grounds remain joined by the existing power return; the ESP32 is not
-galvanically isolated from P1/P2. GPIO3 directly drives U5: LOW enables TX,
+galvanically isolated from P1/P2. GPIO0 directly drives U5: LOW enables TX,
 HIGH disables it. Initialize the output latch HIGH before enabling the output;
-R11 is a 20 kΩ pull-up to 3.3 V and disables TX while GPIO3 is high impedance.
+R11 is a 20 kΩ pull-up to 3.3 V and disables TX while GPIO0 is high impedance.
 Q6, R54 and R55 are removed. Firmware must use this active-low convention.
 X10A retains its separate UART isolation. J3 shares controller/P1/P2 ground. Use an isolated UART adapter when the programming
 computer needs to remain isolated from that ground.

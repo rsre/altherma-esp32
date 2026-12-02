@@ -88,7 +88,7 @@ separate**; X10A supply and isolation circuits are unchanged.
 ## Direct signal connections and removed guard
 
 U5.7 connects directly to U2.2 (HBS_DIN). U5.6 connects directly to U2.3
-(HBS_RST). R11 remains 20 kΩ from P1P2_ENABLE to switched +3V3. GPIO3 is
+(HBS_RST). R11 remains 20 kΩ from P1P2_ENABLE to switched +3V3. GPIO0 is
 active LOW for transmission and must initialize HIGH before its output is enabled.
 
 The preceding implementation added U7 (74LVC2G126DC-Q100H), U8

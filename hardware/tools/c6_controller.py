@@ -5,8 +5,8 @@ Module pins follow Espressif's MINI-1 datasheet, not development-board headers.
 
 def populate(c):
     ground = {str(i): 'GND' for i in [1,2,11,14,*range(36,54)]}
-    pins = dict(ground, **{'3':'+3V3','6':'P1P2_ENABLE','8':'ESP_EN',
-        '12':'P1P2_TX','13':'P1P2_RX',
+    pins = dict(ground, **{'3':'+3V3','8':'ESP_EN',
+        '12':'P1P2_ENABLE','13':'P1P2_TX','15':'P1P2_RX',
         '22':'BOOT_IO8','23':'BOOT_IO9',
         '24':'X10A_TX','25':'X10A_RX','30':'UART0_RX','31':'UART0_TX'})
     def add(ref,sym,value,fp,nets,x,y,angle=0,bom=True):
@@ -66,8 +66,8 @@ def layout(l):
     l.place('R10',55.88,35.56); l.place('R12',68.58,35.56)
     l.join('R10.1','R12.1')
     l.tag('+3V3',55.88,31.75)
-    l.join('R10.2','U1.13',(55.88,l.p('U1.13')[1]))
-    l.join('R12.2','U1.12',(68.58,l.p('U1.12')[1]))
+    l.join('R10.2','U1.15',(55.88,l.p('U1.15')[1]))
+    l.join('R12.2','U1.13',(68.58,l.p('U1.13')[1]))
     l.place('J3',365.76,151.13)
     l.note('UART0 firmware install: GND / TX / RX / 3V3 (reference only). Cross adapter TX/RX.\nUse 3.3 V logic; power the board from P1/P2 with JP1 fitted.',20.32,198.12,1.05)
 

@@ -60,7 +60,7 @@ transmission. Q6, R54 and R55 are absent from our current design.
 | Signal protection | BSD9C051V bidirectional TVSs on the IC side of the 4.7 Ω resistors; schematic labels say 5.6 V | D6/D7, SMAJ5.0A unidirectional TVSs on the coupling side of those resistors |
 | VRAW reservoir | 220 µF | C8, 330 µF / 35 V |
 | Transceiver VCC reservoir | 10 µF plus 1 µF | C10/C9, 22 µF plus 1 µF |
-| AIO/BIO parallel resistor | No matching 1 kΩ part shown | R13, 1 kΩ across the transceiver AIO/BIO nodes |
+| AIO/BIO parallel resistor | R13, 1 kΩ across AIO/BIO | R13, 1 kΩ across the transceiver AIO/BIO nodes |
 | DTA configuration | No dedicated DTA resistor shown | R15, 180 kΩ, configures the CA-IF42088 termination interval |
 
 ## Per-item analysis
@@ -299,7 +299,7 @@ our intended termination timing.
 
 ### 19. Transmit-enable path and pull-up: now matched
 
-GPIO3 now drives U5 pin 3 directly. R11 is **20 kΩ**, matching Greg's input
+GPIO0 now drives U5 pin 3 directly. R11 is **20 kΩ**, matching Greg's input
 pull-up value, using our existing 0805 selection C4328. LOW enables the
 transmitter; HIGH disables it. Initialize the GPIO output latch HIGH before
 enabling its output. The Q6 inversion stage is removed.

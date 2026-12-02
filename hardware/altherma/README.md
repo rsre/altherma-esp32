@@ -46,9 +46,9 @@ supplies its own circuit; it is not the ESP32 power source. U5/U6 CA-IS3720HS de
 fitted two-isolator arrangement. Both sides now use buck-derived 3.3 V,
 separated by JP1. U5 directly drives U2 DIN/RST; U6 returns
 receive data at 3.3 V. R16 pulls the transceiver's open-drain DOUT up to +3V3_BUCK; R10 remains on the MCU receive
-side. GPIO3 directly drives U5 pin 3; R11 is a 20 kΩ pull-up to 3.3 V, matching Greg’s value.
-**LOW enables transmission; HIGH disables it.** Initialize GPIO3 HIGH before
-enabling its output. R11 keeps transmission disabled while GPIO3 is high
+side. GPIO0 directly drives U5 pin 3; R11 is a 20 kΩ pull-up to 3.3 V, matching Greg’s value.
+**LOW enables transmission; HIGH disables it.** Initialize GPIO0 HIGH before
+enabling its output. R11 keeps transmission disabled while GPIO0 is high
 impedance during reset. Q6, R54 and R55 are removed. The HS
 parts default HIGH on input-power loss when their output supply is valid.
 R15 = 180 kΩ
@@ -126,12 +126,12 @@ purchased components. J3 remains the programming UART interface.
 
 | ESP32 GPIO | Use |
 | --- | --- |
-| 0 | P1/P2 transmit |
-| 1 | P1/P2 receive |
-| 3 | P1/P2 enable: active LOW, directly drives U5 pin 3; R11 pulls up to 3.3 V; initialize HIGH |
+| 1 | P1/P2 transmit (module pad 13) |
+| 6 | P1/P2 receive (module pad 15) |
+| 0 | P1/P2 enable (module pad 12): active LOW, directly drives U5 pin 3; R11 pulls up to 3.3 V; initialize HIGH |
 | 18 | X10A transmit |
 | 19 | X10A receive |
-| 6 / 7 | Unused |
+| 3 / 7 | Unused |
 | 21 | Unused |
 | 22 | Unused |
 | 20 | Unused |

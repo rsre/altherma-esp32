@@ -25,7 +25,7 @@ def check_netlist():
         ('TP1','1'):'+3V3_BUCK',('TP2','1'):'P1P2_RX',
         ('J3','1'):'GND',('J3','2'):'UART0_TX',('J3','3'):'UART0_RX',('J3','4'):'+3V3',
         ('U1','30'):'UART0_RX',('U1','31'):'UART0_TX',
-        ('U1','6'):'P1P2_ENABLE',('U1','12'):'P1P2_TX',('U1','13'):'P1P2_RX',
+        ('U1','12'):'P1P2_ENABLE',('U1','13'):'P1P2_TX',('U1','15'):'P1P2_RX',
         ('U2','1'):'HBS_DOUT',('U2','2'):'HBS_DIN',('U2','3'):'HBS_RST',
         ('U5','1'):'+3V3',('U5','2'):'P1P2_TX',('U5','3'):'P1P2_ENABLE',('U5','4'):'GND',
         ('U5','8'):'+3V3_BUCK',('U5','7'):'HBS_DIN',('U5','6'):'HBS_RST',('U5','5'):'GND',
@@ -56,10 +56,10 @@ def check_netlist():
         ('U2','17'),('C9','1'),('C10','1'),('R6','1')}, 'VCC must not power external logic'
     for pin,net in expected.items():
         assert nets.get(pin)==net,(pin,nets.get(pin),net)
-    for pin in ['17','18','26','27','28']:
+    for pin in ['6','17','18','26','27','28']:
         assert nets['U1',pin].startswith('unconnected-'),('Unused GPIO connected',pin)
     assert nets['U6','6'].startswith('unconnected-')
-    assert {pin for pin,net in nets.items() if net=='P1P2_ENABLE'}=={('U1','6'),('U5','3'),('R11','2')}
+    assert {pin for pin,net in nets.items() if net=='P1P2_ENABLE'}=={('U1','12'),('U5','3'),('R11','2')}
     for ref,power in [('C15','+3V3'),('C16','+3V3_BUCK'),('C17','+3V3_BUCK'),('C18','+3V3')]:
         assert nets[ref,'1']==power and nets[ref,'2']=='GND',(ref,'isolator bypass')
     domains={}
@@ -91,7 +91,7 @@ def check_netlist():
                 hbs_isolator_default_output='HIGH when the receiving supply is valid',
                 hbs_drive_guard='removed; U5 directly drives U2 DIN/RST',
                 hbs_external_logic_supply='+3V3_BUCK; controller side +3V3 after JP1',
-                hbs_transmit_enable='GPIO3 directly to U5.3; active LOW; R11=20k pull-up',
+                hbs_transmit_enable='GPIO0 directly to U5.3; active LOW; R11=20k pull-up',
                 hbs_whole_board_galvanic_isolation=False,shared_power_return='GND',
                 test_points={'TP1':'+3V3_BUCK before JP1','TP2':'P1P2_RX after U6'},
                 supply_probe_access='J3.1 GND; J3.4 +3V3 after JP1')
