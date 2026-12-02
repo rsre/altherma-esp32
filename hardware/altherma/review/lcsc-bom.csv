@@ -2,13 +2,13 @@ Comment,Designator,Footprint,LCSC Part #,Manufacturer,MPN,Quantity,Stock at chec
 ESP32-C6-MINI-1-H8,U1,Altherma:ESP32_C6_MINI_1,C42403058,ESPRESSIF,ESP32-C6-MINI-1-H8,1,295,1,2026-11-29T22:11:41+00:00,https://www.lcsc.com/product-detail/C42403058.html
 CA-IF42088,U2,Altherma:CA_IF42088_QFN24,C39673499,Chipanalog,CA-IF42088,1,3865,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C39673499.html
 AP63203WU-7,U3,Altherma:TSOT26,C780769,DIODES,AP63203WU-7,1,0,1,2026-11-29T23:56:17+00:00,https://www.lcsc.com/product-detail/C780769.html
-ISO6721BDR,U5,Altherma:SOIC8,C5216430,TI,ISO6721BDR,1,2540,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C5216430.html
+ISO6721BDR,U4,Altherma:SOIC8,C5216430,TI,ISO6721BDR,1,2540,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C5216430.html
 SS14,"D1,D2,D3,D4",Altherma:SMA,C2480,MDD(Microdiode Semiconductor),SS14,4,513150,50,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C2480.html
 SMBJ16A,D5,Altherma:SMB,C2993982,MDD(Microdiode Semiconductor),SMBJ16A,1,700,10,2026-11-27T23:45:22+00:00,https://www.lcsc.com/product-detail/C2993982.html
 SMAJ5.0A,"D6,D7",Altherma:SMA,C113952,MDD(Microdiode Semiconductor),SMAJ5.0A,2,339700,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C113952.html
 4.7uH MNR6028T4R7MT,L1,Altherma:L_MNR6028,C18222083,MetalLions,MNR6028T4R7MT,1,2010,10,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C18222083.html
 22uF 50V X7R,"C1,C2,C3,C4",Altherma:C1812,C22388553,PSA,FS43X226K500ERG,4,755,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C22388553.html
-100nF 50V X7R,"C5,C6,C12,C21,C23,C31,C15,C16,C17,C18",Altherma:C0805,C49678,YAGEO,CC0805KRX7R9BB104,10,4899820,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C49678.html
+100nF 50V X7R,"C5,C6,C12,C21,C23,C31,C15,C16,C17,C18,C19,C22",Altherma:C0805,C49678,YAGEO,CC0805KRX7R9BB104,12,4899820,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C49678.html
 1uF 50V X7R,"C7,C9,C36",Altherma:C0805,C126592,muRata,GCM21BR71H105KA03L,3,11990,5,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C126592.html
 330uF 35V low ESR,C8,Altherma:CP10,C75177,Rubycon,35ZLH330MEFC10X12.5,1,30110,5,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C75177.html
 10uF 16V X7R,"C20,C32",Altherma:C0805,C2182156,Taiyo Yuden,EMK212BB7106KG-T,2,20590,5,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C2182156.html
@@ -23,10 +23,13 @@ SMAJ5.0A,"D6,D7",Altherma:SMA,C113952,MDD(Microdiode Semiconductor),SMAJ5.0A,2,3
 20k 1%,"R8,R11,R16",Altherma:R0805,C4328,UNI-ROYAL,0805W8F2002T5E,3,438500,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C4328.html
 82R 1%,R9,Altherma:R1206,C17980,UNI-ROYAL,1206W4F820JT5E,1,56800,100,2026-12-02T15:39:38+00:00,https://www.lcsc.com/product-detail/C17980.html
 4.7k 1%,R10,Altherma:R0805,C17673,UNI-ROYAL,0805W8F4701T5E,1,1137800,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17673.html
-10k 1%,"R12,R20,R21,R32,R33,R34",Altherma:R0805,C17414,UNI-ROYAL,0805W8F1002T5E,6,30923500,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17414.html
+10k 1%,"R12,R20,R21,R32,R33,R34,R17",Altherma:R0805,C17414,UNI-ROYAL,0805W8F1002T5E,7,30923500,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17414.html
 P1 / P2,J1,Altherma:JST_EH_2,C160262,JST,B2B-EH-A(LF)(SN),1,79180,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C160262.html
 X10A 5-pin EH,J2,Altherma:JST_EH_5,C160256,JST,B5B-EH-A(LF)(SN),1,51150,10,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C160256.html
-UART0 FLASH 3V3 LOGIC,J15,Altherma:Header4,C124378,Ckmtw,B-2100S04P-A110,1,68150,10,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C124378.html
-DAIKIN POWER ENABLE,JP3,Altherma:Header2,C124375,Ckmtw,B-2100S02P-A110,1,85500,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C124375.html
+UART0 FLASH 3V3 LOGIC,J3,Altherma:Header4,C124378,Ckmtw,B-2100S04P-A110,1,68150,10,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C124378.html
+DAIKIN POWER ENABLE,JP1,Altherma:Header2,C124375,Ckmtw,B-2100S02P-A110,1,85500,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C124375.html
 RESET,"SW1,SW2",Altherma:SW_TS5215A,C412369,SHOU HAN,TS5215A 160gf,2,22280,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C412369.html
-CA-IS3720HS,"U15,U16",Altherma:SOIC8,C428882,Chipanalog,CA-IS3720HS,2,35311,1,2026-11-29T23:08:19+00:00,https://www.lcsc.com/product-detail/C428882.html
+CA-IS3720HS,"U5,U6",Altherma:SOIC8,C428882,Chipanalog,CA-IS3720HS,2,35311,1,2026-11-29T23:08:19+00:00,https://www.lcsc.com/product-detail/C428882.html
+74LVC2G126DC-Q100H,U7,Altherma:VSSOP8_2x2_3,C548590,Nexperia,74LVC2G126DC-Q100H,1,2994,1,2026-12-02T18:06:34.334820+00:00,https://www.lcsc.com/product-detail/C548590.html
+TPS3808G33DBVR,U8,Altherma:SOT23_6,C43698,Texas Instruments,TPS3808G33DBVR,1,7325,1,2026-12-02T18:03:02.087641+00:00,https://www.lcsc.com/product-detail/C43698.html
+100k 1%,"R18,R19,R22",Altherma:R0805,C149504,UNI-ROYAL,0805W8F1003T5E,3,688600,100,2026-12-02T18:05:07.408070+00:00,https://www.lcsc.com/product-detail/C149504.html

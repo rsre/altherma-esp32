@@ -12,7 +12,7 @@ def populate(c):
     def add(ref,sym,value,fp,nets,x,y,angle=0,bom=True):
         c.add(ref,sym,value,fp,nets,0,0,x,y,angle,bom)
     add('U1','ESP32_C6_MINI_1','ESP32-C6-MINI-1-H8','ESP32_C6_MINI_1',pins,120,51.2)
-    add('JP3','J2','DAIKIN POWER ENABLE','Header2',{'1':'+3V3_BUCK','2':'+3V3'},119,78,90)
+    add('JP1','J2','DAIKIN POWER ENABLE','Header2',{'1':'+3V3_BUCK','2':'+3V3'},119,78,90)
     add('C31','C','100nF 16V','C0805',{'1':'+3V3','2':'GND'},130,47.5)
     add('C32','C','10uF 10V X7R','C0805',{'1':'+3V3','2':'GND'},130,51)
     add('C35','C','22uF 25V X7R','C1210',{'1':'+3V3','2':'GND'},122,86)
@@ -24,10 +24,11 @@ def populate(c):
     add('SW2','SW','BOOT','SW_TS5215A',{'1':'GND','2':'BOOT_IO9'},140,64,180)
     add('R10','R','4.7k 1%','R0805',{'1':'+3V3','2':'P1P2_RX'},142,94)
     add('R12','R','10k 1%','R0805',{'1':'+3V3','2':'P1P2_TX'},137,111)
-    add('J15','J4','UART0 FLASH 3V3 LOGIC','Header4',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},144,85)
+    add('J3','J4','UART0 FLASH 3V3 LOGIC','Header4',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},144,85)
     for ref,net,x,y in [('TP1','+3V3_BUCK',115,86),('TP2','P1P2_RX',103,99)]:
         add(ref,'TP',net,'TP1',{'1':net},x,y,bom=False)
     add('#FLG01','FLAG','PWR_FLAG','',{'1':'+3V3'},0,0,bom=False)
+    add('#FLG07','FLAG','PWR_FLAG','',{'1':'+3V3_BUCK'},0,0,bom=False)
     add('#FLG02','FLAG','PWR_FLAG','',{'1':'GND'},0,0,bom=False)
 
 
@@ -54,11 +55,11 @@ def layout(l):
     l.place('TP2',132.08,69.85)
     l.note('C6 GPIO18/19: X10A TX/RX; GPIO20/21/22 are unused.',20.32,121.92,1.1)
 
-    l.note('POWER — P1/P2 supply; fit JP3 to power the controller',20.32,132.08,1.4)
-    l.place('JP3',40.64,148.59,mirror='y')
+    l.note('POWER — P1/P2 supply; fit JP1 to power the controller',20.32,132.08,1.4)
+    l.place('JP1',40.64,148.59,mirror='y')
     l.place('C35',96.52,175.26)
-    l.join('JP3.2','C35.1',(96.52,151.13))
-    l.place('TP1',20.32,148.59); l.join('TP1.1','JP3.1')
+    l.join('JP1.2','C35.1',(96.52,151.13))
+    l.place('#FLG07',20.32,148.59); l.place('TP1',20.32,148.59); l.join('TP1.1','JP1.1')
     l.place('#FLG01',96.52,151.13)
     l.place('#FLG02',96.52,179.07)
 
@@ -67,8 +68,8 @@ def layout(l):
     l.tag('+3V3',55.88,31.75)
     l.join('R10.2','U1.13',(55.88,l.p('U1.13')[1]))
     l.join('R12.2','U1.12',(68.58,l.p('U1.12')[1]))
-    l.place('J15',365.76,151.13)
-    l.note('UART0 firmware install: GND / TX / RX / 3V3 (reference only). Cross adapter TX/RX.\nUse 3.3 V logic; power the board from P1/P2 with JP3 fitted.',20.32,198.12,1.05)
+    l.place('J3',365.76,151.13)
+    l.note('UART0 firmware install: GND / TX / RX / 3V3 (reference only). Cross adapter TX/RX.\nUse 3.3 V logic; power the board from P1/P2 with JP1 fitted.',20.32,198.12,1.05)
 
     # Keep regulator and power-flag fields clear of wires and neighbouring parts.
     from sexpr import prop, parse
@@ -82,7 +83,7 @@ def layout(l):
             x,y=l.p(ref[2]+'.1')
             prop(item,'Reference')[3]=parse(f'(at {x} {y-5.08} 0)')
             prop(item,'Value').append(parse('(hide yes)'))
-        elif ref[2]=='JP3':
+        elif ref[2]=='JP1':
             for name,y in [('Reference',139.7),('Value',142.24)]:
                 field=prop(item,name);field[3]=parse(f'(at 43.18 {y} 0)')
                 field[-1]=parse(l.effects(1))

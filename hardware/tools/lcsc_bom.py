@@ -90,7 +90,17 @@ def update_project():
     data=catalog(); selections={r:p for p in data['parts'] for r in p['references']}
     library=parse((OUT/'lib/Altherma.kicad_sym').read_text())
     symbols={s[1]:s for s in children(library,'symbol')}
-    for path in [OUT/'altherma.kicad_sch',*[OUT/(s+'.kicad_sch') for s in ['p1p2','x10a','hbs']]]:
+    # Follow the active hierarchy; older unreferenced sheets can remain in the
+    # repository after a manual flattening and must not be reannotated.
+    paths=[]
+    def visit(path):
+        path=path.resolve()
+        if path in paths:return
+        paths.append(path)
+        for sheet in children(parse(path.read_text()),'sheet'):
+            visit(path.parent/prop(sheet,'Sheetfile')[2])
+    visit(OUT/'altherma.kicad_sch')
+    for path in paths:
         text=path.read_text(); sch=parse(text)
         used=set()
         for node in children(sch,'symbol'):

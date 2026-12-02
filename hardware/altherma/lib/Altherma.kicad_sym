@@ -703,144 +703,143 @@
             (font
               (size 1.27 1.27))))))
     (embedded_fonts no))
-
   (symbol "AP63203"
-  (exclude_from_sim no)
-  (in_bom yes)
-  (on_board yes)
-  (in_pos_files yes)
-  (duplicate_pin_numbers_are_jumpers no)
-  (property "Reference" "U"
-    (at -7.62 6.35 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Value" "AP63203WU"
-    (at 2.54 6.35 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
-    (at 0 -22.86 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Description" "2A, 1.1MHz Buck DC/DC Converter, fixed 3.3V output voltage, TSOT-23-6"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "ki_keywords" "2A Buck DC/DC"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "ki_fp_filters" "TSOT?23*"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (symbol "AP63203_0_1"
-    (rectangle
-      (start -7.62 5.08)
-      (end 7.62 -5.08)
-      (stroke
-        (width 0.254)
-        (type default))
-      (fill
-        (type background))))
-  (symbol "AP63203_1_1"
-    (pin input line
-      (at 10.16 -2.54 180)
-      (length 2.54)
-      (name "FB"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "1"
-        (effects
-          (font
-            (size 1.27 1.27)))))
-    (pin input line
-      (at -10.16 -2.54 0)
-      (length 2.54)
-      (name "EN"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "2"
-        (effects
-          (font
-            (size 1.27 1.27)))))
-    (pin power_in line
-      (at -10.16 2.54 0)
-      (length 2.54)
-      (name "IN"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "3"
-        (effects
-          (font
-            (size 1.27 1.27)))))
-    (pin power_in line
-      (at 0 -7.62 90)
-      (length 2.54)
-      (name "GND"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "4"
-        (effects
-          (font
-            (size 1.27 1.27)))))
-    (pin output line
-      (at 10.16 2.54 180)
-      (length 2.54)
-      (name "SW"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "5"
-        (effects
-          (font
-            (size 1.27 1.27)))))
-    (pin passive line
-      (at 10.16 0 180)
-      (length 2.54)
-      (name "BST"
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "6"
-        (effects
-          (font
-            (size 1.27 1.27))))))
-  (embedded_fonts no))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (duplicate_pin_numbers_are_jumpers no)
+    (property "Reference" "U"
+      (at -7.62 6.35 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "AP63203WU"
+      (at 2.54 6.35 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+      (at 0 -22.86 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Description" "2A, 1.1MHz Buck DC/DC Converter, fixed 3.3V output voltage, TSOT-23-6"
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "ki_keywords" "2A Buck DC/DC"
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "ki_fp_filters" "TSOT?23*"
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (symbol "AP63203_0_1"
+      (rectangle
+        (start -7.62 5.08)
+        (end 7.62 -5.08)
+        (stroke
+          (width 0.254)
+          (type default))
+        (fill
+          (type background))))
+    (symbol "AP63203_1_1"
+      (pin input line
+        (at 10.16 -2.54 180)
+        (length 2.54)
+        (name "FB"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin input line
+        (at -10.16 -2.54 0)
+        (length 2.54)
+        (name "EN"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin power_in line
+        (at -10.16 2.54 0)
+        (length 2.54)
+        (name "IN"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin power_in line
+        (at 0 -7.62 90)
+        (length 2.54)
+        (name "GND"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 10.16 2.54 180)
+        (length 2.54)
+        (name "SW"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 10.16 0 180)
+        (length 2.54)
+        (name "BST"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font
+              (size 1.27 1.27))))))
+    (embedded_fonts no))
   (symbol "TCA9534"
     (exclude_from_sim no)
     (in_bom yes)
@@ -1473,7 +1472,6 @@
             (font
               (size 1.27 1.27))))))
     (embedded_fonts no))
-
   (symbol "J4"
     (pin_names
       (offset 1.016)
@@ -4943,397 +4941,631 @@
             (font
               (size 1.0 1.0)))))))
   (symbol "GND"
-  (power global)
-  (pin_numbers
-    (hide yes))
-  (pin_names
-    (offset 0)
-    (hide yes))
-  (exclude_from_sim no)
-  (in_bom yes)
-  (on_board yes)
-  (in_pos_files yes)
-  (duplicate_pin_numbers_are_jumpers no)
-  (property "Reference" "#PWR"
-    (at 0 -6.35 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Value" "GND"
-    (at 0 -3.81 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Footprint" ""
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Datasheet" ""
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "ki_keywords" "global power"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (symbol "GND_0_1"
-    (polyline
-      (pts
-        (xy 0 0)
-        (xy 0 -1.27)
-        (xy 1.27 -1.27)
-        (xy 0 -2.54)
-        (xy -1.27 -1.27)
-        (xy 0 -1.27))
-      (stroke
-        (width 0)
-        (type default))
-      (fill
-        (type none))))
-  (symbol "GND_1_1"
-    (pin power_in line
-      (at 0 0 270)
-      (length 0)
-      (name ""
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "1"
-        (effects
-          (font
-            (size 1.27 1.27))))))
-  (embedded_fonts no))
-
+    (power global)
+    (pin_numbers
+      (hide yes))
+    (pin_names
+      (offset 0)
+      (hide yes))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (duplicate_pin_numbers_are_jumpers no)
+    (property "Reference" "#PWR"
+      (at 0 -6.35 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "GND"
+      (at 0 -3.81 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "ki_keywords" "global power"
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (symbol "GND_0_1"
+      (polyline
+        (pts
+          (xy 0 0)
+          (xy 0 -1.27)
+          (xy 1.27 -1.27)
+          (xy 0 -2.54)
+          (xy -1.27 -1.27)
+          (xy 0 -1.27))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none))))
+    (symbol "GND_1_1"
+      (pin power_in line
+        (at 0 0 270)
+        (length 0)
+        (name ""
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font
+              (size 1.27 1.27))))))
+    (embedded_fonts no))
   (symbol "USB_H_GND"
-  (power global)
-  (pin_numbers
-    (hide yes))
-  (pin_names
-    (offset 0)
-    (hide yes))
-  (exclude_from_sim no)
-  (in_bom yes)
-  (on_board yes)
-  (in_pos_files yes)
-  (duplicate_pin_numbers_are_jumpers no)
-  (property "Reference" "#PWR"
-    (at 0 -6.35 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Value" "USB_H_GND"
-    (at 0 -3.81 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Footprint" ""
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Datasheet" ""
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Description" "Ground reference for USB_H_GND"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "ki_keywords" "global power"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (symbol "USB_H_GND_0_1"
-    (polyline
-      (pts
-        (xy 0 0)
-        (xy 0 -1.27)
-        (xy 1.27 -1.27)
-        (xy 0 -2.54)
-        (xy -1.27 -1.27)
-        (xy 0 -1.27))
-      (stroke
-        (width 0)
-        (type default))
-      (fill
-        (type none))))
-  (symbol "USB_H_GND_1_1"
-    (pin power_in line
-      (at 0 0 270)
-      (length 0)
-      (name ""
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "1"
-        (effects
-          (font
-            (size 1.27 1.27))))))
-  (embedded_fonts no))
+    (power global)
+    (pin_numbers
+      (hide yes))
+    (pin_names
+      (offset 0)
+      (hide yes))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (duplicate_pin_numbers_are_jumpers no)
+    (property "Reference" "#PWR"
+      (at 0 -6.35 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "USB_H_GND"
+      (at 0 -3.81 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Description" "Ground reference for USB_H_GND"
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "ki_keywords" "global power"
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (symbol "USB_H_GND_0_1"
+      (polyline
+        (pts
+          (xy 0 0)
+          (xy 0 -1.27)
+          (xy 1.27 -1.27)
+          (xy 0 -2.54)
+          (xy -1.27 -1.27)
+          (xy 0 -1.27))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none))))
+    (symbol "USB_H_GND_1_1"
+      (pin power_in line
+        (at 0 0 270)
+        (length 0)
+        (name ""
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font
+              (size 1.27 1.27))))))
+    (embedded_fonts no))
   (symbol "X10A_GND"
-  (power global)
-  (pin_numbers
-    (hide yes))
-  (pin_names
-    (offset 0)
-    (hide yes))
-  (exclude_from_sim no)
-  (in_bom yes)
-  (on_board yes)
-  (in_pos_files yes)
-  (duplicate_pin_numbers_are_jumpers no)
-  (property "Reference" "#PWR"
-    (at 0 -6.35 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Value" "X10A_GND"
-    (at 0 -3.81 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Footprint" ""
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Datasheet" ""
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Description" "Ground reference for X10A_GND"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "ki_keywords" "global power"
-    (at 0 0 0)
-    (show_name no)
-    (do_not_autoplace no)
-    (hide yes)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (symbol "X10A_GND_0_1"
-    (polyline
-      (pts
-        (xy 0 0)
-        (xy 0 -1.27)
-        (xy 1.27 -1.27)
-        (xy 0 -2.54)
-        (xy -1.27 -1.27)
-        (xy 0 -1.27))
-      (stroke
-        (width 0)
-        (type default))
-      (fill
-        (type none))))
-  (symbol "X10A_GND_1_1"
-    (pin power_in line
-      (at 0 0 270)
-      (length 0)
-      (name ""
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (number "1"
-        (effects
-          (font
-            (size 1.27 1.27))))))
-  (embedded_fonts no))
-
-(symbol "CA_IS3720"
-  (pin_names
-    (offset 0.7))
-  (in_bom yes)
-  (on_board yes)
-  (property "Reference" "U"
-    (at 0 8.89 0)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Value" "CA_IS3720"
-    (at 0 11.43 0)
-    (effects
-      (font
-        (size 1.27 1.27))))
-  (property "Footprint" "Altherma:SOIC8"
-    (at 0 0 0)
-    (effects
-      (font
-        (size 1 1))
-      (hide yes)))
-  (property "Datasheet" "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf"
-    (at 0 0 0)
-    (effects
-      (font
-        (size 1 1))
-      (hide yes)))
-  (property "Description" "CA-IS3720HS; two forward channels; default HIGH; SOIC8 narrow body; 2.5-5.5V supplies"
-    (at 0 0 0)
-    (effects
-      (font
-        (size 1 1))
-      (hide yes)))
-  (symbol "CA_IS3720_0_1"
-    (rectangle
-      (start -12.7 6.35)
-      (end 12.7 -6.35)
-      (stroke
-        (width 0.254)
-        (type default))
-      (fill
-        (type background))))
-  (symbol "CA_IS3720_1_1"
-    (pin power_in line
-      (at -17.78 3.81 0)
-      (length 5.08)
-      (name "VDDA"
-        (effects
-          (font
-            (size 1.0 1.0))))
-      (number "1"
-        (effects
-          (font
-            (size 1.0 1.0)))))
-    (pin input line
-      (at -17.78 1.27 0)
-      (length 5.08)
-      (name "VI1"
-        (effects
-          (font
-            (size 1.0 1.0))))
-      (number "2"
-        (effects
-          (font
-            (size 1.0 1.0)))))
-    (pin input line
-      (at -17.78 -1.27 0)
-      (length 5.08)
-      (name "VI2"
-        (effects
-          (font
-            (size 1.0 1.0))))
-      (number "3"
-        (effects
-          (font
-            (size 1.0 1.0)))))
-    (pin power_in line
-      (at -17.78 -3.81 0)
-      (length 5.08)
-      (name "GNDA"
-        (effects
-          (font
-            (size 1.0 1.0))))
-      (number "4"
-        (effects
-          (font
-            (size 1.0 1.0)))))
-    (pin power_in line
-      (at 17.78 3.81 180)
-      (length 5.08)
-      (name "VDDB"
-        (effects
-          (font
-            (size 1.0 1.0))))
-      (number "8"
-        (effects
-          (font
-            (size 1.0 1.0)))))
-    (pin output line
-      (at 17.78 1.27 180)
-      (length 5.08)
-      (name "VO1"
-        (effects
-          (font
-            (size 1.0 1.0))))
-      (number "7"
-        (effects
-          (font
-            (size 1.0 1.0)))))
-    (pin output line
-      (at 17.78 -1.27 180)
-      (length 5.08)
-      (name "VO2"
-        (effects
-          (font
-            (size 1.0 1.0))))
-      (number "6"
-        (effects
-          (font
-            (size 1.0 1.0)))))
-    (pin power_in line
-      (at 17.78 -3.81 180)
-      (length 5.08)
-      (name "GNDB"
-        (effects
-          (font
-            (size 1.0 1.0))))
-      (number "5"
-        (effects
-          (font
-            (size 1.0 1.0)))))))
-
-
-
-)
+    (power global)
+    (pin_numbers
+      (hide yes))
+    (pin_names
+      (offset 0)
+      (hide yes))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (duplicate_pin_numbers_are_jumpers no)
+    (property "Reference" "#PWR"
+      (at 0 -6.35 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "X10A_GND"
+      (at 0 -3.81 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Description" "Ground reference for X10A_GND"
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "ki_keywords" "global power"
+      (at 0 0 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (hide yes)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (symbol "X10A_GND_0_1"
+      (polyline
+        (pts
+          (xy 0 0)
+          (xy 0 -1.27)
+          (xy 1.27 -1.27)
+          (xy 0 -2.54)
+          (xy -1.27 -1.27)
+          (xy 0 -1.27))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none))))
+    (symbol "X10A_GND_1_1"
+      (pin power_in line
+        (at 0 0 270)
+        (length 0)
+        (name ""
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font
+              (size 1.27 1.27))))))
+    (embedded_fonts no))
+  (symbol "CA_IS3720"
+    (pin_names
+      (offset 0.7))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 8.89 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "CA_IS3720"
+      (at 0 11.43 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Altherma:SOIC8"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1 1))
+        (hide yes)))
+    (property "Datasheet" "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1 1))
+        (hide yes)))
+    (property "Description" "CA-IS3720HS; two forward channels; default HIGH; SOIC8 narrow body; 2.5-5.5V supplies"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1 1))
+        (hide yes)))
+    (symbol "CA_IS3720_0_1"
+      (rectangle
+        (start -12.7 6.35)
+        (end 12.7 -6.35)
+        (stroke
+          (width 0.254)
+          (type default))
+        (fill
+          (type background))))
+    (symbol "CA_IS3720_1_1"
+      (pin power_in line
+        (at -17.78 3.81 0)
+        (length 5.08)
+        (name "VDDA"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "1"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin input line
+        (at -17.78 1.27 0)
+        (length 5.08)
+        (name "VI1"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "2"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin input line
+        (at -17.78 -1.27 0)
+        (length 5.08)
+        (name "VI2"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "3"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin power_in line
+        (at -17.78 -3.81 0)
+        (length 5.08)
+        (name "GNDA"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "4"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin power_in line
+        (at 17.78 3.81 180)
+        (length 5.08)
+        (name "VDDB"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "8"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin output line
+        (at 17.78 1.27 180)
+        (length 5.08)
+        (name "VO1"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "7"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin output line
+        (at 17.78 -1.27 180)
+        (length 5.08)
+        (name "VO2"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "6"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin power_in line
+        (at 17.78 -3.81 180)
+        (length 5.08)
+        (name "GNDB"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "5"
+          (effects
+            (font
+              (size 1.0 1.0)))))))
+  (symbol "HBS_BUFFER"
+    (pin_names
+      (offset 0.7))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 8.89 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "HBS_BUFFER"
+      (at 0 11.43 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Altherma:VSSOP8_2x2_3"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1 1))
+        (hide yes)))
+    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74LVC2G126_Q100.pdf"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1 1))
+        (hide yes)))
+    (property "Description" "Nexperia 74LVC2G126DC-Q100H; Schmitt inputs; active-HIGH enables; Ioff; VSSOP8 SOT765-1"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1 1))
+        (hide yes)))
+    (symbol "HBS_BUFFER_0_1"
+      (rectangle
+        (start -12.7 6.35)
+        (end 12.7 -6.35)
+        (stroke
+          (width 0.254)
+          (type default))
+        (fill
+          (type background))))
+    (symbol "HBS_BUFFER_1_1"
+      (pin input line
+        (at -17.78 3.81 0)
+        (length 5.08)
+        (name "DIN_ISO"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "2"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin input line
+        (at -17.78 1.27 0)
+        (length 5.08)
+        (name "RST_ISO"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "5"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin input line
+        (at -17.78 -1.27 0)
+        (length 5.08)
+        (name "OE1"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "1"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin input line
+        (at -17.78 -3.81 0)
+        (length 5.08)
+        (name "OE2"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "7"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin tri_state line
+        (at 17.78 3.81 180)
+        (length 5.08)
+        (name "DIN"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "6"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin tri_state line
+        (at 17.78 1.27 180)
+        (length 5.08)
+        (name "RST"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "3"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin power_in line
+        (at 17.78 -1.27 180)
+        (length 5.08)
+        (name "VCC"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "8"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin power_in line
+        (at 17.78 -3.81 180)
+        (length 5.08)
+        (name "GND"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "4"
+          (effects
+            (font
+              (size 1.0 1.0)))))))
+  (symbol "HBS_SUPERVISOR"
+    (pin_names
+      (offset 0.7))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 7.62 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "HBS_SUPERVISOR"
+      (at 0 10.16 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Altherma:SOT23_6"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1 1))
+        (hide yes)))
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3808.pdf"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1 1))
+        (hide yes)))
+    (property "Description" "TPS3808G33DBVR; 3.07V nominal threshold; CT open gives 20ms typical release delay"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1 1))
+        (hide yes)))
+    (symbol "HBS_SUPERVISOR_0_1"
+      (rectangle
+        (start -12.7 5.08)
+        (end 12.7 -5.08)
+        (stroke
+          (width 0.254)
+          (type default))
+        (fill
+          (type background))))
+    (symbol "HBS_SUPERVISOR_1_1"
+      (pin input line
+        (at -17.78 2.54 0)
+        (length 5.08)
+        (name "SENSE"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "5"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin input line
+        (at -17.78 0.0 0)
+        (length 5.08)
+        (name "MR_N"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "3"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin power_in line
+        (at -17.78 -2.54 0)
+        (length 5.08)
+        (name "VDD"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "6"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin open_collector line
+        (at 17.78 2.54 180)
+        (length 5.08)
+        (name "RESET_N"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "1"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin power_in line
+        (at 17.78 0.0 180)
+        (length 5.08)
+        (name "GND"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "2"
+          (effects
+            (font
+              (size 1.0 1.0)))))
+      (pin input line
+        (at 17.78 -2.54 180)
+        (length 5.08)
+        (name "CT"
+          (effects
+            (font
+              (size 1.0 1.0))))
+        (number "4"
+          (effects
+            (font
+              (size 1.0 1.0))))))))

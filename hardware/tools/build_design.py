@@ -196,6 +196,9 @@ def setup_libraries():
     from hbs_isolators import setup_symbols
     setup_symbols(custom)
 
+    import hbs_power_guard, sys
+    hbs_power_guard.setup(sys.modules[__name__])
+
     from logo_footprint import NAME as LOGO_NAME, make_footprint
     footprints[LOGO_NAME]=make_footprint()
 
@@ -363,14 +366,14 @@ def make_circuit():
         ('C13','C','22uF 10V X7R','C1210','+3V3_BUCK','GND',241.3,224.79,104,132),
         ('C14','C','22uF 10V X7R','C1210','+3V3_BUCK','GND',281.94,224.79,109,132),
     ]: p.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nGPIO3 drives U15 directly: LOW enables TX; HIGH or high-impedance disables TX through R11.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
+    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nGPIO3 drives U5 directly: LOW enables TX; HIGH or high-impedance disables TX through R11.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)
     p.add('#FLG04','FLAG','PWR_FLAG','',{'1':'HBS_HP'},388.62,224.79,0,0,bom=False)
 
     x.note('X10A — isolated UART only; controller power comes from P1/P2',20,20,1.8)
     x.note('J2 is the CARRIER connector. Cable maps 1:1 only after confirming the mating-side pin numbering.\nFive-pin X10A convention: 1=5V, 2=Daikin TX, 3=Daikin RX, 4=NC, 5=GND.',20,31)
     x.add('J2','J5','X10A 5-pin EH','JST_EH_5',{'1':'X10A_5V','2':'DAIKIN_TX','3':'DAIKIN_RX','5':'X10A_GND'},50.8,78.74,60,59,90)
-    x.add('U5','ISO6721','ISO6721BDR','SOIC8',
+    x.add('U4','ISO6721','ISO6721BDR','SOIC8',
           {'1':'X10A_5V','2':'DAIKIN_RX','3':'DAIKIN_TX','4':'X10A_GND',
            '5':'GND','6':'X10A_RX','7':'X10A_TX','8':'+3V3'},152.4,152.4,89,76)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
@@ -422,6 +425,9 @@ def make_circuit():
 def update_controller():
     """Replace the controller sheet while retaining edited peripheral sheets."""
     original = parse((OUT/'altherma.kicad_sch').read_text())
+    if not children(original,'sheet'):
+        raise RuntimeError('The active schematic is flattened. Edit it directly; '
+                           '--controller-only would discard the peripheral circuits.')
     peripheral_parts = [p for p in json.loads((OUT/'design.json').read_text())
                         if p['sheet'] != 'controller']
     from c6_controller import populate
@@ -454,6 +460,9 @@ if __name__ == '__main__':
     parser.add_argument('--controller-only', action='store_true',
         help='Keep existing peripheral sheets and their board placement data')
     args=parser.parse_args()
+    if args.controller_only and not children(parse((OUT/'altherma.kicad_sch').read_text()),'sheet'):
+        parser.error('The active schematic is flattened; edit it directly. '
+                     '--controller-only requires separate peripheral sheets.')
     setup_libraries()
     if args.controller_only: update_controller()
     else: make_circuit()

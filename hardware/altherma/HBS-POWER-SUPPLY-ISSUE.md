@@ -1,56 +1,47 @@
 # HBS-001: External loads on VCC while a buck converter uses VRAW
 
-**Status: open — proposed change, not implemented or validated.**
+**Status: implemented in schematic and PCB connectivity; bench validation pending.**
 
-Recorded 2 December 2026. This note documents a datasheet-guidance concern and
-an alternative supply arrangement. It does not record a measured failure.
-The schematic, PCB, circuit recipes and BOM have not been changed for this
-proposal. PCB routing is outside this documentation task.
+Recorded and implemented 2 December 2026. This is a response to manufacturer
+supply guidance, not a measured failure. The editable, consolidated schematic
+is authoritative. The PCB has been synchronized without adding tracks, vias
+or pours; the new guard connections still need routing.
 
 ## Finding and source evidence
 
-The CA-IF42088 provides two different power rails:
-
-| Rail | Function |
+| Rail | CA-IF42088 function |
 | --- | --- |
-| VRAW, U2 pin 18 | Bus-derived output of the active-inductor circuit; voltage varies with bus voltage and load; specified capability up to 300 mA |
-| VCC, U2 pin 17 | Nominal 5 V output of the internal linear regulator supplied from VRAW; specified external-load capability up to 90 mA |
+| VRAW, U2.18 | Bus-derived active-inductor output; voltage depends on bus and load; specified capability up to 300 mA |
+| VCC, U2.17 | Nominal 5 V output of the internal LDO supplied from VRAW; specified external-load capability up to 90 mA |
 
-These are device capabilities under specified conditions, not guaranteed
-available current from the Daikin port or independent current budgets.
+These are device capabilities under specified conditions, not independent
+current budgets or guaranteed current available from the Daikin port.
 CA-IF42088 datasheet **§10.3, printed page 14**, advises against powering
 external loads from VCC when an external LDO or DC/DC converter uses VRAW.
-The simultaneous presence of our external buck and VCC-powered isolators
-therefore needs review. The load being small does not establish an exception
-to the guidance. [CA-IF42088 manufacturer datasheet](https://www.chipanalog.com/Public/Uploads/uploadfile/files/20250215/CAIF42088datasheetVersion1.00cn.pdf#page=14),
+The original circuit powered HBS-side isolators from VCC while U3 used VRAW.
+A small load does not establish an exception to that guidance.
+[Manufacturer datasheet](https://www.chipanalog.com/Public/Uploads/uploadfile/files/20250215/CAIF42088datasheetVersion1.00cn.pdf#page=14),
 [local copy](../../docs/lcsc/CA-IF42088.pdf).
 
-Greg Davill's HBS r1.0/controller r1p1 combination uses the same arrangement:
-VRAW feeds the controller's AOZ1280 buck, while VCC powers the HBS sides of
-the two CA-IS3720 isolators, the activity buffer and indicator circuitry.
-This was checked by tracing the published
+Greg Davill's HBS r1.0/controller r1p1 combination uses the original arrangement:
+VRAW feeds the controller AOZ1280 buck, while VCC powers HBS-side isolators,
+the activity buffer and indicator circuitry. This was checked against the
 [HBS schematic](https://github.com/gregdavill/daikin-esp/blob/main/pcb/hb-bob/hb-bob-r1p0.pdf)
 and [controller schematic](https://github.com/gregdavill/daikin-esp/blob/main/pcb/esp-daikin/esp-daikin-r1p1-sch.pdf).
-His MAX22088 datasheet has an explicit instruction on printed page 13:
+The MAX22088 datasheet gives this explicit instruction on printed page 13:
 
 > Do not use VCC to power external loads if an external LDO or DC-DC converter is connected at VRAW.
 
-[MAX22088 manufacturer datasheet, Internal Voltage Regulator](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX22088.pdf#page=13).
+[MAX22088 manufacturer datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX22088.pdf#page=13).
 
-This is a concern shared by both circuit arrangements. Greg's working
-implementation is useful evidence of operation in his setup, but does not
-establish a manufacturer-approved exemption. The cited guidance does not
-identify the underlying failure mechanism; instability, overheating or
-communication failure has not been demonstrated in our hardware.
+Greg's working hardware is evidence of operation in his setup, not an
+exemption from manufacturer guidance. The cited guidance does not explain
+the failure mechanism; instability, overheating or communication failure
+has not been demonstrated in our hardware.
 
-## Current circuit and reference mapping
+## Reference mapping
 
-The following connections were checked against an XML netlist exported from
-`altherma.kicad_sch` on 2 December 2026, after its consolidation onto one sheet.
-That editable schematic is the source of truth. Some generated files and
-older documentation still use the former references.
-
-| Function | Current schematic | Former generated reference |
+| Function | Current consolidated schematic | Former generated reference |
 | --- | --- | --- |
 | HBS transceiver | U2, CA-IF42088 | U2 |
 | 3.3 V buck | U3, AP63203WU-7 | U3 |
@@ -59,135 +50,144 @@ older documentation still use the former references.
 | HBS receive isolator | U6, CA-IS3720HS | U16 |
 | Controller power jumper | JP1 | JP3 |
 | Programming UART header | J3 | J15 |
+| DIN/RST buffer | U7, 74LVC2G126DC-Q100H | Newly fitted; former LDO U7 was removed |
+| Controller-rail supervisor | U8, TPS3808G33DBVR | Newly fitted |
 
-Existing power paths are:
+Metadata, recipes, BOM and validation now follow these visible references.
+The old unreferenced peripheral sheet files are not part of the active flat
+schematic and must not be used to infer current connectivity.
 
-- `HBS_VRAW`: U2.18 → U3 input/enable, C8 bulk reservoir, C11 input bypass,
-  and U2's internal-regulator enable at pin 19.
-- `+3V3_BUCK`: U3's regulated output, C13/C14, TP1 and JP1.1.
-- `+3V3`: JP1.2 → ESP32 and controller-side interface circuits, including
-  U5.1, U6.8, C15/C18 and R11.
-- `HBS_VCC`: U2.17 → C9/C10, U5.8, U6.1, C16/C17, R16.1 and R6.1.
-  R6 feeds the receiver-threshold divider.
+## Implemented supply change
 
-Both grounds of each HBS isolator already join `GND`. The existing P1/P2
-power return therefore bypasses whole-system galvanic isolation. X10A's
-`X10A_GND` is a separate domain and is outside this proposed change.
+Reuse **+3V3_BUCK before JP1** for the HBS-side digital circuits. There is
+no additional regulator or isolated power converter.
 
-## Proposed supply change
-
-Reuse **`+3V3_BUCK`, before JP1**, for the HBS-side digital circuits.
-This retains the existing direct VRAW-to-3.3 V buck conversion and proposes
-no additional regulator.
-
-| Connection | Current rail | Proposed rail |
+| Connection | Previous supply | Implemented supply |
 | --- | --- | --- |
-| U5 pin 8, HBS-side output supply | HBS_VCC | +3V3_BUCK |
-| C16 pin 1, U5 HBS-side bypass | HBS_VCC | +3V3_BUCK |
-| U6 pin 1, HBS-side input supply | HBS_VCC | +3V3_BUCK |
-| C17 pin 1, U6 HBS-side bypass | HBS_VCC | +3V3_BUCK |
-| R16 pin 1, DOUT pull-up | HBS_VCC | +3V3_BUCK |
+| U5.8, HBS-side output supply | HBS_VCC | +3V3_BUCK |
+| C16.1, U5 output-side bypass | HBS_VCC | +3V3_BUCK |
+| U6.1, HBS-side input supply | HBS_VCC | +3V3_BUCK |
+| C17.1, U6 input-side bypass | HBS_VCC | +3V3_BUCK |
+| R16.1, 20 kΩ DOUT pull-up | HBS_VCC | +3V3_BUCK |
 
-Retain the bypass capacitors locally at their associated supply pins, with
-unchanged ground returns. R16 stays 20 kΩ in the initial proposal; its
-rise time and leakage margin still need validation.
+U5.1, U6.8, C15/C18, R11 and the ESP32 remain on switched **+3V3 after JP1**.
+The new guard also uses this switched rail. C15–C18 remain local 100 nF
+bypasses. Opening JP1 leaves the HBS sides of U5/U6 powered when the buck
+is valid, while removing controller and guard power.
 
-Keep these connections on their existing rails:
+U2.17, C9/C10 and R6's receiver-threshold divider remain on **5 V HBS_VCC**.
+U2.19 remains tied to VRAW to enable the internal regulator. Moving the
+threshold divider to 3.3 V would change analogue receive thresholds.
+The only additional VCC connections are **R19/R22**, local 100 kΩ DIN/RST
+input-bias resistors. No external IC power input or DOUT pull-up uses VCC.
+This is not zero loading on VCC: confirm the manufacturer's distinction
+between transceiver-local bias and external system loads if clarification
+is required. The MAX22088/CA-IF42088 application already uses VCC for the
+local threshold network and internal-clamp reservoir.
 
-- U2.17 and C9/C10 remain the internal **5 V HBS_VCC** rail.
-- R6 and the receiver-threshold divider remain on **HBS_VCC**. Changing
-  their source to 3.3 V would change the analogue receive thresholds.
-- U5.1, U6.8, C15/C18, R11 and the ESP32 remain on switched **+3V3**.
-- U2.19 remains connected as required to enable its internal regulator.
-- X10A supplies, isolation and grounds remain unchanged.
+Both grounds of each HBS isolator remain **GND**. The shared P1/P2 power
+return still bypasses whole-system galvanic isolation. **X10A_GND remains
+separate**; X10A supply and isolation circuits are unchanged.
 
-Do not move every HBS_VCC connection as a group. The proposal moves only
-the five listed digital-supply/pull-up connections. It leaves transceiver
-configuration/bias circuitry on VCC; whether that retained loading is
-consistent with the manufacturer's intended distinction between local bias
-and external system loads should be confirmed during review.
+## Why changing the five supply connections alone was insufficient
 
-Using the rail **before JP1** is deliberate: opening JP1 disconnects the
-controller, while the HBS sides of U5/U6 can remain powered. With a valid
-HBS-side supply, the fitted HIGH-default U5 can keep DIN idle and RST high
-when its controller-side supply is absent. Feeding both sides from switched
-+3V3 would lose this behavior when JP1 is open.
-
-## Logic-level basis and limits
-
-The CA-IS3720 supports 2.5–5.5 V supplies. Its 3.3 V electrical table specifies
-an output HIGH of at least VDDO − 0.4 V at the stated load, a maximum LOW
-of 0.4 V, and input HIGH/LOW levels of 2.0/0.8 V.
-[CA-IS372x datasheet, §7.8.2, printed page 10](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf#page=10),
+CA-IS3720HS HIGH-default behavior needs a valid output-side supply. When
+that supply is absent its output state is undefined; the functional table
+also warns about back-powering through input protection diodes.
+[CA-IS372x functional table, printed page 18](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf#page=18),
 [local copy](../../docs/lcsc/CA-IS3720.pdf).
 
-CA-IF42088's digital input HIGH requirement is 1.4 V; LOW is specified at
-0.4 V. DOUT is open drain, allowing its pull-up to use the receiver's logic
-supply. [CA-IF42088 electrical characteristics, printed page 8](https://www.chipanalog.com/Public/Uploads/uploadfile/files/20250215/CAIF42088datasheetVersion1.00cn.pdf#page=8).
+VCC can exist while the buck is starting or collapsing. RST LOW enables
+transmission; U2 must not depend on an undefined U5 output in that interval.
+R11 pulls **U5's input** HIGH, not U2's RST pin. Firmware cannot enforce
+levels while its own supply is invalid. Pulling an unpowered U5 output up
+to 5 V directly would require an injection/back-power analysis.
 
-These specifications support 3.3 V operation as a candidate. At nominal
-3.3 V, VDDO − 0.4 V is 2.9 V, above the 1.4 V HIGH requirement. The listed
-0.4 V LOW limits meet at the boundary, so they do not establish additional
-LOW noise margin at the isolator's full stated test load. Actual DIN/RST
-loading is small; verify voltage margins with the final loading, tolerances,
-temperature, ground offsets and switching transients.
+## Implemented hardware guard
 
-The DOUT pull-up must move with U6's input-side supply. Leaving it at 5 V
-would expose a 3.3 V-powered isolator input to a different rail and require
-an input-overvoltage/back-power analysis. Validate R16's rise time and input
-leakage at the intended 9.6 kbit/s bus operation.
+U7 isolates U5's outputs from the transceiver inputs while disabled or
+unpowered. U8 supervises the controller rail and ESP_EN.
 
-## Unresolved item: transmit disable during power transitions
+| Pin / component | Connection and purpose |
+| --- | --- |
+| U5.7 → U7.2 | HBS_DIN_ISO, buffered transmit data |
+| U5.6 → U7.5 | HBS_RST_ISO, buffered active-LOW transmit enable |
+| U7.6 → U2.2 | HBS_DIN; R19 = 100 kΩ to HBS_VCC gives idle HIGH |
+| U7.3 → U2.3 | HBS_RST; R22 = 100 kΩ to HBS_VCC gives transmit disabled |
+| U7.1 and U7.7 | Common active-HIGH output enable, HBS_DRIVE_OK |
+| U8.1 | Open-drain RESET_N drives HBS_DRIVE_OK |
+| U8.3 | MR_N follows ESP_EN, so reset disables the buffer |
+| U8.5 and U8.6 | Sense and supply from +3V3; G33 threshold nominally 3.07 V |
+| U8.4 | CT intentionally unconnected; 20 ms typical release delay |
+| R17 / R18 | 10 kΩ to +3V3 / 100 kΩ to GND on HBS_DRIVE_OK |
+| U7.8 / U7.4 | +3V3 / GND; C19 = 100 nF bypass |
+| U8.6 / U8.2 | +3V3 / GND; C22 = 100 nF bypass |
 
-**The supply reassignment alone is not a complete validated fix.**
+U7 is specifically **Nexperia 74LVC2G126DC-Q100H**, VSSOP8/SOT765-1.
+Its Schmitt inputs tolerate the slow open-drain enable edge; its disabled
+outputs tolerate up to 5.5 V and its Ioff circuitry supports partial power
+down. These properties are required; a similarly named buffer from another
+manufacturer is not automatically equivalent.
+[Manufacturer datasheet](https://assets.nexperia.com/documents/data-sheet/74LVC2G126_Q100.pdf),
+[local copy](../../docs/lcsc/74LVC2G126-Q100.pdf).
 
-The HIGH-default isolator behavior requires its output-side supply to be
-valid. With the output-side supply unpowered, CA-IS372x specifies an
-undetermined output state. Its functional table also warns of back-powering
-through input protection diodes. [CA-IS372x functional table, printed page 18](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf#page=18).
+U8 is **TPS3808G33DBVR**, SOT23-6, with active-LOW manual reset and open-drain
+reset output. A valid rail and released ESP_EN allow the reset output to
+release after its delay. R17 then enables both buffers. R18 defines LOW
+when the enable pull-up has no supply. Disabled/unpowered U7 leaves R19/R22
+to hold DIN/RST HIGH, including with JP1 open. The guard preserves the
+firmware's **active-LOW GPIO3 convention**.
+[Manufacturer datasheet](https://www.ti.com/lit/ds/symlink/tps3808.pdf),
+[local copy](../../docs/lcsc/TPS3808.pdf).
 
-U2's VCC may be present before the AP63203 output is valid, or remain present
-while that output falls. U5's proposed output supply would then be absent
-or crossing undervoltage lockout while the transceiver is still powered.
-RST LOW enables transmission. RST must remain positively HIGH throughout
-those intervals; DIN must also have a defined idle state. Firmware cannot
-provide this guarantee while its own supply is invalid.
+## Logic and loading basis
 
-R11 pulls the **controller-side input U5.3** up to switched +3V3. It is not
-a pull-up directly on **U2.3 / U5.6 (HBS_RST)** and does not guarantee that
-node's state when U5's output supply is invalid.
+CA-IS3720 accepts 2.5–5.5 V supplies. At 3.3 V its stated HIGH output is at
+least VDDO − 0.4 V, above U7's input HIGH requirement. DOUT is open drain,
+so R16 follows U6's input supply. R16 remains 20 kΩ; verify its rise time
+and leakage at the 9.6 kbit/s target.
 
-A hardware solution for this interval has **not been selected**. Determine
-whether suitable biasing, isolation of an unpowered output, supply supervision
-or enable gating is required. Any proposed pull-up must be checked for
-unpowered-pin injection and back-powering; a pull-up to 5 V is not automatically
-safe for an isolator output supplied from 3.3 V. If a robust arrangement
-cannot be established, revisit the supply proposal rather than marking it fixed.
+CA-IF42088 DIN/RST specify HIGH at 1.4 V and LOW at 0.4 V. Each 100 kΩ
+pull-up sinks about 50 µA when driven LOW at nominal 5 V. Including input
+leakage, this remains below U7's 100 µA LOW-output test load, for which the
+3.3 V electrical table gives a maximum LOW of 0.1 V. The buffers avoid relying
+on the isolator's full-load 0.4 V LOW limit meeting the transceiver limit
+with no additional margin.
 
-## Work required before closing HBS-001
+Using a conservative 10 µA disabled/unpowered output leakage plus 1 µA
+transceiver input leakage, a 100 kΩ ±1% pull-up drops at most about 1.11 V.
+At VCC = 4.5 V that leaves approximately 3.39 V, above the 1.4 V HIGH
+requirement. R17/R18 give approximately 3.0 V on a healthy 3.3 V rail,
+above the buffer's 2.0 V input HIGH requirement.
 
-1. Review the supply and logic proposal against manufacturer guidance,
-   including retained VCC bias loads and all unpowered-pin limits. Obtain
-   manufacturer clarification if the allowed loading remains ambiguous.
-2. Select and document hardware that keeps RST disabled and DIN defined
-   during startup, shutdown, brownout, failed buck supply and JP1 changes.
-3. Recalculate supply/load, logic, leakage and pull-up timing margins over
-   the intended operating conditions. Account for the real Daikin bus budget.
-4. If implementing, edit the authoritative schematic using direct local
-   wires and ground symbols. Update the PCB net assignment without routing
-   unless separately requested. Preserve X10A's separate ground domain.
-5. Reconcile renamed references and the consolidated sheet with
-   `design.json`, the generators, sourcing/BOM records and pin-group checks;
-   otherwise regeneration or validation can recreate the old supply arrangement.
-6. Export a fresh netlist; verify the five moved connections, retained
-   analogue rails, UART and Daikin paths. Run ERC, PCB parity and applicable
-   DRC checks. Report unrouted connections separately from geometry errors.
-7. On hardware, observe VRAW, VCC, +3V3_BUCK, +3V3, DIN and RST through
-   slow/fast power ramps, supply interruption/recovery, JP1 open/closed,
-   MCU reset and Wi-Fi load transients. Verify no unintended bus drive or
-   back-powering, and verify transmit/receive margins on the target D6V7.
-8. Record the implemented circuit and test results, then update this status.
+The 5 V pull-ups supply small currents into the buffer output when it is
+enabled HIGH at 3.3 V; the powered controller rail must absorb that load.
+They do not feed a powered-down output protection diode through a simple
+unprotected buffer: U7's specified Ioff/high-impedance behavior is essential.
+These static estimates do not establish transient sequencing performance.
 
-ERC/DRC alone cannot establish safe power sequencing or manufacturer approval
-of the supply arrangement. This issue remains open until the hardware
-requirements and relevant validation are satisfied.
+## Validation and remaining work
+
+Fresh-netlist pin-group checks verify the five moved connections, the guard,
+retained VCC bias, UART paths and separate X10A ground. ERC, PCB parity and
+DRC results are in `review/`. Source regeneration is checked in a temporary
+copy; it is not run over the edited flat schematic or manually routed board.
+No new PCB routing was added. Existing isolator-supply copper was reassigned
+where still valid, and obsolete direct U5-to-U2 DIN/RST traces were removed.
+
+Before closing HBS-001:
+
+1. Route and review the new guard, local bypasses and bias paths.
+2. Check retained VCC bias loading against manufacturer guidance, seeking
+   clarification if the distinction remains ambiguous.
+3. Measure VRAW, VCC, +3V3_BUCK, +3V3, DIN and RST during slow/fast ramps,
+   brownout, shutdown, supply interruption/recovery, JP1 changes, reset and
+   Wi-Fi load transients. Include the supervisor's propagation delay and
+   rapid supply collapse; do not infer glitch-free behavior from ERC/DRC.
+4. Check for back-powering, unintended bus drive, receive pull-up rise time,
+   logic margins and real Daikin current allowance on the target D6V7.
+5. Record hardware results and close the issue only when these pass.
+
+J3's 3.3 V pin is a reference, not an alternate power input. The sequencing
+analysis assumes the normal P1/P2 supply and JP1 configuration. Arbitrary
+external rail injection is not validated by this circuit change.

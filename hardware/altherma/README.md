@@ -2,18 +2,15 @@
 
 The selected family is **D6V7**.
 
-The editable schematic has four sheets:
-
-- controller
-- P1/P2 and bus power
-- isolated X10A
-- HBS digital signal interface
+The editable schematic is consolidated on one sheet, with logical blocks for
+the controller, P1/P2 and bus power, isolated X10A, HBS isolators and drive guard.
+The older unreferenced peripheral sheet files are not part of the active design.
 
 ## Review files
 
-- `review/schematic.pdf`: all four sheets.
+- `review/schematic.pdf`: the current consolidated sheet.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 31 grouped LCSC purchasing lines for 64 fitted references.
+- `review/lcsc-bom.csv`: 34 grouped LCSC purchasing lines for 72 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
@@ -24,37 +21,37 @@ The editable schematic has four sheets:
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints.
 - `design.json`: input to the board placement script.
 
-The PCB preserves the current manual component placements and is deliberately
-**unrouted, without ground pours**. DRC therefore reports unconnected items;
-routing and zone fill remain necessary before fabrication. The schematic is
+The PCB retains manual placement and routing in progress. This change adds
+no tracks, vias or pours; new guard connections remain unrouted. DRC still
+reports existing geometry issues and unconnected items. The schematic is
 the source of truth for connectivity.
 
 These checks establish file/connectivity and geometric consistency, not measured
 electrical performance or compatibility with every unit in the family.
 
-## Open power-supply issue
+## HBS power-supply change
 
-[HBS-001: VCC external loading with a VRAW buck](HBS-POWER-SUPPLY-ISSUE.md)
-records the manufacturer guidance, the same arrangement in Greg Davill's
-design, and the proposed move of the HBS-side isolators/DOUT pull-up to
-`+3V3_BUCK` before the controller jumper. The proposal is **not implemented**;
-transmit disable during supply transitions remains unresolved. The note uses
-the current consolidated schematic's references, including U5/U6 and JP1;
-some descriptions below retain the former references.
+[HBS-001](HBS-POWER-SUPPLY-ISSUE.md) records the VCC/VRAW guidance and the
+implemented supply change. U5/U6 HBS-side supplies and R16 now use
+`+3V3_BUCK` before JP1. U7 buffers DIN/RST and U8 supervises the controller
+rail and ESP_EN; disabled/unpowered buffers leave local VCC input-bias
+resistors holding the transceiver inputs HIGH. No external IC is powered
+from VCC. Power sequencing and bus signal margins still require bench tests.
 
 ## Circuit
 
 P1/P2 feeds a Schottky bridge and the CA-IF42088 active inductor. A separate
 AP63203 buck converts VRAW directly to 3.3 V. The transceiver's internal VCC regulator
-supplies its own circuit; it is not the ESP32 power source. U15/U16 CA-IS3720HS devices carry DIN, RST and DOUT, matching Greg Davill's
-fitted two-isolator arrangement. U15 translates transmit and reset from 3.3 V
-to transceiver VCC; U16 returns receive data at 3.3 V. R16 pulls the
-transceiver's open-drain DOUT up to HBS_VCC; R10 remains on the MCU receive
-side. GPIO3 directly drives U15 pin 3; R11 is a 20 kΩ pull-up to 3.3 V, matching Greg’s value.
+supplies its own circuit; it is not the ESP32 power source. U5/U6 CA-IS3720HS devices carry DIN, RST and DOUT, matching Greg Davill's
+fitted two-isolator arrangement. Both sides now use buck-derived 3.3 V,
+separated by JP1. U5 feeds the supervised U7 DIN/RST buffers; U6 returns
+receive data at 3.3 V. R16 pulls the transceiver's open-drain DOUT up to +3V3_BUCK; R10 remains on the MCU receive
+side. GPIO3 directly drives U5 pin 3; R11 is a 20 kΩ pull-up to 3.3 V, matching Greg’s value.
 **LOW enables transmission; HIGH disables it.** Initialize GPIO3 HIGH before
 enabling its output. R11 keeps transmission disabled while GPIO3 is high
 impedance during reset. Q6, R54 and R55 are removed. The HS
-parts default HIGH on input-power loss, keeping DIN idle and RST disabled. R15 = 180 kΩ
+parts default HIGH on input-power loss when their output supply is valid.
+U7/U8 and R19/R22 provide the additional power-transition guard. R15 = 180 kΩ
 sets the CA-IF42088 DTA termination interval for the 9.6 kbit/s target. Coupling capacitors are paralleled to allow for DC bias;
 their effective capacitance and the 9600-bit/s receive/transmit margins need
 measurement on the actual bus.
@@ -68,8 +65,8 @@ C10 is increased to **22 µF / 25 V in 1210** to leave effective-capacitance
 margin for the VCC reservoir. Surge waveform, residual current and VCC
 overshoot still require measurement.
 
-The two CA-IS3720HS parts have separate supply pins for their 3.3 V and HBS
-VCC sides, with C15-C18 providing local bypassing. Both sides use `GND`:
+The two CA-IS3720HS parts have separate supply pins for switched +3V3 and
++3V3_BUCK, with C15-C18 providing local bypassing. Both sides use `GND`:
 the existing P1/P2 controller power path joins their returns. They therefore
 do not provide complete galvanic isolation of the ESP32 or UART header from
 the bus. No isolated power converter or new ground domain has been added.
@@ -82,18 +79,19 @@ path connects X10A to the controller supply. The isolator translates between
 `GND`, with a 3 mm functional-isolation rule and copper exclusions. This PCB
 has no mains connections or external pump/sensor circuits.
 
-U3 AP63203WU-7 supplies `+3V3_BUCK` directly from VRAW. Fit JP3 to connect
+U3 AP63203WU-7 supplies `+3V3_BUCK` directly from VRAW. Fit JP1 to connect
 that output to `+3V3` for the ESP32-C6-MINI-1-H8 and peripherals. Removing
-JP3 disconnects controller power; U3 feedback and C13/C14 remain connected
-before the jumper. U7, D11, C30 and C34 are removed. C35 remains as local
+JP1 disconnects controller power; U3 feedback and C13/C14 remain connected
+before the jumper, as do the HBS-side U5/U6 supplies. The former LDO, D11,
+C30 and C34 are removed; U7 now identifies the new HBS buffer. C35 remains as local
 22 µF decoupling on the switched rail. USB power and data circuitry have
 been removed; GPIO12/13 are unconnected.
 
-Firmware installation uses J15 UART0 with 3.3 V logic. Connect adapter GND to
+Firmware installation uses J3 UART0 with 3.3 V logic. Connect adapter GND to
 pin 1, adapter RX to pin 2 (ESP TX), and adapter TX to pin 3 (ESP RX). Pin 4 is
 a 3.3 V reference; leave the adapter's power output disconnected. Power the
-board from P1/P2 with JP3 fitted. Hold BOOT, tap RESET, then release BOOT to
-enter ROM download mode. J15 has no automatic DTR/RTS reset circuit.
+board from P1/P2 with JP1 fitted. Hold BOOT, tap RESET, then release BOOT to
+enter ROM download mode. J3 has no automatic DTR/RTS reset circuit.
 The UART header shares controller/P1/P2 ground; use an isolated UART adapter
 when isolation from the programming computer is required. X10A remains a
 separate ground domain with 3 mm functional clearance and copper exclusions.
@@ -109,20 +107,20 @@ supply and five DS18B20 branches are removed. GPIO20, GPIO21 and GPIO22
 | --- | --- | --- |
 | J1 | 1 P1, 2 P2 | Polarity-independent HBS data and power |
 | J2 | 1 +5 V, 2 Daikin TX, 3 Daikin RX, 4 NC, 5 X10A GND | Five-pin JST EH X10A carrier connector |
-| JP3 | 1 +3V3_BUCK, 2 +3V3 | Fit a shunt for P1/P2 controller power |
-| J15 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART0 firmware installation; 3.3 V logic adapter |
+| JP1 | 1 +3V3_BUCK, 2 +3V3 | Fit a shunt for P1/P2 controller power |
+| J3 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART0 firmware installation; 3.3 V logic adapter |
 
 ## Test points
 
 | Point | Connection | Purpose |
 | --- | --- | --- |
-| TP1 | +3V3_BUCK, before JP3 | Check the buck output independently of the controller, including with JP3 open |
-| TP2 | P1P2_RX, after U16 | Inspect the HBS receive pulses delivered to the ESP32 |
+| TP1 | +3V3_BUCK, before JP1 | Check the buck output independently of the controller, including with JP1 open |
+| TP2 | P1P2_RX, after U6 | Inspect the HBS receive pulses delivered to the ESP32 |
 
-J15 pin 1 provides controller/HBS GND and pin 4 provides +3V3 after JP3.
+J3 pin 1 provides controller/HBS GND and pin 4 provides +3V3 after JP1.
 The dedicated points cover the buck output and HBS receive signal; supply
-and ground probe access uses J15. These exposed copper pads require no
-purchased components. J15 remains the programming UART interface.
+and ground probe access uses J3. These exposed copper pads require no
+purchased components. J3 remains the programming UART interface.
 
 ## GPIO and startup
 
@@ -130,7 +128,7 @@ purchased components. J15 remains the programming UART interface.
 | --- | --- |
 | 0 | P1/P2 transmit |
 | 1 | P1/P2 receive |
-| 3 | P1/P2 enable: active LOW, directly drives U15 pin 3; R11 pulls up to 3.3 V; initialize HIGH |
+| 3 | P1/P2 enable: active LOW, directly drives U5 pin 3; R11 pulls up to 3.3 V; initialize HIGH |
 | 18 | X10A transmit |
 | 19 | X10A receive |
 | 6 / 7 | Unused |
@@ -198,7 +196,7 @@ Checked references:
 - [ESP32-C6 reference and module pin map](../../docs/esp32-c6/esp32-c6-mini-1.md),
   including local copies of Espressif's module datasheet and DevKitM-1 schematic,
   and the regulator datasheet. The controller reset/boot and decoupling are
-  adapted from Espressif's reference; P1/P2 supplies the controller and J15
+  adapted from Espressif's reference; P1/P2 supplies the controller and J3
   provides UART firmware installation.
   Old [C3 SuperMini documentation](../../docs/esp32-c3/esp32-c3-supermini-pinout.md)
   is retained only as historical reference.

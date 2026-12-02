@@ -23,16 +23,16 @@ def check_netlist():
     nets={pin:logical.get(name,name) for pin,name in pins.items()}
     expected={
         ('TP1','1'):'+3V3_BUCK',('TP2','1'):'P1P2_RX',
-        ('J15','1'):'GND',('J15','2'):'UART0_TX',('J15','3'):'UART0_RX',('J15','4'):'+3V3',
+        ('J3','1'):'GND',('J3','2'):'UART0_TX',('J3','3'):'UART0_RX',('J3','4'):'+3V3',
         ('U1','30'):'UART0_RX',('U1','31'):'UART0_TX',
         ('U1','6'):'P1P2_ENABLE',('U1','12'):'P1P2_TX',('U1','13'):'P1P2_RX',
         ('U2','1'):'HBS_DOUT',('U2','2'):'HBS_DIN',('U2','3'):'HBS_RST',
-        ('U15','1'):'+3V3',('U15','2'):'P1P2_TX',('U15','3'):'P1P2_ENABLE',('U15','4'):'GND',
-        ('U15','8'):'HBS_VCC',('U15','7'):'HBS_DIN',('U15','6'):'HBS_RST',('U15','5'):'GND',
-        ('U16','1'):'HBS_VCC',('U16','2'):'HBS_DOUT',('U16','3'):'GND',('U16','4'):'GND',
-        ('U16','8'):'+3V3',('U16','7'):'P1P2_RX',('U16','5'):'GND',
-        ('R16','1'):'HBS_VCC',('R16','2'):'HBS_DOUT',
-        ('JP3','1'):'+3V3_BUCK',('JP3','2'):'+3V3',
+        ('U5','1'):'+3V3',('U5','2'):'P1P2_TX',('U5','3'):'P1P2_ENABLE',('U5','4'):'GND',
+        ('U5','8'):'+3V3_BUCK',('U5','7'):'HBS_DIN_ISO',('U5','6'):'HBS_RST_ISO',('U5','5'):'GND',
+        ('U6','1'):'+3V3_BUCK',('U6','2'):'HBS_DOUT',('U6','3'):'GND',('U6','4'):'GND',
+        ('U6','8'):'+3V3',('U6','7'):'P1P2_RX',('U6','5'):'GND',
+        ('R16','1'):'+3V3_BUCK',('R16','2'):'HBS_DOUT',
+        ('JP1','1'):'+3V3_BUCK',('JP1','2'):'+3V3',
         ('U3','1'):'+3V3_BUCK',('U3','2'):'HBS_VRAW',('U3','3'):'HBS_VRAW',
         ('U3','4'):'GND',('U3','5'):'BUCK_SW',('U3','6'):'BUCK_BST',
         ('L1','1'):'BUCK_SW',('L1','2'):'+3V3_BUCK',
@@ -48,30 +48,45 @@ def check_netlist():
         ('U2','24'):'HBS_DTA',('R15','2'):'HBS_DTA',('R15','1'):'GND',
         ('R11','1'):'+3V3',('R11','2'):'P1P2_ENABLE',
         ('J2','1'):'X10A_5V',('J2','5'):'X10A_GND',
-        ('U5','1'):'X10A_5V',('U5','2'):'DAIKIN_RX',('U5','3'):'DAIKIN_TX',('U5','4'):'X10A_GND',
-        ('U5','5'):'GND',('U5','6'):'X10A_RX',('U5','7'):'X10A_TX',('U5','8'):'+3V3',
+        ('U4','1'):'X10A_5V',('U4','2'):'DAIKIN_RX',('U4','3'):'DAIKIN_TX',('U4','4'):'X10A_GND',
+        ('U4','5'):'GND',('U4','6'):'X10A_RX',('U4','7'):'X10A_TX',('U4','8'):'+3V3',
     }
+    expected.update({
+        ('U7','1'):'HBS_DRIVE_OK',('U7','7'):'HBS_DRIVE_OK',
+        ('U7','2'):'HBS_DIN_ISO',('U7','5'):'HBS_RST_ISO',
+        ('U7','6'):'HBS_DIN',('U7','3'):'HBS_RST',('U7','8'):'+3V3',('U7','4'):'GND',
+        ('U8','1'):'HBS_DRIVE_OK',('U8','2'):'GND',('U8','3'):'ESP_EN',
+        ('U8','5'):'+3V3',('U8','6'):'+3V3',
+        ('R17','1'):'+3V3',('R17','2'):'HBS_DRIVE_OK',
+        ('R18','1'):'HBS_DRIVE_OK',('R18','2'):'GND',
+        ('R19','1'):'HBS_VCC',('R19','2'):'HBS_DIN',
+        ('R22','1'):'HBS_VCC',('R22','2'):'HBS_RST',
+        ('C19','1'):'+3V3',('C19','2'):'GND',('C22','1'):'+3V3',('C22','2'):'GND',
+    })
+    assert {pin for pin,net in nets.items() if net=='HBS_VCC'} == {
+        ('U2','17'),('C9','1'),('C10','1'),('R6','1'),('R19','1'),('R22','1')}, 'VCC must not power external logic'
+    assert nets['U8','4'].startswith('unconnected-'), 'CT open selects the release delay'
     for pin,net in expected.items():
         assert nets.get(pin)==net,(pin,nets.get(pin),net)
     for pin in ['17','18','26','27','28']:
         assert nets['U1',pin].startswith('unconnected-'),('Unused GPIO connected',pin)
-    assert nets['U16','6'].startswith('unconnected-')
-    assert {pin for pin,net in nets.items() if net=='P1P2_ENABLE'}=={('U1','6'),('U15','3'),('R11','2')}
-    for ref,power in [('C15','+3V3'),('C16','HBS_VCC'),('C17','HBS_VCC'),('C18','+3V3')]:
+    assert nets['U6','6'].startswith('unconnected-')
+    assert {pin for pin,net in nets.items() if net=='P1P2_ENABLE'}=={('U1','6'),('U5','3'),('R11','2')}
+    for ref,power in [('C15','+3V3'),('C16','+3V3_BUCK'),('C17','+3V3_BUCK'),('C18','+3V3')]:
         assert nets[ref,'1']==power and nets[ref,'2']=='GND',(ref,'isolator bypass')
     domains={}
     for (ref,pin),name in nets.items():
         if name.startswith('unconnected-'):continue
         domains.setdefault(ref,set()).add('x10a' if name in ['X10A_5V','X10A_GND','DAIKIN_TX','DAIKIN_RX'] else 'controller')
     crossing={ref for ref,sides in domains.items() if len(sides)>1}
-    assert crossing=={'U5'},crossing
+    assert crossing=={'U4'},crossing
     assert aliases['X10A_GND']!=aliases['GND']
     assert not any('USB' in name for name in aliases),aliases
     assert {p['sheet'] for p in design}=={'controller','p1p2','x10a','hbs'}
     assert not any(name.startswith(('PUMP_','PWM_','TEMP_','RELAY_','VRELAY','ONEWIRE')) for name in aliases)
-    assert not ({p['ref'] for p in design} & {'U7','D11','C30','C34','Q6','R54','R55','R51'})
+    assert not ({p['ref'] for p in design} & {'D11','C30','C34','Q6','R54','R55','R51'})
     assert {p['ref'] for p in design if p['ref'].startswith('TP')}=={'TP1','TP2'}
-    assert aliases['+3V3_BUCK'] != aliases['+3V3'], 'JP3 must disconnect the controller'
+    assert aliases['+3V3_BUCK'] != aliases['+3V3'], 'JP1 must disconnect the controller'
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())
     fitted={ref for line in manifest['parts'] for ref in line['references']}
     assert fitted=={p['ref'] for p in design if not p['ref'].startswith('TP')}
@@ -79,17 +94,21 @@ def check_netlist():
     assert set(values)=={p['ref'] for p in design}, 'Schematic and design component lists differ'
     for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R15':'180k 1%',
                       'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
-                      'U15':'CA-IS3720HS','U16':'CA-IS3720HS','U3':'AP63203WU-7','R11':'20k 1%'}.items():
+                      'U5':'CA-IS3720HS','U6':'CA-IS3720HS','U3':'AP63203WU-7','R11':'20k 1%',
+                      'U7':'74LVC2G126DC-Q100H','U8':'TPS3808G33DBVR',
+                      'R17':'10k 1%','R18':'100k 1%','R19':'100k 1%','R22':'100k 1%'}.items():
         assert values[ref]==value,(ref,values[ref])
     return dict(scope='Daikin P1/P2 and X10A only',unused_gpios=[20,21,22],
                 barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
-                purchasing_lines=len(manifest['parts']),programming='J15 UART0, 3.3 V logic',
-                controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP3 disconnect',hbs_signal_isolators=['U15','U16'],
-                hbs_isolator_default_output='HIGH: DIN idle, RST transmit disabled',
-                hbs_transmit_enable='GPIO3 directly to U15.3; active LOW; R11=20k pull-up',
+                purchasing_lines=len(manifest['parts']),programming='J3 UART0, 3.3 V logic',
+                controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect',hbs_signal_isolators=['U5','U6'],
+                hbs_isolator_default_output='HIGH when the receiving supply is valid',
+                hbs_drive_guard='U7 tri-state buffers; U8 3.07 V supervisor and ESP_EN; VCC local 100k input bias',
+                hbs_external_logic_supply='+3V3_BUCK; controller and guard +3V3 after JP1',
+                hbs_transmit_enable='GPIO3 directly to U5.3; active LOW; R11=20k pull-up',
                 hbs_whole_board_galvanic_isolation=False,shared_power_return='GND',
-                test_points={'TP1':'+3V3_BUCK before JP3','TP2':'P1P2_RX after U16'},
-                supply_probe_access='J15.1 GND; J15.4 +3V3 after JP3')
+                test_points={'TP1':'+3V3_BUCK before JP1','TP2':'P1P2_RX after U6'},
+                supply_probe_access='J3.1 GND; J3.4 +3V3 after JP1')
 
 
 def negative_control(cli):

@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/ricardo/Documents/GitHub/altherma-esp32/hardware/altherma/altherma.kicad_sch</source>
-    <date>2026-12-02T13:26:34</date>
+    <date>2026-12-02T19:21:04</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -22,62 +22,767 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="2" name="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/">
-      <title_block>
-        <title>Altherma ESP32 — P1/P2 transceiver and bus power</title>
-        <company/>
-        <rev>0.6 DRAFT</rev>
-        <date>2026-11-28</date>
-        <source>p1p2.kicad_sch</source>
-        <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
-        <comment number="2" value=""/>
-        <comment number="3" value=""/>
-        <comment number="4" value=""/>
-        <comment number="5" value=""/>
-        <comment number="6" value=""/>
-        <comment number="7" value=""/>
-        <comment number="8" value=""/>
-        <comment number="9" value=""/>
-      </title_block>
-    </sheet>
-    <sheet number="3" name="/Isolated X10A UART/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/">
-      <title_block>
-        <title>Altherma ESP32 — Isolated X10A UART</title>
-        <company/>
-        <rev>0.6 DRAFT</rev>
-        <date>2026-11-28</date>
-        <source>x10a.kicad_sch</source>
-        <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
-        <comment number="2" value=""/>
-        <comment number="3" value=""/>
-        <comment number="4" value=""/>
-        <comment number="5" value=""/>
-        <comment number="6" value=""/>
-        <comment number="7" value=""/>
-        <comment number="8" value=""/>
-        <comment number="9" value=""/>
-      </title_block>
-    </sheet>
-    <sheet number="4" name="/HBS digital signal interface/" tstamps="/cc699dbe-f0ba-5775-9401-58a327f3bc51/">
-      <title_block>
-        <title>Altherma ESP32 — HBS digital signal interface</title>
-        <company/>
-        <rev>0.6 DRAFT</rev>
-        <date>2026-11-28</date>
-        <source>hbs.kicad_sch</source>
-        <comment number="1" value="Engineering prototype — verify on bench before connecting to heat pump"/>
-        <comment number="2" value=""/>
-        <comment number="3" value=""/>
-        <comment number="4" value=""/>
-        <comment number="5" value=""/>
-        <comment number="6" value=""/>
-        <comment number="7" value=""/>
-        <comment number="8" value=""/>
-        <comment number="9" value=""/>
-      </title_block>
-    </sheet>
   </design>
   <components>
+    <comp ref="C1">
+      <value>22uF 50V X7R</value>
+      <footprint>Altherma:C1812</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
+      <fields>
+        <field name="Manufacturer">PSA</field>
+        <field name="MPN">FS43X226K500ERG</field>
+        <field name="LCSC">C22388553</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
+        <field name="Footprint">Altherma:C1812</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="PSA"/>
+      <property name="MPN" value="FS43X226K500ERG"/>
+      <property name="LCSC" value="C22388553"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f4e790ed-e891-4306-83df-8ef698e83965</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>22uF 50V X7R</value>
+      <footprint>Altherma:C1812</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
+      <fields>
+        <field name="Manufacturer">PSA</field>
+        <field name="MPN">FS43X226K500ERG</field>
+        <field name="LCSC">C22388553</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
+        <field name="Footprint">Altherma:C1812</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="PSA"/>
+      <property name="MPN" value="FS43X226K500ERG"/>
+      <property name="LCSC" value="C22388553"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8988fac1-faa8-4187-aaac-7d63ee77ef6f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>22uF 50V X7R</value>
+      <footprint>Altherma:C1812</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
+      <fields>
+        <field name="Manufacturer">PSA</field>
+        <field name="MPN">FS43X226K500ERG</field>
+        <field name="LCSC">C22388553</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
+        <field name="Footprint">Altherma:C1812</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="PSA"/>
+      <property name="MPN" value="FS43X226K500ERG"/>
+      <property name="LCSC" value="C22388553"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>45ad131b-291f-4a0e-b4b0-f1f5c90d907e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>22uF 50V X7R</value>
+      <footprint>Altherma:C1812</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
+      <fields>
+        <field name="Manufacturer">PSA</field>
+        <field name="MPN">FS43X226K500ERG</field>
+        <field name="LCSC">C22388553</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
+        <field name="Footprint">Altherma:C1812</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="PSA"/>
+      <property name="MPN" value="FS43X226K500ERG"/>
+      <property name="LCSC" value="C22388553"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa031f27-bb61-47a4-bc40-496be9238c6f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0213a438-95a9-4cac-a864-6ab399288ac2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6282f10d-e18f-40cf-9980-0f2ecda98a54</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>1uF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</datasheet>
+      <fields>
+        <field name="Manufacturer">muRata</field>
+        <field name="MPN">GCM21BR71H105KA03L</field>
+        <field name="LCSC">C126592</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C126592.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="muRata"/>
+      <property name="MPN" value="GCM21BR71H105KA03L"/>
+      <property name="LCSC" value="C126592"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C126592.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c548436e-cac5-46e0-ba70-cd37b223ba40</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>330uF 35V low ESR</value>
+      <footprint>Altherma:CP10</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/17ccbf5356ca99ece6c03375e1292f63.pdf?productCode=C75177</datasheet>
+      <fields>
+        <field name="Manufacturer">Rubycon</field>
+        <field name="MPN">35ZLH330MEFC10X12.5</field>
+        <field name="LCSC">C75177</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C75177.html</field>
+        <field name="Footprint">Altherma:CP10</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/17ccbf5356ca99ece6c03375e1292f63.pdf?productCode=C75177</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="CP" description="Polarized capacitor"/>
+      <property name="Manufacturer" value="Rubycon"/>
+      <property name="MPN" value="35ZLH330MEFC10X12.5"/>
+      <property name="LCSC" value="C75177"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C75177.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7fc06254-fce8-4d27-898c-458b6a1df488</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>1uF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</datasheet>
+      <fields>
+        <field name="Manufacturer">muRata</field>
+        <field name="MPN">GCM21BR71H105KA03L</field>
+        <field name="LCSC">C126592</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C126592.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="muRata"/>
+      <property name="MPN" value="GCM21BR71H105KA03L"/>
+      <property name="LCSC" value="C126592"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C126592.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f0bba1ce-d44c-42a3-a710-efd5ed1c2153</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>22uF 25V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
+      <fields>
+        <field name="Manufacturer">Samsung Electro-Mechanics</field>
+        <field name="MPN">CL32B226KAJNNNE</field>
+        <field name="LCSC">C309062</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C309062.html</field>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
+      <property name="MPN" value="CL32B226KAJNNNE"/>
+      <property name="LCSC" value="C309062"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C309062.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fed63245-cb44-4f64-a479-5e987598f57b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>10uF 50V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/e42a32c717cc8f47823b44fed272ab10.pdf?productCode=C138687</datasheet>
+      <fields>
+        <field name="Manufacturer">Samsung Electro-Mechanics</field>
+        <field name="MPN">CL32B106KBJNNNE</field>
+        <field name="LCSC">C138687</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C138687.html</field>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/e42a32c717cc8f47823b44fed272ab10.pdf?productCode=C138687</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
+      <property name="MPN" value="CL32B106KBJNNNE"/>
+      <property name="LCSC" value="C138687"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C138687.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e559e675-7d8d-4798-8455-8b11b33981ec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e065a27a-cc8f-4e04-899c-4d1372135ab1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>22uF 25V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
+      <fields>
+        <field name="Manufacturer">Samsung Electro-Mechanics</field>
+        <field name="MPN">CL32B226KAJNNNE</field>
+        <field name="LCSC">C309062</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C309062.html</field>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
+      <property name="MPN" value="CL32B226KAJNNNE"/>
+      <property name="LCSC" value="C309062"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C309062.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fee6a0e9-a049-426d-bdb4-e6e1713f6775</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>22uF 25V X7R</value>
+      <footprint>Altherma:C1210</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
+      <fields>
+        <field name="Manufacturer">Samsung Electro-Mechanics</field>
+        <field name="MPN">CL32B226KAJNNNE</field>
+        <field name="LCSC">C309062</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C309062.html</field>
+        <field name="Footprint">Altherma:C1210</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
+      <property name="MPN" value="CL32B226KAJNNNE"/>
+      <property name="LCSC" value="C309062"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C309062.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0bd40177-2c16-48cf-992e-f3be09036eda</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C15">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8ac7afa4-b7a1-4db9-9dab-553314ab7b17</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C16">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89897909-011e-4d3f-9231-4a1209887265</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C17">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7da3612e-b808-40a2-af82-dd82d0a9fcdb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C18">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>57f60443-a203-4773-a6aa-e74798933712</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C19">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>279a555d-7c57-536d-9d9c-9f96e3b3e0b2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C20">
+      <value>10uF 16V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156</datasheet>
+      <fields>
+        <field name="Manufacturer">Taiyo Yuden</field>
+        <field name="MPN">EMK212BB7106KG-T</field>
+        <field name="LCSC">C2182156</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2182156.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="Taiyo Yuden"/>
+      <property name="MPN" value="EMK212BB7106KG-T"/>
+      <property name="LCSC" value="C2182156"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2182156.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>25447a20-23cb-432d-98b3-834ba69117d5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C21">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>049f50ea-42fd-4fba-a7de-b91dd1958f9e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C22">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3f425fb5-4bbd-5891-8faa-cb9ae82ac409</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C23">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ca49d99-9012-4d95-8158-0458c76f0ca8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="C31">
       <value>100nF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
@@ -210,7 +915,307 @@
         </unit>
       </units>
     </comp>
-    <comp ref="J15">
+    <comp ref="D1">
+      <value>SS14</value>
+      <footprint>Altherma:SMA</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</datasheet>
+      <fields>
+        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
+        <field name="MPN">SS14</field>
+        <field name="LCSC">C2480</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2480.html</field>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="D" description="Schottky diode"/>
+      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
+      <property name="MPN" value="SS14"/>
+      <property name="LCSC" value="C2480"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2480.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4ce49f5e-f236-4076-8742-a801be25a3bd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>SS14</value>
+      <footprint>Altherma:SMA</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</datasheet>
+      <fields>
+        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
+        <field name="MPN">SS14</field>
+        <field name="LCSC">C2480</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2480.html</field>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="D" description="Schottky diode"/>
+      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
+      <property name="MPN" value="SS14"/>
+      <property name="LCSC" value="C2480"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2480.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eaa755a0-2f15-4d28-8901-f6f8ff6b1804</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>SS14</value>
+      <footprint>Altherma:SMA</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</datasheet>
+      <fields>
+        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
+        <field name="MPN">SS14</field>
+        <field name="LCSC">C2480</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2480.html</field>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="D" description="Schottky diode"/>
+      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
+      <property name="MPN" value="SS14"/>
+      <property name="LCSC" value="C2480"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2480.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ab5dd86-765a-445b-8778-00ba4fce4c85</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D4">
+      <value>SS14</value>
+      <footprint>Altherma:SMA</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</datasheet>
+      <fields>
+        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
+        <field name="MPN">SS14</field>
+        <field name="LCSC">C2480</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2480.html</field>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="D" description="Schottky diode"/>
+      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
+      <property name="MPN" value="SS14"/>
+      <property name="LCSC" value="C2480"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2480.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>608cddc2-6a84-4e94-83c3-81e72509f5f2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D5">
+      <value>SMBJ16A</value>
+      <footprint>Altherma:SMB</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C2993982</datasheet>
+      <fields>
+        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
+        <field name="MPN">SMBJ16A</field>
+        <field name="LCSC">C2993982</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2993982.html</field>
+        <field name="Footprint">Altherma:SMB</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C2993982</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TVS" description="Bidirectional transient-voltage-suppression diode"/>
+      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
+      <property name="MPN" value="SMBJ16A"/>
+      <property name="LCSC" value="C2993982"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2993982.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31dbf91f-f36b-4417-9c65-146f1e7aa3fe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D6">
+      <value>SMAJ5.0A</value>
+      <footprint>Altherma:SMA</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113952</datasheet>
+      <fields>
+        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
+        <field name="MPN">SMAJ5.0A</field>
+        <field name="LCSC">C113952</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C113952.html</field>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113952</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TVS" description="Bidirectional transient-voltage-suppression diode"/>
+      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
+      <property name="MPN" value="SMAJ5.0A"/>
+      <property name="LCSC" value="C113952"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C113952.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f7cbd9fe-5fd2-4fe5-aaa1-1819b5ceade5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D7">
+      <value>SMAJ5.0A</value>
+      <footprint>Altherma:SMA</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113952</datasheet>
+      <fields>
+        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
+        <field name="MPN">SMAJ5.0A</field>
+        <field name="LCSC">C113952</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C113952.html</field>
+        <field name="Footprint">Altherma:SMA</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113952</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="TVS" description="Bidirectional transient-voltage-suppression diode"/>
+      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
+      <property name="MPN" value="SMAJ5.0A"/>
+      <property name="LCSC" value="C113952"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C113952.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d800600b-6373-4e22-8c87-4f3da1a74e42</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>P1 / P2</value>
+      <footprint>Altherma:JST_EH_2</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160262</datasheet>
+      <fields>
+        <field name="Manufacturer">JST</field>
+        <field name="MPN">B2B-EH-A(LF)(SN)</field>
+        <field name="LCSC">C160262</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C160262.html</field>
+        <field name="Footprint">Altherma:JST_EH_2</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160262</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J2" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="JST"/>
+      <property name="MPN" value="B2B-EH-A(LF)(SN)"/>
+      <property name="LCSC" value="C160262"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C160262.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>85bf67a2-339a-465a-a114-6c113732f8f4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>X10A 5-pin EH</value>
+      <footprint>Altherma:JST_EH_5</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160256</datasheet>
+      <fields>
+        <field name="Manufacturer">JST</field>
+        <field name="MPN">B5B-EH-A(LF)(SN)</field>
+        <field name="LCSC">C160256</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C160256.html</field>
+        <field name="Footprint">Altherma:JST_EH_5</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160256</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="J5" description="Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="JST"/>
+      <property name="MPN" value="B5B-EH-A(LF)(SN)"/>
+      <property name="LCSC" value="C160256"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C160256.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ad5dda2c-cd34-4161-85cc-725de935693c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
       <value>UART0 FLASH 3V3 LOGIC</value>
       <footprint>Altherma:Header4</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/219f7e7eb5f34457895b2c164313179f.pdf?productCode=C124378</datasheet>
@@ -245,7 +1250,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="JP3">
+    <comp ref="JP1">
       <value>DAIKIN POWER ENABLE</value>
       <footprint>Altherma:Header2</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/c97166a9fa81fc94cb289f4b496e4403.pdf?productCode=C124375</datasheet>
@@ -269,6 +1274,336 @@
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>0845257f-f5af-52ee-adfb-b8d93f054859</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>4.7uH MNR6028T4R7MT</value>
+      <footprint>Altherma:L_MNR6028</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/913e78181c8b05041d49af3423392980.pdf?productCode=C18222083</datasheet>
+      <fields>
+        <field name="Manufacturer">MetalLions</field>
+        <field name="MPN">MNR6028T4R7MT</field>
+        <field name="LCSC">C18222083</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C18222083.html</field>
+        <field name="Footprint">Altherma:L_MNR6028</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/913e78181c8b05041d49af3423392980.pdf?productCode=C18222083</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="L" description="Inductor"/>
+      <property name="Manufacturer" value="MetalLions"/>
+      <property name="MPN" value="MNR6028T4R7MT"/>
+      <property name="LCSC" value="C18222083"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C18222083.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e97a0cdf-5a02-448e-ad44-b46a8bd5064d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>1R 1% 0.75W pulse-rated</value>
+      <footprint>Altherma:R1206</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/70e99cdc272b25c1326e86f9599283f7.pdf?productCode=C844653</datasheet>
+      <fields>
+        <field name="Manufacturer">VISHAY</field>
+        <field name="MPN">CRCW12061R00FKEAHP</field>
+        <field name="LCSC">C844653</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C844653.html</field>
+        <field name="Footprint">Altherma:R1206</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/70e99cdc272b25c1326e86f9599283f7.pdf?productCode=C844653</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="VISHAY"/>
+      <property name="MPN" value="CRCW12061R00FKEAHP"/>
+      <property name="LCSC" value="C844653"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C844653.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8e86d665-4b9f-48f8-b530-f978d6597e6a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>4.7R 1% 0.5W anti-surge</value>
+      <footprint>Altherma:R1206</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/72ec9a363d94a6fd0729e3976f9248d5.pdf?productCode=C2785702</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">PS06W2F470KT5E</field>
+        <field name="LCSC">C2785702</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2785702.html</field>
+        <field name="Footprint">Altherma:R1206</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/72ec9a363d94a6fd0729e3976f9248d5.pdf?productCode=C2785702</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="PS06W2F470KT5E"/>
+      <property name="LCSC" value="C2785702"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2785702.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d41a02f7-555a-44b0-a53f-9cfbd065dbd8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>4.7R 1% 0.5W anti-surge</value>
+      <footprint>Altherma:R1206</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/72ec9a363d94a6fd0729e3976f9248d5.pdf?productCode=C2785702</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">PS06W2F470KT5E</field>
+        <field name="LCSC">C2785702</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2785702.html</field>
+        <field name="Footprint">Altherma:R1206</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/72ec9a363d94a6fd0729e3976f9248d5.pdf?productCode=C2785702</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="PS06W2F470KT5E"/>
+      <property name="LCSC" value="C2785702"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2785702.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c6e9592-f179-4797-ba8a-c8e349f4c383</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>180k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1803T5E</field>
+        <field name="LCSC">C17501</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17501.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1803T5E"/>
+      <property name="LCSC" value="C17501"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17501.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7a10e5da-51c4-4044-88ba-477e066260b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>62k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17783</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F6202T5E</field>
+        <field name="LCSC">C17783</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17783.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17783</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F6202T5E"/>
+      <property name="LCSC" value="C17783"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17783.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>62388d57-1c1f-4d99-952c-d8f4f6f79476</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>27k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17593</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F2702T5E</field>
+        <field name="LCSC">C17593</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17593.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17593</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F2702T5E"/>
+      <property name="LCSC" value="C17593"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17593.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d630cc40-cecb-4a7b-aa40-dce336c119ad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>4.3k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17667</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F4301T5E</field>
+        <field name="LCSC">C17667</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17667.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17667</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F4301T5E"/>
+      <property name="LCSC" value="C17667"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17667.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0a0bbdf7-a3f9-46a6-a528-4ba826bf8286</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>20k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F2002T5E</field>
+        <field name="LCSC">C4328</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C4328.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F2002T5E"/>
+      <property name="LCSC" value="C4328"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C4328.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1af5731e-f991-42f3-bd89-caa7d6e2f845</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>82R 1%</value>
+      <footprint>Altherma:R1206</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17980</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">1206W4F820JT5E</field>
+        <field name="LCSC">C17980</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17980.html</field>
+        <field name="Footprint">Altherma:R1206</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17980</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="1206W4F820JT5E"/>
+      <property name="LCSC" value="C17980"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17980.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6b79337b-4872-41f6-9a39-a1067a743f94</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -311,6 +1646,39 @@
         </unit>
       </units>
     </comp>
+    <comp ref="R11">
+      <value>20k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F2002T5E</field>
+        <field name="LCSC">C4328</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C4328.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F2002T5E"/>
+      <property name="LCSC" value="C4328"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C4328.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12e54916-674a-4091-b4ba-a7680860a906</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="R12">
       <value>10k 1%</value>
       <footprint>Altherma:R0805</footprint>
@@ -335,6 +1703,270 @@
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>6925c220-d747-49e2-a5d6-86746309162c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R15">
+      <value>180k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1803T5E</field>
+        <field name="LCSC">C17501</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17501.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1803T5E"/>
+      <property name="LCSC" value="C17501"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17501.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d6e6788f-bbdc-4b3f-962b-56b32906a4fa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R16">
+      <value>20k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F2002T5E</field>
+        <field name="LCSC">C4328</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C4328.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F2002T5E"/>
+      <property name="LCSC" value="C4328"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C4328.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b14d358e-d9d0-49e6-a2a5-963a2b971895</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R17">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17414.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17414.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bbc231e2-7837-505f-a0f7-6ffca0b6062b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R18">
+      <value>100k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
+        <field name="LCSC">C149504</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C149504.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
+      <property name="LCSC" value="C149504"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C149504.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bb52283a-8df2-55d9-8c2e-55b7b692c9dc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>100k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
+        <field name="LCSC">C149504</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C149504.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
+      <property name="LCSC" value="C149504"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C149504.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c80a6bc8-4987-577c-974b-a702896ed7c8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R20">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17414.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17414.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3b1ae694-4f0a-475e-af29-f7073d92c7bc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R21">
+      <value>10k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17414.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17414.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>13877656-0dca-403d-8430-8289a271b80f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R22">
+      <value>100k 1%</value>
+      <footprint>Altherma:R0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504</datasheet>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
+        <field name="LCSC">C149504</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C149504.html</field>
+        <field name="Footprint">Altherma:R0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
+      <property name="LCSC" value="C149504"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C149504.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca196ffa-4fdb-5735-966e-1e41739cf68e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -639,1095 +2271,6 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C1">
-      <value>22uF 50V X7R</value>
-      <footprint>Altherma:C1812</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
-      <fields>
-        <field name="Manufacturer">PSA</field>
-        <field name="MPN">FS43X226K500ERG</field>
-        <field name="LCSC">C22388553</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
-        <field name="Footprint">Altherma:C1812</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="PSA"/>
-      <property name="MPN" value="FS43X226K500ERG"/>
-      <property name="LCSC" value="C22388553"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>b183dbed-a722-5606-9ecb-28a02cece2d1</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C2">
-      <value>22uF 50V X7R</value>
-      <footprint>Altherma:C1812</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
-      <fields>
-        <field name="Manufacturer">PSA</field>
-        <field name="MPN">FS43X226K500ERG</field>
-        <field name="LCSC">C22388553</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
-        <field name="Footprint">Altherma:C1812</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="PSA"/>
-      <property name="MPN" value="FS43X226K500ERG"/>
-      <property name="LCSC" value="C22388553"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>e5a55bc4-9a7b-5e98-b343-f32152d63438</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C3">
-      <value>22uF 50V X7R</value>
-      <footprint>Altherma:C1812</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
-      <fields>
-        <field name="Manufacturer">PSA</field>
-        <field name="MPN">FS43X226K500ERG</field>
-        <field name="LCSC">C22388553</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
-        <field name="Footprint">Altherma:C1812</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="PSA"/>
-      <property name="MPN" value="FS43X226K500ERG"/>
-      <property name="LCSC" value="C22388553"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>eb89eee2-10d9-53c6-94a5-53f185195592</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C4">
-      <value>22uF 50V X7R</value>
-      <footprint>Altherma:C1812</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
-      <fields>
-        <field name="Manufacturer">PSA</field>
-        <field name="MPN">FS43X226K500ERG</field>
-        <field name="LCSC">C22388553</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
-        <field name="Footprint">Altherma:C1812</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="PSA"/>
-      <property name="MPN" value="FS43X226K500ERG"/>
-      <property name="LCSC" value="C22388553"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>6fa24ed0-8c2f-51b5-bd82-0764f89ec6e7</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C5">
-      <value>100nF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
-      <fields>
-        <field name="Manufacturer">YAGEO</field>
-        <field name="MPN">CC0805KRX7R9BB104</field>
-        <field name="LCSC">C49678</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="YAGEO"/>
-      <property name="MPN" value="CC0805KRX7R9BB104"/>
-      <property name="LCSC" value="C49678"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>a4d7fa3a-6cd0-58b4-8e5b-add873d81f00</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C6">
-      <value>100nF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
-      <fields>
-        <field name="Manufacturer">YAGEO</field>
-        <field name="MPN">CC0805KRX7R9BB104</field>
-        <field name="LCSC">C49678</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="YAGEO"/>
-      <property name="MPN" value="CC0805KRX7R9BB104"/>
-      <property name="LCSC" value="C49678"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>74f44ec7-f74e-5e04-a270-61d728eebfd2</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C7">
-      <value>1uF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</datasheet>
-      <fields>
-        <field name="Manufacturer">muRata</field>
-        <field name="MPN">GCM21BR71H105KA03L</field>
-        <field name="LCSC">C126592</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C126592.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="muRata"/>
-      <property name="MPN" value="GCM21BR71H105KA03L"/>
-      <property name="LCSC" value="C126592"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C126592.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>d2d1ad44-0e89-523c-a367-6e4f1047fb47</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C8">
-      <value>330uF 35V low ESR</value>
-      <footprint>Altherma:CP10</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/17ccbf5356ca99ece6c03375e1292f63.pdf?productCode=C75177</datasheet>
-      <fields>
-        <field name="Manufacturer">Rubycon</field>
-        <field name="MPN">35ZLH330MEFC10X12.5</field>
-        <field name="LCSC">C75177</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C75177.html</field>
-        <field name="Footprint">Altherma:CP10</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/17ccbf5356ca99ece6c03375e1292f63.pdf?productCode=C75177</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="CP" description="Polarized capacitor"/>
-      <property name="Manufacturer" value="Rubycon"/>
-      <property name="MPN" value="35ZLH330MEFC10X12.5"/>
-      <property name="LCSC" value="C75177"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C75177.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="CP_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>46ffa898-c30d-5e4b-bd2d-1acb3ad18a7c</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C9">
-      <value>1uF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</datasheet>
-      <fields>
-        <field name="Manufacturer">muRata</field>
-        <field name="MPN">GCM21BR71H105KA03L</field>
-        <field name="LCSC">C126592</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C126592.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="muRata"/>
-      <property name="MPN" value="GCM21BR71H105KA03L"/>
-      <property name="LCSC" value="C126592"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C126592.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>1f710983-fdb5-596f-bdd5-e92b3184bba0</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C10">
-      <value>22uF 25V X7R</value>
-      <footprint>Altherma:C1210</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
-      <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL32B226KAJNNNE</field>
-        <field name="LCSC">C309062</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C309062.html</field>
-        <field name="Footprint">Altherma:C1210</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL32B226KAJNNNE"/>
-      <property name="LCSC" value="C309062"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C309062.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>aa45f972-0e91-58fe-8088-8cf192484a3f</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C11">
-      <value>10uF 50V X7R</value>
-      <footprint>Altherma:C1210</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/e42a32c717cc8f47823b44fed272ab10.pdf?productCode=C138687</datasheet>
-      <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL32B106KBJNNNE</field>
-        <field name="LCSC">C138687</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C138687.html</field>
-        <field name="Footprint">Altherma:C1210</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/e42a32c717cc8f47823b44fed272ab10.pdf?productCode=C138687</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL32B106KBJNNNE"/>
-      <property name="LCSC" value="C138687"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C138687.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>3df8d0b2-6e0c-551d-9303-eb10aa3db947</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C12">
-      <value>100nF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
-      <fields>
-        <field name="Manufacturer">YAGEO</field>
-        <field name="MPN">CC0805KRX7R9BB104</field>
-        <field name="LCSC">C49678</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="YAGEO"/>
-      <property name="MPN" value="CC0805KRX7R9BB104"/>
-      <property name="LCSC" value="C49678"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>da9e9a1c-2876-5981-aff0-0ad437bb7541</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C13">
-      <value>22uF 25V X7R</value>
-      <footprint>Altherma:C1210</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
-      <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL32B226KAJNNNE</field>
-        <field name="LCSC">C309062</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C309062.html</field>
-        <field name="Footprint">Altherma:C1210</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL32B226KAJNNNE"/>
-      <property name="LCSC" value="C309062"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C309062.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>55d144ed-7407-5c83-9cef-67f31aa26754</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C14">
-      <value>22uF 25V X7R</value>
-      <footprint>Altherma:C1210</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
-      <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL32B226KAJNNNE</field>
-        <field name="LCSC">C309062</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C309062.html</field>
-        <field name="Footprint">Altherma:C1210</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL32B226KAJNNNE"/>
-      <property name="LCSC" value="C309062"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C309062.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>bf29df91-c748-5a2d-adbf-0457d804ce27</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D1">
-      <value>SS14</value>
-      <footprint>Altherma:SMA</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</datasheet>
-      <fields>
-        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
-        <field name="MPN">SS14</field>
-        <field name="LCSC">C2480</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2480.html</field>
-        <field name="Footprint">Altherma:SMA</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="D" description="Schottky diode"/>
-      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
-      <property name="MPN" value="SS14"/>
-      <property name="LCSC" value="C2480"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2480.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="diode Schottky"/>
-      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>23dace27-ccd6-5a56-baff-bbdb31f46522</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D2">
-      <value>SS14</value>
-      <footprint>Altherma:SMA</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</datasheet>
-      <fields>
-        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
-        <field name="MPN">SS14</field>
-        <field name="LCSC">C2480</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2480.html</field>
-        <field name="Footprint">Altherma:SMA</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="D" description="Schottky diode"/>
-      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
-      <property name="MPN" value="SS14"/>
-      <property name="LCSC" value="C2480"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2480.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="diode Schottky"/>
-      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>6bd1c097-285e-5254-8cba-d2c957c695a4</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D3">
-      <value>SS14</value>
-      <footprint>Altherma:SMA</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</datasheet>
-      <fields>
-        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
-        <field name="MPN">SS14</field>
-        <field name="LCSC">C2480</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2480.html</field>
-        <field name="Footprint">Altherma:SMA</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="D" description="Schottky diode"/>
-      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
-      <property name="MPN" value="SS14"/>
-      <property name="LCSC" value="C2480"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2480.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="diode Schottky"/>
-      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>52479762-4608-56a0-8463-d8d3e89d622c</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D4">
-      <value>SS14</value>
-      <footprint>Altherma:SMA</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</datasheet>
-      <fields>
-        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
-        <field name="MPN">SS14</field>
-        <field name="LCSC">C2480</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2480.html</field>
-        <field name="Footprint">Altherma:SMA</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/9977bb85cd7e349115b7bcb7054cfa0d.pdf?productCode=C2480</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="D" description="Schottky diode"/>
-      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
-      <property name="MPN" value="SS14"/>
-      <property name="LCSC" value="C2480"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2480.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="diode Schottky"/>
-      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>dc64a5e9-d486-5f85-b22a-ea2553515453</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D5">
-      <value>SMBJ16A</value>
-      <footprint>Altherma:SMB</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C2993982</datasheet>
-      <fields>
-        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
-        <field name="MPN">SMBJ16A</field>
-        <field name="LCSC">C2993982</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2993982.html</field>
-        <field name="Footprint">Altherma:SMB</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C2993982</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="TVS" description="Bidirectional transient-voltage-suppression diode"/>
-      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
-      <property name="MPN" value="SMBJ16A"/>
-      <property name="LCSC" value="C2993982"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2993982.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="diode TVS thyrector"/>
-      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>e1729fb7-f184-595e-b58a-a440c1023481</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D6">
-      <value>SMAJ5.0A</value>
-      <footprint>Altherma:SMA</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113952</datasheet>
-      <fields>
-        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
-        <field name="MPN">SMAJ5.0A</field>
-        <field name="LCSC">C113952</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C113952.html</field>
-        <field name="Footprint">Altherma:SMA</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113952</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="TVS" description="Bidirectional transient-voltage-suppression diode"/>
-      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
-      <property name="MPN" value="SMAJ5.0A"/>
-      <property name="LCSC" value="C113952"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C113952.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="diode TVS thyrector"/>
-      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>7804d36d-ff32-520d-a03a-3abe25e9edd4</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D7">
-      <value>SMAJ5.0A</value>
-      <footprint>Altherma:SMA</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113952</datasheet>
-      <fields>
-        <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
-        <field name="MPN">SMAJ5.0A</field>
-        <field name="LCSC">C113952</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C113952.html</field>
-        <field name="Footprint">Altherma:SMA</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113952</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="TVS" description="Bidirectional transient-voltage-suppression diode"/>
-      <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
-      <property name="MPN" value="SMAJ5.0A"/>
-      <property name="LCSC" value="C113952"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C113952.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="diode TVS thyrector"/>
-      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>73c5bbc7-9750-5386-ac7e-3f62524e6479</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="J1">
-      <value>P1 / P2</value>
-      <footprint>Altherma:JST_EH_2</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160262</datasheet>
-      <fields>
-        <field name="Manufacturer">JST</field>
-        <field name="MPN">B2B-EH-A(LF)(SN)</field>
-        <field name="LCSC">C160262</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C160262.html</field>
-        <field name="Footprint">Altherma:JST_EH_2</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160262</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="J2" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="Manufacturer" value="JST"/>
-      <property name="MPN" value="B2B-EH-A(LF)(SN)"/>
-      <property name="LCSC" value="C160262"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C160262.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="connector"/>
-      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>a56527ef-2b45-5fb5-b965-d6b4e575fff0</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="L1">
-      <value>4.7uH MNR6028T4R7MT</value>
-      <footprint>Altherma:L_MNR6028</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/913e78181c8b05041d49af3423392980.pdf?productCode=C18222083</datasheet>
-      <fields>
-        <field name="Manufacturer">MetalLions</field>
-        <field name="MPN">MNR6028T4R7MT</field>
-        <field name="LCSC">C18222083</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C18222083.html</field>
-        <field name="Footprint">Altherma:L_MNR6028</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/913e78181c8b05041d49af3423392980.pdf?productCode=C18222083</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="L" description="Inductor"/>
-      <property name="Manufacturer" value="MetalLions"/>
-      <property name="MPN" value="MNR6028T4R7MT"/>
-      <property name="LCSC" value="C18222083"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C18222083.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
-      <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>4d7e05d6-b140-5300-841c-e3af27123a39</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R1">
-      <value>1R 1% 0.75W pulse-rated</value>
-      <footprint>Altherma:R1206</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/70e99cdc272b25c1326e86f9599283f7.pdf?productCode=C844653</datasheet>
-      <fields>
-        <field name="Manufacturer">VISHAY</field>
-        <field name="MPN">CRCW12061R00FKEAHP</field>
-        <field name="LCSC">C844653</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C844653.html</field>
-        <field name="Footprint">Altherma:R1206</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/70e99cdc272b25c1326e86f9599283f7.pdf?productCode=C844653</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="VISHAY"/>
-      <property name="MPN" value="CRCW12061R00FKEAHP"/>
-      <property name="LCSC" value="C844653"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C844653.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>633ebb72-062e-5505-b4d1-4370d75ad925</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R2">
-      <value>4.7R 1% 0.5W anti-surge</value>
-      <footprint>Altherma:R1206</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/72ec9a363d94a6fd0729e3976f9248d5.pdf?productCode=C2785702</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">PS06W2F470KT5E</field>
-        <field name="LCSC">C2785702</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2785702.html</field>
-        <field name="Footprint">Altherma:R1206</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/72ec9a363d94a6fd0729e3976f9248d5.pdf?productCode=C2785702</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="PS06W2F470KT5E"/>
-      <property name="LCSC" value="C2785702"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2785702.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>67f1e3b0-7ec9-53e0-a674-fe6ecf76234e</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R3">
-      <value>4.7R 1% 0.5W anti-surge</value>
-      <footprint>Altherma:R1206</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/72ec9a363d94a6fd0729e3976f9248d5.pdf?productCode=C2785702</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">PS06W2F470KT5E</field>
-        <field name="LCSC">C2785702</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2785702.html</field>
-        <field name="Footprint">Altherma:R1206</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/72ec9a363d94a6fd0729e3976f9248d5.pdf?productCode=C2785702</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="PS06W2F470KT5E"/>
-      <property name="LCSC" value="C2785702"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2785702.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>30e69835-bcdc-5044-a2bb-018c1aa2e428</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R4">
-      <value>180k 1%</value>
-      <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F1803T5E</field>
-        <field name="LCSC">C17501</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17501.html</field>
-        <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F1803T5E"/>
-      <property name="LCSC" value="C17501"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17501.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>1d23aee3-9ee0-54cf-870f-1eb724022c25</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R5">
-      <value>62k 1%</value>
-      <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17783</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F6202T5E</field>
-        <field name="LCSC">C17783</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17783.html</field>
-        <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17783</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F6202T5E"/>
-      <property name="LCSC" value="C17783"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17783.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>bf9d6ad4-7365-5927-8aae-9b55fb145701</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R6">
-      <value>27k 1%</value>
-      <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17593</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F2702T5E</field>
-        <field name="LCSC">C17593</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17593.html</field>
-        <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17593</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F2702T5E"/>
-      <property name="LCSC" value="C17593"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17593.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>a57d20d1-0928-51cd-b07c-e6bf7fbe6316</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R7">
-      <value>4.3k 1%</value>
-      <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17667</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F4301T5E</field>
-        <field name="LCSC">C17667</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17667.html</field>
-        <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17667</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F4301T5E"/>
-      <property name="LCSC" value="C17667"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17667.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>9bae9af3-bf86-572f-aa73-a9e9dde511c0</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R8">
-      <value>20k 1%</value>
-      <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F2002T5E</field>
-        <field name="LCSC">C4328</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C4328.html</field>
-        <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F2002T5E"/>
-      <property name="LCSC" value="C4328"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C4328.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>d390fb0f-faf8-5330-9f47-e17e3957bca5</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R9">
-      <value>82R 1%</value>
-      <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17841</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F820JT5E</field>
-        <field name="LCSC">C17841</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17841.html</field>
-        <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17841</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F820JT5E"/>
-      <property name="LCSC" value="C17841"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17841.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>98ab5c93-eaf4-572e-bf26-d1c44dd7d101</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R15">
-      <value>180k 1%</value>
-      <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F1803T5E</field>
-        <field name="LCSC">C17501</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17501.html</field>
-        <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F1803T5E"/>
-      <property name="LCSC" value="C17501"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17501.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>30dd55f0-c4bc-5c79-82f4-75e6c3f715d0</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
     <comp ref="U2">
       <value>CA-IF42088</value>
       <footprint>Altherma:CA_IF42088_QFN24</footprint>
@@ -1746,10 +2289,10 @@
       <property name="MPN" value="CA-IF42088"/>
       <property name="LCSC" value="C39673499"/>
       <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C39673499.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>561ebfdf-087f-5acb-956d-f495621d18f5</tstamps>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a75cfdd5-b447-4773-82fc-75a1c1488106</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1800,12 +2343,12 @@
       <property name="MPN" value="AP63203WU-7"/>
       <property name="LCSC" value="C780769"/>
       <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C780769.html"/>
-      <property name="Sheetname" value="P1/P2 transceiver and bus power"/>
-      <property name="Sheetfile" value="p1p2.kicad_sch"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
       <property name="ki_keywords" value="2A Buck DC/DC"/>
       <property name="ki_fp_filters" value="TSOT?23*"/>
-      <sheetpath names="/P1/P2 transceiver and bus power/" tstamps="/73f3f36f-8c64-5959-8665-d4b0d01e21b2/"/>
-      <tstamps>39a6f2aa-b842-5d3b-a9a9-5c82d6574a95</tstamps>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e9ecf216-b995-4f1c-b291-5631236a0418</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1819,208 +2362,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C20">
-      <value>10uF 16V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156</datasheet>
-      <fields>
-        <field name="Manufacturer">Taiyo Yuden</field>
-        <field name="MPN">EMK212BB7106KG-T</field>
-        <field name="LCSC">C2182156</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2182156.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Taiyo Yuden"/>
-      <property name="MPN" value="EMK212BB7106KG-T"/>
-      <property name="LCSC" value="C2182156"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2182156.html"/>
-      <property name="Sheetname" value="Isolated X10A UART"/>
-      <property name="Sheetfile" value="x10a.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Isolated X10A UART/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
-      <tstamps>fa6e8084-8cc3-5a25-992d-c1ee1209b36d</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C21">
-      <value>100nF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
-      <fields>
-        <field name="Manufacturer">YAGEO</field>
-        <field name="MPN">CC0805KRX7R9BB104</field>
-        <field name="LCSC">C49678</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="YAGEO"/>
-      <property name="MPN" value="CC0805KRX7R9BB104"/>
-      <property name="LCSC" value="C49678"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
-      <property name="Sheetname" value="Isolated X10A UART"/>
-      <property name="Sheetfile" value="x10a.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Isolated X10A UART/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
-      <tstamps>bc6192b4-f1e9-518d-977c-4b5f59c8da08</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C23">
-      <value>100nF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
-      <fields>
-        <field name="Manufacturer">YAGEO</field>
-        <field name="MPN">CC0805KRX7R9BB104</field>
-        <field name="LCSC">C49678</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="YAGEO"/>
-      <property name="MPN" value="CC0805KRX7R9BB104"/>
-      <property name="LCSC" value="C49678"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
-      <property name="Sheetname" value="Isolated X10A UART"/>
-      <property name="Sheetfile" value="x10a.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Isolated X10A UART/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
-      <tstamps>22a9d058-27c3-5c5f-825b-6c24b575cb0b</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="J2">
-      <value>X10A 5-pin EH</value>
-      <footprint>Altherma:JST_EH_5</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160256</datasheet>
-      <fields>
-        <field name="Manufacturer">JST</field>
-        <field name="MPN">B5B-EH-A(LF)(SN)</field>
-        <field name="LCSC">C160256</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C160256.html</field>
-        <field name="Footprint">Altherma:JST_EH_5</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160256</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="J5" description="Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="Manufacturer" value="JST"/>
-      <property name="MPN" value="B5B-EH-A(LF)(SN)"/>
-      <property name="LCSC" value="C160256"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C160256.html"/>
-      <property name="Sheetname" value="Isolated X10A UART"/>
-      <property name="Sheetfile" value="x10a.kicad_sch"/>
-      <property name="ki_keywords" value="connector"/>
-      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
-      <sheetpath names="/Isolated X10A UART/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
-      <tstamps>253c212c-ee0e-5476-8699-4073b9b0a7af</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-            <pin num="5"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R20">
-      <value>10k 1%</value>
-      <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F1002T5E</field>
-        <field name="LCSC">C17414</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17414.html</field>
-        <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F1002T5E"/>
-      <property name="LCSC" value="C17414"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17414.html"/>
-      <property name="Sheetname" value="Isolated X10A UART"/>
-      <property name="Sheetfile" value="x10a.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Isolated X10A UART/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
-      <tstamps>8a446d03-1cd0-56d9-99c0-02d0170ef1a6</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R21">
-      <value>10k 1%</value>
-      <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F1002T5E</field>
-        <field name="LCSC">C17414</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17414.html</field>
-        <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F1002T5E"/>
-      <property name="LCSC" value="C17414"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17414.html"/>
-      <property name="Sheetname" value="Isolated X10A UART"/>
-      <property name="Sheetfile" value="x10a.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Isolated X10A UART/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
-      <tstamps>f7a525e0-7c98-5e83-a5c5-3ac325247268</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="U5">
+    <comp ref="U4">
       <value>ISO6721BDR</value>
       <footprint>Altherma:SOIC8</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/7581e9a11f413c79f1e130f8236b69bc.pdf?productCode=C5216430</datasheet>
@@ -2038,12 +2380,12 @@
       <property name="MPN" value="ISO6721BDR"/>
       <property name="LCSC" value="C5216430"/>
       <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C5216430.html"/>
-      <property name="Sheetname" value="Isolated X10A UART"/>
-      <property name="Sheetfile" value="x10a.kicad_sch"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
       <property name="ki_keywords" value="2Ch Dual Digital Isolator 50Mbps"/>
       <property name="ki_fp_filters" value="*SOIC*3.9x4.9mm*P1.27mm*"/>
-      <sheetpath names="/Isolated X10A UART/" tstamps="/cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15/"/>
-      <tstamps>596bbcf7-b89a-529b-b9ec-b1f769acec13</tstamps>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eefaa9d1-79c7-4ff7-a7db-9da71b543f85</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2059,205 +2401,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C15">
-      <value>100nF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
-      <fields>
-        <field name="Manufacturer">YAGEO</field>
-        <field name="MPN">CC0805KRX7R9BB104</field>
-        <field name="LCSC">C49678</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="YAGEO"/>
-      <property name="MPN" value="CC0805KRX7R9BB104"/>
-      <property name="LCSC" value="C49678"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
-      <property name="Sheetname" value="HBS digital signal interface"/>
-      <property name="Sheetfile" value="hbs.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/HBS digital signal interface/" tstamps="/cc699dbe-f0ba-5775-9401-58a327f3bc51/"/>
-      <tstamps>489ea1cd-0aaa-5553-8f47-f9f9ea3e1c1f</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C16">
-      <value>100nF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
-      <fields>
-        <field name="Manufacturer">YAGEO</field>
-        <field name="MPN">CC0805KRX7R9BB104</field>
-        <field name="LCSC">C49678</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="YAGEO"/>
-      <property name="MPN" value="CC0805KRX7R9BB104"/>
-      <property name="LCSC" value="C49678"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
-      <property name="Sheetname" value="HBS digital signal interface"/>
-      <property name="Sheetfile" value="hbs.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/HBS digital signal interface/" tstamps="/cc699dbe-f0ba-5775-9401-58a327f3bc51/"/>
-      <tstamps>7d82d17d-0f64-5196-b8f6-a2336d89738a</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C17">
-      <value>100nF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
-      <fields>
-        <field name="Manufacturer">YAGEO</field>
-        <field name="MPN">CC0805KRX7R9BB104</field>
-        <field name="LCSC">C49678</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="YAGEO"/>
-      <property name="MPN" value="CC0805KRX7R9BB104"/>
-      <property name="LCSC" value="C49678"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
-      <property name="Sheetname" value="HBS digital signal interface"/>
-      <property name="Sheetfile" value="hbs.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/HBS digital signal interface/" tstamps="/cc699dbe-f0ba-5775-9401-58a327f3bc51/"/>
-      <tstamps>d4f3891a-f8d8-5b7c-82c0-94c894c98049</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C18">
-      <value>100nF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
-      <fields>
-        <field name="Manufacturer">YAGEO</field>
-        <field name="MPN">CC0805KRX7R9BB104</field>
-        <field name="LCSC">C49678</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="YAGEO"/>
-      <property name="MPN" value="CC0805KRX7R9BB104"/>
-      <property name="LCSC" value="C49678"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
-      <property name="Sheetname" value="HBS digital signal interface"/>
-      <property name="Sheetfile" value="hbs.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/HBS digital signal interface/" tstamps="/cc699dbe-f0ba-5775-9401-58a327f3bc51/"/>
-      <tstamps>49426f87-73c3-5f98-ab3a-6d5a8fed3cda</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R11">
-      <value>20k 1%</value>
-      <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F2002T5E</field>
-        <field name="LCSC">C4328</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C4328.html</field>
-        <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F2002T5E"/>
-      <property name="LCSC" value="C4328"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C4328.html"/>
-      <property name="Sheetname" value="HBS digital signal interface"/>
-      <property name="Sheetfile" value="hbs.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/HBS digital signal interface/" tstamps="/cc699dbe-f0ba-5775-9401-58a327f3bc51/"/>
-      <tstamps>93f7e3d9-bc62-514d-83fc-e65b0df35936</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R16">
-      <value>20k 1%</value>
-      <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</datasheet>
-      <fields>
-        <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F2002T5E</field>
-        <field name="LCSC">C4328</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C4328.html</field>
-        <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F2002T5E"/>
-      <property name="LCSC" value="C4328"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C4328.html"/>
-      <property name="Sheetname" value="HBS digital signal interface"/>
-      <property name="Sheetfile" value="hbs.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/HBS digital signal interface/" tstamps="/cc699dbe-f0ba-5775-9401-58a327f3bc51/"/>
-      <tstamps>725a1ce7-4c83-5540-a782-57dc2daf72cb</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="U15">
+    <comp ref="U5">
       <value>CA-IS3720HS</value>
       <footprint>Altherma:SOIC8</footprint>
       <datasheet>https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf</datasheet>
@@ -2275,10 +2419,10 @@
       <property name="MPN" value="CA-IS3720HS"/>
       <property name="LCSC" value="C428882"/>
       <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C428882.html"/>
-      <property name="Sheetname" value="HBS digital signal interface"/>
-      <property name="Sheetfile" value="hbs.kicad_sch"/>
-      <sheetpath names="/HBS digital signal interface/" tstamps="/cc699dbe-f0ba-5775-9401-58a327f3bc51/"/>
-      <tstamps>144799c7-fc07-5020-b75d-cbe74c3e7388</tstamps>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>43ef60e4-a4ef-436e-817f-619e174e7fb9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2294,7 +2438,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="U16">
+    <comp ref="U6">
       <value>CA-IS3720HS</value>
       <footprint>Altherma:SOIC8</footprint>
       <datasheet>https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf</datasheet>
@@ -2312,10 +2456,10 @@
       <property name="MPN" value="CA-IS3720HS"/>
       <property name="LCSC" value="C428882"/>
       <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C428882.html"/>
-      <property name="Sheetname" value="HBS digital signal interface"/>
-      <property name="Sheetfile" value="hbs.kicad_sch"/>
-      <sheetpath names="/HBS digital signal interface/" tstamps="/cc699dbe-f0ba-5775-9401-58a327f3bc51/"/>
-      <tstamps>00f78b81-0553-53fd-b4e4-60306bc55b37</tstamps>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dd9ce067-fd9d-4ad7-96bd-9f60df691435</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2327,6 +2471,78 @@
             <pin num="7"/>
             <pin num="6"/>
             <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U7">
+      <value>74LVC2G126DC-Q100H</value>
+      <footprint>Altherma:VSSOP8_2x2_3</footprint>
+      <datasheet>https://assets.nexperia.com/documents/data-sheet/74LVC2G126_Q100.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">Nexperia</field>
+        <field name="MPN">74LVC2G126DC-Q100H</field>
+        <field name="LCSC">C548590</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C548590.html</field>
+        <field name="Footprint">Altherma:VSSOP8_2x2_3</field>
+        <field name="Datasheet">https://assets.nexperia.com/documents/data-sheet/74LVC2G126_Q100.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="HBS_BUFFER" description="Nexperia 74LVC2G126DC-Q100H; Schmitt inputs; active-HIGH enables; Ioff; VSSOP8 SOT765-1"/>
+      <property name="Manufacturer" value="Nexperia"/>
+      <property name="MPN" value="74LVC2G126DC-Q100H"/>
+      <property name="LCSC" value="C548590"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C548590.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f2578609-3da0-5405-9379-ddc82916f672</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="1"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="3"/>
+            <pin num="8"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U8">
+      <value>TPS3808G33DBVR</value>
+      <footprint>Altherma:SOT23_6</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps3808.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">Texas Instruments</field>
+        <field name="MPN">TPS3808G33DBVR</field>
+        <field name="LCSC">C43698</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C43698.html</field>
+        <field name="Footprint">Altherma:SOT23_6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3808.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="HBS_SUPERVISOR" description="TPS3808G33DBVR; 3.07V nominal threshold; CT open gives 20ms typical release delay"/>
+      <property name="Manufacturer" value="Texas Instruments"/>
+      <property name="MPN" value="TPS3808G33DBVR"/>
+      <property name="LCSC" value="C43698"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C43698.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>63de04ce-a743-5fd1-b46f-71d7c1b52fc7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="4"/>
           </pins>
         </unit>
       </units>
@@ -2537,6 +2753,46 @@
         <pin num="53" name="GND" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Altherma" part="HBS_BUFFER">
+      <description>Nexperia 74LVC2G126DC-Q100H; Schmitt inputs; active-HIGH enables; Ioff; VSSOP8 SOT765-1</description>
+      <docs>https://assets.nexperia.com/documents/data-sheet/74LVC2G126_Q100.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">HBS_BUFFER</field>
+        <field name="Footprint">Altherma:VSSOP8_2x2_3</field>
+        <field name="Datasheet">https://assets.nexperia.com/documents/data-sheet/74LVC2G126_Q100.pdf</field>
+        <field name="Description">Nexperia 74LVC2G126DC-Q100H; Schmitt inputs; active-HIGH enables; Ioff; VSSOP8 SOT765-1</field>
+      </fields>
+      <pins>
+        <pin num="1" name="OE1" type="input"/>
+        <pin num="2" name="DIN_ISO" type="input"/>
+        <pin num="3" name="RST" type="tri_state"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="RST_ISO" type="input"/>
+        <pin num="6" name="DIN" type="tri_state"/>
+        <pin num="7" name="OE2" type="input"/>
+        <pin num="8" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Altherma" part="HBS_SUPERVISOR">
+      <description>TPS3808G33DBVR; 3.07V nominal threshold; CT open gives 20ms typical release delay</description>
+      <docs>https://www.ti.com/lit/ds/symlink/tps3808.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">HBS_SUPERVISOR</field>
+        <field name="Footprint">Altherma:SOT23_6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3808.pdf</field>
+        <field name="Description">TPS3808G33DBVR; 3.07V nominal threshold; CT open gives 20ms typical release delay</field>
+      </fields>
+      <pins>
+        <pin num="1" name="RESET_N" type="open_collector"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="MR_N" type="input"/>
+        <pin num="4" name="CT" type="input"/>
+        <pin num="5" name="SENSE" type="input"/>
+        <pin num="6" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
     <libpart lib="Altherma" part="ISO6721">
       <description>Low Power Dual-Channel 1/1 Digital Isolator, 50Mbps 11ns, Fail-Safe High, SOIC-8 (150mil)</description>
       <docs>https://www.ti.com/lit/ds/symlink/iso6721r.pdf</docs>
@@ -2715,33 +2971,51 @@
     <net code="1" name="+3V3" class="Default">
       <node ref="C15" pin="1" pintype="passive"/>
       <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C19" pin="1" pintype="passive"/>
+      <node ref="C22" pin="1" pintype="passive"/>
       <node ref="C23" pin="1" pintype="passive"/>
       <node ref="C31" pin="1" pintype="passive"/>
       <node ref="C32" pin="1" pintype="passive"/>
       <node ref="C35" pin="1" pintype="passive"/>
-      <node ref="J15" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
-      <node ref="JP3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J3" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="JP1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R10" pin="1" pintype="passive"/>
       <node ref="R11" pin="1" pintype="passive"/>
       <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
       <node ref="R21" pin="1" pintype="passive"/>
       <node ref="R32" pin="1" pintype="passive"/>
       <node ref="R33" pin="2" pintype="passive"/>
       <node ref="R34" pin="1" pintype="passive"/>
       <node ref="U1" pin="3" pinfunction="3V3_3" pintype="power_in"/>
-      <node ref="U15" pin="1" pinfunction="VDDA_1" pintype="power_in"/>
-      <node ref="U16" pin="8" pinfunction="VDDB_8" pintype="power_in"/>
-      <node ref="U5" pin="8" pinfunction="VCC2_8" pintype="power_in"/>
+      <node ref="U4" pin="8" pinfunction="VCC2_8" pintype="power_in"/>
+      <node ref="U5" pin="1" pinfunction="VDDA_1" pintype="power_in"/>
+      <node ref="U6" pin="8" pinfunction="VDDB_8" pintype="power_in"/>
+      <node ref="U7" pin="8" pinfunction="VCC_8" pintype="power_in"/>
+      <node ref="U8" pin="5" pinfunction="SENSE_5" pintype="input"/>
+      <node ref="U8" pin="6" pinfunction="VDD_6" pintype="power_in"/>
     </net>
     <net code="2" name="+3V3_BUCK" class="Default">
       <node ref="C13" pin="1" pintype="passive"/>
       <node ref="C14" pin="1" pintype="passive"/>
-      <node ref="JP3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="JP1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
       <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U3" pin="1" pinfunction="FB_1" pintype="input"/>
+      <node ref="U5" pin="8" pinfunction="VDDB_8" pintype="power_in"/>
+      <node ref="U6" pin="1" pinfunction="VDDA_1" pintype="power_in"/>
     </net>
-    <net code="3" name="GND" class="Default">
+    <net code="3" name="ESP_EN" class="Default">
+      <node ref="C36" pin="1" pintype="passive"/>
+      <node ref="R32" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="EN_8" pintype="input"/>
+      <node ref="U8" pin="3" pinfunction="MR_N_3" pintype="input"/>
+    </net>
+    <net code="4" name="GND" class="Default">
       <node ref="C10" pin="2" pintype="passive"/>
       <node ref="C11" pin="2" pintype="passive"/>
       <node ref="C13" pin="2" pintype="passive"/>
@@ -2750,6 +3024,8 @@
       <node ref="C16" pin="2" pintype="passive"/>
       <node ref="C17" pin="2" pintype="passive"/>
       <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C19" pin="2" pintype="passive"/>
+      <node ref="C22" pin="2" pintype="passive"/>
       <node ref="C23" pin="2" pintype="passive"/>
       <node ref="C31" pin="2" pintype="passive"/>
       <node ref="C32" pin="2" pintype="passive"/>
@@ -2759,8 +3035,9 @@
       <node ref="C9" pin="2" pintype="passive"/>
       <node ref="D6" pin="2" pinfunction="A2_2" pintype="passive"/>
       <node ref="D7" pin="2" pinfunction="A2_2" pintype="passive"/>
-      <node ref="J15" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
       <node ref="R5" pin="2" pintype="passive"/>
       <node ref="R8" pin="2" pintype="passive"/>
       <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -2787,43 +3064,52 @@
       <node ref="U1" pin="51" pinfunction="GND_51" pintype="passive"/>
       <node ref="U1" pin="52" pinfunction="GND_52" pintype="passive"/>
       <node ref="U1" pin="53" pinfunction="GND_53" pintype="passive"/>
-      <node ref="U15" pin="4" pinfunction="GNDA_4" pintype="power_in"/>
-      <node ref="U15" pin="5" pinfunction="GNDB_5" pintype="power_in"/>
-      <node ref="U16" pin="3" pinfunction="VI2_3" pintype="input"/>
-      <node ref="U16" pin="4" pinfunction="GNDA_4" pintype="power_in"/>
-      <node ref="U16" pin="5" pinfunction="GNDB_5" pintype="power_in"/>
       <node ref="U2" pin="16" pinfunction="GND_16" pintype="power_in"/>
       <node ref="U2" pin="20" pinfunction="HPEN_20" pintype="input"/>
       <node ref="U2" pin="25" pinfunction="EP_GND_25" pintype="power_in"/>
       <node ref="U2" pin="9" pinfunction="GND_9" pintype="power_in"/>
       <node ref="U3" pin="4" pinfunction="GND_4" pintype="power_in"/>
-      <node ref="U5" pin="5" pinfunction="GND2_5" pintype="power_in"/>
+      <node ref="U4" pin="5" pinfunction="GND2_5" pintype="power_in"/>
+      <node ref="U5" pin="4" pinfunction="GNDA_4" pintype="power_in"/>
+      <node ref="U5" pin="5" pinfunction="GNDB_5" pintype="power_in"/>
+      <node ref="U6" pin="3" pinfunction="VI2_3" pintype="input"/>
+      <node ref="U6" pin="4" pinfunction="GNDA_4" pintype="power_in"/>
+      <node ref="U6" pin="5" pinfunction="GNDB_5" pintype="power_in"/>
+      <node ref="U7" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U8" pin="2" pinfunction="GND_2" pintype="power_in"/>
     </net>
-    <net code="4" name="HBS_DIN" class="Default">
-      <node ref="U15" pin="7" pinfunction="VO1_7" pintype="output"/>
+    <net code="5" name="HBS_DIN" class="Default">
+      <node ref="R19" pin="2" pintype="passive"/>
       <node ref="U2" pin="2" pinfunction="DIN_2" pintype="input"/>
+      <node ref="U7" pin="6" pinfunction="DIN_6" pintype="tri_state"/>
     </net>
-    <net code="5" name="HBS_DOUT" class="Default">
+    <net code="6" name="HBS_DIN_ISO" class="Default">
+      <node ref="U5" pin="7" pinfunction="VO1_7" pintype="output"/>
+      <node ref="U7" pin="2" pinfunction="DIN_ISO_2" pintype="input"/>
+    </net>
+    <net code="7" name="HBS_DOUT" class="Default">
       <node ref="R16" pin="2" pintype="passive"/>
-      <node ref="U16" pin="2" pinfunction="VI1_2" pintype="input"/>
       <node ref="U2" pin="1" pinfunction="DOUT_1" pintype="open_collector"/>
+      <node ref="U6" pin="2" pinfunction="VI1_2" pintype="input"/>
     </net>
-    <net code="6" name="HBS_RST" class="Default">
-      <node ref="U15" pin="6" pinfunction="VO2_6" pintype="output"/>
+    <net code="8" name="HBS_RST" class="Default">
+      <node ref="R22" pin="2" pintype="passive"/>
       <node ref="U2" pin="3" pinfunction="RST_3" pintype="input"/>
+      <node ref="U7" pin="3" pinfunction="RST_3" pintype="tri_state"/>
     </net>
-    <net code="7" name="HBS_VCC" class="Default">
+    <net code="9" name="HBS_RST_ISO" class="Default">
+      <node ref="U5" pin="6" pinfunction="VO2_6" pintype="output"/>
+      <node ref="U7" pin="5" pinfunction="RST_ISO_5" pintype="input"/>
+    </net>
+    <net code="10" name="HBS_VCC" class="Default">
       <node ref="C10" pin="1" pintype="passive"/>
-      <node ref="C16" pin="1" pintype="passive"/>
-      <node ref="C17" pin="1" pintype="passive"/>
       <node ref="C9" pin="1" pintype="passive"/>
-      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
-      <node ref="U15" pin="8" pinfunction="VDDB_8" pintype="power_in"/>
-      <node ref="U16" pin="1" pinfunction="VDDA_1" pintype="power_in"/>
       <node ref="U2" pin="17" pinfunction="VCC_17" pintype="power_out"/>
     </net>
-    <net code="8" name="HBS_VRAW" class="Default">
+    <net code="11" name="HBS_VRAW" class="Default">
       <node ref="C11" pin="1" pintype="passive"/>
       <node ref="C8" pin="1" pintype="passive"/>
       <node ref="U2" pin="18" pinfunction="VRAW_18" pintype="power_out"/>
@@ -2831,251 +3117,255 @@
       <node ref="U3" pin="2" pinfunction="EN_2" pintype="input"/>
       <node ref="U3" pin="3" pinfunction="IN_3" pintype="power_in"/>
     </net>
-    <net code="9" name="Net-(C7-Pad1)" class="Default">
+    <net code="12" name="Net-(C7-Pad1)" class="Default">
       <node ref="C7" pin="1" pintype="passive"/>
       <node ref="R4" pin="2" pintype="passive"/>
     </net>
-    <net code="10" name="Net-(D1-A)" class="Default">
+    <net code="13" name="Net-(D1-A)" class="Default">
       <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D5" pin="2" pinfunction="A2_2" pintype="passive"/>
       <node ref="U2" pin="8" pinfunction="HN_8" pintype="power_in"/>
     </net>
-    <net code="11" name="Net-(D1-K)" class="Default">
+    <net code="14" name="Net-(D1-K)" class="Default">
       <node ref="C1" pin="1" pintype="passive"/>
       <node ref="C2" pin="1" pintype="passive"/>
       <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
     </net>
-    <net code="12" name="Net-(D2-K)" class="Default">
+    <net code="15" name="Net-(D2-K)" class="Default">
       <node ref="C3" pin="1" pintype="passive"/>
       <node ref="C4" pin="1" pintype="passive"/>
       <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="13" name="Net-(D3-K)" class="Default">
+    <net code="16" name="Net-(D3-K)" class="Default">
       <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D5" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="R1" pin="1" pintype="passive"/>
     </net>
-    <net code="14" name="Net-(D6-A1)" class="Default">
+    <net code="17" name="Net-(D6-A1)" class="Default">
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C2" pin="2" pintype="passive"/>
       <node ref="D6" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="R2" pin="1" pintype="passive"/>
     </net>
-    <net code="15" name="Net-(D7-A1)" class="Default">
+    <net code="18" name="Net-(D7-A1)" class="Default">
       <node ref="C3" pin="2" pintype="passive"/>
       <node ref="C4" pin="2" pintype="passive"/>
       <node ref="D7" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="R3" pin="1" pintype="passive"/>
     </net>
-    <net code="16" name="Net-(J2-Pin_1)" class="Default">
+    <net code="19" name="Net-(J2-Pin_1)" class="Default">
       <node ref="C20" pin="1" pintype="passive"/>
       <node ref="C21" pin="1" pintype="passive"/>
       <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="R20" pin="1" pintype="passive"/>
-      <node ref="U5" pin="1" pinfunction="VCC1_1" pintype="power_in"/>
+      <node ref="U4" pin="1" pinfunction="VCC1_1" pintype="power_in"/>
     </net>
-    <net code="17" name="Net-(J2-Pin_2)" class="Default">
+    <net code="20" name="Net-(J2-Pin_2)" class="Default">
       <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R20" pin="2" pintype="passive"/>
-      <node ref="U5" pin="3" pinfunction="INB_3" pintype="input"/>
+      <node ref="U4" pin="3" pinfunction="INB_3" pintype="input"/>
     </net>
-    <net code="18" name="Net-(J2-Pin_3)" class="Default">
+    <net code="21" name="Net-(J2-Pin_3)" class="Default">
       <node ref="J2" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
-      <node ref="U5" pin="2" pinfunction="OUTA_2" pintype="output"/>
+      <node ref="U4" pin="2" pinfunction="OUTA_2" pintype="output"/>
     </net>
-    <net code="19" name="Net-(U1-EN)" class="Default">
-      <node ref="C36" pin="1" pintype="passive"/>
-      <node ref="R32" pin="2" pintype="passive"/>
-      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U1" pin="8" pinfunction="EN_8" pintype="input"/>
-    </net>
-    <net code="20" name="Net-(U1-IO8)" class="Default">
+    <net code="22" name="Net-(U1-IO8)" class="Default">
       <node ref="R33" pin="1" pintype="passive"/>
       <node ref="U1" pin="22" pinfunction="IO8_22" pintype="bidirectional"/>
     </net>
-    <net code="21" name="Net-(U1-IO9)" class="Default">
+    <net code="23" name="Net-(U1-IO9)" class="Default">
       <node ref="R34" pin="2" pintype="passive"/>
       <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="23" pinfunction="IO9_23" pintype="bidirectional"/>
     </net>
-    <net code="22" name="Net-(U2-AIO)" class="Default">
+    <net code="24" name="Net-(U2-AIO)" class="Default">
       <node ref="R2" pin="2" pintype="passive"/>
       <node ref="U2" pin="11" pinfunction="AIO_11" pintype="bidirectional"/>
     </net>
-    <net code="23" name="Net-(U2-BIO)" class="Default">
+    <net code="25" name="Net-(U2-BIO)" class="Default">
       <node ref="R3" pin="2" pintype="passive"/>
       <node ref="R9" pin="2" pintype="passive"/>
       <node ref="U2" pin="7" pinfunction="BIO_7" pintype="bidirectional"/>
     </net>
-    <net code="24" name="Net-(U2-CAPN)" class="Default">
+    <net code="26" name="Net-(U2-CAPN)" class="Default">
       <node ref="C6" pin="1" pintype="passive"/>
       <node ref="U2" pin="4" pinfunction="CAPN_4" pintype="passive"/>
     </net>
-    <net code="25" name="Net-(U2-CAPP)" class="Default">
+    <net code="27" name="Net-(U2-CAPP)" class="Default">
       <node ref="C5" pin="2" pintype="passive"/>
       <node ref="C7" pin="2" pintype="passive"/>
       <node ref="U2" pin="15" pinfunction="CAPP_15" pintype="passive"/>
     </net>
-    <net code="26" name="Net-(U2-DTA)" class="Default">
+    <net code="28" name="Net-(U2-DTA)" class="Default">
       <node ref="R15" pin="2" pintype="passive"/>
       <node ref="U2" pin="24" pinfunction="DTA_24" pintype="input"/>
     </net>
-    <net code="27" name="Net-(U2-HNA)" class="Default">
+    <net code="29" name="Net-(U2-HNA)" class="Default">
       <node ref="C6" pin="2" pintype="passive"/>
       <node ref="U2" pin="5" pinfunction="HNA_5" pintype="passive"/>
     </net>
-    <net code="28" name="Net-(U2-HP)" class="Default">
+    <net code="30" name="Net-(U2-HP)" class="Default">
       <node ref="R1" pin="2" pintype="passive"/>
       <node ref="U2" pin="10" pinfunction="HP_10" pintype="power_in"/>
     </net>
-    <net code="29" name="Net-(U2-HPA)" class="Default">
+    <net code="31" name="Net-(U2-HPA)" class="Default">
       <node ref="C5" pin="1" pintype="passive"/>
       <node ref="R4" pin="1" pintype="passive"/>
       <node ref="U2" pin="14" pinfunction="HPA_14" pintype="passive"/>
     </net>
-    <net code="30" name="Net-(U2-SRA)" class="Default">
+    <net code="32" name="Net-(U2-SRA)" class="Default">
       <node ref="R5" pin="1" pintype="passive"/>
       <node ref="U2" pin="23" pinfunction="SRA_23" pintype="input"/>
     </net>
-    <net code="31" name="Net-(U2-TERM)" class="Default">
+    <net code="33" name="Net-(U2-TERM)" class="Default">
       <node ref="R9" pin="1" pintype="passive"/>
       <node ref="U2" pin="12" pinfunction="TERM_12" pintype="passive"/>
     </net>
-    <net code="32" name="Net-(U2-TVL)" class="Default">
+    <net code="34" name="Net-(U2-TVL)" class="Default">
       <node ref="R6" pin="2" pintype="passive"/>
       <node ref="R7" pin="1" pintype="passive"/>
       <node ref="U2" pin="21" pinfunction="TVL_21" pintype="input"/>
     </net>
-    <net code="33" name="Net-(U2-TVT)" class="Default">
+    <net code="35" name="Net-(U2-TVT)" class="Default">
       <node ref="R7" pin="2" pintype="passive"/>
       <node ref="R8" pin="1" pintype="passive"/>
       <node ref="U2" pin="22" pinfunction="TVT_22" pintype="input"/>
     </net>
-    <net code="34" name="Net-(U3-BST)" class="Default">
+    <net code="36" name="Net-(U3-BST)" class="Default">
       <node ref="C12" pin="1" pintype="passive"/>
       <node ref="U3" pin="6" pinfunction="BST_6" pintype="passive"/>
     </net>
-    <net code="35" name="Net-(U3-SW)" class="Default">
+    <net code="37" name="Net-(U3-SW)" class="Default">
       <node ref="C12" pin="2" pintype="passive"/>
       <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U3" pin="5" pinfunction="SW_5" pintype="output"/>
     </net>
-    <net code="36" name="P1P2_ENABLE" class="Default">
+    <net code="38" name="Net-(U7-OE1)" class="Default">
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="U7" pin="1" pinfunction="OE1_1" pintype="input"/>
+      <node ref="U7" pin="7" pinfunction="OE2_7" pintype="input"/>
+      <node ref="U8" pin="1" pinfunction="RESET_N_1" pintype="open_collector"/>
+    </net>
+    <net code="39" name="P1P2_ENABLE" class="Default">
       <node ref="R11" pin="2" pintype="passive"/>
       <node ref="U1" pin="6" pinfunction="IO3_6" pintype="bidirectional"/>
-      <node ref="U15" pin="3" pinfunction="VI2_3" pintype="input"/>
+      <node ref="U5" pin="3" pinfunction="VI2_3" pintype="input"/>
     </net>
-    <net code="37" name="P1P2_RX" class="Default">
+    <net code="40" name="P1P2_RX" class="Default">
       <node ref="R10" pin="2" pintype="passive"/>
       <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="13" pinfunction="IO1_13" pintype="bidirectional"/>
-      <node ref="U16" pin="7" pinfunction="VO1_7" pintype="output"/>
+      <node ref="U6" pin="7" pinfunction="VO1_7" pintype="output"/>
     </net>
-    <net code="38" name="P1P2_TX" class="Default">
+    <net code="41" name="P1P2_TX" class="Default">
       <node ref="R12" pin="2" pintype="passive"/>
       <node ref="U1" pin="12" pinfunction="IO0_12" pintype="bidirectional"/>
-      <node ref="U15" pin="2" pinfunction="VI1_2" pintype="input"/>
+      <node ref="U5" pin="2" pinfunction="VI1_2" pintype="input"/>
     </net>
-    <net code="39" name="UART0_RX" class="Default">
-      <node ref="J15" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+    <net code="42" name="UART0_RX" class="Default">
+      <node ref="J3" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="U1" pin="30" pinfunction="RXD0_30" pintype="bidirectional"/>
     </net>
-    <net code="40" name="UART0_TX" class="Default">
-      <node ref="J15" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+    <net code="43" name="UART0_TX" class="Default">
+      <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="U1" pin="31" pinfunction="TXD0_31" pintype="bidirectional"/>
     </net>
-    <net code="41" name="X10A_GND" class="Default">
+    <net code="44" name="X10A_GND" class="Default">
       <node ref="C20" pin="2" pintype="passive"/>
       <node ref="C21" pin="2" pintype="passive"/>
       <node ref="J2" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
-      <node ref="U5" pin="4" pinfunction="GND1_4" pintype="power_in"/>
+      <node ref="U4" pin="4" pinfunction="GND1_4" pintype="power_in"/>
     </net>
-    <net code="42" name="X10A_RX" class="Default">
+    <net code="45" name="X10A_RX" class="Default">
       <node ref="U1" pin="25" pinfunction="IO19_25" pintype="bidirectional"/>
-      <node ref="U5" pin="6" pinfunction="OUTB_6" pintype="output"/>
+      <node ref="U4" pin="6" pinfunction="OUTB_6" pintype="output"/>
     </net>
-    <net code="43" name="X10A_TX" class="Default">
+    <net code="46" name="X10A_TX" class="Default">
       <node ref="R21" pin="2" pintype="passive"/>
       <node ref="U1" pin="24" pinfunction="IO18_24" pintype="bidirectional"/>
-      <node ref="U5" pin="7" pinfunction="INA_7" pintype="input"/>
+      <node ref="U4" pin="7" pinfunction="INA_7" pintype="input"/>
     </net>
-    <net code="44" name="unconnected-(J2-Pin_4-Pad4)" class="Default">
+    <net code="47" name="unconnected-(J2-Pin_4-Pad4)" class="Default">
       <node ref="J2" pin="4" pinfunction="Pin_4_4" pintype="passive+no_connect"/>
     </net>
-    <net code="45" name="unconnected-(U1-IO2-Pad5)" class="Default">
+    <net code="48" name="unconnected-(U1-IO2-Pad5)" class="Default">
       <node ref="U1" pin="5" pinfunction="IO2_5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="46" name="unconnected-(U1-IO4-Pad9)" class="Default">
+    <net code="49" name="unconnected-(U1-IO4-Pad9)" class="Default">
       <node ref="U1" pin="9" pinfunction="IO4_9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="47" name="unconnected-(U1-IO5-Pad10)" class="Default">
+    <net code="50" name="unconnected-(U1-IO5-Pad10)" class="Default">
       <node ref="U1" pin="10" pinfunction="IO5_10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="48" name="unconnected-(U1-IO6-Pad15)" class="Default">
+    <net code="51" name="unconnected-(U1-IO6-Pad15)" class="Default">
       <node ref="U1" pin="15" pinfunction="IO6_15" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="49" name="unconnected-(U1-IO7-Pad16)" class="Default">
+    <net code="52" name="unconnected-(U1-IO7-Pad16)" class="Default">
       <node ref="U1" pin="16" pinfunction="IO7_16" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="50" name="unconnected-(U1-IO12-Pad17)" class="Default">
+    <net code="53" name="unconnected-(U1-IO12-Pad17)" class="Default">
       <node ref="U1" pin="17" pinfunction="IO12_17" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="51" name="unconnected-(U1-IO13-Pad18)" class="Default">
+    <net code="54" name="unconnected-(U1-IO13-Pad18)" class="Default">
       <node ref="U1" pin="18" pinfunction="IO13_18" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="52" name="unconnected-(U1-IO14-Pad19)" class="Default">
+    <net code="55" name="unconnected-(U1-IO14-Pad19)" class="Default">
       <node ref="U1" pin="19" pinfunction="IO14_19" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="53" name="unconnected-(U1-IO15-Pad20)" class="Default">
+    <net code="56" name="unconnected-(U1-IO15-Pad20)" class="Default">
       <node ref="U1" pin="20" pinfunction="IO15_20" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="54" name="unconnected-(U1-IO20-Pad26)" class="Default">
+    <net code="57" name="unconnected-(U1-IO20-Pad26)" class="Default">
       <node ref="U1" pin="26" pinfunction="IO20_26" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="55" name="unconnected-(U1-IO21-Pad27)" class="Default">
+    <net code="58" name="unconnected-(U1-IO21-Pad27)" class="Default">
       <node ref="U1" pin="27" pinfunction="IO21_27" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="56" name="unconnected-(U1-IO22-Pad28)" class="Default">
+    <net code="59" name="unconnected-(U1-IO22-Pad28)" class="Default">
       <node ref="U1" pin="28" pinfunction="IO22_28" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="57" name="unconnected-(U1-IO23-Pad29)" class="Default">
+    <net code="60" name="unconnected-(U1-IO23-Pad29)" class="Default">
       <node ref="U1" pin="29" pinfunction="IO23_29" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="58" name="unconnected-(U1-NC-Pad4)" class="Default">
+    <net code="61" name="unconnected-(U1-NC-Pad4)" class="Default">
       <node ref="U1" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
-    <net code="59" name="unconnected-(U1-NC-Pad7)" class="Default">
+    <net code="62" name="unconnected-(U1-NC-Pad7)" class="Default">
       <node ref="U1" pin="7" pinfunction="NC_7" pintype="no_connect"/>
     </net>
-    <net code="60" name="unconnected-(U1-NC-Pad21)" class="Default">
+    <net code="63" name="unconnected-(U1-NC-Pad21)" class="Default">
       <node ref="U1" pin="21" pinfunction="NC_21" pintype="no_connect"/>
     </net>
-    <net code="61" name="unconnected-(U1-NC-Pad32)" class="Default">
+    <net code="64" name="unconnected-(U1-NC-Pad32)" class="Default">
       <node ref="U1" pin="32" pinfunction="NC_32" pintype="no_connect"/>
     </net>
-    <net code="62" name="unconnected-(U1-NC-Pad33)" class="Default">
+    <net code="65" name="unconnected-(U1-NC-Pad33)" class="Default">
       <node ref="U1" pin="33" pinfunction="NC_33" pintype="no_connect"/>
     </net>
-    <net code="63" name="unconnected-(U1-NC-Pad34)" class="Default">
+    <net code="66" name="unconnected-(U1-NC-Pad34)" class="Default">
       <node ref="U1" pin="34" pinfunction="NC_34" pintype="no_connect"/>
     </net>
-    <net code="64" name="unconnected-(U1-NC-Pad35)" class="Default">
+    <net code="67" name="unconnected-(U1-NC-Pad35)" class="Default">
       <node ref="U1" pin="35" pinfunction="NC_35" pintype="no_connect"/>
     </net>
-    <net code="65" name="unconnected-(U2-NC-Pad6)" class="Default">
+    <net code="68" name="unconnected-(U2-NC-Pad6)" class="Default">
       <node ref="U2" pin="6" pinfunction="NC_6" pintype="no_connect"/>
     </net>
-    <net code="66" name="unconnected-(U2-NC-Pad13)" class="Default">
+    <net code="69" name="unconnected-(U2-NC-Pad13)" class="Default">
       <node ref="U2" pin="13" pinfunction="NC_13" pintype="no_connect"/>
     </net>
-    <net code="67" name="unconnected-(U16-VO2-Pad6)" class="Default">
-      <node ref="U16" pin="6" pinfunction="VO2_6" pintype="output+no_connect"/>
+    <net code="70" name="unconnected-(U6-VO2-Pad6)" class="Default">
+      <node ref="U6" pin="6" pinfunction="VO2_6" pintype="output+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U8-CT-Pad4)" class="Default">
+      <node ref="U8" pin="4" pinfunction="CT_4" pintype="input+no_connect"/>
     </net>
   </nets>
 </export>

@@ -44,6 +44,12 @@ unchanged manufacturer file; its path and alignment are set in `build_design.py`
 
 The KiCad files are ordinary editable sources. **Do not regenerate over manual
 edits:** both build scripts replace their corresponding deliverables.
+The current schematic is consolidated into the root sheet; old peripheral sheet
+files are unreferenced. `--controller-only` requires a split hierarchy and refuses
+the flattened design. Edit the active sheet directly. `hbs_power_guard.py` defines
+U7/U8 DIN/RST supervision; U5/U6 HBS-side supplies and R16 use +3V3_BUCK,
+while VCC retains only transceiver-local capacitors, threshold bias and input bias.
+
 
 ```sh
 python3 hardware/tools/build_design.py --controller-only

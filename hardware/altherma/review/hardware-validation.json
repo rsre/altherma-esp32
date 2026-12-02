@@ -8,30 +8,45 @@
       22
     ],
     "barrier_crossing_components": [
-      "U5"
+      "U4"
     ],
-    "fitted_references": 64,
-    "purchasing_lines": 31,
-    "programming": "J15 UART0, 3.3 V logic",
-    "controller_power": "P1/P2, AP63203 single-stage 3.3 V buck, JP3 disconnect",
+    "fitted_references": 72,
+    "purchasing_lines": 34,
+    "programming": "J3 UART0, 3.3 V logic",
+    "controller_power": "P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect",
     "hbs_signal_isolators": [
-      "U15",
-      "U16"
+      "U5",
+      "U6"
     ],
-    "hbs_isolator_default_output": "HIGH: DIN idle, RST transmit disabled",
-    "hbs_transmit_enable": "GPIO3 directly to U15.3; active LOW; R11=20k pull-up",
+    "hbs_isolator_default_output": "HIGH when the receiving supply is valid",
+    "hbs_drive_guard": "U7 tri-state buffers; U8 3.07 V supervisor and ESP_EN; VCC local 100k input bias",
+    "hbs_external_logic_supply": "+3V3_BUCK; controller and guard +3V3 after JP1",
+    "hbs_transmit_enable": "GPIO3 directly to U5.3; active LOW; R11=20k pull-up",
     "hbs_whole_board_galvanic_isolation": false,
     "shared_power_return": "GND",
     "test_points": {
-      "TP1": "+3V3_BUCK before JP3",
-      "TP2": "P1P2_RX after U16"
+      "TP1": "+3V3_BUCK before JP1",
+      "TP2": "P1P2_RX after U6"
     },
-    "supply_probe_access": "J15.1 GND; J15.4 +3V3 after JP3"
+    "supply_probe_access": "J3.1 GND; J3.4 +3V3 after JP1"
   },
   "isolation_drc_negative_control": {
     "passed": true,
     "required_clearance_mm": 3,
     "deliberate_clearance_mm": 1.8,
     "rule_report": "Infracci\u00f3n de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 1.8000 mm)"
+  },
+  "pcb_sync": {
+    "schematic_parity_issues": 0,
+    "unconnected_items": 65,
+    "existing_drc_violations": 59,
+    "new_drc_violations": 0,
+    "added_components": 8,
+    "new_tracks": 0,
+    "new_vias": 0,
+    "new_zones": 0,
+    "removed_obsolete_din_rst_segments": 9,
+    "existing_placement_and_unrelated_routing_preserved": true,
+    "bench_power_sequencing": "pending"
   }
 }

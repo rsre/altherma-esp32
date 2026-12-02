@@ -102,11 +102,11 @@
       "lifecycle": "normal",
       "checked_at": "2026-11-29T23:56:17+00:00",
       "value": "AP63203WU-7",
-      "note": "Fixed 3.3 V buck replaces 5 V buck plus LDO. FB senses before JP3. Existing 4.7 uH inductor retained within manufacturer 2.2–10 uH application range. Live immediate inventory is zero at this check; recheck availability before ordering."
+      "note": "Fixed 3.3 V buck replaces 5 V buck plus LDO. FB senses before JP1. Existing 4.7 uH inductor retained within manufacturer 2.2–10 uH application range. Live immediate inventory is zero at this check; recheck availability before ordering."
     },
     {
       "references": [
-        "U5"
+        "U4"
       ],
       "lcsc": "C5216430",
       "manufacturer": "TI",
@@ -295,7 +295,9 @@
         "C15",
         "C16",
         "C17",
-        "C18"
+        "C18",
+        "C19",
+        "C22"
       ],
       "lcsc": "C49678",
       "manufacturer": "YAGEO",
@@ -701,7 +703,8 @@
         "R21",
         "R32",
         "R33",
-        "R34"
+        "R34",
+        "R17"
       ],
       "lcsc": "C17414",
       "manufacturer": "UNI-ROYAL",
@@ -801,7 +804,7 @@
     },
     {
       "references": [
-        "J15"
+        "J3"
       ],
       "lcsc": "C124378",
       "manufacturer": "Ckmtw",
@@ -836,7 +839,7 @@
     },
     {
       "references": [
-        "JP3"
+        "JP1"
       ],
       "lcsc": "C124375",
       "manufacturer": "Ckmtw",
@@ -908,8 +911,8 @@
     },
     {
       "references": [
-        "U15",
-        "U16"
+        "U5",
+        "U6"
       ],
       "lcsc": "C428882",
       "manufacturer": "Chipanalog",
@@ -932,11 +935,70 @@
         "Supply Voltage": "2.5V to 5.5V"
       },
       "note": "Same C428882 fitted as U1/U2 in Greg Davill hb-bob r1.0 assembly BOM. Default HIGH is required for DIN/RST startup. Shared P1/P2 supply return bypasses whole-board galvanic isolation."
+    },
+    {
+      "references": [
+        "U7"
+      ],
+      "lcsc": "C548590",
+      "manufacturer": "Nexperia",
+      "mpn": "74LVC2G126DC-Q100H",
+      "package": "VSSOP-8 SOT765-1",
+      "stock": 2994,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "url": "https://www.lcsc.com/product-detail/C548590.html",
+      "datasheet": "https://assets.nexperia.com/documents/data-sheet/74LVC2G126_Q100.pdf",
+      "value": "74LVC2G126DC-Q100H",
+      "footprint": "VSSOP8_2x2_3",
+      "checked_at": "2026-12-02T18:06:34.334820+00:00",
+      "evidence_sha256": "d699a988c63747053b180413f1e9062a73163984a6e8130d93a2292dc5e2f65b",
+      "lifecycle": "normal"
+    },
+    {
+      "references": [
+        "U8"
+      ],
+      "lcsc": "C43698",
+      "manufacturer": "Texas Instruments",
+      "mpn": "TPS3808G33DBVR",
+      "package": "SOT-23-6 DBV",
+      "stock": 7325,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "url": "https://www.lcsc.com/product-detail/C43698.html",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+      "value": "TPS3808G33DBVR",
+      "footprint": "SOT23_6",
+      "checked_at": "2026-12-02T18:03:02.087641+00:00",
+      "evidence_sha256": "f7c518d679445afcfc3e6f2522c02b18bba140744b57ebf633e73f92d0c6446b",
+      "lifecycle": "normal"
+    },
+    {
+      "references": [
+        "R18",
+        "R19",
+        "R22"
+      ],
+      "lcsc": "C149504",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F1003T5E",
+      "package": "0805",
+      "stock": 688600,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "url": "https://www.lcsc.com/product-detail/C149504.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504",
+      "value": "100k 1%",
+      "footprint": "R0805",
+      "checked_at": "2026-12-02T18:05:07.408070+00:00",
+      "evidence_sha256": "f8700dc70b1648c5a7cea87dd6cbad3ef5df4952c8507e3bfed3b8557554a7ad",
+      "lifecycle": "normal"
     }
   ],
   "accessories": [
     {
-      "description": "JP3 2.54mm shunt, fit for Daikin-powered operation",
+      "description": "JP1 2.54mm shunt, fit for Daikin-powered operation",
       "quantity": 1,
       "lcsc": "C5305",
       "mpn": "2.54",

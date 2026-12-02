@@ -107,6 +107,10 @@ def main():
         raise RuntimeError(result.stderr)
     from circuit_nets import verified_netlist
     aliases,pin_nets=verified_netlist(parts,OUT/'review/netlist.xml')
+    import xml.etree.ElementTree as ET
+    from sexpr import parse, child
+    root_uuid=child(parse((OUT/'altherma.kicad_sch').read_text()),'uuid')[1]
+    components={c.get('ref'):c for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
     schematic_nets={}
     for (ref,pin),name in pin_nets.items():
         schematic_nets.setdefault(ref,{})[pin]=name
@@ -129,10 +133,8 @@ def main():
         fp.SetFPID(pcb.LIB_ID('Altherma',part['footprint']))
         path=pcb.KIID_PATH()
         # Path links a board footprint to the exact hierarchical schematic instance.
-        import sys
-        sys.path.insert(0,str(Path(__file__).parent))
-        from build_design import uid
-        for id_ in [uid('controller')]+([part['sheet_uuid']] if part['sheet']!='controller' else [])+[part['uuid']]:
+        hierarchy=components[part['ref']].find('sheetpath').get('tstamps').strip('/')
+        for id_ in [root_uuid]+([n for n in hierarchy.split('/') if n])+[part['uuid']]:
             path.push_back(pcb.KIID(id_))
         fp.SetPath(path)
         fp.SetUuid(pcb.KIID(part['uuid']))
@@ -174,7 +176,7 @@ def main():
         board.Add(hole)
 
     # Primary X10A domain is bounded on its right and bottom. No copper crosses
-    # this exclusion, except inside the UART isolator U5.
+    # this exclusion, except inside the UART isolator U4.
     barriers=[[(80,45),(83,45),(83,67),(80,67)],
               [(80,67),(90.2,67),(90.2,70),(80,70)],
               [(87.8,70),(90.2,70),(90.2,82),(87.8,82)],
@@ -191,7 +193,7 @@ def main():
     text(board,'POWER: P1/P2',131,125,.9)
     text(board,'X10A / ISOLATED',65,69,.8)
     text(board,'P1 / P2',58,105,.9)
-    text(board,'DAIKIN POWER JP3',117,82,.8)
+    text(board,'DAIKIN POWER JP1',117,82,.8)
     text(board,'RESET',128,73,.8); text(board,'BOOT',140,69,.8)
     text(board,'UART0',154,85.5,.8)
     text(board,'X10A_GND ISOLATED',68,80,.8,pcb.B_SilkS)
@@ -217,10 +219,10 @@ def main():
     patterns=project['net_settings'].setdefault('netclass_patterns',[])
     patterns[:]=[p for p in patterns if p.get('netclass')!='Power']
     patterns.extend({'netclass':'Power','pattern':aliases.get(name,name)} for name in POWER_NETS)
-    project['schematic']['top_level_sheets']=[{'filename':'altherma.kicad_sch','name':'altherma','uuid':uid('controller')}]
+    project['schematic']['top_level_sheets']=[{'filename':'altherma.kicad_sch','name':'altherma','uuid':root_uuid}]
     from sexpr import parse, children, child, prop
     sheets=children(parse((OUT/'altherma.kicad_sch').read_text()), 'sheet')
-    project['sheets']=[[uid('controller'),'altherma']]+[
+    project['sheets']=[[root_uuid,'altherma']]+[
         [child(sheet,'uuid')[1],prop(sheet,'Sheetname')[2]] for sheet in sheets]
     project_path.write_text(json.dumps(project,indent=2)+'\n')
     primary_names=[aliases[n] for n in ['X10A_5V','X10A_GND','DAIKIN_TX','DAIKIN_RX']]+['unconnected-(J2-Pin_4-Pad4)']

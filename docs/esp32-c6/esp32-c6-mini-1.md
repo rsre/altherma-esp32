@@ -22,7 +22,7 @@ header numbers or ESP32 chip-package pins.
   output filter, soft start and thermal requirements.
 The controller supply, reset and boot circuitry follow Espressif's references,
 adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
-3.3 V directly from VRAW through JP3. See the
+3.3 V directly from VRAW through JP1. See the
 [LCSC sourcing notes](../../hardware/altherma/SOURCING.md).
 
 ## GPIO assignment
@@ -31,9 +31,9 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 | --- | --- | --- |
 | 3 | 3V3 | +3V3 input; **never 5 V** |
 | 8 | EN | ESP_EN; 10 kΩ pull-up, 1 µF delay, SW1 reset |
-| 12 | GPIO0 | P1P2_TX to U15 |
-| 13 | GPIO1 | P1P2_RX from U16 |
-| 6 | GPIO3 | P1P2_ENABLE; directly drives U15 pin 3; LOW enables TX, HIGH disables; R11 pull-up |
+| 12 | GPIO0 | P1P2_TX to U5 |
+| 13 | GPIO1 | P1P2_RX from U6 |
+| 6 | GPIO3 | P1P2_ENABLE; directly drives U5 pin 3; LOW enables TX, HIGH disables; R11 pull-up |
 | 15 | GPIO6 | Unused |
 | 16 | GPIO7 | Unused |
 | 17 | GPIO12 | Unused; marked unconnected |
@@ -45,8 +45,8 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 | 26 | GPIO20 | Unused; marked unconnected |
 | 27 | GPIO21 | Unused; marked unconnected |
 | 28 | GPIO22 | Unused; marked unconnected |
-| 30 | GPIO17 / RXD0 | UART0_RX, firmware installation header J15 pin 3 |
-| 31 | GPIO16 / TXD0 | UART0_TX, firmware installation header J15 pin 2; ROM logging allowed |
+| 30 | GPIO17 / RXD0 | UART0_RX, firmware installation header J3 pin 3 |
+| 31 | GPIO16 / TXD0 | UART0_TX, firmware installation header J3 pin 2; ROM logging allowed |
 | 5, 19, 29 | GPIO2, GPIO14, GPIO23 | Unused |
 | 9, 10, 20 | GPIO4, GPIO5, GPIO15 | Reserved strapping pins; no application load |
 | 1, 2, 11, 14, 36–53 | GND, including exposed pad 49 | All connected to GND |
@@ -54,26 +54,29 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 
 ## Power and programming
 
-The P1/P2-derived AP63203 buck supplies +3V3_BUCK directly. JP3 connects
+The P1/P2-derived AP63203 buck supplies +3V3_BUCK directly. JP1 connects
 that rail to +3V3. Feedback and the two 22 µF output capacitors remain before
-JP3, so opening the jumper disconnects the controller without opening feedback.
-U7, D11, C30 and C34 are removed; C35 remains as 22 µF local decoupling.
+JP1, so opening the jumper disconnects the controller without opening feedback.
+The former LDO, D11, C30 and C34 are removed; C35 remains as 22 µF local
+decoupling. U7 now identifies the HBS guard buffer.
 USB power and data circuitry have been removed.
-U15/U16 CA-IS3720HS carry the HBS logic signals between 3.3 V and HBS VCC.
+U5/U6 CA-IS3720HS carry HBS logic between switched +3V3 and +3V3_BUCK.
+U7/U8 supervise DIN/RST using the controller rail and ESP_EN; VCC only
+supplies transceiver-local capacitors, threshold bias and DIN/RST pull-ups.
 Their grounds remain joined by the existing power return; the ESP32 is not
-galvanically isolated from P1/P2. GPIO3 directly drives U15: LOW enables TX,
+galvanically isolated from P1/P2. GPIO3 directly drives U5: LOW enables TX,
 HIGH disables it. Initialize the output latch HIGH before enabling the output;
 R11 is a 20 kΩ pull-up to 3.3 V and disables TX while GPIO3 is high impedance.
 Q6, R54 and R55 are removed. Firmware must use this active-low convention.
-X10A retains its separate UART isolation. J15 shares controller/P1/P2 ground. Use an isolated UART adapter when the programming
+X10A retains its separate UART isolation. J3 shares controller/P1/P2 ground. Use an isolated UART adapter when the programming
 computer needs to remain isolated from that ground.
 
 - **SW1 RESET** pulls EN low. **SW2 BOOT** pulls GPIO9 low; GPIO8 stays high.
   Hold BOOT, tap RESET, then release BOOT to force ROM download mode.
-- **J15**: 1 GND, 2 ESP TX/GPIO16, 3 ESP RX/GPIO17, 4 +3V3 reference.
+- **J3**: 1 GND, 2 ESP TX/GPIO16, 3 ESP RX/GPIO17, 4 +3V3 reference.
   Cross TX/RX to a **3.3 V logic** USB-UART adapter. Power the board through
-  P1/P2 with JP3 fitted; leave the adapter's power output disconnected.
-  J15 has no DTR/RTS automatic-reset circuit; use the buttons for recovery.
+  P1/P2 with JP1 fitted; leave the adapter's power output disconnected.
+  J3 has no DTR/RTS automatic-reset circuit; use the buttons for recovery.
 - Firmware must target ESP32-C6 and configure 8 MB flash with a matching
   partition table to use the full capacity. GPIO20/21/22 are unconnected;
   there are no external pump or temperature-sensor circuits.

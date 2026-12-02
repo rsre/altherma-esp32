@@ -10,16 +10,15 @@ Our current circuit is recorded in the [schematic](hardware/altherma/review/sche
 The tables describe the fitted designs. The analysis distinguishes existing
 choices from possible further changes; proposals below have not been applied.
 
-## Shared open supply issue
+## HBS digital-supply difference
 
-Both designs power HBS-side isolators from the transceiver's VCC while a
-buck converter uses VRAW, despite related guidance in both transceiver
-datasheets. [HBS-001](hardware/altherma/HBS-POWER-SUPPLY-ISSUE.md) records
-the evidence, current pin connections and proposed use of the existing
-3.3 V buck output for those loads. Startup/shutdown transmit-disable behavior
-still needs a hardware solution; the proposal is **not implemented**.
-The issue note also maps the consolidated schematic's renamed references
-to the older references used in this comparison.
+Greg powers the HBS-side signal isolators from transceiver VCC while his
+buck uses VRAW. Our U5/U6 HBS-side supplies and DOUT pull-up now use
++3V3_BUCK before JP1, following the concern in [HBS-001](hardware/altherma/HBS-POWER-SUPPLY-ISSUE.md).
+Our new U7/U8 guard supervises DIN/RST during controller power transitions;
+VCC remains local to the transceiver's decoupling, threshold divider and two
+100 kΩ input-bias resistors. This implementation still needs power-sequencing
+and bus-margin measurements; it is not a recorded hardware validation.
 
 ## System differences
 
@@ -29,13 +28,14 @@ to the older references used in this comparison.
 | Board arrangement | Separate HBS breakout and ESP32 controller | One board containing the controller, HBS and X10A interfaces |
 | HBS transceiver | MAX22088 | Chipanalog CA-IF42088 |
 | Isolation location | Two fitted CA-IS3720HS devices on transmit, receive and reset signals | Same two fitted CA-IS3720HS devices; additional X10A isolation |
+| HBS digital supply | Transceiver VCC | Buck 3.3 V; U7/U8 supervised DIN/RST buffer and local input-bias resistors |
 | Controller supply | AOZ1280 buck converts VRAW directly to 3.3 V | AP63203 converts VRAW directly to 3.3 V |
-| Supply connection | Controller powered through its VRAW header | P1/P2 supply through the 3.3 V buck; JP3 disconnects controller power |
+| Supply connection | Controller powered through its VRAW header | P1/P2 supply through the 3.3 V buck; JP1 disconnects controller power |
 | X10A | No interface | Isolated UART using ISO6721, including 5 V/3.3 V translation |
 | Temperature sensors | No dedicated connections | No dedicated connections |
 | Pump control | No dedicated outputs | No dedicated outputs |
 | Indicators | Power and communication LEDs, with buffered activity indication | Those LEDs and their buffer are omitted |
-| Programming | UART test points and boot test point | UART0 header J15, BOOT and RESET buttons |
+| Programming | UART test points and boot test point | UART0 header J3, BOOT and RESET buttons |
 
 Both designs fit the two HBS signal isolators. Greg's
 [assembly BOM](https://github.com/gregdavill/daikin-esp/blob/main/pcb/hb-bob/BOM-hb-bob-r1p0.csv)
@@ -91,11 +91,12 @@ Manufacturer sources: [CA-IF42088](docs/lcsc/CA-IF42088.pdf),
 
 ### 4. HBS signal isolators and grounds
 
-The two CA-IS3720HS devices now match Greg's fitted arrangement. U15 carries
-DIN and RST toward the transceiver; U16 returns DOUT. Their separate supply
-pins also provide the required logic-level translation. The HIGH-default
-variant preserves DIN idle and disables transmission if the input-side supply
-is lost. [Isolator datasheet](docs/lcsc/CA-IS3720.pdf).
+The two CA-IS3720HS devices now match Greg's fitted arrangement. U5 carries
+DIN and RST toward the transceiver; U6 returns DOUT. Their separate supply pins now both use buck-derived 3.3 V, with JP1
+switching the controller side. Greg retains VCC on the HBS side. The
+HIGH-default variant needs a valid receiving supply. Our U7 buffer and U8
+supervisor additionally gate DIN/RST until the controller supply and ESP_EN
+are valid; R19/R22 bias the disabled/unpowered outputs HIGH. [Isolator datasheet](docs/lcsc/CA-IS3720.pdf).
 
 Their presence does not remove the shared power-return connection described
 above. Full controller-to-HBS isolation would require a different power and
@@ -129,8 +130,8 @@ not a statement of live availability. See [sourcing notes](hardware/altherma/SOU
 
 ### 6. Supply connection and disconnect
 
-JP3 connects +3V3_BUCK to the controller's +3V3 rail. Feedback and C13/C14
-remain before the jumper, allowing the buck to regulate with JP3 open. It is
+JP1 connects +3V3_BUCK to the controller's +3V3 rail. Feedback and C13/C14
+remain before the jumper, allowing the buck to regulate with JP1 open. It is
 a controller power disconnect, not a power-source selector. X10A and the UART
 adapter are not alternate controller supplies. This replaces the separate
 VRAW interconnection used by Greg's two-board arrangement.
@@ -166,14 +167,14 @@ header and test points provide electrical access for diagnosis.
 
 ### 11. Programming
 
-Both designs use UART access rather than connected native USB. J15 and the
+Both designs use UART access rather than connected native USB. J3 and the
 BOOT/RESET buttons provide a convenient installation interface on our board.
-Use 3.3 V logic, cross TX/RX, and power the board through P1/P2 with JP3 fitted;
-J15's 3.3 V pin is a reference. There is no automatic DTR/RTS reset circuit.
+Use 3.3 V logic, cross TX/RX, and power the board through P1/P2 with JP1 fitted;
+J3's 3.3 V pin is a reference. There is no automatic DTR/RTS reset circuit.
 The programming ground shares HBS ground, so this header does not isolate a
-connected computer. J15 also provides GND and controller +3V3 probe access,
+connected computer. J3 also provides GND and controller +3V3 probe access,
 so separate ground/controller-supply pads are omitted. TP1 provides access
-to the buck output before JP3; TP2 exposes HBS receive after U16. See the [programming procedure](docs/esp32-c6/esp32-c6-mini-1.md).
+to the buck output before JP1; TP2 exposes HBS receive after U6. See the [programming procedure](docs/esp32-c6/esp32-c6-mini-1.md).
 
 ### 12. Rectifier
 
@@ -281,8 +282,8 @@ not establish improved stability. Our 35 V rating is recorded in the BOM.
 
 Our 22 µF plus 1 µF provides more nominal capacitance than Greg's 10 µF plus
 1 µF. The larger C10 leaves margin for DC-bias loss and absorption of residual
-surge current steered into VCC. It supplies local transceiver/isolator-side
-loads, not the ESP32's main 3.3 V rail. Check effective capacitance and VCC
+surge current steered into VCC. It supplies the transceiver's local analogue configuration and input bias;
+the external logic ICs and DOUT pull-up use the buck rail. Check effective capacitance and VCC
 overshoot as part of signal-protection validation.
 [CA-IF42088 section 11.1](docs/lcsc/CA-IF42088.pdf),
 [sourcing rationale](hardware/altherma/SOURCING.md).
@@ -298,7 +299,7 @@ our intended termination timing.
 
 ### 19. Transmit-enable path and pull-up: now matched
 
-GPIO3 now drives U15 pin 3 directly. R11 is **20 kΩ**, matching Greg's input
+GPIO3 now drives U5 pin 3 directly. R11 is **20 kΩ**, matching Greg's input
 pull-up value, using our existing 0805 selection C4328. LOW enables the
 transmitter; HIGH disables it. Initialize the GPIO output latch HIGH before
 enabling its output. The Q6 inversion stage is removed.
