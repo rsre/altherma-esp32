@@ -1,7 +1,7 @@
 # LCSC sourcing
 
-All **72 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **34 purchasing lines**. The selections
+All **65 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **32 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
@@ -57,8 +57,7 @@ reported 295 immediately available units at the U1 check timestamp in the manife
 CA-IF42088 is not treated as a generic label replacement for MAX22088. Its
 manufacturer datasheet identifies pad 24 as **DTA**, rather than NC. At the
 9.6 kbit/s target, the recommended DTA resistance is 120–200 kΩ; R15 = 180 kΩ
-sets a nominal 180 µs dynamic-termination interval. U5 drives the U7 guard
-at 3.3 V; U7 drives DIN/RST. DOUT remains open drain and uses R16 to
+sets a nominal 180 µs dynamic-termination interval. U5 directly drives DIN/RST at 3.3 V. DOUT remains open drain and uses R16 to
 +3V3_BUCK ahead of U6. The 100 nF active-inductor
 capacitors, threshold divider, 62 kΩ slew resistor and 330 µF VRAW reservoir
 are retained. The CA part specifies up to 300 mA from its active inductor and
@@ -91,8 +90,7 @@ circuits have been removed from the schematic, PCB and purchasing lists.
 Firmware installation uses J3 UART0 with a 3.3 V logic adapter.
 
 U3 now uses AP63203WU-7 for direct 3.3 V conversion. The former LDO, D11,
-C30, C34 and the LDO copper spreader are removed. U7 now identifies the HBS
-guard buffer. JP1 connects +3V3_BUCK to +3V3;
+C30, C34 and the LDO copper spreader are removed. JP1 connects +3V3_BUCK to +3V3;
 feedback stays on +3V3_BUCK before the jumper. C13/C14 retain 2 × 22 µF
 ceramic output capacitance, with C35 providing 22 µF local bypass after JP1.
 The existing 4.7 µH inductor is within the manufacturer’s 2.2–10 µH application
@@ -151,22 +149,20 @@ refresh stock or approve a different MPN. Replacing a part requires checking
 its ratings, pinout and mechanical drawing, updating the manifest/recipes and
 PCB as needed, and repeating ERC/DRC and schematic parity checks.
 
-## HBS supply guard (2 December 2026)
+## HBS digital supply (2 December 2026)
 
-U5.8, U6.1, C16/C17 and R16 now use +3V3_BUCK. U7 is Nexperia
-**74LVC2G126DC-Q100H**, [C548590](https://www.lcsc.com/product-detail/C548590.html),
-VSSOP8/SOT765-1, with Schmitt inputs, active-HIGH enables and Ioff protection.
-The local VSSOP footprint follows KiCad's 2.3 × 2 mm, 0.5 mm pitch package.
-Do not substitute a buffer with stricter slow-input or unpowered-output limits.
-U8 is **TPS3808G33DBVR**, [C43698](https://www.lcsc.com/product-detail/C43698.html),
-SOT23-6; G33 selects a nominal 3.07 V threshold. Both use switched +3V3.
-CT is open for a 20 ms typical release delay; MR follows ESP_EN.
+U5.8, U6.1, C16/C17 and R16 use +3V3_BUCK. U5 drives U2 DIN/RST directly.
+U7/U8, R17/R18/R19/R22 and C19/C22 have been removed, along with their
+three purchasing lines. C15–C18 remain the isolators' local supply bypasses.
+The VCC rail retains C9/C10 and R6's threshold divider only.
+See [HBS-001](HBS-POWER-SUPPLY-ISSUE.md) for the supply change and recorded
+power-transition uncertainty.
 
-R17 reuses 10 kΩ C17414. R18/R19/R22 are 100 kΩ 1% UNI-ROYAL
-0805W8F1003T5E, [C149504](https://www.lcsc.com/product-detail/C149504.html).
-C19/C22 reuse 100 nF/50 V X7R C49678. The manifest records dated checks
-and evidence hashes for the three new purchasing lines (2,994 buffer ICs,
-7,325 supervisors and 688,600 resistors at check time). Stock is a snapshot.
+## R13 sourcing correction
 
-See [HBS-001](HBS-POWER-SUPPLY-ISSUE.md) for pin mapping, leakage estimates,
-retained VCC bias loads and outstanding bench validation.
+R13 is 1 kΩ ±1% across HBS_AIO/HBS_BIO, in the user-selected 1206 package.
+Its copied 4.7 Ω fields are corrected to UNI-ROYAL 1206W4F1001T5E,
+[LCSC C4410](https://www.lcsc.com/product-detail/C4410.html), rated 250 mW.
+The live product-page check recorded 489,200 immediately available
+pieces, minimum/order increment 100, at the timestamp in
+`lcsc-parts.json`. The added PCB footprint is left unrouted.

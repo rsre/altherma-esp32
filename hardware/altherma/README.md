@@ -3,14 +3,14 @@
 The selected family is **D6V7**.
 
 The editable schematic is consolidated on one sheet, with logical blocks for
-the controller, P1/P2 and bus power, isolated X10A, HBS isolators and drive guard.
+the controller, P1/P2 and bus power, isolated X10A, HBS signal isolators.
 The older unreferenced peripheral sheet files are not part of the active design.
 
 ## Review files
 
 - `review/schematic.pdf`: the current consolidated sheet.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 34 grouped LCSC purchasing lines for 72 fitted references.
+- `review/lcsc-bom.csv`: 32 grouped LCSC purchasing lines for 65 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
@@ -22,7 +22,7 @@ The older unreferenced peripheral sheet files are not part of the active design.
 - `design.json`: input to the board placement script.
 
 The PCB retains manual placement and routing in progress. This change adds
-no tracks, vias or pours; new guard connections remain unrouted. DRC still
+no tracks, vias or pours; direct DIN/RST connections remain unrouted. DRC still
 reports existing geometry issues and unconnected items. The schematic is
 the source of truth for connectivity.
 
@@ -33,10 +33,10 @@ electrical performance or compatibility with every unit in the family.
 
 [HBS-001](HBS-POWER-SUPPLY-ISSUE.md) records the VCC/VRAW guidance and the
 implemented supply change. U5/U6 HBS-side supplies and R16 now use
-`+3V3_BUCK` before JP1. U7 buffers DIN/RST and U8 supervises the controller
-rail and ESP_EN; disabled/unpowered buffers leave local VCC input-bias
-resistors holding the transceiver inputs HIGH. No external IC is powered
-from VCC. Power sequencing and bus signal margins still require bench tests.
+`+3V3_BUCK` before JP1. U5 drives U2 DIN/RST directly. The added U7/U8 guard
+and its six supporting passives have been removed. VCC supplies local
+transceiver capacitors and the receiver-threshold divider. Power sequencing
+and bus signal margins remain unmeasured.
 
 ## Circuit
 
@@ -44,14 +44,14 @@ P1/P2 feeds a Schottky bridge and the CA-IF42088 active inductor. A separate
 AP63203 buck converts VRAW directly to 3.3 V. The transceiver's internal VCC regulator
 supplies its own circuit; it is not the ESP32 power source. U5/U6 CA-IS3720HS devices carry DIN, RST and DOUT, matching Greg Davill's
 fitted two-isolator arrangement. Both sides now use buck-derived 3.3 V,
-separated by JP1. U5 feeds the supervised U7 DIN/RST buffers; U6 returns
+separated by JP1. U5 directly drives U2 DIN/RST; U6 returns
 receive data at 3.3 V. R16 pulls the transceiver's open-drain DOUT up to +3V3_BUCK; R10 remains on the MCU receive
 side. GPIO3 directly drives U5 pin 3; R11 is a 20 kΩ pull-up to 3.3 V, matching Greg’s value.
 **LOW enables transmission; HIGH disables it.** Initialize GPIO3 HIGH before
 enabling its output. R11 keeps transmission disabled while GPIO3 is high
 impedance during reset. Q6, R54 and R55 are removed. The HS
 parts default HIGH on input-power loss when their output supply is valid.
-U7/U8 and R19/R22 provide the additional power-transition guard. R15 = 180 kΩ
+R15 = 180 kΩ
 sets the CA-IF42088 DTA termination interval for the 9.6 kbit/s target. Coupling capacitors are paralleled to allow for DC bias;
 their effective capacitance and the 9600-bit/s receive/transmit margins need
 measurement on the actual bus.
@@ -83,7 +83,7 @@ U3 AP63203WU-7 supplies `+3V3_BUCK` directly from VRAW. Fit JP1 to connect
 that output to `+3V3` for the ESP32-C6-MINI-1-H8 and peripherals. Removing
 JP1 disconnects controller power; U3 feedback and C13/C14 remain connected
 before the jumper, as do the HBS-side U5/U6 supplies. The former LDO, D11,
-C30 and C34 are removed; U7 now identifies the new HBS buffer. C35 remains as local
+C30 and C34 are removed. C35 remains as local
 22 µF decoupling on the switched rail. USB power and data circuitry have
 been removed; GPIO12/13 are unconnected.
 

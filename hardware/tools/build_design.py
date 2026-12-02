@@ -196,9 +196,6 @@ def setup_libraries():
     from hbs_isolators import setup_symbols
     setup_symbols(custom)
 
-    import hbs_power_guard, sys
-    hbs_power_guard.setup(sys.modules[__name__])
-
     from logo_footprint import NAME as LOGO_NAME, make_footprint
     footprints[LOGO_NAME]=make_footprint()
 
@@ -352,6 +349,7 @@ def make_circuit():
         ('R7','R','4.3k 1%','R0805','HBS_TVL','HBS_TVT',373.38,152.4,79,109),
         ('R8','R','20k 1%','R0805','HBS_TVT','GND',33.02,175.26,79,113),
         ('R9','R','82R 1%','R1206','HBS_TERM','HBS_BIO',73.66,175.26,89,105),
+        ('R13','R','1k 1%','R1206','HBS_AIO','HBS_BIO',121.92,185.42,131,100),
     ]
     for ref,symbol,value,fp,a,b,sx_,sy,bx,by in passives:
         p.add(ref,symbol,value,fp,{'1':a,'2':b},sx_,sy,bx,by)

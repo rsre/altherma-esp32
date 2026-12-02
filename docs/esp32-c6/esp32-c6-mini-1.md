@@ -58,11 +58,11 @@ The P1/P2-derived AP63203 buck supplies +3V3_BUCK directly. JP1 connects
 that rail to +3V3. Feedback and the two 22 µF output capacitors remain before
 JP1, so opening the jumper disconnects the controller without opening feedback.
 The former LDO, D11, C30 and C34 are removed; C35 remains as 22 µF local
-decoupling. U7 now identifies the HBS guard buffer.
+decoupling.
 USB power and data circuitry have been removed.
 U5/U6 CA-IS3720HS carry HBS logic between switched +3V3 and +3V3_BUCK.
-U7/U8 supervise DIN/RST using the controller rail and ESP_EN; VCC only
-supplies transceiver-local capacitors, threshold bias and DIN/RST pull-ups.
+U5 drives U2 DIN/RST directly; the added U7/U8 guard has been removed.
+VCC supplies only transceiver-local capacitors and receiver-threshold bias.
 Their grounds remain joined by the existing power return; the ESP32 is not
 galvanically isolated from P1/P2. GPIO3 directly drives U5: LOW enables TX,
 HIGH disables it. Initialize the output latch HIGH before enabling the output;

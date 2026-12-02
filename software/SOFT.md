@@ -12,9 +12,8 @@ transmitter. Initialize the output latch HIGH before enabling the GPIO output.
 R11 (20 kΩ) pulls the input up to 3.3 V while the GPIO is high impedance during reset.
 The previous Q6 inverter and its R54/R55 base resistors have been removed;
 firmware written for the former HIGH-to-enable convention must invert its
-control polarity. U7/U8 gate DIN/RST until +3V3 is valid and ESP_EN is released; CT is open
-for a 20 ms typical recovery delay. This hardware guard does not change the
-active-low GPIO3 convention or replace the required safe initialization.
+control polarity. U5 directly drives U2 DIN/RST. The added hardware guard
+has been removed; the active-low GPIO3 convention remains unchanged.
 No firmware implementation is currently included here.
 
 ## Scope

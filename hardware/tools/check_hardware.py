@@ -28,7 +28,7 @@ def check_netlist():
         ('U1','6'):'P1P2_ENABLE',('U1','12'):'P1P2_TX',('U1','13'):'P1P2_RX',
         ('U2','1'):'HBS_DOUT',('U2','2'):'HBS_DIN',('U2','3'):'HBS_RST',
         ('U5','1'):'+3V3',('U5','2'):'P1P2_TX',('U5','3'):'P1P2_ENABLE',('U5','4'):'GND',
-        ('U5','8'):'+3V3_BUCK',('U5','7'):'HBS_DIN_ISO',('U5','6'):'HBS_RST_ISO',('U5','5'):'GND',
+        ('U5','8'):'+3V3_BUCK',('U5','7'):'HBS_DIN',('U5','6'):'HBS_RST',('U5','5'):'GND',
         ('U6','1'):'+3V3_BUCK',('U6','2'):'HBS_DOUT',('U6','3'):'GND',('U6','4'):'GND',
         ('U6','8'):'+3V3',('U6','7'):'P1P2_RX',('U6','5'):'GND',
         ('R16','1'):'+3V3_BUCK',('R16','2'):'HBS_DOUT',
@@ -45,27 +45,15 @@ def check_netlist():
         ('R1','1'):'BUS_POS',('R1','2'):'HBS_HP',('U2','10'):'HBS_HP',('U2','8'):'BUS_NEG',
         ('D6','1'):'HBS_AC_A',('D6','2'):'GND',('D7','1'):'HBS_AC_B',('D7','2'):'GND',
         ('R2','1'):'HBS_AC_A',('R2','2'):'HBS_AIO',('R3','1'):'HBS_AC_B',('R3','2'):'HBS_BIO',
+        ('R13','1'):'HBS_AIO',('R13','2'):'HBS_BIO',
         ('U2','24'):'HBS_DTA',('R15','2'):'HBS_DTA',('R15','1'):'GND',
         ('R11','1'):'+3V3',('R11','2'):'P1P2_ENABLE',
         ('J2','1'):'X10A_5V',('J2','5'):'X10A_GND',
         ('U4','1'):'X10A_5V',('U4','2'):'DAIKIN_RX',('U4','3'):'DAIKIN_TX',('U4','4'):'X10A_GND',
         ('U4','5'):'GND',('U4','6'):'X10A_RX',('U4','7'):'X10A_TX',('U4','8'):'+3V3',
     }
-    expected.update({
-        ('U7','1'):'HBS_DRIVE_OK',('U7','7'):'HBS_DRIVE_OK',
-        ('U7','2'):'HBS_DIN_ISO',('U7','5'):'HBS_RST_ISO',
-        ('U7','6'):'HBS_DIN',('U7','3'):'HBS_RST',('U7','8'):'+3V3',('U7','4'):'GND',
-        ('U8','1'):'HBS_DRIVE_OK',('U8','2'):'GND',('U8','3'):'ESP_EN',
-        ('U8','5'):'+3V3',('U8','6'):'+3V3',
-        ('R17','1'):'+3V3',('R17','2'):'HBS_DRIVE_OK',
-        ('R18','1'):'HBS_DRIVE_OK',('R18','2'):'GND',
-        ('R19','1'):'HBS_VCC',('R19','2'):'HBS_DIN',
-        ('R22','1'):'HBS_VCC',('R22','2'):'HBS_RST',
-        ('C19','1'):'+3V3',('C19','2'):'GND',('C22','1'):'+3V3',('C22','2'):'GND',
-    })
     assert {pin for pin,net in nets.items() if net=='HBS_VCC'} == {
-        ('U2','17'),('C9','1'),('C10','1'),('R6','1'),('R19','1'),('R22','1')}, 'VCC must not power external logic'
-    assert nets['U8','4'].startswith('unconnected-'), 'CT open selects the release delay'
+        ('U2','17'),('C9','1'),('C10','1'),('R6','1')}, 'VCC must not power external logic'
     for pin,net in expected.items():
         assert nets.get(pin)==net,(pin,nets.get(pin),net)
     for pin in ['17','18','26','27','28']:
@@ -84,7 +72,7 @@ def check_netlist():
     assert not any('USB' in name for name in aliases),aliases
     assert {p['sheet'] for p in design}=={'controller','p1p2','x10a','hbs'}
     assert not any(name.startswith(('PUMP_','PWM_','TEMP_','RELAY_','VRELAY','ONEWIRE')) for name in aliases)
-    assert not ({p['ref'] for p in design} & {'D11','C30','C34','Q6','R54','R55','R51'})
+    assert not ({p['ref'] for p in design} & {'U7','U8','R17','R18','R19','R22','C19','C22','D11','C30','C34','Q6','R54','R55','R51'})
     assert {p['ref'] for p in design if p['ref'].startswith('TP')}=={'TP1','TP2'}
     assert aliases['+3V3_BUCK'] != aliases['+3V3'], 'JP1 must disconnect the controller'
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())
@@ -94,17 +82,15 @@ def check_netlist():
     assert set(values)=={p['ref'] for p in design}, 'Schematic and design component lists differ'
     for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R15':'180k 1%',
                       'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
-                      'U5':'CA-IS3720HS','U6':'CA-IS3720HS','U3':'AP63203WU-7','R11':'20k 1%',
-                      'U7':'74LVC2G126DC-Q100H','U8':'TPS3808G33DBVR',
-                      'R17':'10k 1%','R18':'100k 1%','R19':'100k 1%','R22':'100k 1%'}.items():
+                      'U5':'CA-IS3720HS','U6':'CA-IS3720HS','U3':'AP63203WU-7','R11':'20k 1%','R13':'1k 1%'}.items():
         assert values[ref]==value,(ref,values[ref])
     return dict(scope='Daikin P1/P2 and X10A only',unused_gpios=[20,21,22],
                 barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
                 purchasing_lines=len(manifest['parts']),programming='J3 UART0, 3.3 V logic',
                 controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect',hbs_signal_isolators=['U5','U6'],
                 hbs_isolator_default_output='HIGH when the receiving supply is valid',
-                hbs_drive_guard='U7 tri-state buffers; U8 3.07 V supervisor and ESP_EN; VCC local 100k input bias',
-                hbs_external_logic_supply='+3V3_BUCK; controller and guard +3V3 after JP1',
+                hbs_drive_guard='removed; U5 directly drives U2 DIN/RST',
+                hbs_external_logic_supply='+3V3_BUCK; controller side +3V3 after JP1',
                 hbs_transmit_enable='GPIO3 directly to U5.3; active LOW; R11=20k pull-up',
                 hbs_whole_board_galvanic_isolation=False,shared_power_return='GND',
                 test_points={'TP1':'+3V3_BUCK before JP1','TP2':'P1P2_RX after U6'},

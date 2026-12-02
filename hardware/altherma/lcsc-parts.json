@@ -295,9 +295,7 @@
         "C15",
         "C16",
         "C17",
-        "C18",
-        "C19",
-        "C22"
+        "C18"
       ],
       "lcsc": "C49678",
       "manufacturer": "YAGEO",
@@ -703,8 +701,7 @@
         "R21",
         "R32",
         "R33",
-        "R34",
-        "R17"
+        "R34"
       ],
       "lcsc": "C17414",
       "manufacturer": "UNI-ROYAL",
@@ -938,62 +935,32 @@
     },
     {
       "references": [
-        "U7"
+        "R13"
       ],
-      "lcsc": "C548590",
-      "manufacturer": "Nexperia",
-      "mpn": "74LVC2G126DC-Q100H",
-      "package": "VSSOP-8 SOT765-1",
-      "stock": 2994,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "url": "https://www.lcsc.com/product-detail/C548590.html",
-      "datasheet": "https://assets.nexperia.com/documents/data-sheet/74LVC2G126_Q100.pdf",
-      "value": "74LVC2G126DC-Q100H",
-      "footprint": "VSSOP8_2x2_3",
-      "checked_at": "2026-12-02T18:06:34.334820+00:00",
-      "evidence_sha256": "d699a988c63747053b180413f1e9062a73163984a6e8130d93a2292dc5e2f65b",
-      "lifecycle": "normal"
-    },
-    {
-      "references": [
-        "U8"
-      ],
-      "lcsc": "C43698",
-      "manufacturer": "Texas Instruments",
-      "mpn": "TPS3808G33DBVR",
-      "package": "SOT-23-6 DBV",
-      "stock": 7325,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "url": "https://www.lcsc.com/product-detail/C43698.html",
-      "datasheet": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
-      "value": "TPS3808G33DBVR",
-      "footprint": "SOT23_6",
-      "checked_at": "2026-12-02T18:03:02.087641+00:00",
-      "evidence_sha256": "f7c518d679445afcfc3e6f2522c02b18bba140744b57ebf633e73f92d0c6446b",
-      "lifecycle": "normal"
-    },
-    {
-      "references": [
-        "R18",
-        "R19",
-        "R22"
-      ],
-      "lcsc": "C149504",
+      "lcsc": "C4410",
       "manufacturer": "UNI-ROYAL",
-      "mpn": "0805W8F1003T5E",
-      "package": "0805",
-      "stock": 688600,
+      "mpn": "1206W4F1001T5E",
+      "package": "1206",
+      "url": "https://www.lcsc.com/product-detail/C4410.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f42da6c80a0747bae77c2f98f4e46d1d.pdf?productCode=C4410",
+      "stock": 489200,
       "minimum_order": 100,
       "order_multiple": 100,
-      "url": "https://www.lcsc.com/product-detail/C149504.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504",
-      "value": "100k 1%",
-      "footprint": "R0805",
-      "checked_at": "2026-12-02T18:05:07.408070+00:00",
-      "evidence_sha256": "f8700dc70b1648c5a7cea87dd6cbad3ef5df4952c8507e3bfed3b8557554a7ad",
-      "lifecycle": "normal"
+      "specifications": {
+        "Resistance": "1kΩ",
+        "Power(Watts)": "250mW",
+        "Voltage Rating": "200V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "evidence_sha256": "481c3e5fab9df3861197ebc0399e1acb8212b70383c926d19c8721994ca41cd2",
+      "lifecycle": "normal",
+      "checked_at": "2026-12-02T19:49:12.339074+00:00",
+      "value": "1k 1%",
+      "footprint": "R1206",
+      "note": "User-added 1k across HBS_AIO/HBS_BIO; replaces inherited 4.7R supplier fields; 1206 250mW 1%."
     }
   ],
   "accessories": [

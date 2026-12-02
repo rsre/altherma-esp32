@@ -15,10 +15,10 @@ choices from possible further changes; proposals below have not been applied.
 Greg powers the HBS-side signal isolators from transceiver VCC while his
 buck uses VRAW. Our U5/U6 HBS-side supplies and DOUT pull-up now use
 +3V3_BUCK before JP1, following the concern in [HBS-001](hardware/altherma/HBS-POWER-SUPPLY-ISSUE.md).
-Our new U7/U8 guard supervises DIN/RST during controller power transitions;
-VCC remains local to the transceiver's decoupling, threshold divider and two
-100 kΩ input-bias resistors. This implementation still needs power-sequencing
-and bus-margin measurements; it is not a recorded hardware validation.
+Our U5 directly drives DIN/RST. The added U7/U8 supervision and six supporting
+passives have been removed. VCC remains local to the transceiver's decoupling
+and threshold divider. Power sequencing and bus margins remain unmeasured;
+[HBS-001](hardware/altherma/HBS-POWER-SUPPLY-ISSUE.md) records that limitation.
 
 ## System differences
 
@@ -28,7 +28,7 @@ and bus-margin measurements; it is not a recorded hardware validation.
 | Board arrangement | Separate HBS breakout and ESP32 controller | One board containing the controller, HBS and X10A interfaces |
 | HBS transceiver | MAX22088 | Chipanalog CA-IF42088 |
 | Isolation location | Two fitted CA-IS3720HS devices on transmit, receive and reset signals | Same two fitted CA-IS3720HS devices; additional X10A isolation |
-| HBS digital supply | Transceiver VCC | Buck 3.3 V; U7/U8 supervised DIN/RST buffer and local input-bias resistors |
+| HBS digital supply | Transceiver VCC | Buck 3.3 V; direct U5-to-U2 DIN/RST connections |
 | Controller supply | AOZ1280 buck converts VRAW directly to 3.3 V | AP63203 converts VRAW directly to 3.3 V |
 | Supply connection | Controller powered through its VRAW header | P1/P2 supply through the 3.3 V buck; JP1 disconnects controller power |
 | X10A | No interface | Isolated UART using ISO6721, including 5 V/3.3 V translation |
@@ -60,6 +60,7 @@ transmission. Q6, R54 and R55 are absent from our current design.
 | Signal protection | BSD9C051V bidirectional TVSs on the IC side of the 4.7 Ω resistors; schematic labels say 5.6 V | D6/D7, SMAJ5.0A unidirectional TVSs on the coupling side of those resistors |
 | VRAW reservoir | 220 µF | C8, 330 µF / 35 V |
 | Transceiver VCC reservoir | 10 µF plus 1 µF | C10/C9, 22 µF plus 1 µF |
+| AIO/BIO parallel resistor | No matching 1 kΩ part shown | R13, 1 kΩ across the transceiver AIO/BIO nodes |
 | DTA configuration | No dedicated DTA resistor shown | R15, 180 kΩ, configures the CA-IF42088 termination interval |
 
 ## Per-item analysis
@@ -94,9 +95,8 @@ Manufacturer sources: [CA-IF42088](docs/lcsc/CA-IF42088.pdf),
 The two CA-IS3720HS devices now match Greg's fitted arrangement. U5 carries
 DIN and RST toward the transceiver; U6 returns DOUT. Their separate supply pins now both use buck-derived 3.3 V, with JP1
 switching the controller side. Greg retains VCC on the HBS side. The
-HIGH-default variant needs a valid receiving supply. Our U7 buffer and U8
-supervisor additionally gate DIN/RST until the controller supply and ESP_EN
-are valid; R19/R22 bias the disabled/unpowered outputs HIGH. [Isolator datasheet](docs/lcsc/CA-IS3720.pdf).
+HIGH-default variant needs a valid receiving supply. U5 connects directly
+to U2 DIN/RST; there is no added buffer or supply supervisor. [Isolator datasheet](docs/lcsc/CA-IS3720.pdf).
 
 Their presence does not remove the shared power-return connection described
 above. Full controller-to-HBS isolation would require a different power and
@@ -282,7 +282,7 @@ not establish improved stability. Our 35 V rating is recorded in the BOM.
 
 Our 22 µF plus 1 µF provides more nominal capacitance than Greg's 10 µF plus
 1 µF. The larger C10 leaves margin for DC-bias loss and absorption of residual
-surge current steered into VCC. It supplies the transceiver's local analogue configuration and input bias;
+surge current steered into VCC. It supplies the transceiver's local analogue configuration;
 the external logic ICs and DOUT pull-up use the buck rail. Check effective capacitance and VCC
 overshoot as part of signal-protection validation.
 [CA-IF42088 section 11.1](docs/lcsc/CA-IF42088.pdf),

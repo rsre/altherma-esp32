@@ -256,6 +256,7 @@ def p1p2(l):
     l.tag('HBS_SRA',238.76,102.87)
     # Local 5V decoupling and VRAW storage, connected to the actual supply pins.
     l.place('C9',317.5,81.28); l.place('C10',337.82,81.28); l.place('C8',375.92,81.28)
+    l.join('R6.1','C9.1',(215.9,43.18),(317.5,43.18))
     l.join('U2.17','C9.1',(307.34,l.p('U2.17')[1]),(307.34,67.31),(317.5,67.31))
     l.join('C9.1','C10.1',(317.5,67.31),(337.82,67.31))
     l.join('U2.18','C8.1',(302.26,l.p('U2.18')[1]),(302.26,50.8),(375.92,50.8))
@@ -283,6 +284,9 @@ def p1p2(l):
         l.join(first+'.2',r+'.1')
         l.join(d+'.1',r+'.1',(99.06,yy))
         l.tag(bus,48.26,yy); l.tag(ac,81.28,yy)
+    l.place('R13',147.32,153.67)
+    l.join('R13.1','R2.2',(147.32,134.62))
+    l.join('R13.2','R3.2',(147.32,172.72))
     # GPIO3 and its reset pull-up connect directly to U5 on the HBS sheet.
     hbs_local_parts(l)
     # Buck output: input bypass, bootstrap loop, inductor, feedback and output bank.

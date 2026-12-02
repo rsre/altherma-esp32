@@ -1,7 +1,7 @@
 """Greg Davill's two-chip HBS signal interface, with existing shared-ground power.
 
 The receiving supply must be valid for CA-IS3720HS default-HIGH behavior.
-U7/U8 supervise DIN/RST during controller power transitions. Both returns use GND.
+DIN/RST connect directly from U5 to U2. Both returns use GND.
 """
 DATASHEET='https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf'
 
@@ -13,12 +13,10 @@ def setup_symbols(custom):
 
 
 def populate(h):
-    from hbs_power_guard import populate as guard_populate
-    guard_populate(h)
     h.add('R11','R','20k 1%','R0805',{'1':'+3V3','2':'P1P2_ENABLE'},0,0,99,73)
     h.add('U5','CA_IS3720','CA-IS3720HS','SOIC8',
           {'1':'+3V3','2':'P1P2_TX','3':'P1P2_ENABLE','4':'GND',
-           '8':'+3V3_BUCK','7':'HBS_DIN_ISO','6':'HBS_RST_ISO','5':'GND'},0,0,105,69)
+           '8':'+3V3_BUCK','7':'HBS_DIN','6':'HBS_RST','5':'GND'},0,0,105,69)
     h.add('U6','CA_IS3720','CA-IS3720HS','SOIC8',
           {'1':'+3V3_BUCK','2':'HBS_DOUT','3':'GND','4':'GND',
            '8':'+3V3','7':'P1P2_RX','5':'GND'},0,0,105,83)
@@ -29,8 +27,6 @@ def populate(h):
 
 
 def layout(l):
-    from hbs_power_guard import layout as guard_layout
-    guard_layout(l)
     l.note('HBS SIGNAL INTERFACE — two CA-IS3720HS devices as fitted in Greg Davill\'s design',20.32,20.32,1.7)
     l.note('Existing P1/P2 power joins both GND references. These signal isolators do not provide\ncomplete controller/UART galvanic isolation with the shared-ground power supply.',20.32,30.48,1.15)
     l.note('TRANSMIT AND RESET: MCU 3.3 V to buck-side 3.3 V',63.5,60.96,1.4)
@@ -61,4 +57,4 @@ def layout(l):
         l.join(cap+'.2',ground,(xx,175.26),(gx,175.26),(gx,l.p(ground)[1]))
         l.tag(l.net(power),xx,l.p(power)[1]);l.tag('GND',xx,175.26)
     l.join('U6.3','U6.4',(124.46,l.p('U6.3')[1]),(124.46,l.p('U6.4')[1]))
-    l.note('HS suffix: default HIGH on input-power loss. U7/U8 supervise DIN/RST; VCC supplies local input bias only.\nGPIO3 directly drives U5 pin 3: LOW = TX enabled; HIGH/high-impedance = disabled via R11.\nInitialize GPIO3 HIGH before enabling its output; R11 is the 20k pull-up to 3.3 V.\nR16 pulls the open-drain HBS DOUT up to +3V3_BUCK. U6 unused input is grounded; unused output is NC.\nC15-C18 bypass each local supply. UART firmware installation remains on J3.',20.32,203.2,1.1)
+    l.note('HS suffix: default HIGH on input-power loss when output supply is valid. U5 directly drives DIN/RST.\nGPIO3 directly drives U5 pin 3: LOW = TX enabled; HIGH/high-impedance = disabled via R11.\nInitialize GPIO3 HIGH before enabling its output; R11 is the 20k pull-up to 3.3 V.\nR16 pulls the open-drain HBS DOUT up to +3V3_BUCK. U6 unused input is grounded; unused output is NC.\nC15-C18 bypass each local supply. UART firmware installation remains on J3.',20.32,203.2,1.1)

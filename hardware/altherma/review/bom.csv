@@ -63,11 +63,4 @@ C16,100nF 50V X7R,Altherma:C0805,YAGEO,CC0805KRX7R9BB104,C49678,https://www.lcsc
 C17,100nF 50V X7R,Altherma:C0805,YAGEO,CC0805KRX7R9BB104,C49678,https://www.lcsc.com/product-detail/C49678.html,https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678
 C18,100nF 50V X7R,Altherma:C0805,YAGEO,CC0805KRX7R9BB104,C49678,https://www.lcsc.com/product-detail/C49678.html,https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678
 R16,20k 1%,Altherma:R0805,UNI-ROYAL,0805W8F2002T5E,C4328,https://www.lcsc.com/product-detail/C4328.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4328
-U7,74LVC2G126DC-Q100H,Altherma:VSSOP8_2x2_3,Nexperia,74LVC2G126DC-Q100H,C548590,https://www.lcsc.com/product-detail/C548590.html,https://assets.nexperia.com/documents/data-sheet/74LVC2G126_Q100.pdf
-U8,TPS3808G33DBVR,Altherma:SOT23_6,Texas Instruments,TPS3808G33DBVR,C43698,https://www.lcsc.com/product-detail/C43698.html,https://www.ti.com/lit/ds/symlink/tps3808.pdf
-R17,10k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1002T5E,C17414,https://www.lcsc.com/product-detail/C17414.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414
-R18,100k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1003T5E,C149504,https://www.lcsc.com/product-detail/C149504.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504
-R19,100k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1003T5E,C149504,https://www.lcsc.com/product-detail/C149504.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504
-R22,100k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1003T5E,C149504,https://www.lcsc.com/product-detail/C149504.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504
-C19,100nF 50V X7R,Altherma:C0805,YAGEO,CC0805KRX7R9BB104,C49678,https://www.lcsc.com/product-detail/C49678.html,https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678
-C22,100nF 50V X7R,Altherma:C0805,YAGEO,CC0805KRX7R9BB104,C49678,https://www.lcsc.com/product-detail/C49678.html,https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678
+R13,1k 1%,Altherma:R1206,UNI-ROYAL,1206W4F1001T5E,C4410,https://www.lcsc.com/product-detail/C4410.html,https://datasheet.lcsc.com/datasheet/pdf/f42da6c80a0747bae77c2f98f4e46d1d.pdf?productCode=C4410
