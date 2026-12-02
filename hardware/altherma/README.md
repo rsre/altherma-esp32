@@ -6,6 +6,18 @@ The editable schematic is consolidated on one sheet, with logical blocks for
 the controller, P1/P2 and bus power, isolated X10A, HBS signal isolators.
 The older unreferenced peripheral sheet files are not part of the active design.
 
+## PCB editing units and grid
+
+Use inches for PCB Editor display/entry, a **10 mil** active grid, and quick
+grids of **10 mil** (`Alt+1`) and **5 mil** (`Alt+2`). New dimension objects
+use inches, as saved in `altherma.kicad_pro`. KiCad stores the editor unit
+and grid preferences in its application settings, outside the project.
+
+These grids apply to future placement and editing. Component pad sizes and
+pitches follow the manufacturer drawings; imperial SMD package names do not
+imply that every pad lands on an imperial grid. Existing routed components
+retain their positions.
+
 ## Review files
 
 - `review/schematic.pdf`: the current consolidated sheet.
