@@ -665,25 +665,13 @@
         "uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81"
       }
     ],
-    "used_designators": "#FLG8,#PWR1-2,#PWR505-506,R10,R12-13,TP2,TP4,U1",
+    "used_designators": "#FLG3-6,#FLG8,#PWR1-2,#PWR201-202,#PWR204-205,#PWR207-208,#PWR301,#PWR501-506,C1-18,C20-21,C23,D1-7,J1-2,L1,R1-13,R15-16,R20-21,TP2,TP4,U1-3,U5,U15-16",
     "variants": []
   },
   "sheets": [
     [
       "a75c1872-2d39-547a-a2b5-d08d69772e81",
       "altherma"
-    ],
-    [
-      "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-      "P1/P2 transceiver and bus power"
-    ],
-    [
-      "cff7d8cd-5cff-5e0b-a3b6-3c10ff3c9e15",
-      "Isolated X10A UART"
-    ],
-    [
-      "cc699dbe-f0ba-5775-9401-58a327f3bc51",
-      "HBS digital signal interface"
     ]
   ],
   "text_variables": {},
