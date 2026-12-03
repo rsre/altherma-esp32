@@ -6,6 +6,14 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-03
 
+- Reorganize the consolidated schematic into framed controller, P1/P2,
+  HBS-isolator, X10A and buck blocks. Simplify headings and the J3 UART value;
+  move the VCC capacitors into the P1/P2 block, preserving C9/C10 references
+  and their existing PCB-linked identities.
+  Refresh the schematic PDF, exported netlist and electrical/layout reports.
+  Checks identify one ERC warning: R6's HBS_VCC label is separated from
+  U2 VCC and the two capacitors. PCB parity has four findings for the J3 value
+  and VCC net; the PCB is unchanged by this schematic-layout change.
 - Add this changelog and instructions for separating current documentation from
   project history.
 - Move historical circuit, sourcing and firmware notes into this file. Describe
