@@ -17608,7 +17608,7 @@
 				)
 			)
 		)
-		(property "Value" "UART0 FLASH 3V3 LOGIC"
+		(property "Value" "UART"
 			(at 3 -6.42 0)
 			(layer "F.Fab")
 			(uuid "1a145641-f20e-41a7-b30c-2170faf8116f")

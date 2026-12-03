@@ -6641,7 +6641,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 200.66) (xy 49.53 200.66)
+			(xy 49.53 200.66) (xy 48.26 200.66)
 		)
 		(stroke
 			(width 0)
@@ -8281,7 +8281,7 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 200.66) (xy 59.69 200.66)
+			(xy 57.15 200.66) (xy 59.69 200.66)
 		)
 		(stroke
 			(width 0)
@@ -8979,6 +8979,28 @@
 			)
 		)
 	)
+	(global_label "HBS_VCC"
+		(shape input)
+		(at 129.54 198.12 0)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify left)
+		)
+		(uuid "5216e884-6ef5-4c64-a02e-bfad0d1ceda9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 129.54 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+	)
 	(global_label "X10A_TX"
 		(shape input)
 		(at 353.06 170.18 0)
@@ -9069,7 +9091,7 @@
 	)
 	(global_label "HBS_VCC"
 		(shape input)
-		(at 49.53 200.66 180)
+		(at 48.26 200.66 180)
 		(effects
 			(font
 				(size 0.9 0.9)
@@ -9078,7 +9100,7 @@
 		)
 		(uuid "60653479-7927-4ece-801b-dbd3b46d7452")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 49.53 200.66 0)
+			(at 48.26 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17239,7 +17261,7 @@
 	)
 	(symbol
 		(lib_id "Altherma:R")
-		(at 54.61 200.66 90)
+		(at 53.34 200.66 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17249,7 +17271,7 @@
 		(dnp no)
 		(uuid "d630cc40-cecb-4a7b-aa40-dce336c119ad")
 		(property "Reference" "R6"
-			(at 53.848 202.946 90)
+			(at 52.578 202.946 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17260,7 +17282,7 @@
 			)
 		)
 		(property "Value" "27k 1%"
-			(at 57.658 205.232 90)
+			(at 56.388 205.232 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17271,7 +17293,7 @@
 			)
 		)
 		(property "Footprint" "Altherma:R0805"
-			(at 161.29 83.82 0)
+			(at 160.02 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17282,7 +17304,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17593"
-			(at 161.29 83.82 0)
+			(at 160.02 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17293,7 +17315,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 64.77 200.66 0)
+			(at 63.5 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17303,7 +17325,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 64.77 200.66 0)
+			(at 63.5 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17314,7 +17336,7 @@
 			)
 		)
 		(property "MPN" "0805W8F2702T5E"
-			(at 64.77 200.66 0)
+			(at 63.5 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17325,7 +17347,7 @@
 			)
 		)
 		(property "LCSC" "C17593"
-			(at 64.77 200.66 0)
+			(at 63.5 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17336,7 +17358,7 @@
 			)
 		)
 		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17593.html"
-			(at 64.77 200.66 0)
+			(at 63.5 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

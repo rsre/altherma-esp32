@@ -6,6 +6,13 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-03
 
+- Reconnect R6's threshold-divider supply to HBS_VCC at U2 VCC and its
+  decoupling capacitors. Preserve the C9/C10 references and PCB identities
+  after the schematic editor save. Match the PCB's J3 value to `UART` in the
+  schematic. Refresh the review PDF, netlist and reports.
+  ERC and schematic parity report zero findings; layout DRC still reports
+  107 violations and four unconnected items.
+
 - Reorganize the consolidated schematic into framed controller, P1/P2,
   HBS-isolator, X10A and buck blocks. Simplify headings and the J3 UART value;
   move the VCC capacitors into the P1/P2 block, preserving C9/C10 references
