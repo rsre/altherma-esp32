@@ -113,6 +113,8 @@ def make_footprint():
     footprint.append(parse(f'''(fp_rect (start {left-.25:.6f} {top-.25:.6f})
       (end {right+.25:.6f} {bottom+.25:.6f}) (stroke (width 0.05) (type solid))
       (fill none) (layer "F.CrtYd"))'''))
+    from footprint_references import apply_to_library
+    apply_to_library(footprint)
     return footprint
 
 

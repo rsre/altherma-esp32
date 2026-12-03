@@ -9,6 +9,7 @@ import shutil
 import subprocess
 from pathlib import Path
 import pcbnew as pcb
+from footprint_references import apply_to_board as style_reference
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/'hardware/altherma'
@@ -141,15 +142,7 @@ def main():
         fp.SetPosition(v(part['x'],part['y']))
         fp.SetOrientationDegrees(part['angle'])
         fp.Reference().SetTextSize(v(.8,.8)); fp.Reference().SetTextThickness(pcb.FromMM(.12))
-        if part['ref']=='U1':
-            fp.Reference().SetPosition(v(147,49))
-        if part['footprint'] in ['R1206','R0805','C0805']:
-            width,height,stroke,angle=((.6,.8,.1,0) if part['footprint']=='R1206'
-                                       else (.4,.5,.08,90))
-            fp.Reference().SetTextSize(v(width,height))
-            fp.Reference().SetTextThickness(pcb.FromMM(stroke))
-            fp.Reference().SetPosition(fp.GetPosition())
-            fp.Reference().SetTextAngle(pcb.EDA_ANGLE((part['angle']+angle) % 180,pcb.DEGREES_T))
+        style_reference(fp)
         for field in fp.GetFields():
             if field.GetName() in ['Manufacturer','MPN','LCSC','LCSC URL']:
                 field.SetVisible(False)
@@ -176,7 +169,7 @@ def main():
     for i,(xx,yy) in enumerate([(54,49),(181,49),(54,176),(181,176)],1):
         hole=pcb.FootprintLoad(str(OUT/'lib/Altherma.pretty'),'M3')
         hole.SetReference(f'H{i}'); hole.SetPosition(v(xx,yy)); hole.Value().SetVisible(False)
-        hole.Reference().SetPosition(v(xx,yy+(4 if yy<100 else -4)))
+        style_reference(hole)
         hole.SetAttributes(hole.GetAttributes() | pcb.FP_BOARD_ONLY | pcb.FP_EXCLUDE_FROM_BOM | pcb.FP_EXCLUDE_FROM_POS_FILES)
         board.Add(hole)
 

@@ -12,6 +12,7 @@ import os
 import uuid
 
 from sexpr import Atom as A, child, children, dump, parse, prop
+from footprint_references import apply_to_library as style_reference
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'hardware/altherma'
@@ -93,15 +94,7 @@ def copy_footprint(name, source):
     data = parse((KICAD / f'footprints/{lib}.pretty/{original}.kicad_mod').read_text())
     data[1] = name
     prop(data, 'Value')[2] = name
-    if name in ['R1206', 'R0805', 'C0805']:
-        height, width, stroke, angle = ((0.8, 0.6, 0.1, 0) if name == 'R1206'
-                                        else (0.5, 0.4, 0.08, 90))
-        reference = prop(data, 'Reference')
-        child(reference, 'at')[1:] = [A('0'), A('0'), A(str(angle))]
-        font = child(child(reference, 'effects'), 'font')
-        # KiCad file font sizes are height, then width.
-        child(font, 'size')[1:] = [A(str(height)), A(str(width))]
-        child(font, 'thickness')[1] = A(str(stroke))
+    style_reference(data)
     footprints[name] = data
 
 
@@ -211,6 +204,7 @@ def setup_libraries():
     LIB.mkdir(exist_ok=True)
     (LIB/'Altherma.pretty').mkdir(exist_ok=True)
     for name, data in footprints.items():
+        style_reference(data)
         (LIB/f'Altherma.pretty/{name}.kicad_mod').write_text(dump(data)+'\n')
     (LIB/'Altherma.kicad_sym').write_text(dump([A('kicad_symbol_lib'), [A('version'), A('20251024')],
         [A('generator'), 'kicad_symbol_editor'], *symbols.values()])+'\n')

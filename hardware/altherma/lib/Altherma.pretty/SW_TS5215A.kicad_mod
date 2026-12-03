@@ -6,13 +6,13 @@
   (descr "SHOU HAN TS5215A 160gf; two-pole numbering, 7.4x4.6 overall land pattern")
   (tags "SPST Tactile Switch")
   (property "Reference" "REF**"
-    (at 0 -3.75 0)
-    (layer "F.SilkS")
-    (uuid "0fc88032-8838-49cb-b728-e0b2251840d2")
-    (effects
-      (font
-        (size 1 1)
-        (thickness 0.15))))
+  (at 0 0 0)
+  (layer "F.SilkS")
+  (uuid "0fc88032-8838-49cb-b728-e0b2251840d2")
+  (effects
+    (font
+      (size 0.8 0.6)
+      (thickness 0.1))))
   (property "Value" "SW_TS5215A"
     (at 0 3.75 0)
     (layer "F.Fab")

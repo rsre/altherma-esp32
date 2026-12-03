@@ -5,12 +5,12 @@
   (descr "TSOT, 6 Pin (https://www.jedec.org/sites/default/files/docs/MO-193D.pdf variant AA)")
   (tags "TSOT TO_SOT_SMD")
   (property "Reference" "REF**"
-    (at 0 -2.4 0)
-    (layer "F.SilkS")
-    (effects
-      (font
-        (size 1 1)
-        (thickness 0.15))))
+  (at 0 0 90)
+  (layer "F.SilkS")
+  (effects
+    (font
+      (size 0.6 0.45)
+      (thickness 0.08))))
   (property "Value" "TSOT26"
     (at 0 2.4 0)
     (layer "F.Fab")

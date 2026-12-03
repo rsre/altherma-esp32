@@ -5,13 +5,13 @@
   (descr "RS logo from extra/RS.svg; 12mm nominal height; filled front silkscreen")
   (tags "logo RS silkscreen")
   (property "Reference" "REF**"
-    (at 0 -7 0)
-    (layer "F.SilkS")
-    (hide yes)
-    (effects
-      (font
-        (size 1 1)
-        (thickness 0.15))))
+  (at 0 0 0)
+  (layer "F.SilkS")
+  (hide yes)
+  (effects
+    (font
+      (size 0.8 0.6)
+      (thickness 0.1))))
   (property "Value" "RS_Logo_12mm_SilkScreen"
     (at 0 7 0)
     (layer "F.Fab")

@@ -6,13 +6,13 @@
   (descr "MetalLions MNR6028; manufacturer 2.8mm gap, 1.7x5.7mm lands")
   (tags "Bourns SRN6028 SMD inductor")
   (property "Reference" "REF**"
-    (at 0 4 0)
-    (layer "F.SilkS")
-    (uuid "daf66178-eb6c-489b-8f5c-54e6dae2ece5")
-    (effects
-      (font
-        (size 1 1)
-        (thickness 0.15))))
+  (at 0 0 0)
+  (layer "F.SilkS")
+  (uuid "daf66178-eb6c-489b-8f5c-54e6dae2ece5")
+  (effects
+    (font
+      (size 0.8 0.6)
+      (thickness 0.1))))
   (property "Value" "L_MNR6028"
     (at 0 -4 0)
     (layer "F.Fab")

@@ -4,6 +4,31 @@ Significant project changes, newest first. Dated entries summarize Git history;
 commit IDs identify the detailed changes. Current operation and circuit details
 belong in the READMEs, sourcing notes and design files.
 
+## 2026-12-04
+
+- Include subsequent manual PCB placement, routing, ground-via, zone-fill and
+  text adjustments. Refresh the routing export, both PCB SVG views, top render
+  and DRC report from the saved board. No unconnected items or schematic-parity
+  findings remain. DRC reports one warning: a 0.2816 mm dangling ESP_EN track
+  at (119.5536, 60.6532) mm; that stub remains in this snapshot.
+
+- Fit the 37 remaining PCB reference fields for capacitors, diodes, ICs,
+  connectors, switches, the inductor, test points and hidden mechanical/logo
+  references. Preserve the completed 0805/1206 styles and all visibility/layers.
+- Use 0.8 mm-high × 0.6 mm-wide text with a 0.1 mm stroke for larger packages.
+  Use smaller text for the regulator, QFN and headers, with offsets that avoid
+  pads, the exposed pad, pin-one dividers and capacitor polarity graphics.
+  Keep TP1/TP2 at 0.5 mm high × 0.4 mm wide beside their pads: their footprint
+  interiors are occupied by the probe pads.
+- Share package-specific styles in `hardware/tools/footprint_references.py`
+  across the library, board and standalone logo generators. Update the local
+  footprint reference defaults without changing their pads or graphics.
+- Verify glyph bounds and pad clearance, preserving all component positions,
+  UUIDs, other fields and copper. Scratch-generated libraries match all 21
+  styles. DRC findings decrease from 28 to 8 with no new findings; four
+  unconnected items remain and schematic parity is clear. Refresh the top PCB
+  previews and DRC report.
+
 ## 2026-12-03
 
 - Size all 30 R0805/C0805 reference fields to 0.5 mm high by 0.4 mm wide

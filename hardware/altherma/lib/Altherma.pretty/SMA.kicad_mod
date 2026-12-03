@@ -6,13 +6,13 @@
   (descr "Diode SMA (DO-214AC)")
   (tags "Diode SMA (DO-214AC)")
   (property "Reference" "REF**"
-    (at 0 -2.5 0)
-    (layer "F.SilkS")
-    (uuid "78f18f7d-f8a5-43e4-98c1-400155beaace")
-    (effects
-      (font
-        (size 1 1)
-        (thickness 0.15))))
+  (at 0 0 0)
+  (layer "F.SilkS")
+  (uuid "78f18f7d-f8a5-43e4-98c1-400155beaace")
+  (effects
+    (font
+      (size 0.8 0.6)
+      (thickness 0.1))))
   (property "Value" "SMA"
     (at 0 2.6 0)
     (layer "F.Fab")
