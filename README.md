@@ -13,8 +13,10 @@ Targeting a Daikin D6V7 through its P1/P2 and X10A interfaces.
 
 ## Notes
 
-- Serial port x10A is TTL 5V and ESP32 is 3V3, so a level shifter is needed.
+- X10A uses 5 V TTL; U4 ISO6721 isolates its UART signals and translates them to ESP32 3.3 V logic.
 - ESPHome might be an option for firmware.
+
+Project history and changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## References
 
@@ -22,9 +24,6 @@ Targeting a Daikin D6V7 through its P1/P2 and X10A interfaces.
 
 - [Greg Davill Daikin ESP32 WiFi controller](https://gregdavill.com/posts/daikin-esp-001/)
 - [gregdavill/daikin-esp](https://github.com/gregdavill/daikin-esp)
-  - Replacements:
-    - ESP32-C3-MINI-1 -> ESP32-C6-MINI-1
-    - MAX22088 -> [CA-IF42088](https://www.lcsc.com/product-detail/C39673499.html)
 - [budulinek/arduino-altherma-controller](https://github.com/budulinek/arduino-altherma-controller)
 - [Arnold-n/P1P2MQTT](https://github.com/Arnold-n/P1P2MQTT)
 - [rothn/P1P2Adapter](https://github.com/rothn/P1P2Adapter)

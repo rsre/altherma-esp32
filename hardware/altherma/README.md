@@ -2,7 +2,10 @@
 
 The selected family is **D6V7**.
 
-The schematic with logical blocks for the controller, P1/P2 and bus power, isolated X10A, HBS signal isolators.
+The schematic contains logical blocks for the controller, P1/P2 and bus power,
+isolated X10A and HBS signal isolators.
+
+Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 
 ## Review files
 
@@ -34,15 +37,15 @@ enabling its output.
 
 Chipanalog section 11.1 specifies TVS protection with series
 4.7 Ω resistors and residual-current steering through the IC's internal
-rail clamps. The topology is retained;
-C10 is increased to **22 µF / 25 V in 1210** to leave effective-capacitance
+rail clamps.
+C10 is **22 µF / 25 V in 1210** to leave effective-capacitance
 margin for the VCC reservoir.
 
 The two CA-IS3720HS parts have separate supply pins for switched +3V3 and
 +3V3_BUCK, with C15-C18 providing local bypassing. Both sides use `GND`:
-the existing P1/P2 controller power path joins their returns. They therefore
+the P1/P2 controller power path joins their returns. They therefore
 do not provide complete galvanic isolation of the ESP32 or UART header from
-the bus. No isolated power converter or new ground domain has been added.
+the bus.
 
 X10A is an **isolated UART data interface**. J2 pin 1 supplies the Daikin
 side of **ISO6721BDR**, its decoupling and RX pull-up only. The controller
@@ -53,8 +56,8 @@ path connects X10A to the controller supply. The isolator translates between
 
 U3 AP63203WU-7 supplies `+3V3_BUCK` directly from VRAW. Removing
 JP1 disconnects controller power; U3 feedback and C13/C14 remain connected
-before the jumper, as do the HBS-side U5/U6 supplies. The former LDO, D11,
-C30 and C34 are removed. C35 remains as local 22 µF decoupling on the switched rail.
+before the jumper, as do the HBS-side U5/U6 supplies. C35 provides local
+22 µF decoupling on the switched rail.
 
 Firmware installation uses J3 UART with 3.3 V logic. Connect adapter GND to
 pin 1, adapter RX to pin 2 (ESP TX), and adapter TX to pin 3 (ESP RX). Pin 4 is

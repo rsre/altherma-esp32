@@ -5325,7 +5325,7 @@
 		)
 		(uuid "a655dc4c-001e-41ad-88fb-2fcc0c1e5f45")
 	)
-	(text "Disable Vcc and use Vraw"
+	(text "Transceiver VCC decoupling"
 		(exclude_from_sim no)
 		(at 229.616 205.486 0)
 		(effects
@@ -5358,7 +5358,7 @@
 		)
 		(uuid "b87bd400-a82c-4e9d-85e1-f15b25501a01")
 	)
-	(text "Existing P1/P2 power joins both GND references. These signal isolators do not provide\ncomplete controller/UART galvanic isolation with the shared-ground power supply."
+	(text "P1/P2 power joins both GND references. These signal isolators do not provide\ncomplete controller/UART galvanic isolation with the shared-ground power supply."
 		(exclude_from_sim no)
 		(at 261.366 136.906 0)
 		(effects

@@ -34,7 +34,7 @@
       "lifecycle": "normal",
       "checked_at": "2026-11-29T22:11:41+00:00",
       "value": "ESP32-C6-MINI-1-H8",
-      "note": "8 MB flash and -40 to +105 C module rating; same MINI-1 pinout, land pattern and PCB antenna. Board temperature rating is not established by the module rating."
+      "note": "8 MB flash and -40 to +105 C module rating; MINI-1 pinout, land pattern and PCB antenna. Board temperature rating is not established by the module rating."
     },
     {
       "references": [
@@ -102,7 +102,7 @@
       "lifecycle": "normal",
       "checked_at": "2026-11-29T23:56:17+00:00",
       "value": "AP63203WU-7",
-      "note": "Fixed 3.3 V buck replaces 5 V buck plus LDO. FB senses before JP1. Existing 4.7 uH inductor retained within manufacturer 2.2–10 uH application range. Live immediate inventory is zero at this check; recheck availability before ordering."
+      "note": "Fixed 3.3 V buck from VRAW. FB senses before JP1. The 4.7 uH inductor is within the manufacturer 2.2–10 uH application range. Immediate inventory was zero at the recorded check timestamp; recheck availability before ordering."
     },
     {
       "references": [
@@ -280,7 +280,7 @@
       "evidence_sha256": "a88760f9baed76669a83ed621395c72550e45c4528d767c767b366f82733bb6a",
       "value": "22uF 50V X7R",
       "footprint": "C1812",
-      "note": "1812 package replaces the unsourced 1210 requirement. Check effective capacitance at bus bias before release.",
+      "note": "22 uF / 50 V X7R in 1812. Check effective capacitance at bus bias before release.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },
@@ -446,7 +446,7 @@
       "evidence_sha256": "adddea31843577cc29ebd206ff93e25ddee29ccae9e274e037b7451d180b9b3d",
       "value": "22uF 25V X7R",
       "footprint": "C1210",
-      "note": "C35 provides extra effective-capacitance margin over the AP2114H 4.7uF stability requirement.",
+      "note": "22 uF / 25 V X7R in 1210. C13/C14 filter the buck output, C35 bypasses the switched 3.3 V rail, and C10 is the transceiver VCC reservoir. Check effective capacitance at operating bias.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },
@@ -666,7 +666,7 @@
       "checked_at": "2026-12-02T15:39:38+00:00",
       "footprint": "R1206",
       "value": "82R 1%",
-      "note": "R9 changed from 0805 to standard 1206 to allow routing between pads beneath the body. Same 82 ohm +/-1% termination value. Copper pad gap increases from 0.8mm to 1.8mm. No routing added."
+      "note": "82 ohm +/-1%, 250 mW, 1206 termination resistor. The footprint has a 1.8 mm copper pad gap for routing beneath the body."
     },
     {
       "references": [
@@ -931,7 +931,7 @@
         "Default Output": "High",
         "Supply Voltage": "2.5V to 5.5V"
       },
-      "note": "Same C428882 fitted as U1/U2 in Greg Davill hb-bob r1.0 assembly BOM. Default HIGH is required for DIN/RST startup. Shared P1/P2 supply return bypasses whole-board galvanic isolation."
+      "note": "Same C428882 fitted as U1/U2 in Greg Davill hb-bob r1.0 assembly BOM. Default HIGH on input-power loss requires a valid output-side supply. Shared P1/P2 supply return bypasses whole-board galvanic isolation."
     },
     {
       "references": [
@@ -960,7 +960,7 @@
       "checked_at": "2026-12-02T19:49:12.339074+00:00",
       "value": "1k 1%",
       "footprint": "R1206",
-      "note": "User-added 1k across HBS_AIO/HBS_BIO; replaces inherited 4.7R supplier fields; 1206 250mW 1%."
+      "note": "1k across HBS_AIO/HBS_BIO; 1206, 250mW, 1%."
     }
   ],
   "accessories": [

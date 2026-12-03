@@ -15,10 +15,9 @@ GPIO0 (`P1P2_ENABLE`) connects directly to U5 pin 3. Configure the firmware
 for active-low transmit enable: drive LOW to transmit and HIGH to disable the
 transmitter. Initialize the output latch HIGH before enabling the GPIO output.
 R11 (20 kΩ) pulls the input up to 3.3 V while the GPIO is high impedance during reset.
-The previous Q6 inverter and its R54/R55 base resistors have been removed;
-firmware written for the former HIGH-to-enable convention must invert its
-control polarity. U5 directly drives U2 DIN/RST.
+U5 directly drives U2 DIN/RST.
 No firmware implementation is currently included here.
+Hardware and firmware changes are recorded in [CHANGELOG.md](../CHANGELOG.md).
 
 ## Scope
 

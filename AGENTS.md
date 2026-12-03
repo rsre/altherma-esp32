@@ -1,5 +1,30 @@
 # Agent instructions
 
+## Current documentation and change history
+
+Keep READMEs, technical notes, sourcing records, firmware instructions, schematic
+and PCB annotations, and generator descriptions focused on the current design.
+Describe fitted parts, active connections, current settings, operating requirements
+and validation limits in the present tense.
+
+Record meaningful hardware, software, layout and documentation changes in the
+root [CHANGELOG.md](CHANGELOG.md) in the same change. Put previous configurations,
+removed or renamed parts, former GPIO assignments, before/after comparisons and
+migration instructions there. Do not accumulate change narratives in READMEs,
+schematic notes, BOM comments or design files; link to the changelog instead.
+
+Keep changelog entries newest first, group related changes by date, and distinguish
+uncommitted work under `Unreleased`. Use Git history to verify earlier entries;
+do not invent release versions, dates or validation results. Preserve current
+design rationale, manufacturer attribution, inventory timestamps/source hashes,
+revision fields and other audit data where they are needed. Comparisons with
+external reference designs may describe the differences between the current
+implementations without recounting this project's earlier iterations.
+
+Documentation/history edits must not regenerate manually edited schematics or
+PCBs, move components, alter connectivity or change routing. Update generated
+documentation only when its source annotations change.
+
 ## Altherma hardware
 
 These instructions apply to `hardware/altherma/` and its supporting scripts in
@@ -44,12 +69,11 @@ unchanged manufacturer file; its path and alignment are set in `build_design.py`
 
 The KiCad files are ordinary editable sources. **Do not regenerate over manual
 edits:** both build scripts replace their corresponding deliverables.
-The current schematic is consolidated into the root sheet; obsolete peripheral
-sheet files have been removed. `--controller-only` requires a split hierarchy and refuses
-the flattened design. Edit the active sheet directly. U5/U6 HBS-side supplies
-and R16 use +3V3_BUCK. U5 drives U2 DIN/RST directly; U7/U8 and their support
-parts are removed. VCC retains only transceiver-local capacitors and threshold bias.
-
+The current schematic uses a single root sheet. `--controller-only` requires
+a split hierarchy and refuses the flattened design. Edit the active sheet
+directly. U5/U6 HBS-side supplies
+and R16 use +3V3_BUCK. U5 drives U2 DIN/RST directly. VCC supplies only
+transceiver-local capacitors and threshold bias.
 
 ```sh
 python3 hardware/tools/build_design.py --controller-only
@@ -61,8 +85,8 @@ python3 hardware/tools/build_board.py
 the edited P1/P2, X10A and HBS sheets. Omitting
 it regenerates all four sheets from the recipes and discards manual layouts.
 `c6_controller.py` defines the controller; `hbs_isolators.py` defines the fitted
-HBS signal isolators. Keep their two supply references on GND while the existing
-shared-ground P1/P2 power path is retained; do not claim whole-board galvanic
+HBS signal isolators. Keep their two supply references on GND with the
+shared-ground P1/P2 power path; do not claim whole-board galvanic
 isolation. `c6_routing.py` pre-routes the
 main regulator connections before general routing.
 
@@ -99,9 +123,8 @@ against its intentionally inserted 1.8 mm gap.
 
 ### Daikin-only scope
 
-The project contains the controller, P1/P2, X10A and HBS interface sheets.
-Pump relay/PWM and temperature sensor circuits are removed. GPIO20/21/22
+The project contains controller, P1/P2, X10A and HBS interface blocks. GPIO20/21/22
 are unused and marked unconnected. Keep the 3 mm X10A isolation rules.
-Preserve manual PCB placements and the current unrouted state; do not route
+Preserve manual PCB placements and routing; do not route
 or add ground pours unless the user asks for that work. Checks should report
 unrouted connections honestly, while verifying ERC and schematic parity.

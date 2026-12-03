@@ -3,10 +3,10 @@
 U1 is a **soldered ESP32-C6-MINI-1-H8 module** with a PCB antenna and 8 MB
 Quad SPI flash. Its specified ambient temperature range is −40 to +105 °C;
 this is the module rating, not a temperature rating for the complete board.
-The H8 uses the same MINI-1 pinout, land pattern and antenna exclusion as the
-previous N4 selection, so the GPIO assignments and PCB routing are unchanged.
 All pin numbers below are physical **module pads**, not development-board
 header numbers or ESP32 chip-package pins.
+
+Project history is recorded in [CHANGELOG.md](../../CHANGELOG.md).
 
 ## Sources and circuit provenance
 
@@ -57,17 +57,15 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 The P1/P2-derived AP63203 buck supplies +3V3_BUCK directly. JP1 connects
 that rail to +3V3. Feedback and the two 22 µF output capacitors remain before
 JP1, so opening the jumper disconnects the controller without opening feedback.
-The former LDO, D11, C30 and C34 are removed; C35 remains as 22 µF local
-decoupling.
-USB power and data circuitry have been removed.
+C35 provides 22 µF local decoupling on +3V3.
 U5/U6 CA-IS3720HS carry HBS logic between switched +3V3 and +3V3_BUCK.
-U5 drives U2 DIN/RST directly; the added U7/U8 guard has been removed.
+U5 drives U2 DIN/RST directly.
 VCC supplies only transceiver-local capacitors and receiver-threshold bias.
-Their grounds remain joined by the existing power return; the ESP32 is not
+Their grounds are joined by the P1/P2 power return; the ESP32 is not
 galvanically isolated from P1/P2. GPIO0 directly drives U5: LOW enables TX,
 HIGH disables it. Initialize the output latch HIGH before enabling the output;
 R11 is a 20 kΩ pull-up to 3.3 V and disables TX while GPIO0 is high impedance.
-Q6, R54 and R55 are removed. Firmware must use this active-low convention.
+Firmware must use this active-low convention.
 X10A retains its separate UART isolation. J3 shares controller/P1/P2 ground. Use an isolated UART adapter when the programming
 computer needs to remain isolated from that ground.
 

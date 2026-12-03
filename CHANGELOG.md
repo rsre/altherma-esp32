@@ -1,0 +1,131 @@
+# Changelog
+
+Significant project changes, newest first. Dated entries summarize Git history;
+commit IDs identify the detailed changes. Current operation and circuit details
+belong in the READMEs, sourcing notes and design files.
+
+## 2026-12-03
+
+- Add this changelog and instructions for separating current documentation from
+  project history.
+- Move historical circuit, sourcing and firmware notes into this file. Describe
+  current parts, supplies and signal paths in the design annotations and records.
+- Clarify the schematic's VCC capacitor block as transceiver decoupling; VCC
+  remains enabled for the transceiver and its local analogue configuration.
+
+- Continue manual PCB placement, routing, ground-via and silkscreen work, with
+  refreshed review files and schematic-parity checks (`0c7efd5`, `dd901a4`,
+  `7242691`). The RESET/BOOT printed labels use the SW1/SW2 schematic references.
+- Save the GND zone fill and reduce its clearance from 0.5 mm to 0.25 mm to
+  allow copper connections through narrower spaces (`3e71901`, `dd901a4`).
+- Configure PCB Editor preferences for inches, a 10 mil grid and a 5 mil
+  alternate grid; set project dimension defaults to inches (`3e71901`).
+  Editor preferences are local KiCad settings, separate from the project file.
+- Remove eleven obsolete datasheets for USB isolation/power qualification,
+  earlier regulators, temperature sensors and the discarded signal guard.
+  Keep fitted-part documents, ESP32 references and MAX22088 comparison material;
+  repair documentation links (`7242691`).
+- Delete the unused `hbs.kicad_sch`, `p1p2.kicad_sch` and `x10a.kicad_sch`
+  files and the standalone HBS supply-issue note. Keep the consolidated root
+  schematic as the active source (`a72554d`).
+- Simplify hardware and firmware documentation (`5ec6c12`).
+
+## 2026-12-02
+
+- Restrict the board to Daikin P1/P2 and X10A control. Remove the pump relay,
+  PWM output, external coil supply and five DS18B20 sensor branches; leave
+  GPIO20/21/22 unused (`5b74424`).
+- Consolidate the schematic onto one sheet. References become U4 for the
+  X10A isolator, U5/U6 for the HBS isolators, JP1 for controller power and J3
+  for programming; the former references were U5, U15/U16, JP3 and J15
+  respectively (`2e6565b`).
+- Change R9 from 0805 to 1206 while retaining 82 Ω ±1%. Select UNI-ROYAL
+  1206W4F820JT5E, LCSC C17980; increase the pad gap from 0.8 mm to 1.8 mm for
+  routing under the resistor (`d004c39`).
+- Document the transceiver guidance against VCC-powered external loads when
+  a separate regulator uses VRAW. Move U5.8, U6.1, C16/C17 and R16 from
+  HBS_VCC to +3V3_BUCK before JP1 (`d004c39`, `0c36ba2`). Keep VCC for the
+  transceiver's local decoupling and receiver-threshold divider.
+- Add a supervised DIN/RST guard using U7, 74LVC2G126DC-Q100H; U8,
+  TPS3808G33DBVR; R17/R18/R19/R22; and C19/C22. The intent was to bias the
+  transceiver inputs HIGH while the controller supply was invalid. Remove
+  that guard during simplification and restore direct U5-to-U2 DIN/RST
+  connections (`0c36ba2`, `c7e9f1e`). No hardware sequencing validation was
+  established by those changes.
+- Correct the added R13's copied 4.7 Ω supplier fields to the intended
+  1 kΩ ±1%, 250 mW, 1206 part: UNI-ROYAL 1206W4F1001T5E, LCSC C4410,
+  across HBS_AIO/HBS_BIO (`c7e9f1e`).
+- Move P1/P2 TX from module pad 12/GPIO0 to pad 13/GPIO1, RX from
+  pad 13/GPIO1 to pad 15/GPIO6, and enable from pad 6/GPIO3 to
+  pad 12/GPIO0. Preserve active-LOW transmit enable (`dda8b15`).
+
+## 2026-12-01
+
+- Add an onboard high-inrush relay and coil driver for the WITA Delta MIDI 40
+  pump, with a mains live-in/live-out connector and dedicated clearance rules
+  (`954915b`). This pump circuit is subsequently removed on 2026-12-02.
+
+## 2026-11-30
+
+- Fit two CA-IS3720HS HBS signal isolators following Greg Davill's assembly.
+  Keep the shared-ground P1/P2 power path (`ddace26`).
+- Replace the AP63205 5 V buck plus AP2114H LDO power path with a single
+  AP63203 3.3 V buck, keeping the TSOT26 buck footprint.
+  Keep feedback before the controller disconnect jumper, two 22 µF buck
+  output capacitors and the 22 µF C35 controller-rail reservoir (`307b577`).
+- Remove the Q6 inverter and R54/R55 base resistors. Drive the transmit
+  isolator directly from GPIO3 at that stage, changing the firmware convention
+  from HIGH-to-enable to LOW-to-enable (`f546f3a`).
+- Match Greg's 20 kΩ transmit-enable input pull-up. Expand the per-item design
+  comparison, including the protection paths and C10's 22 µF/25 V VCC
+  reservoir (`3ad0a39`).
+- Remove redundant supply/ground test points available at the UART header.
+  Rename the remaining buck-output and receive-signal probes TP1 and TP2
+  (`c741ae7`).
+
+## 2026-11-29
+
+- Keep one external pump-relay channel and expand the temperature-sensor
+  connectors from three to five (`fffca25`, `e6d245e`). These peripheral
+  functions are subsequently removed on 2026-12-02.
+- Replace local net-label connections with orthogonal wires and junctions;
+  reserve labels for page/logical-block boundaries and use ground symbols
+  for the two ground domains (`44037fa`, `bd1dd2e`, `1758de8`, `474a791`).
+- Synchronize the PCB, design metadata and validation with the authoritative
+  schematic; correct the bridge polarity and related wiring (`65b0cce`,
+  `814bbb6`, `5248777`, `ac63184`, `be87083`).
+- Remove the port expander and drive the then-existing pump control directly
+  from GPIO22 (`23b272d`).
+- Select the ESP32-C6-MINI-1-H8 with 8 MB flash and the same MINI-1 land pattern
+  as the earlier N4 selection (`cc4dbb5`).
+- Add local ESP32, CA-IF42088 and MNR6028 3D-model support and footprint
+  alignment (`418e530`).
+- Remove USB power/data circuitry and its isolation/qualification components.
+  Use the UART0 header and BOOT/RESET buttons for firmware installation
+  (`031cb14`).
+- Move hardware maintenance instructions into root `AGENTS.md` (`4b5460e`).
+
+## 2026-11-28
+
+- Add reviewed LCSC selections, manufacturer data, inventory snapshots and
+  ordering BOMs (`16b69b8`).
+- Select CA-IF42088 in place of MAX22088 and configure its DTA pin with
+  180 kΩ. Change D5 from SMBJ24A to SMBJ16A for its lower tabulated clamp;
+  use manufacturer-sized switch/inductor lands and 1812 footprints for the
+  22 µF/50 V coupling capacitors instead of the unsourced 1210 parts.
+  Set C35 to 22 µF to provide effective-capacitance margin for the then-fitted
+  AP2114H's 4.7 µF minimum (`16b69b8`).
+- Develop P1/P2-or-USB controller power, with X10A powering only its own
+  interface. Add isolated USB power/data and startup qualification, then
+  correct the USB wiring (`110b482`, `03f0b10`, `a64c078`). USB circuitry is
+  subsequently removed on 2026-11-29.
+- Organize and clean project documentation (`abf1627`, `1749421`, `9631d67`).
+
+## 2026-11-27
+
+- Create the repository and initial Altherma controller schematic, PCB and
+  supporting references (`091d0ce`, `9d025dd`, `483d429`).
+- Add the RS logo footprint and refine the schematic layout (`ce9ed8f`,
+  `e31aed9`).
+- Migrate the controller to ESP32-C6-MINI-1 and collect manufacturer references
+  alongside the design (`2360d29`, `9a7b835`, `af2bf51`).

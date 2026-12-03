@@ -89,7 +89,7 @@ def check_netlist():
                 purchasing_lines=len(manifest['parts']),programming='J3 UART0, 3.3 V logic',
                 controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect',hbs_signal_isolators=['U5','U6'],
                 hbs_isolator_default_output='HIGH when the receiving supply is valid',
-                hbs_drive_guard='removed; U5 directly drives U2 DIN/RST',
+                hbs_drive_guard='none; U5 directly drives U2 DIN/RST',
                 hbs_external_logic_supply='+3V3_BUCK; controller side +3V3 after JP1',
                 hbs_transmit_enable='GPIO0 directly to U5.3; active LOW; R11=20k pull-up',
                 hbs_whole_board_galvanic_isolation=False,shared_power_return='GND',

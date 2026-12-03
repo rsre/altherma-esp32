@@ -9,14 +9,14 @@ Our current circuit is recorded in the [schematic](hardware/altherma/review/sche
 
 The tables describe the fitted designs. The analysis distinguishes existing
 choices from possible further changes; proposals below have not been applied.
+Project history is recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## HBS digital-supply difference
 
 Greg powers the HBS-side signal isolators from transceiver VCC while his
-buck uses VRAW. Our U5/U6 HBS-side supplies and DOUT pull-up now use
+buck uses VRAW. Our U5/U6 HBS-side supplies and DOUT pull-up use
 +3V3_BUCK before JP1.
-Our U5 directly drives DIN/RST. The added U7/U8 supervision and six supporting
-passives have been removed. VCC remains local to the transceiver's decoupling
+Our U5 directly drives DIN/RST. VCC is local to the transceiver's decoupling
 and threshold divider. Power sequencing and bus margins remain unmeasured.
 
 ## System differences
@@ -47,7 +47,7 @@ has a separate ground domain.
 
 Both designs leave native USB unconnected. Transmit enable also matches:
 GPIO drives the isolator directly, with a **20 kΩ input pull-up**; LOW enables
-transmission. Q6, R54 and R55 are absent from our current design.
+transmission.
 
 ## P1/P2 circuit differences
 
@@ -91,9 +91,10 @@ Manufacturer sources: [CA-IF42088](docs/lcsc/CA-IF42088.pdf),
 
 ### 4. HBS signal isolators and grounds
 
-The two CA-IS3720HS devices now match Greg's fitted arrangement. U5 carries
-DIN and RST toward the transceiver; U6 returns DOUT. Their separate supply pins now both use buck-derived 3.3 V, with JP1
-switching the controller side. Greg retains VCC on the HBS side. The
+The two CA-IS3720HS devices match Greg's fitted arrangement. U5 carries
+DIN and RST toward the transceiver; U6 returns DOUT. Their separate supply pins
+both use buck-derived 3.3 V, with JP1 switching the controller side. Greg uses
+VCC on the HBS side. The
 HIGH-default variant needs a valid receiving supply. U5 connects directly
 to U2 DIN/RST; there is no added buffer or supply supervisor. [Isolator datasheet](docs/lcsc/CA-IS3720.pdf).
 
@@ -103,9 +104,8 @@ ground architecture; adding more signal isolators alone would not achieve it.
 
 ### 5. Buck converter
 
-AP63203 was selected as the fixed-3.3 V sibling of our former AP63205 5 V
-buck, preserving the footprint and most power-stage layout when the LDO was
-removed. Both current designs now convert VRAW directly to 3.3 V.
+Both designs convert VRAW directly to 3.3 V. Our AP63203 provides fixed
+3.3 V output with integrated synchronous rectification; Greg uses AOZ1280.
 
 | Characteristic | AOZ1280CI | AP63203WU-7 |
 | --- | --- | --- |
@@ -123,9 +123,8 @@ losses, load, input voltage and the upstream power budget still matter.
 Sources: [AOZ1280CI datasheet](https://www.aosmd.com/sites/default/files/res/datasheets/AOZ1280CI.pdf),
 [AP63203 family datasheet](docs/lcsc/AP63203.pdf).
 
-The AP63203 choice was made for circuit continuity and simplicity. Our dated
-manifest records zero immediate LCSC stock at its check timestamp; this is
-not a statement of live availability. See [sourcing notes](hardware/altherma/SOURCING.md).
+Our dated manifest records zero immediate LCSC stock at its check timestamp;
+this is not a statement of live availability. See [sourcing notes](hardware/altherma/SOURCING.md).
 
 ### 6. Supply connection and disconnect
 
@@ -145,17 +144,14 @@ See the [interface and connector description](hardware/altherma/README.md).
 
 ### 8. Temperature sensors
 
-Our board has no external thermometer connections. The five DS18B20
-branches, their pull-up and series resistors are removed. GPIO20 is unused.
-This now matches Greg's lack of dedicated external temperature connections;
-application telemetry comes through the Daikin interfaces.
+Neither board has dedicated external thermometer connections. Our GPIO20
+is unused; application telemetry comes through the Daikin interfaces.
 
 ### 9. Pump control
 
-Neither board provides external pump control. Our former onboard relay,
-MOSFET driver, PWM transistor, coil supply and pump connectors are removed.
-GPIO21/22 are unused. The board contains no pump mains circuit or associated
-mains-specific PCB rules; X10A retains its separate functional isolation.
+Neither board provides external pump control. Our GPIO21/22 are unused. The
+board contains no pump mains circuit or associated mains-specific PCB rules;
+X10A has separate functional isolation.
 
 ### 10. Indicators
 
@@ -251,7 +247,7 @@ bus leg**, compared with Greg's 10 µF. They block bus DC while passing the
 data pulses. Parallel connection increases capacitance; each capacitor
 still needs its own full applied-voltage rating.
 
-The extra capacitance was included as margin for ceramic-capacitor DC-bias
+The extra capacitance provides nominal margin for ceramic-capacitor DC-bias
 loss. Actual effective capacitance depends on the selected part and its
 operating voltage; the nominal 44 µF is not a measured value.
 [Murata explanation of DC-bias derating](https://www.murata.com/en-eu/support/faqs/capacitor/ceramiccapacitor/char/0005).
@@ -296,12 +292,12 @@ adaptation, so removing R15 just to match his component count would discard
 our intended termination timing.
 [CA-IF42088 dynamic-termination section](docs/lcsc/CA-IF42088.pdf).
 
-### 19. Transmit-enable path and pull-up: now matched
+### 19. Transmit-enable path and pull-up
 
-GPIO0 now drives U5 pin 3 directly. R11 is **20 kΩ**, matching Greg's input
-pull-up value, using our existing 0805 selection C4328. LOW enables the
+GPIO0 drives U5 pin 3 directly. R11 is **20 kΩ**, matching Greg's input
+pull-up value, using our 0805 selection C4328. LOW enables the
 transmitter; HIGH disables it. Initialize the GPIO output latch HIGH before
-enabling its output. The Q6 inversion stage is removed.
+enabling its output.
 
 At 3.3 V, the resistor draws approximately **165 µA while the GPIO is LOW**,
 compared with 330 µA for 10 kΩ. It provides the default HIGH when the GPIO
@@ -311,9 +307,8 @@ is high impedance. Using the isolator's 20 µA input-leakage limit alone,
 complete power-sequencing or noise-margin test.
 [Isolator electrical specifications](docs/lcsc/CA-IS3720.pdf).
 
-The value change does not alter logic polarity. Current control requirements
-are recorded in [software notes](software/SOFT.md); no firmware implementation
-is currently included in this repository.
+Current control requirements are recorded in [software notes](software/SOFT.md);
+no firmware implementation is currently included in this repository.
 
 ### 20. Firmware and target equipment
 
