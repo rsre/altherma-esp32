@@ -6,4 +6,4 @@ Exact part numbers, stock-check dates, package checks and circuit substitutions 
 - [Grouped LCSC BOM](altherma/review/lcsc-bom.csv)
 - [Per-reference BOM](altherma/review/bom.csv)
 - [Reviewed selections and inventory snapshot](altherma/lcsc-parts.json)
-- [ESP32-C6 pinout and programming](../docs/esp32-c6-mini-1.md)
+- [ESP32-C6 pinout and programming](../docs/esp32-c6/esp32-c6-mini-1.md)

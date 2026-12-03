@@ -163,10 +163,6 @@ current. P1/P2 supplies the buck and controller, including during firmware
 installation. X10A supplies only its own side of the UART isolator; X10A
 communication requires that interface supply to be present. No external coil supply or pump-control wiring remains.
 
-The analog threshold corner calculation assumes a measured host 3.3 V error
-within ±2%; its regulator and startup/temperature behavior still require bench
-validation.
-
 ## Libraries and provenance
 
 The CA-IF42088, CA-IS3720 and ISO6721 symbols use physical pin numbering from their
@@ -210,8 +206,6 @@ Checked references:
   and the regulator datasheet. The controller reset/boot and decoupling are
   adapted from Espressif's reference; P1/P2 supplies the controller and J3
   provides UART firmware installation.
-  Old [C3 SuperMini documentation](../../docs/esp32-c3/esp32-c3-supermini-pinout.md)
-  is retained only as historical reference.
 - [LCSC sourcing notes and manufacturer PDFs](SOURCING.md): CA-IF42088,
   AP63203, CA-IS3720HS, ISO6721, the inductor,
   connectors, switches and passives.

@@ -70,10 +70,10 @@ SOIC8 pin map (1 VDDA, 2 VI1, 3 VI2, 4 GNDA, 5 GNDB, 6 VO2, 7 VO1, 8 VDDB),
 2.5–5.5 V supplies and HIGH default outputs on input-power loss. U5 carries
 DIN and RST toward U2; U6 carries DOUT back to the MCU, with its spare input
 grounded and spare output unconnected. C15-C18 are 100 nF local bypasses.
-R16 = 20 kΩ pulls DOUT up to +3V3_BUCK. GPIO3 now directly drives U5 pin 3,
+R16 = 20 kΩ pulls DOUT up to +3V3_BUCK. GPIO0 directly drives U5 pin 3,
 with R11 = 20 kΩ pulling the input up to 3.3 V during reset. Q6, R54 and R55
 are removed. LOW enables transmission; HIGH disables it. Firmware must
-initialize GPIO3 HIGH before enabling its output. The existing power return joins
+initialize GPIO0 HIGH before enabling its output. The existing power return joins
 both isolator grounds; this is not whole-board galvanic isolation.
 The manifest records the new part's own stock timestamp and source hash.
 
@@ -132,7 +132,9 @@ External assemblies not implied by the PCB order list:
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
 AP63203, CA-IS3720, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
-PDFs for removed USB components and the former LDO are retained as historical references.
+Datasheets for removed USB, sensor, regulator and guard components have been
+removed. The [MAX22088 reference](../../docs/max22088.pdf) remains useful for
+comparison with Greg Davill's HBS circuit; the fitted transceiver is CA-IF42088.
 
 LCSC part pages and datasheet URLs for every other selected line are in the
 manifest. This design uses these manufacturer documents for electrical and

@@ -86,10 +86,10 @@ computer needs to remain isolated from that ground.
 The project-local module footprint comes from KiCad 10's ESP32-C6-MINI-1
 land pattern, including all 53 numbered pads, nine exposed-pad solder lands
 and the antenna exclusion on both copper layers. Only the off-board
-silkscreen outline is clipped. U1 is at (129, 51.2) mm; its antenna overhangs
-the upper PCB edge at y = 45 mm. Keep the enclosure, cables and metal clear
-of the antenna too. The current PCB has no routing or ground pours; restore its ground stitching
-and pours during layout completion before fabrication.
+silkscreen outline is clipped. Keep the module antenna beyond the carrier
+edge and keep the enclosure, cables and metal clear of the antenna. The PCB
+has manual placement, routing and ground-zone work in progress; review the
+current board and DRC report before fabrication.
 
 GND and X10A_GND are separate domains with a 3 mm functional-isolation
 rule and copper exclusions. General hole clearance is 0.25 mm. Verify UART
