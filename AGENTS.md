@@ -38,6 +38,11 @@ Use net labels only between different pages or distinct logical units. Draw
 internal connections with wires and junctions, without naming every node.
 Ground references use power symbols; preserve `GND` and `X10A_GND` as two separate electrical domains.
 
+Keep visible component references consecutive within each prefix (C1, C2, ...;
+R1, R2, ...). Renumber the schematic, PCB, BOM, sourcing records, recipes and
+current documentation together, preserving UUIDs, placements and routing.
+Record the old-to-new reference mapping in `CHANGELOG.md`.
+
 `circuit_nets.py` defines the logical units and verifies complete pin groups
 when KiCad assigns automatic names to unlabelled internal nets. The board and
 isolation rules use the exported KiCad names; circuit recipes retain descriptive
@@ -72,7 +77,7 @@ edits:** both build scripts replace their corresponding deliverables.
 The current schematic uses a single root sheet. `--controller-only` requires
 a split hierarchy and refuses the flattened design. Edit the active sheet
 directly. U5/U6 HBS-side supplies
-and R16 use +3V3_BUCK. U5 drives U2 DIN/RST directly. VCC supplies only
+and R15 use +3V3_BUCK. U5 drives U2 DIN/RST directly. VCC supplies only
 transceiver-local capacitors and threshold bias.
 
 ```sh

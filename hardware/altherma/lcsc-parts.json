@@ -67,7 +67,7 @@
       "evidence_sha256": "e747c2af988e970b299fbeec394c68e216d2e7216b0b1a4ded74fd17c56be16f",
       "value": "CA-IF42088",
       "footprint": "CA_IF42088_QFN24",
-      "note": "DTA pin 24 uses R15=180k for the 9.6kbps application; EP uses project pad number 25.",
+      "note": "DTA pin 24 uses R14=180k for the 9.6kbps application; EP uses project pad number 25.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },
@@ -289,9 +289,9 @@
         "C5",
         "C6",
         "C12",
+        "C20",
         "C21",
-        "C23",
-        "C31",
+        "C22",
         "C15",
         "C16",
         "C17",
@@ -321,7 +321,7 @@
       "references": [
         "C7",
         "C9",
-        "C36"
+        "C25"
       ],
       "lcsc": "C126592",
       "manufacturer": "muRata",
@@ -375,8 +375,8 @@
     },
     {
       "references": [
-        "C20",
-        "C32"
+        "C19",
+        "C23"
       ],
       "lcsc": "C2182156",
       "manufacturer": "Taiyo Yuden",
@@ -425,7 +425,7 @@
       "references": [
         "C13",
         "C14",
-        "C35",
+        "C24",
         "C10"
       ],
       "lcsc": "C309062",
@@ -446,7 +446,7 @@
       "evidence_sha256": "adddea31843577cc29ebd206ff93e25ddee29ccae9e274e037b7451d180b9b3d",
       "value": "22uF 25V X7R",
       "footprint": "C1210",
-      "note": "22 uF / 25 V X7R in 1210. C13/C14 filter the buck output, C35 bypasses the switched 3.3 V rail, and C10 is the transceiver VCC reservoir. Check effective capacitance at operating bias.",
+      "note": "22 uF / 25 V X7R in 1210. C13/C14 filter the buck output, C24 bypasses the switched 3.3 V rail, and C10 is the transceiver VCC reservoir. Check effective capacitance at operating bias.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },
@@ -507,7 +507,7 @@
     {
       "references": [
         "R4",
-        "R15"
+        "R14"
       ],
       "lcsc": "C17501",
       "manufacturer": "UNI-ROYAL",
@@ -614,7 +614,7 @@
       "references": [
         "R8",
         "R11",
-        "R16"
+        "R15"
       ],
       "lcsc": "C4328",
       "manufacturer": "UNI-ROYAL",
@@ -697,11 +697,11 @@
     {
       "references": [
         "R12",
-        "R20",
-        "R21",
-        "R32",
-        "R33",
-        "R34"
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20"
       ],
       "lcsc": "C17414",
       "manufacturer": "UNI-ROYAL",

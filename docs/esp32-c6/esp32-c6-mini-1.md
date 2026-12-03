@@ -57,7 +57,7 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 The P1/P2-derived AP63203 buck supplies +3V3_BUCK directly. JP1 connects
 that rail to +3V3. Feedback and the two 22 µF output capacitors remain before
 JP1, so opening the jumper disconnects the controller without opening feedback.
-C35 provides 22 µF local decoupling on +3V3.
+C24 provides 22 µF local decoupling on +3V3.
 U5/U6 CA-IS3720HS carry HBS logic between switched +3V3 and +3V3_BUCK.
 U5 drives U2 DIN/RST directly.
 VCC supplies only transceiver-local capacitors and receiver-threshold bias.

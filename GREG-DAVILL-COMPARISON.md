@@ -60,7 +60,7 @@ transmission.
 | VRAW reservoir | 220 µF | C8, 330 µF / 35 V |
 | Transceiver VCC reservoir | 10 µF plus 1 µF | C10/C9, 22 µF plus 1 µF |
 | AIO/BIO parallel resistor | R13, 1 kΩ across AIO/BIO | R13, 1 kΩ across the transceiver AIO/BIO nodes |
-| DTA configuration | No dedicated DTA resistor shown | R15, 180 kΩ, configures the CA-IF42088 termination interval |
+| DTA configuration | No dedicated DTA resistor shown | R14, 180 kΩ, configures the CA-IF42088 termination interval |
 
 ## Per-item analysis
 
@@ -83,7 +83,7 @@ review; copying the circuit does not transfer his layout validation.
 ### 3. HBS transceiver
 
 CA-IF42088 is our sourced alternative to MAX22088. A material pin difference
-is **pad 24: DTA on CA-IF42088, NC on MAX22088**. Our R15 configures that pin.
+is **pad 24: DTA on CA-IF42088, NC on MAX22088**. Our R14 configures that pin.
 Both parts specify **28 V absolute maximum on HP/VRAW**, so a lower voltage
 tolerance of the CA part is not the reason for our different TVS selection.
 Manufacturer sources: [CA-IF42088](docs/lcsc/CA-IF42088.pdf),
@@ -285,10 +285,10 @@ overshoot as part of signal-protection validation.
 
 ### 18. Dynamic-termination configuration
 
-R15 = 180 kΩ configures CA-IF42088's DTA pin for a nominal 180 µs interval,
+R14 = 180 kΩ configures CA-IF42088's DTA pin for a nominal 180 µs interval,
 within its 120–200 kΩ recommendation for 9.6 kbit/s. Greg's MAX22088 has no
 corresponding DTA resistor in the schematic. This is a transceiver-specific
-adaptation, so removing R15 just to match his component count would discard
+adaptation, so removing R14 just to match his component count would discard
 our intended termination timing.
 [CA-IF42088 dynamic-termination section](docs/lcsc/CA-IF42088.pdf).
 

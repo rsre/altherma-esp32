@@ -6,6 +6,7 @@ Python and a temporary board; it never modifies the design.
 """
 import argparse
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -31,13 +32,13 @@ def check_netlist():
         ('U5','8'):'+3V3_BUCK',('U5','7'):'HBS_DIN',('U5','6'):'HBS_RST',('U5','5'):'GND',
         ('U6','1'):'+3V3_BUCK',('U6','2'):'HBS_DOUT',('U6','3'):'GND',('U6','4'):'GND',
         ('U6','8'):'+3V3',('U6','7'):'P1P2_RX',('U6','5'):'GND',
-        ('R16','1'):'+3V3_BUCK',('R16','2'):'HBS_DOUT',
+        ('R15','1'):'+3V3_BUCK',('R15','2'):'HBS_DOUT',
         ('JP1','1'):'+3V3_BUCK',('JP1','2'):'+3V3',
         ('U3','1'):'+3V3_BUCK',('U3','2'):'HBS_VRAW',('U3','3'):'HBS_VRAW',
         ('U3','4'):'GND',('U3','5'):'BUCK_SW',('U3','6'):'BUCK_BST',
         ('L1','1'):'BUCK_SW',('L1','2'):'+3V3_BUCK',
         ('C13','1'):'+3V3_BUCK',('C14','1'):'+3V3_BUCK',
-        ('C35','1'):'+3V3',('C35','2'):'GND',
+        ('C24','1'):'+3V3',('C24','2'):'GND',
         ('J1','1'):'P1',('J1','2'):'P2',
         ('D1','1'):'P1',('D1','2'):'BUS_NEG',('D2','1'):'P2',('D2','2'):'BUS_NEG',
         ('D3','1'):'BUS_POS',('D3','2'):'P1',('D4','1'):'BUS_POS',('D4','2'):'P2',
@@ -46,7 +47,7 @@ def check_netlist():
         ('D6','1'):'HBS_AC_A',('D6','2'):'GND',('D7','1'):'HBS_AC_B',('D7','2'):'GND',
         ('R2','1'):'HBS_AC_A',('R2','2'):'HBS_AIO',('R3','1'):'HBS_AC_B',('R3','2'):'HBS_BIO',
         ('R13','1'):'HBS_AIO',('R13','2'):'HBS_BIO',
-        ('U2','24'):'HBS_DTA',('R15','2'):'HBS_DTA',('R15','1'):'GND',
+        ('U2','24'):'HBS_DTA',('R14','2'):'HBS_DTA',('R14','1'):'GND',
         ('R11','1'):'+3V3',('R11','2'):'P1P2_ENABLE',
         ('J2','1'):'X10A_5V',('J2','5'):'X10A_GND',
         ('U4','1'):'X10A_5V',('U4','2'):'DAIKIN_RX',('U4','3'):'DAIKIN_TX',('U4','4'):'X10A_GND',
@@ -72,7 +73,13 @@ def check_netlist():
     assert not any('USB' in name for name in aliases),aliases
     assert {p['sheet'] for p in design}=={'controller','p1p2','x10a','hbs'}
     assert not any(name.startswith(('PUMP_','PWM_','TEMP_','RELAY_','VRELAY','ONEWIRE')) for name in aliases)
-    assert not ({p['ref'] for p in design} & {'U7','U8','R17','R18','R19','R22','C19','C22','D11','C30','C34','Q6','R54','R55','R51'})
+    reference_groups={}
+    for part in design:
+        match=re.fullmatch(r'([A-Z]+)(\d+)',part['ref'])
+        assert match,part['ref']
+        reference_groups.setdefault(match[1],[]).append(int(match[2]))
+    for prefix,numbers in reference_groups.items():
+        assert sorted(numbers)==list(range(1,len(numbers)+1)),(prefix,'non-sequential references',numbers)
     assert {p['ref'] for p in design if p['ref'].startswith('TP')}=={'TP1','TP2'}
     assert aliases['+3V3_BUCK'] != aliases['+3V3'], 'JP1 must disconnect the controller'
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())
@@ -80,7 +87,7 @@ def check_netlist():
     assert fitted=={p['ref'] for p in design if not p['ref'].startswith('TP')}
     values={c.get('ref'):c.findtext('value') for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
     assert set(values)=={p['ref'] for p in design}, 'Schematic and design component lists differ'
-    for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R15':'180k 1%',
+    for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R14':'180k 1%',
                       'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
                       'U5':'CA-IS3720HS','U6':'CA-IS3720HS','U3':'AP63203WU-7','R11':'20k 1%','R13':'1k 1%'}.items():
         assert values[ref]==value,(ref,values[ref])

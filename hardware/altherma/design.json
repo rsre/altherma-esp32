@@ -852,7 +852,7 @@
     "url": "https://www.lcsc.com/product-detail/C5216430.html"
   },
   {
-    "ref": "C20",
+    "ref": "C19",
     "symbol": "C",
     "value": "10uF 16V X7R",
     "footprint": "C0805",
@@ -873,7 +873,7 @@
     "url": "https://www.lcsc.com/product-detail/C2182156.html"
   },
   {
-    "ref": "C21",
+    "ref": "C20",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0805",
@@ -894,7 +894,7 @@
     "url": "https://www.lcsc.com/product-detail/C49678.html"
   },
   {
-    "ref": "C23",
+    "ref": "C21",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0805",
@@ -915,7 +915,7 @@
     "url": "https://www.lcsc.com/product-detail/C49678.html"
   },
   {
-    "ref": "R20",
+    "ref": "R16",
     "symbol": "R",
     "value": "10k 1%",
     "footprint": "R0805",
@@ -936,7 +936,7 @@
     "url": "https://www.lcsc.com/product-detail/C17414.html"
   },
   {
-    "ref": "R21",
+    "ref": "R17",
     "symbol": "R",
     "value": "10k 1%",
     "footprint": "R0805",
@@ -957,7 +957,7 @@
     "url": "https://www.lcsc.com/product-detail/C17414.html"
   },
   {
-    "ref": "R15",
+    "ref": "R14",
     "symbol": "R",
     "value": "180k 1%",
     "footprint": "R0805",
@@ -1051,7 +1051,7 @@
     "url": "https://www.lcsc.com/product-detail/C124375.html"
   },
   {
-    "ref": "C31",
+    "ref": "C22",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0805",
@@ -1072,7 +1072,7 @@
     "url": "https://www.lcsc.com/product-detail/C49678.html"
   },
   {
-    "ref": "C32",
+    "ref": "C23",
     "symbol": "C",
     "value": "10uF 16V X7R",
     "footprint": "C0805",
@@ -1093,7 +1093,7 @@
     "url": "https://www.lcsc.com/product-detail/C2182156.html"
   },
   {
-    "ref": "C35",
+    "ref": "C24",
     "symbol": "C",
     "value": "22uF 25V X7R",
     "footprint": "C1210",
@@ -1114,7 +1114,7 @@
     "url": "https://www.lcsc.com/product-detail/C309062.html"
   },
   {
-    "ref": "C36",
+    "ref": "C25",
     "symbol": "C",
     "value": "1uF 50V X7R",
     "footprint": "C0805",
@@ -1135,7 +1135,7 @@
     "url": "https://www.lcsc.com/product-detail/C126592.html"
   },
   {
-    "ref": "R32",
+    "ref": "R18",
     "symbol": "R",
     "value": "10k 1%",
     "footprint": "R0805",
@@ -1156,7 +1156,7 @@
     "url": "https://www.lcsc.com/product-detail/C17414.html"
   },
   {
-    "ref": "R33",
+    "ref": "R19",
     "symbol": "R",
     "value": "10k 1%",
     "footprint": "R0805",
@@ -1177,7 +1177,7 @@
     "url": "https://www.lcsc.com/product-detail/C17414.html"
   },
   {
-    "ref": "R34",
+    "ref": "R20",
     "symbol": "R",
     "value": "10k 1%",
     "footprint": "R0805",
@@ -1432,7 +1432,7 @@
     "url": "https://www.lcsc.com/product-detail/C49678.html"
   },
   {
-    "ref": "R16",
+    "ref": "R15",
     "symbol": "R",
     "value": "20k 1%",
     "footprint": "R0805",

@@ -149,7 +149,7 @@ def main():
             if field.GetName() in ['Manufacturer','MPN','LCSC','LCSC URL']:
                 field.SetVisible(False)
         fp.Value().SetVisible(False)
-        if part['ref'] in ['C23']:
+        if part['ref'] in ['C21']:
             fp.Reference().SetLayer(pcb.B_SilkS)
             fp.Reference().SetMirrored(True)
             fp.Reference().SetPosition(v(part['x'],part['y']))

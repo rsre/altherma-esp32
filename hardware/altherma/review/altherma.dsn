@@ -1,4 +1,4 @@
-(pcb "/tmp/altherma-layout-docs-commit-20261203/review/altherma.dsn"
+(pcb "altherma.dsn"
   (parser
     (string_quote ")
     (space_in_quoted_tokens on)
@@ -47,13 +47,13 @@
       (place R12 125984 -60094.5 front 90 (PN "10k 1%"))
       (place R6 137414 -89560.4 front 90 (PN "27k 1%"))
       (place R7 134112 -87526.5 front 90 (PN "4.3k 1%"))
-      (place R34 134874 -62230 front 90 (PN "10k 1%"))
-      (place R20 150876 -55372 front 90 (PN "10k 1%"))
+      (place R20 134874 -62230 front 90 (PN "10k 1%"))
+      (place R16 150876 -55372 front 90 (PN "10k 1%"))
     )
     (component Altherma:C0805
       (place C16 128458 -77525 front 180 (PN "100nF 50V X7R"))
       (place C6 128524 -83058 front 180 (PN "100nF 50V X7R"))
-      (place C36 118541.8 -53594 front 180 (PN "1uF 50V X7R"))
+      (place C25 118541.8 -53594 front 180 (PN "1uF 50V X7R"))
       (place C7 128498.6 -94970.6 front 180 (PN "1uF 50V X7R"))
       (place C15 129032 -64008 front 180 (PN "100nF 50V X7R"))
     )
@@ -63,13 +63,13 @@
       (place R2 121970.8 -91186 front 90 (PN "4.7R 1% 0.5W anti-surge"))
     )
     (component Altherma:R0805::1
-      (place R16 134000 -77500 front 0 (PN "20k 1%"))
+      (place R15 134000 -77500 front 0 (PN "20k 1%"))
       (place R5 137000 -84582 front 0 (PN "62k 1%"))
       (place R4 128500 -92500 front 0 (PN "180k 1%"))
       (place R8 137000 -86614 front 0 (PN "20k 1%"))
     )
     (component Altherma:R0805::2
-      (place R32 121412 -52681.5 front -90 (PN "10k 1%"))
+      (place R18 121412 -52681.5 front -90 (PN "10k 1%"))
     )
     (component Altherma:SOIC8
       (place U4 145500 -55000 front 180 (PN ISO6721BDR))
@@ -96,9 +96,9 @@
       (place C2 112522 -97790 front 0 (PN "22uF 50V X7R"))
     )
     (component Altherma:R0805::3
-      (place R33 132080 -60452 front 180 (PN "10k 1%"))
-      (place R21 139000 -58928 front 180 (PN "10k 1%"))
-      (place R15 137000 -82550 front 180 (PN "180k 1%"))
+      (place R19 132080 -60452 front 180 (PN "10k 1%"))
+      (place R17 139000 -58928 front 180 (PN "10k 1%"))
+      (place R14 137000 -82550 front 180 (PN "180k 1%"))
       (place R11 129032 -66500 front 180 (PN "20k 1%"))
     )
     (component Altherma:SW_TS5215A
@@ -128,7 +128,7 @@
       (place TP1 123000 -77000 front 90 (PN +3V3_BUCK))
     )
     (component Altherma:C0805::2
-      (place C23 142494 -58928 front 0 (PN "100nF 50V X7R"))
+      (place C21 142494 -58928 front 0 (PN "100nF 50V X7R"))
       (place C17 134046 -80000 front 0 (PN "100nF 50V X7R"))
       (place C18 134500 -66000 front 0 (PN "100nF 50V X7R"))
     )
@@ -140,14 +140,14 @@
       (place D4 112522 -82296 front 180 (PN SS14))
     )
     (component Altherma:C0805::3
-      (place C31 119126 -48514 front 90 (PN "100nF 50V X7R"))
-      (place C21 155448 -55372 front 90 (PN "100nF 50V X7R"))
-      (place C20 153162 -55372 front 90 (PN "10uF 16V X7R"))
-      (place C32 121500 -48514 front 90 (PN "10uF 16V X7R"))
+      (place C22 119126 -48514 front 90 (PN "100nF 50V X7R"))
+      (place C20 155448 -55372 front 90 (PN "100nF 50V X7R"))
+      (place C19 153162 -55372 front 90 (PN "10uF 16V X7R"))
+      (place C23 121500 -48514 front 90 (PN "10uF 16V X7R"))
     )
     (component Altherma:C1210::1
       (place C13 141732 -80500 front 0 (PN "22uF 25V X7R"))
-      (place C35 124460 -65278 front 0 (PN "22uF 25V X7R"))
+      (place C24 124460 -65278 front 0 (PN "22uF 25V X7R"))
       (place C11 139954 -93980 front 0 (PN "10uF 50V X7R"))
       (place C14 141732 -77000 front 0 (PN "22uF 25V X7R"))
     )
@@ -170,7 +170,7 @@
       (place D7 118364 -78486 front 90 (PN SMAJ5.0A))
     )
     (component Altherma:Header4
-      (place J3 142000 -47420 front 90 (PN "UART0 FLASH 3V3 LOGIC"))
+      (place J3 142000 -47420 front 90 (PN UART))
     )
     (component Altherma:SOIC8::2
       (place U5 128000 -72500 front -90 (PN "CA-IS3720HS"))
@@ -1251,22 +1251,22 @@
   )
   (network
     (net +3V3
-      (pins R10-1 R32-1 U4-8 JP1-2 R33-2 U1-3 C23-1 R21-1 C31-1 R12-1 C18-1 C35-1
-        U6-8 J3-4 R34-1 R11-1 C15-1 U5-1 C32-1)
+      (pins R10-1 R18-1 U4-8 JP1-2 R19-2 U1-3 C21-1 R17-1 C22-1 R12-1 C18-1 C24-1
+        U6-8 J3-4 R20-1 R11-1 C15-1 U5-1 C23-1)
     )
     (net P1P2_RX
       (pins R10-2 U1-15 TP2-1 U6-7)
     )
     (net +3V3_BUCK
-      (pins C16-1 R16-1 JP1-1 TP1-1 L1-2 C13-1 C17-1 U3-1 U6-1 C14-1 U5-8)
+      (pins C16-1 R15-1 JP1-1 TP1-1 L1-2 C13-1 C17-1 U3-1 U6-1 C14-1 U5-8)
     )
     (net GND
-      (pins C16-2 U4-5 U2-9 U2-16 U2-20 U2-25 R5-2 SW1-2 SW1-2@1 C36-2 U1-1 U1-2 U1-11
+      (pins C16-2 U4-5 U2-9 U2-16 U2-20 U2-25 R5-2 SW1-2 SW1-2@1 C25-2 U1-1 U1-2 U1-11
         U1-14 U1-36 U1-37 U1-38 U1-39 U1-40 U1-41 U1-42 U1-43 U1-44 U1-45 U1-46 U1-47
         U1-48 U1-49 U1-49@1 U1-49@2 U1-49@3 U1-49@4 U1-49@5 U1-49@6 U1-49@7 U1-49@8
-        U1-50 U1-51 U1-52 U1-53 C8-2 C10-2 C23-2 C31-2 C13-2 C17-2 C18-2 C9-2 D6-2
-        SW2-1 SW2-1@1 C35-2 U3-4 U6-3 U6-4 U6-5 C11-2 R15-1 R8-2 D7-2 J3-1 C14-2 C15-2
-        U5-4 U5-5 C32-2)
+        U1-50 U1-51 U1-52 U1-53 C8-2 C10-2 C21-2 C22-2 C13-2 C17-2 C18-2 C9-2 D6-2
+        SW2-1 SW2-1@1 C24-2 U3-4 U6-3 U6-4 U6-5 C11-2 R14-1 R8-2 D7-2 J3-1 C14-2 C15-2
+        U5-4 U5-5 C23-2)
     )
     (net "Net-(U2-TERM)"
       (pins R9-1 U2-12)
@@ -1275,10 +1275,10 @@
       (pins R9-2 U2-7 R3-2 R13-2)
     )
     (net HBS_DOUT
-      (pins R16-2 U2-1 U6-2)
+      (pins R15-2 U2-1 U6-2)
     )
     (net ESP_EN
-      (pins R32-2 SW1-1 SW1-1@1 C36-1 U1-8)
+      (pins R18-2 SW1-1 SW1-1@1 C25-1 U1-8)
     )
     (net "Net-(U2-CAPN)"
       (pins C6-1 U2-4)
@@ -1287,22 +1287,22 @@
       (pins C6-2 U2-5)
     )
     (net "Net-(J2-Pin_1)"
-      (pins U4-1 C21-1 J2-1 C20-1 R20-1)
+      (pins U4-1 C20-1 J2-1 C19-1 R16-1)
     )
     (net "Net-(J2-Pin_3)"
       (pins U4-2 J2-3)
     )
     (net "Net-(J2-Pin_2)"
-      (pins U4-3 J2-2 R20-2)
+      (pins U4-3 J2-2 R16-2)
     )
     (net X10A_GND
-      (pins U4-4 C21-2 J2-5 C20-2)
+      (pins U4-4 C20-2 J2-5 C19-2)
     )
     (net X10A_RX
       (pins U4-6 U1-25)
     )
     (net X10A_TX
-      (pins U4-7 U1-24 R21-2)
+      (pins U4-7 U1-24 R17-2)
     )
     (net "Net-(U3-BST)"
       (pins C12-1 U3-6)
@@ -1353,7 +1353,7 @@
       (pins U2-23 R5-1)
     )
     (net "Net-(U2-DTA)"
-      (pins U2-24 R15-2)
+      (pins U2-24 R14-2)
     )
     (net "Net-(D3-K)"
       (pins R1-1 D5-1 D3-1 D4-1)
@@ -1365,7 +1365,7 @@
       (pins C4-2 R3-1 C3-2 D7-1)
     )
     (net "Net-(U1-IO8)"
-      (pins R33-1 U1-22)
+      (pins R19-1 U1-22)
     )
     (net "Net-(D1-K)"
       (pins D1-1 C1-1 D3-2 C2-1 J1-1)
@@ -1413,7 +1413,7 @@
       (pins U1-21)
     )
     (net "Net-(U1-IO9)"
-      (pins U1-23 SW2-2 SW2-2@1 R34-2)
+      (pins U1-23 SW2-2 SW2-2@1 R20-2)
     )
     (net "unconnected-(U1-IO20-Pad26)"
       (pins U1-26)

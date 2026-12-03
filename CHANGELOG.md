@@ -6,6 +6,20 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-03
 
+- Compact capacitor references to C1–C25 and resistor references to R1–R20;
+  all other visible component prefixes are already consecutive. Keep C9/C10
+  unchanged. Apply the numbering to the schematic, PCB, BOMs, sourcing records,
+  recipes, validation and current documentation; refresh review exports.
+- Capacitor mapping: C20 → C19, C21 → C20, C23 → C21, C31 → C22,
+  C32 → C23, C35 → C24, C36 → C25.
+- Resistor mapping: R15 → R14, R16 → R15, R20 → R16, R21 → R17,
+  R32 → R18, R33 → R19, R34 → R20.
+- Preserve component UUIDs, values, placements, connectivity and all copper.
+  Require consecutive references in the hardware validator. ERC, schematic
+  parity, pin-group checks, scratch recipe regeneration and the 3 mm X10A
+  clearance negative control pass. The 107 layout DRC violations and four
+  unconnected items have the same finding identities as before renumbering.
+
 - Reconnect R6's threshold-divider supply to HBS_VCC at U2 VCC and its
   decoupling capacitors. Preserve the C9/C10 references and PCB identities
   after the schematic editor save. Match the PCB's J3 value to `UART` in the

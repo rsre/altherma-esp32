@@ -353,7 +353,7 @@ def make_circuit():
     ]
     for ref,symbol,value,fp,a,b,sx_,sy,bx,by in passives:
         p.add(ref,symbol,value,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    p.add('R15','R','180k 1%','R0805',{'1':'GND','2':'HBS_DTA'},233.68,139.7,100,112)
+    p.add('R14','R','180k 1%','R0805',{'1':'GND','2':'HBS_DTA'},233.68,139.7,100,112)
     p.note('BUS POWER — buck from VRAW; CA-IF42088 VCC powers the transceiver only',20,196,1.5)
     p.add('U3','AP63203','AP63203WU-7','TSOT26',
           {'1':'+3V3_BUCK','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
@@ -375,11 +375,11 @@ def make_circuit():
           {'1':'X10A_5V','2':'DAIKIN_RX','3':'DAIKIN_TX','4':'X10A_GND',
            '5':'GND','6':'X10A_RX','7':'X10A_TX','8':'+3V3'},152.4,152.4,89,76)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
-        ('C20','C','10uF 16V','C0805','X10A_5V','X10A_GND',40.64,203.2,68,62),
-        ('C21','C','100nF 16V','C0805','X10A_5V','X10A_GND',91.44,203.2,83,76),
-        ('C23','C','100nF 16V','C0805','+3V3','GND',193.04,203.2,95,76),
-        ('R20','R','10k 1%','R0805','X10A_5V','DAIKIN_TX',243.84,203.2,78,78),
-        ('R21','R','10k 1%','R0805','+3V3','X10A_TX',294.64,203.2,99,72),
+        ('C19','C','10uF 16V','C0805','X10A_5V','X10A_GND',40.64,203.2,68,62),
+        ('C20','C','100nF 16V','C0805','X10A_5V','X10A_GND',91.44,203.2,83,76),
+        ('C21','C','100nF 16V','C0805','+3V3','GND',193.04,203.2,95,76),
+        ('R16','R','10k 1%','R0805','X10A_5V','DAIKIN_TX',243.84,203.2,78,78),
+        ('R17','R','10k 1%','R0805','+3V3','X10A_TX',294.64,203.2,99,72),
     ]: x.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
     x.note('ISO6721BDR: default HIGH (UART idle) when the opposite side loses power.\nX10A pin 1 supplies only the Daikin-side isolator and its pull-up.\nNo power crosses the isolation barrier to the ESP32 supply.\nThe controller-side isolator uses the P1/P2-derived 3.3V rail.',270,75,1.2)
     x.note('ISOLATION: keep copper and test equipment grounds apart across the marked barrier.\nFunctional isolation for X10A; no mains switching on this PCB.',30,249,1.3)
@@ -396,7 +396,7 @@ def make_circuit():
         'C5':(94,109),'C6':(86,112),'C7':(94,113),'R4':(94,117),'C8':(85,130),
         'C9':(94,103),'C10':(94,99),'R5':(86,116),'R9':(94,106),
         'R10':(120,102),'R11':(99,73),'R12':(120,110),
-        'R15':(99,114),
+        'R14':(99,114),
         'U3':(101,126),'C11':(95,124),'C12':(100,121),'L1':(108,126),
         'C13':(106,133),'C14':(113,133),
         'TP1':(115,86),'TP2':(103,99),

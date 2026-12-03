@@ -31,10 +31,10 @@ def main():
     for layer in [pcb.F_Cu,pcb.B_Cu]:
         polygon_zone(board,mainpoly,layer,ground)
         polygon_zone(board,primarypoly,layer,primary)
-    # C21 lies beside the isolation exclusion; use a solid primary-ground
+    # C20 lies beside the isolation exclusion; use a solid primary-ground
     # connection rather than leaving a single narrow thermal spoke.
     for footprint in board.GetFootprints():
-        if footprint.GetReference()=='C21':
+        if footprint.GetReference()=='C20':
             footprint.FindPadByNumber('2').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
         if footprint.GetReference()=='J2':
             # Adjacent primary supply/signal pads can leave the bottom

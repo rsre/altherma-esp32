@@ -23,7 +23,7 @@ recorded in [CHANGELOG.md](../../CHANGELOG.md).
 | References | Selected part | LCSC | Design consequence |
 | --- | --- | --- | --- |
 | U1 | Espressif ESP32-C6-MINI-1-H8 | [C42403058](https://www.lcsc.com/product-detail/C42403058.html) | 8 MB flash; −40 to +105 °C module rating; MINI-1 land pattern and antenna exclusion |
-| U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | QFN24 land pattern; R15 = 180 kΩ on DTA pin 24 |
+| U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | QFN24 land pattern; R14 = 180 kΩ on DTA pin 24 |
 | U5, U6 | Chipanalog CA-IS3720HS | [C428882](https://www.lcsc.com/product-detail/C428882.html) | Same fitted two-channel parts as Greg Davill; default HIGH, 2.5–5.5 V supplies; separate +3V3 and +3V3_BUCK supply pins |
 | U3 | Diodes AP63203WU-7 | [C780769](https://www.lcsc.com/product-detail/C780769.html) | Fixed 3.3 V buck from VRAW; TSOT26 pinout and land pattern |
 | R9 | UNI-ROYAL 1206W4F820JT5E | [C17980](https://www.lcsc.com/product-detail/C17980.html) | 82 Ω ±1%, 250 mW, 1206; 1.8 mm copper pad gap for routing beneath the body |
@@ -41,8 +41,8 @@ exclusion in the [Espressif module datasheet](https://documentation.espressif.co
 The controller uses a 3.3 V supply and Espressif's reset/boot arrangement.
 
 The CA-IF42088 manufacturer datasheet identifies pad 24 as **DTA**. At the
-9.6 kbit/s target, the recommended DTA resistance is 120–200 kΩ; R15 = 180 kΩ
-sets a nominal 180 µs dynamic-termination interval. U5 directly drives DIN/RST at 3.3 V. DOUT remains open drain and uses R16 to +3V3_BUCK ahead of U6. The 100 nF active-inductor
+9.6 kbit/s target, the recommended DTA resistance is 120–200 kΩ; R14 = 180 kΩ
+sets a nominal 180 µs dynamic-termination interval. U5 directly drives DIN/RST at 3.3 V. DOUT remains open drain and uses R15 to +3V3_BUCK ahead of U6. The 100 nF active-inductor
 capacitors, threshold divider, 62 kΩ slew resistor and 330 µF VRAW reservoir
 complete the transceiver circuit. The CA part specifies up to 300 mA from its active inductor and
 90 mA from its internal VCC LDO. These are device limits, not Daikin-port
@@ -55,7 +55,7 @@ SOIC8 pin map (1 VDDA, 2 VI1, 3 VI2, 4 GNDA, 5 GNDB, 6 VO2, 7 VO1, 8 VDDB),
 output-side supply is valid. U5 carries
 DIN and RST toward U2; U6 carries DOUT back to the MCU, with its spare input
 grounded and spare output unconnected. C15-C18 are 100 nF local bypasses.
-R16 = 20 kΩ pulls DOUT up to +3V3_BUCK. GPIO0 directly drives U5 pin 3,
+R15 = 20 kΩ pulls DOUT up to +3V3_BUCK. GPIO0 directly drives U5 pin 3,
 with R11 = 20 kΩ pulling the input up to 3.3 V during reset. LOW enables transmission; HIGH disables it. Firmware must
 initialize GPIO0 HIGH before enabling its output. The P1/P2 power return joins
 both isolator grounds; this is not whole-board galvanic isolation.
@@ -72,7 +72,7 @@ Firmware installation uses J3 UART with a 3.3 V logic adapter.
 
 U3 AP63203WU-7 converts VRAW directly to 3.3 V. JP1 connects +3V3_BUCK to +3V3;
 feedback stays on +3V3_BUCK before the jumper. C13/C14 provide 2 × 22 µF
-ceramic output capacitance, with C35 providing 22 µF local bypass after JP1.
+ceramic output capacitance, with C24 providing 22 µF local bypass after JP1.
 The 4.7 µH inductor is within the manufacturer’s 2.2–10 µH application
 range; Table 2 gives 3.9 µH as a typical AP63203 choice. At 24 V input,
 4.7 µH gives about 0.55 A nominal ripple at 1.1 MHz. The 4 ms soft start

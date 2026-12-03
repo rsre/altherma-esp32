@@ -56,7 +56,7 @@ path connects X10A to the controller supply. The isolator translates between
 
 U3 AP63203WU-7 supplies `+3V3_BUCK` directly from VRAW. Removing
 JP1 disconnects controller power; U3 feedback and C13/C14 remain connected
-before the jumper, as do the HBS-side U5/U6 supplies. C35 provides local
+before the jumper, as do the HBS-side U5/U6 supplies. C24 provides local
 22 µF decoupling on the switched rail.
 
 Firmware installation uses J3 UART with 3.3 V logic. Connect adapter GND to
