@@ -143,8 +143,13 @@ def main():
         fp.Reference().SetTextSize(v(.8,.8)); fp.Reference().SetTextThickness(pcb.FromMM(.12))
         if part['ref']=='U1':
             fp.Reference().SetPosition(v(147,49))
-        if part['ref']=='R1':
-            fp.Reference().SetPosition(v(part['x']+4,part['y']))
+        if part['footprint'] in ['R1206','R0805','C0805']:
+            width,height,stroke,angle=((.6,.8,.1,0) if part['footprint']=='R1206'
+                                       else (.4,.5,.08,90))
+            fp.Reference().SetTextSize(v(width,height))
+            fp.Reference().SetTextThickness(pcb.FromMM(stroke))
+            fp.Reference().SetPosition(fp.GetPosition())
+            fp.Reference().SetTextAngle(pcb.EDA_ANGLE((part['angle']+angle) % 180,pcb.DEGREES_T))
         for field in fp.GetFields():
             if field.GetName() in ['Manufacturer','MPN','LCSC','LCSC URL']:
                 field.SetVisible(False)

@@ -6,6 +6,28 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-03
 
+- Size all 30 R0805/C0805 reference fields to 0.5 mm high by 0.4 mm wide
+  with a 0.08 mm stroke. Center the text across each body, perpendicular to
+  the pad-to-pad axis, so it fits within the 2 × 1.25 mm body and clears both
+  pads. Preserve reference visibility, the 1206 style, placements and copper.
+  Update both local footprints and generators, and lower the project minimum
+  text height from 0.8 mm to 0.5 mm for this smaller style. Refresh top PCB
+  previews and the DRC report; findings decrease from 46 to 28 with no new
+  findings. Four unconnected items remain and schematic parity is clear.
+- Size the R1206 reference fields for R1, R2, R3, R9 and R13 to 0.8 mm high
+  by 0.6 mm wide with a 0.1 mm stroke. Center the text along each resistor's
+  body and preserve field visibility, including R1's hidden reference.
+  Apply the style to the local footprint and both generators.
+- Preserve the manual layout, component geometry and copper. Verify the text
+  fits within the 3.2 × 1.6 mm bodies and clears both pads. Against the manual
+  layout at the start of the 1206 edit, DRC findings decrease from 49 to 46,
+  with no new findings; four unconnected items remain and schematic parity
+  is clear. Refresh the top
+  PCB previews and DRC report.
+- Include saved manual PCB placement/orientation edits for C22, C23, J3 and
+  C8, associated copper updates, refreshed ground fill and silkscreen/text
+  adjustments. Preserve those edits while fitting the passive references.
+
 - Compact capacitor references to C1–C25 and resistor references to R1–R20;
   all other visible component prefixes are already consecutive. Keep C9/C10
   unchanged. Apply the numbering to the schematic, PCB, BOMs, sourcing records,

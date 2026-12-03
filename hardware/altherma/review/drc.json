@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-03T13:23:09",
+    "date": "2026-12-03T14:25:36",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -126,44 +126,6 @@
         }
     ],
     "violations": [
-        {
-            "description": "Elementos no permitidos (área restringida 'Antenna' de U1)",
-            "items": [
-                {
-                    "description": "Huella J3",
-                    "pos": {
-                        "x": 142.0,
-                        "y": 47.42
-                    },
-                    "uuid": "da74b794-7fc7-4621-9e97-3ce239ff0032"
-                }
-            ],
-            "severity": "error",
-            "type": "items_not_allowed"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Huella U1",
-                    "pos": {
-                        "x": 129.9,
-                        "y": 51.8
-                    },
-                    "uuid": "4753216d-fefe-4d56-8f4a-7a150bcb948f"
-                },
-                {
-                    "description": "Huella J3",
-                    "pos": {
-                        "x": 142.0,
-                        "y": 47.42
-                    },
-                    "uuid": "da74b794-7fc7-4621-9e97-3ce239ff0032"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
         {
             "description": "Conexión de alivio térmico a zona incompleta (capa F.Cu; zona cantidad de radios mínima 2; real 1)",
             "items": [
@@ -306,20 +268,20 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Campo de referencia de C22",
+                    "description": "Campo de referencia de C10",
                     "pos": {
-                        "x": 119.126,
-                        "y": 48.514
+                        "x": 134.5,
+                        "y": 91.948
                     },
-                    "uuid": "1024ebd1-21ce-41fa-8ea8-86583111a18f"
+                    "uuid": "76cfe933-9b25-4bd6-b446-cf8309f6c06d"
                 },
                 {
-                    "description": "Campo de referencia de C23",
+                    "description": "Segmento de C10 en F.Silkscreen",
                     "pos": {
-                        "x": 121.5,
-                        "y": 48.514
+                        "x": 135.86,
+                        "y": 91.236748
                     },
-                    "uuid": "1fceeace-b5c2-4eaa-986f-f0c1d01dfe3e"
+                    "uuid": "cd16d4a9-af7e-48fe-8728-2dd6e04c024b"
                 }
             ],
             "severity": "warning",
@@ -329,112 +291,20 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Campo de referencia de C22",
+                    "description": "Segmento de C10 en F.Silkscreen",
                     "pos": {
-                        "x": 119.126,
-                        "y": 48.514
+                        "x": 133.14,
+                        "y": 91.236748
                     },
-                    "uuid": "1024ebd1-21ce-41fa-8ea8-86583111a18f"
+                    "uuid": "59fedd62-330a-4664-abee-425f0c12d723"
                 },
                 {
-                    "description": "Segmento de C22 en F.Silkscreen",
+                    "description": "Campo de referencia de C10",
                     "pos": {
-                        "x": 119.861,
-                        "y": 48.775252
+                        "x": 134.5,
+                        "y": 91.948
                     },
-                    "uuid": "c750ab8d-5ed4-416d-a8a3-e2b7303803dc"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C23",
-                    "pos": {
-                        "x": 121.5,
-                        "y": 48.514
-                    },
-                    "uuid": "1fceeace-b5c2-4eaa-986f-f0c1d01dfe3e"
-                },
-                {
-                    "description": "Segmento de C23 en F.Silkscreen",
-                    "pos": {
-                        "x": 120.765,
-                        "y": 48.775252
-                    },
-                    "uuid": "a4e92dbe-e372-493e-8ba6-4cc524d8b5e6"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C22",
-                    "pos": {
-                        "x": 119.126,
-                        "y": 48.514
-                    },
-                    "uuid": "1024ebd1-21ce-41fa-8ea8-86583111a18f"
-                },
-                {
-                    "description": "Segmento de C22 en F.Silkscreen",
-                    "pos": {
-                        "x": 118.391,
-                        "y": 48.775252
-                    },
-                    "uuid": "35ec8a9f-c71b-4d0b-8a96-a64e1c8e168e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C23",
-                    "pos": {
-                        "x": 121.5,
-                        "y": 48.514
-                    },
-                    "uuid": "1fceeace-b5c2-4eaa-986f-f0c1d01dfe3e"
-                },
-                {
-                    "description": "Segmento de C23 en F.Silkscreen",
-                    "pos": {
-                        "x": 122.235,
-                        "y": 48.775252
-                    },
-                    "uuid": "a42ef713-4c4c-468e-94e3-a1f55b857b61"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C23",
-                    "pos": {
-                        "x": 121.5,
-                        "y": 48.514
-                    },
-                    "uuid": "1fceeace-b5c2-4eaa-986f-f0c1d01dfe3e"
-                },
-                {
-                    "description": "Polígono de U1 en F.Silkscreen",
-                    "pos": {
-                        "x": 122.8,
-                        "y": 47.8
-                    },
-                    "uuid": "705e6578-5f71-463e-8c79-887615aa84e2"
+                    "uuid": "76cfe933-9b25-4bd6-b446-cf8309f6c06d"
                 }
             ],
             "severity": "warning",
@@ -467,1262 +337,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Campo de referencia de C21",
+                    "description": "Campo de referencia de U2",
                     "pos": {
-                        "x": 142.494,
-                        "y": 58.928
+                        "x": 130.3,
+                        "y": 87.045
                     },
-                    "uuid": "fcecf173-e5fc-474f-b650-169054adf82f"
+                    "uuid": "ea0c528c-540d-4c82-a4ce-cbe298b56180"
                 },
                 {
-                    "description": "Pad 1 [+3V3] de C21 en F.Cu",
+                    "description": "Pad 25 [GND] de U2 en F.Cu",
                     "pos": {
-                        "x": 141.544,
-                        "y": 58.928
+                        "x": 130.3,
+                        "y": 87.045
                     },
-                    "uuid": "ad15ce34-127a-4433-94aa-186bee04b142"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C21",
-                    "pos": {
-                        "x": 142.494,
-                        "y": 58.928
-                    },
-                    "uuid": "fcecf173-e5fc-474f-b650-169054adf82f"
-                },
-                {
-                    "description": "Pad 2 [GND] de C21 en F.Cu",
-                    "pos": {
-                        "x": 143.444,
-                        "y": 58.928
-                    },
-                    "uuid": "0fadb78f-e702-4326-b297-04872ec4f63f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R17",
-                    "pos": {
-                        "x": 139.0,
-                        "y": 58.928
-                    },
-                    "uuid": "f6044093-a541-44a2-a064-28a6878ffea2"
-                },
-                {
-                    "description": "Pad 2 [X10A_TX] de R17 en F.Cu",
-                    "pos": {
-                        "x": 138.0875,
-                        "y": 58.928
-                    },
-                    "uuid": "e378deaa-2987-41eb-bab6-21f6bf9c1b31"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R17",
-                    "pos": {
-                        "x": 139.0,
-                        "y": 58.928
-                    },
-                    "uuid": "f6044093-a541-44a2-a064-28a6878ffea2"
-                },
-                {
-                    "description": "Pad 1 [+3V3] de R17 en F.Cu",
-                    "pos": {
-                        "x": 139.9125,
-                        "y": 58.928
-                    },
-                    "uuid": "c374cf05-26af-49ac-95c0-94098dbca731"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R16",
-                    "pos": {
-                        "x": 150.876,
-                        "y": 55.372
-                    },
-                    "uuid": "3cbff287-5b4d-4c1b-9242-668e6f873ecd"
-                },
-                {
-                    "description": "Pad 1 [Net-(J2-Pin_1)] de R16 en F.Cu",
-                    "pos": {
-                        "x": 150.876,
-                        "y": 56.2845
-                    },
-                    "uuid": "861bed51-e79d-489b-b5c6-810fffd1ffb3"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R16",
-                    "pos": {
-                        "x": 150.876,
-                        "y": 55.372
-                    },
-                    "uuid": "3cbff287-5b4d-4c1b-9242-668e6f873ecd"
-                },
-                {
-                    "description": "Pad 2 [Net-(J2-Pin_2)] de R16 en F.Cu",
-                    "pos": {
-                        "x": 150.876,
-                        "y": 54.4595
-                    },
-                    "uuid": "f15c2518-27a5-4b52-ba48-0134c3679cb7"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C16",
-                    "pos": {
-                        "x": 128.458,
-                        "y": 77.525
-                    },
-                    "uuid": "80ffa4dd-2d54-4ba9-a00e-424cd69bd0d3"
-                },
-                {
-                    "description": "Pad 2 [GND] de C16 en F.Cu",
-                    "pos": {
-                        "x": 127.508,
-                        "y": 77.525
-                    },
-                    "uuid": "1340ac65-4581-482c-82d9-b7c68decd603"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C16",
-                    "pos": {
-                        "x": 128.458,
-                        "y": 77.525
-                    },
-                    "uuid": "80ffa4dd-2d54-4ba9-a00e-424cd69bd0d3"
-                },
-                {
-                    "description": "Pad 1 [+3V3_BUCK] de C16 en F.Cu",
-                    "pos": {
-                        "x": 129.408,
-                        "y": 77.525
-                    },
-                    "uuid": "431f1b40-7298-45e2-9861-4c7517a55d97"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 128.524,
-                        "y": 83.058
-                    },
-                    "uuid": "059966fb-bf08-4f8e-a0ee-41a426145c26"
-                },
-                {
-                    "description": "Pad 2 [Net-(U2-HNA)] de C6 en F.Cu",
-                    "pos": {
-                        "x": 127.574,
-                        "y": 83.058
-                    },
-                    "uuid": "6f5070ed-a3a0-4917-a7df-e1a5a059caf4"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 128.524,
-                        "y": 83.058
-                    },
-                    "uuid": "059966fb-bf08-4f8e-a0ee-41a426145c26"
-                },
-                {
-                    "description": "Pad 1 [Net-(U2-CAPN)] de C6 en F.Cu",
-                    "pos": {
-                        "x": 129.474,
-                        "y": 83.058
-                    },
-                    "uuid": "9ba2d9a1-abfe-4794-9368-a8b6ed7774f4"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de JP1",
-                    "pos": {
-                        "x": 123.0,
-                        "y": 72.275
-                    },
-                    "uuid": "9539e3a1-5ba2-46ff-886e-915bb91de4ee"
-                },
-                {
-                    "description": "Pad PTH 1 [+3V3_BUCK] de JP1",
-                    "pos": {
-                        "x": 123.0,
-                        "y": 72.275
-                    },
-                    "uuid": "cf018580-7b5b-47b4-ab6f-dbbdc72c7756"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R10",
-                    "pos": {
-                        "x": 128.524,
-                        "y": 60.0945
-                    },
-                    "uuid": "b691f2c0-bcf5-4666-af04-565604258eb4"
-                },
-                {
-                    "description": "Pad 2 [P1P2_RX] de R10 en F.Cu",
-                    "pos": {
-                        "x": 128.524,
-                        "y": 59.182
-                    },
-                    "uuid": "cf4975a1-4af5-40c8-9ec7-5da069566f6e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R12",
-                    "pos": {
-                        "x": 125.984,
-                        "y": 60.0945
-                    },
-                    "uuid": "f5a251ce-725e-4316-a090-8150a1b9f398"
-                },
-                {
-                    "description": "Pad 2 [P1P2_TX] de R12 en F.Cu",
-                    "pos": {
-                        "x": 125.984,
-                        "y": 59.182
-                    },
-                    "uuid": "4e819b7c-2fa7-414c-8c53-5f81fbb86906"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de U1",
-                    "pos": {
-                        "x": 129.9,
-                        "y": 51.8
-                    },
-                    "uuid": "7ef789fd-0503-4f77-a837-c9eb6c685957"
-                },
-                {
-                    "description": "Pad 49 [GND] de U1 en F.Cu",
-                    "pos": {
-                        "x": 129.9,
-                        "y": 51.8
-                    },
-                    "uuid": "c2f7d964-8846-4af8-9624-ac4ce0de0053"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R18",
-                    "pos": {
-                        "x": 121.412,
-                        "y": 52.6815
-                    },
-                    "uuid": "669b5a60-b08e-407a-81fe-2cb5ab718e8a"
-                },
-                {
-                    "description": "Pad 1 [+3V3] de R18 en F.Cu",
-                    "pos": {
-                        "x": 121.412,
-                        "y": 51.769
-                    },
-                    "uuid": "aa6d0a3d-e9aa-4f55-a889-0d5c6df80bac"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R18",
-                    "pos": {
-                        "x": 121.412,
-                        "y": 52.6815
-                    },
-                    "uuid": "669b5a60-b08e-407a-81fe-2cb5ab718e8a"
-                },
-                {
-                    "description": "Pad 2 [ESP_EN] de R18 en F.Cu",
-                    "pos": {
-                        "x": 121.412,
-                        "y": 53.594
-                    },
-                    "uuid": "be5e79be-5440-4bba-8bc7-294d3f70cbe9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C25",
-                    "pos": {
-                        "x": 118.5418,
-                        "y": 53.594
-                    },
-                    "uuid": "5789dc36-f7ec-4e8f-8f03-47044c7499e5"
-                },
-                {
-                    "description": "Pad 1 [ESP_EN] de C25 en F.Cu",
-                    "pos": {
-                        "x": 119.4918,
-                        "y": 53.594
-                    },
-                    "uuid": "bb9ddd9b-8f32-4d5b-adec-57bebbc06dc9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C25",
-                    "pos": {
-                        "x": 118.5418,
-                        "y": 53.594
-                    },
-                    "uuid": "5789dc36-f7ec-4e8f-8f03-47044c7499e5"
-                },
-                {
-                    "description": "Pad 2 [GND] de C25 en F.Cu",
-                    "pos": {
-                        "x": 117.5918,
-                        "y": 53.594
-                    },
-                    "uuid": "92037fdc-41c8-4fee-a216-31148ffd9a77"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C22",
-                    "pos": {
-                        "x": 119.126,
-                        "y": 48.514
-                    },
-                    "uuid": "1024ebd1-21ce-41fa-8ea8-86583111a18f"
-                },
-                {
-                    "description": "Pad 2 [GND] de C22 en F.Cu",
-                    "pos": {
-                        "x": 119.126,
-                        "y": 47.564
-                    },
-                    "uuid": "2e809415-8ca0-4464-b560-5780d847942a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C22",
-                    "pos": {
-                        "x": 119.126,
-                        "y": 48.514
-                    },
-                    "uuid": "1024ebd1-21ce-41fa-8ea8-86583111a18f"
-                },
-                {
-                    "description": "Pad 1 [+3V3] de C22 en F.Cu",
-                    "pos": {
-                        "x": 119.126,
-                        "y": 49.464
-                    },
-                    "uuid": "14ef609f-9a2c-4213-9e4b-6f92fcf4d98a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C23",
-                    "pos": {
-                        "x": 121.5,
-                        "y": 48.514
-                    },
-                    "uuid": "1fceeace-b5c2-4eaa-986f-f0c1d01dfe3e"
-                },
-                {
-                    "description": "Pad 2 [GND] de C23 en F.Cu",
-                    "pos": {
-                        "x": 121.5,
-                        "y": 47.564
-                    },
-                    "uuid": "71584157-d240-4467-b21c-21b4e4f972dd"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C23",
-                    "pos": {
-                        "x": 121.5,
-                        "y": 48.514
-                    },
-                    "uuid": "1fceeace-b5c2-4eaa-986f-f0c1d01dfe3e"
-                },
-                {
-                    "description": "Pad 1 [+3V3] de C23 en F.Cu",
-                    "pos": {
-                        "x": 121.5,
-                        "y": 49.464
-                    },
-                    "uuid": "e665c734-7210-4597-93da-ac7d98fe1c9c"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R10",
-                    "pos": {
-                        "x": 128.524,
-                        "y": 60.0945
-                    },
-                    "uuid": "b691f2c0-bcf5-4666-af04-565604258eb4"
-                },
-                {
-                    "description": "Pad 1 [+3V3] de R10 en F.Cu",
-                    "pos": {
-                        "x": 128.524,
-                        "y": 61.007
-                    },
-                    "uuid": "996152d5-31aa-4fee-8849-3490f37bddb8"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R12",
-                    "pos": {
-                        "x": 125.984,
-                        "y": 60.0945
-                    },
-                    "uuid": "f5a251ce-725e-4316-a090-8150a1b9f398"
-                },
-                {
-                    "description": "Pad 1 [+3V3] de R12 en F.Cu",
-                    "pos": {
-                        "x": 125.984,
-                        "y": 61.007
-                    },
-                    "uuid": "5f0c58a5-5099-4722-81c3-1c1546bdd2a8"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R19",
-                    "pos": {
-                        "x": 132.08,
-                        "y": 60.452
-                    },
-                    "uuid": "11aa1868-e7b4-4129-b772-4a2c17671c1b"
-                },
-                {
-                    "description": "Pad 2 [+3V3] de R19 en F.Cu",
-                    "pos": {
-                        "x": 131.1675,
-                        "y": 60.452
-                    },
-                    "uuid": "698ae2e3-5105-4a04-9f29-745b63397522"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C24",
-                    "pos": {
-                        "x": 124.46,
-                        "y": 65.278
-                    },
-                    "uuid": "5dd5de0b-654f-4307-bcaa-0ae2df4d0182"
-                },
-                {
-                    "description": "Pad 1 [+3V3] de C24 en F.Cu",
-                    "pos": {
-                        "x": 122.985,
-                        "y": 65.278
-                    },
-                    "uuid": "0628582f-f817-40ed-916e-9460419c669b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C24",
-                    "pos": {
-                        "x": 124.46,
-                        "y": 65.278
-                    },
-                    "uuid": "5dd5de0b-654f-4307-bcaa-0ae2df4d0182"
-                },
-                {
-                    "description": "Pad 2 [GND] de C24 en F.Cu",
-                    "pos": {
-                        "x": 125.935,
-                        "y": 65.278
-                    },
-                    "uuid": "0a0262da-6298-4e5a-9cf0-7b2ca404d4b0"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C15",
-                    "pos": {
-                        "x": 129.032,
-                        "y": 64.008
-                    },
-                    "uuid": "72b36762-a6da-4283-bf76-bba11f769124"
-                },
-                {
-                    "description": "Pad 2 [GND] de C15 en F.Cu",
-                    "pos": {
-                        "x": 128.082,
-                        "y": 64.008
-                    },
-                    "uuid": "3a9fcc38-5e57-47f1-af9e-dbded71dd400"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R11",
-                    "pos": {
-                        "x": 129.032,
-                        "y": 66.5
-                    },
-                    "uuid": "4392c37d-4e28-40f7-a3d7-c66ebc5b4611"
-                },
-                {
-                    "description": "Pad 2 [P1P2_ENABLE] de R11 en F.Cu",
-                    "pos": {
-                        "x": 128.1195,
-                        "y": 66.5
-                    },
-                    "uuid": "33c2adf8-2275-4357-a503-1d48cf3e6bb9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R11",
-                    "pos": {
-                        "x": 129.032,
-                        "y": 66.5
-                    },
-                    "uuid": "4392c37d-4e28-40f7-a3d7-c66ebc5b4611"
-                },
-                {
-                    "description": "Pad 1 [+3V3] de R11 en F.Cu",
-                    "pos": {
-                        "x": 129.9445,
-                        "y": 66.5
-                    },
-                    "uuid": "e21e18b6-5053-4621-a766-6e0e47c4fc4f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C15",
-                    "pos": {
-                        "x": 129.032,
-                        "y": 64.008
-                    },
-                    "uuid": "72b36762-a6da-4283-bf76-bba11f769124"
-                },
-                {
-                    "description": "Pad 1 [+3V3] de C15 en F.Cu",
-                    "pos": {
-                        "x": 129.982,
-                        "y": 64.008
-                    },
-                    "uuid": "603d3010-cb57-4e73-8c0b-cc2fdaaa8244"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de J2",
-                    "pos": {
-                        "x": 159.7,
-                        "y": 65.5
-                    },
-                    "uuid": "8e96dccf-bb17-4da8-9e2a-dbf5c30d717b"
-                },
-                {
-                    "description": "Pad PTH 1 [Net-(J2-Pin_1)] de J2",
-                    "pos": {
-                        "x": 159.7,
-                        "y": 65.5
-                    },
-                    "uuid": "c5d1f871-a0fe-4aaa-9f8d-62a0520cc497"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R19",
-                    "pos": {
-                        "x": 132.08,
-                        "y": 60.452
-                    },
-                    "uuid": "11aa1868-e7b4-4129-b772-4a2c17671c1b"
-                },
-                {
-                    "description": "Pad 1 [Net-(U1-IO8)] de R19 en F.Cu",
-                    "pos": {
-                        "x": 132.9925,
-                        "y": 60.452
-                    },
-                    "uuid": "6bb1ff6e-6461-429a-8e83-cca36a6d5fea"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C18",
-                    "pos": {
-                        "x": 134.5,
-                        "y": 66.0
-                    },
-                    "uuid": "c8e3a9c3-fc28-4449-9f6c-ed85c87b5dee"
-                },
-                {
-                    "description": "Pad 1 [+3V3] de C18 en F.Cu",
-                    "pos": {
-                        "x": 133.55,
-                        "y": 66.0
-                    },
-                    "uuid": "a0356b3d-4b5a-46a9-8e16-d225e9b55d79"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C18",
-                    "pos": {
-                        "x": 134.5,
-                        "y": 66.0
-                    },
-                    "uuid": "c8e3a9c3-fc28-4449-9f6c-ed85c87b5dee"
-                },
-                {
-                    "description": "Pad 2 [GND] de C18 en F.Cu",
-                    "pos": {
-                        "x": 135.45,
-                        "y": 66.0
-                    },
-                    "uuid": "9ab2518e-94c3-475e-9790-cb6c0d4ba2a2"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C14",
-                    "pos": {
-                        "x": 141.732,
-                        "y": 77.0
-                    },
-                    "uuid": "2c625497-a44b-41da-8a48-72ea1cda02c8"
-                },
-                {
-                    "description": "Pad 1 [+3V3_BUCK] de C14 en F.Cu",
-                    "pos": {
-                        "x": 140.257,
-                        "y": 77.0
-                    },
-                    "uuid": "9be1ded1-1381-4b37-ae4a-246d76805e4e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C14",
-                    "pos": {
-                        "x": 141.732,
-                        "y": 77.0
-                    },
-                    "uuid": "2c625497-a44b-41da-8a48-72ea1cda02c8"
-                },
-                {
-                    "description": "Pad 2 [GND] de C14 en F.Cu",
-                    "pos": {
-                        "x": 143.207,
-                        "y": 77.0
-                    },
-                    "uuid": "78c1643e-6a03-49cb-bede-b3d41643505a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R20",
-                    "pos": {
-                        "x": 134.874,
-                        "y": 62.23
-                    },
-                    "uuid": "35eb49df-b4e9-46b6-ae0a-64933b0a5510"
-                },
-                {
-                    "description": "Pad 1 [+3V3] de R20 en F.Cu",
-                    "pos": {
-                        "x": 134.874,
-                        "y": 63.1425
-                    },
-                    "uuid": "54dc1486-999f-4d25-bc6b-5a634883eb4b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R20",
-                    "pos": {
-                        "x": 134.874,
-                        "y": 62.23
-                    },
-                    "uuid": "35eb49df-b4e9-46b6-ae0a-64933b0a5510"
-                },
-                {
-                    "description": "Pad 2 [Net-(U1-IO9)] de R20 en F.Cu",
-                    "pos": {
-                        "x": 134.874,
-                        "y": 61.3175
-                    },
-                    "uuid": "753d6200-0717-4113-b5ae-486f2bc860a3"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C20",
-                    "pos": {
-                        "x": 155.448,
-                        "y": 55.372
-                    },
-                    "uuid": "bbcb4df5-e48f-41fe-b1f3-2cf362c45699"
-                },
-                {
-                    "description": "Pad 1 [Net-(J2-Pin_1)] de C20 en F.Cu",
-                    "pos": {
-                        "x": 155.448,
-                        "y": 56.322
-                    },
-                    "uuid": "645c08cc-6d4c-407a-8fb2-010eb95ad650"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C20",
-                    "pos": {
-                        "x": 155.448,
-                        "y": 55.372
-                    },
-                    "uuid": "bbcb4df5-e48f-41fe-b1f3-2cf362c45699"
-                },
-                {
-                    "description": "Pad 2 [X10A_GND] de C20 en F.Cu",
-                    "pos": {
-                        "x": 155.448,
-                        "y": 54.422
-                    },
-                    "uuid": "90c606a0-f634-4527-b22f-535cca7a8de2"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C19",
-                    "pos": {
-                        "x": 153.162,
-                        "y": 55.372
-                    },
-                    "uuid": "06751c4c-c17e-4f4e-ab45-18bb4c7de63c"
-                },
-                {
-                    "description": "Pad 1 [Net-(J2-Pin_1)] de C19 en F.Cu",
-                    "pos": {
-                        "x": 153.162,
-                        "y": 56.322
-                    },
-                    "uuid": "fbbc840f-c311-4129-94d5-b5543de91066"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C19",
-                    "pos": {
-                        "x": 153.162,
-                        "y": 55.372
-                    },
-                    "uuid": "06751c4c-c17e-4f4e-ab45-18bb4c7de63c"
-                },
-                {
-                    "description": "Pad 2 [X10A_GND] de C19 en F.Cu",
-                    "pos": {
-                        "x": 153.162,
-                        "y": 54.422
-                    },
-                    "uuid": "ed943867-371d-4a1e-b20e-7dbafd3761c5"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C11",
-                    "pos": {
-                        "x": 139.954,
-                        "y": 93.98
-                    },
-                    "uuid": "1cf754c7-2fb6-4cac-9713-78c7a6b22486"
-                },
-                {
-                    "description": "Pad 1 [HBS_VRAW] de C11 en F.Cu",
-                    "pos": {
-                        "x": 138.479,
-                        "y": 93.98
-                    },
-                    "uuid": "9c45ddc7-604e-4d85-ac25-2e812ae159eb"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C11",
-                    "pos": {
-                        "x": 139.954,
-                        "y": 93.98
-                    },
-                    "uuid": "1cf754c7-2fb6-4cac-9713-78c7a6b22486"
-                },
-                {
-                    "description": "Pad 2 [GND] de C11 en F.Cu",
-                    "pos": {
-                        "x": 141.429,
-                        "y": 93.98
-                    },
-                    "uuid": "80b1a949-f48c-48c1-b0e8-b37ac42c43c2"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C12",
-                    "pos": {
-                        "x": 144.78,
-                        "y": 90.424
-                    },
-                    "uuid": "98b3f445-9514-4b3c-90d1-8c178e6d459b"
-                },
-                {
-                    "description": "Pad 1 [Net-(U3-BST)] de C12 en F.Cu",
-                    "pos": {
-                        "x": 144.78,
-                        "y": 89.474
-                    },
-                    "uuid": "3284d636-5f26-4bcf-abc1-00d6e366073d"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R6",
-                    "pos": {
-                        "x": 137.414,
-                        "y": 89.5604
-                    },
-                    "uuid": "f7a72a28-1303-4146-af55-816c9e9d195e"
-                },
-                {
-                    "description": "Pad 2 [Net-(U2-TVL)] de R6 en F.Cu",
-                    "pos": {
-                        "x": 137.414,
-                        "y": 88.6479
-                    },
-                    "uuid": "66603946-bc64-44c1-afc6-198aea47c65c"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R8",
-                    "pos": {
-                        "x": 137.0,
-                        "y": 86.614
-                    },
-                    "uuid": "4ee8ce36-0173-4e7d-9dc1-f41b87aec980"
-                },
-                {
-                    "description": "Pad 2 [GND] de R8 en F.Cu",
-                    "pos": {
-                        "x": 137.9125,
-                        "y": 86.614
-                    },
-                    "uuid": "907e729a-ab3a-43dd-9f13-3f284a484586"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R14",
-                    "pos": {
-                        "x": 137.0,
-                        "y": 82.55
-                    },
-                    "uuid": "4723540c-b510-450d-b26a-2a09f16c63e4"
-                },
-                {
-                    "description": "Pad 2 [Net-(U2-DTA)] de R14 en F.Cu",
-                    "pos": {
-                        "x": 136.0875,
-                        "y": 82.55
-                    },
-                    "uuid": "aa9502ee-354d-40e6-941b-e162af35004f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R14",
-                    "pos": {
-                        "x": 137.0,
-                        "y": 82.55
-                    },
-                    "uuid": "4723540c-b510-450d-b26a-2a09f16c63e4"
-                },
-                {
-                    "description": "Pad 1 [GND] de R14 en F.Cu",
-                    "pos": {
-                        "x": 137.9125,
-                        "y": 82.55
-                    },
-                    "uuid": "e6bdcf90-8b3c-4bb7-a51a-0c7dcf924f9e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R8",
-                    "pos": {
-                        "x": 137.0,
-                        "y": 86.614
-                    },
-                    "uuid": "4ee8ce36-0173-4e7d-9dc1-f41b87aec980"
-                },
-                {
-                    "description": "Pad 1 [Net-(U2-TVT)] de R8 en F.Cu",
-                    "pos": {
-                        "x": 136.0875,
-                        "y": 86.614
-                    },
-                    "uuid": "63ff6a06-4d3b-4b5c-8c9b-593101718cf3"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R6",
-                    "pos": {
-                        "x": 137.414,
-                        "y": 89.5604
-                    },
-                    "uuid": "f7a72a28-1303-4146-af55-816c9e9d195e"
-                },
-                {
-                    "description": "Pad 1 [HBS_VCC] de R6 en F.Cu",
-                    "pos": {
-                        "x": 137.414,
-                        "y": 90.4729
-                    },
-                    "uuid": "5e603312-794a-4792-844a-87ad0f4e0be4"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R7",
-                    "pos": {
-                        "x": 134.112,
-                        "y": 87.5265
-                    },
-                    "uuid": "3b9d47ce-cc5f-422b-993f-b37ce08c9f68"
-                },
-                {
-                    "description": "Pad 1 [Net-(U2-TVL)] de R7 en F.Cu",
-                    "pos": {
-                        "x": 134.112,
-                        "y": 88.439
-                    },
-                    "uuid": "4ea53a3c-0179-42d4-ad7c-a8d96ed1f9eb"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R7",
-                    "pos": {
-                        "x": 134.112,
-                        "y": 87.5265
-                    },
-                    "uuid": "3b9d47ce-cc5f-422b-993f-b37ce08c9f68"
-                },
-                {
-                    "description": "Pad 2 [Net-(U2-TVT)] de R7 en F.Cu",
-                    "pos": {
-                        "x": 134.112,
-                        "y": 86.614
-                    },
-                    "uuid": "c1e52a3d-04d1-4f62-93e4-8bf0106bec25"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C12",
-                    "pos": {
-                        "x": 144.78,
-                        "y": 90.424
-                    },
-                    "uuid": "98b3f445-9514-4b3c-90d1-8c178e6d459b"
-                },
-                {
-                    "description": "Pad 2 [Net-(U3-SW)] de C12 en F.Cu",
-                    "pos": {
-                        "x": 144.78,
-                        "y": 91.374
-                    },
-                    "uuid": "859a9ca9-03a7-4b5d-9fac-270554167394"
+                    "uuid": "cc2c8b1e-4404-472c-8b48-2a1d0d602663"
                 }
             ],
             "severity": "warning",
@@ -1778,20 +406,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Campo de referencia de R13",
+                    "description": "Campo de referencia de D7",
                     "pos": {
-                        "x": 121.9708,
-                        "y": 86.36
+                        "x": 118.364,
+                        "y": 78.486
                     },
-                    "uuid": "e4959ed8-e8a1-4754-887d-5fc94f8f26a9"
+                    "uuid": "fe8c0654-2b3c-4f38-8b60-cf343856e44d"
                 },
                 {
-                    "description": "Pad 1 [Net-(U2-AIO)] de R13 en F.Cu",
+                    "description": "Pad 2 [GND] de D7 en F.Cu",
                     "pos": {
-                        "x": 121.9708,
-                        "y": 87.8225
+                        "x": 118.364,
+                        "y": 76.486
                     },
-                    "uuid": "ac1dccaa-37be-41f3-91df-ba53382bbd0b"
+                    "uuid": "60c2d1d0-88ac-4d27-883a-32ffddfe8a82"
                 }
             ],
             "severity": "warning",
@@ -1801,20 +429,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Campo de referencia de C9",
+                    "description": "Polígono de U1 en F.Silkscreen",
                     "pos": {
-                        "x": 131.572,
-                        "y": 91.44
+                        "x": 122.8,
+                        "y": 47.8
                     },
-                    "uuid": "f982d151-a9e3-4932-b002-31e9f3e45ee3"
+                    "uuid": "705e6578-5f71-463e-8c79-887615aa84e2"
                 },
                 {
-                    "description": "Pad 1 [HBS_VCC] de C9 en F.Cu",
+                    "description": "Pad 1 [+3V3] de C23 en F.Cu",
                     "pos": {
-                        "x": 131.572,
-                        "y": 90.49
+                        "x": 122.108,
+                        "y": 47.752
                     },
-                    "uuid": "ee9d7eb3-d501-41ae-9f96-ac9fe37ef939"
+                    "uuid": "e665c734-7210-4597-93da-ac7d98fe1c9c"
                 }
             ],
             "severity": "warning",
@@ -1824,20 +452,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Campo de referencia de R4",
+                    "description": "Campo de referencia de J2",
                     "pos": {
-                        "x": 128.5,
-                        "y": 92.5
+                        "x": 159.7,
+                        "y": 65.5
                     },
-                    "uuid": "cba93c25-6b32-467e-acda-624f768a905c"
+                    "uuid": "8e96dccf-bb17-4da8-9e2a-dbf5c30d717b"
                 },
                 {
-                    "description": "Pad 2 [Net-(C7-Pad1)] de R4 en F.Cu",
+                    "description": "Pad PTH 1 [Net-(J2-Pin_1)] de J2",
                     "pos": {
-                        "x": 129.4125,
-                        "y": 92.5
+                        "x": 159.7,
+                        "y": 65.5
                     },
-                    "uuid": "f8f5143e-e4cf-4e10-b2c9-8d13a676eb1c"
+                    "uuid": "c5d1f871-a0fe-4aaa-9f8d-62a0520cc497"
                 }
             ],
             "severity": "warning",
@@ -1847,526 +475,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Campo de referencia de R4",
+                    "description": "Campo de referencia de D7",
                     "pos": {
-                        "x": 128.5,
-                        "y": 92.5
+                        "x": 118.364,
+                        "y": 78.486
                     },
-                    "uuid": "cba93c25-6b32-467e-acda-624f768a905c"
+                    "uuid": "fe8c0654-2b3c-4f38-8b60-cf343856e44d"
                 },
                 {
-                    "description": "Pad 1 [Net-(U2-HPA)] de R4 en F.Cu",
+                    "description": "Pad 1 [Net-(D7-A1)] de D7 en F.Cu",
                     "pos": {
-                        "x": 127.5875,
-                        "y": 92.5
+                        "x": 118.364,
+                        "y": 80.486
                     },
-                    "uuid": "16cb1dda-165f-48a7-9e44-e5130af38b89"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C5",
-                    "pos": {
-                        "x": 125.73,
-                        "y": 94.046
-                    },
-                    "uuid": "f41b02af-70ac-4d1a-94c6-88ec2b2da6d7"
-                },
-                {
-                    "description": "Pad 2 [Net-(U2-CAPP)] de C5 en F.Cu",
-                    "pos": {
-                        "x": 125.73,
-                        "y": 94.996
-                    },
-                    "uuid": "1f83edf7-0aba-45cf-8df7-5619ce89b199"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C5",
-                    "pos": {
-                        "x": 125.73,
-                        "y": 94.046
-                    },
-                    "uuid": "f41b02af-70ac-4d1a-94c6-88ec2b2da6d7"
-                },
-                {
-                    "description": "Pad 1 [Net-(U2-HPA)] de C5 en F.Cu",
-                    "pos": {
-                        "x": 125.73,
-                        "y": 93.096
-                    },
-                    "uuid": "f3ef9376-6ff5-4c77-85b7-364a27694bd8"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de U2",
-                    "pos": {
-                        "x": 130.3,
-                        "y": 87.045
-                    },
-                    "uuid": "ea0c528c-540d-4c82-a4ce-cbe298b56180"
-                },
-                {
-                    "description": "Pad 25 [GND] de U2 en F.Cu",
-                    "pos": {
-                        "x": 130.3,
-                        "y": 87.045
-                    },
-                    "uuid": "cc2c8b1e-4404-472c-8b48-2a1d0d602663"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de D1",
-                    "pos": {
-                        "x": 112.522,
-                        "y": 89.916
-                    },
-                    "uuid": "b83f3689-2cff-4dab-ab18-4703a449b3a0"
-                },
-                {
-                    "description": "Pad 2 [Net-(D1-A)] de D1 en F.Cu",
-                    "pos": {
-                        "x": 114.522,
-                        "y": 89.916
-                    },
-                    "uuid": "ff063350-020f-482a-9590-de31ce52b839"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de D1",
-                    "pos": {
-                        "x": 112.522,
-                        "y": 89.916
-                    },
-                    "uuid": "b83f3689-2cff-4dab-ab18-4703a449b3a0"
-                },
-                {
-                    "description": "Pad 1 [Net-(D1-K)] de D1 en F.Cu",
-                    "pos": {
-                        "x": 110.522,
-                        "y": 89.916
-                    },
-                    "uuid": "a1a06b2b-a796-4555-b41f-3aa955129739"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de D3",
-                    "pos": {
-                        "x": 112.522,
-                        "y": 93.726
-                    },
-                    "uuid": "b18afe9f-2f0c-4642-89f1-c6a3107f0595"
-                },
-                {
-                    "description": "Pad 2 [Net-(D1-K)] de D3 en F.Cu",
-                    "pos": {
-                        "x": 110.522,
-                        "y": 93.726
-                    },
-                    "uuid": "b789a5be-20cb-4f7d-bd6c-a175bd99534f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de D3",
-                    "pos": {
-                        "x": 112.522,
-                        "y": 93.726
-                    },
-                    "uuid": "b18afe9f-2f0c-4642-89f1-c6a3107f0595"
-                },
-                {
-                    "description": "Pad 1 [Net-(D3-K)] de D3 en F.Cu",
-                    "pos": {
-                        "x": 114.522,
-                        "y": 93.726
-                    },
-                    "uuid": "15444eb8-90b5-49c3-9b08-7745ac1af483"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de J1",
-                    "pos": {
-                        "x": 106.172,
-                        "y": 87.884
-                    },
-                    "uuid": "fb154599-a7b2-49ab-82a1-71b6e26bf384"
-                },
-                {
-                    "description": "Pad PTH 1 [Net-(D1-K)] de J1",
-                    "pos": {
-                        "x": 105.872,
-                        "y": 89.134
-                    },
-                    "uuid": "94e5aa3f-0af1-4b56-83fe-0156a6cca153"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de J1",
-                    "pos": {
-                        "x": 106.172,
-                        "y": 87.884
-                    },
-                    "uuid": "fb154599-a7b2-49ab-82a1-71b6e26bf384"
-                },
-                {
-                    "description": "Pad PTH 2 [Net-(D2-K)] de J1",
-                    "pos": {
-                        "x": 105.872,
-                        "y": 86.634
-                    },
-                    "uuid": "c4166ef0-fc56-4b2b-9454-9fe8467d9c2a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C7",
-                    "pos": {
-                        "x": 128.4986,
-                        "y": 94.9706
-                    },
-                    "uuid": "effc231e-6fcb-4b3b-93eb-9ab0e7b58114"
-                },
-                {
-                    "description": "Pad 2 [Net-(U2-CAPP)] de C7 en F.Cu",
-                    "pos": {
-                        "x": 127.5486,
-                        "y": 94.9706
-                    },
-                    "uuid": "12d8cb09-e73c-440b-bed6-8575bdc636d3"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C7",
-                    "pos": {
-                        "x": 128.4986,
-                        "y": 94.9706
-                    },
-                    "uuid": "effc231e-6fcb-4b3b-93eb-9ab0e7b58114"
-                },
-                {
-                    "description": "Pad 1 [Net-(C7-Pad1)] de C7 en F.Cu",
-                    "pos": {
-                        "x": 129.4486,
-                        "y": 94.9706
-                    },
-                    "uuid": "5fba1f28-847f-458d-b0aa-614152f23171"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C10",
-                    "pos": {
-                        "x": 134.5,
-                        "y": 91.948
-                    },
-                    "uuid": "76cfe933-9b25-4bd6-b446-cf8309f6c06d"
-                },
-                {
-                    "description": "Pad 2 [GND] de C10 en F.Cu",
-                    "pos": {
-                        "x": 134.5,
-                        "y": 93.423
-                    },
-                    "uuid": "c8bae595-2937-4486-bff7-cdff735765e9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C10",
-                    "pos": {
-                        "x": 134.5,
-                        "y": 91.948
-                    },
-                    "uuid": "76cfe933-9b25-4bd6-b446-cf8309f6c06d"
-                },
-                {
-                    "description": "Pad 1 [HBS_VCC] de C10 en F.Cu",
-                    "pos": {
-                        "x": 134.5,
-                        "y": 90.473
-                    },
-                    "uuid": "0fcd082f-cf92-423a-88af-5255082f71ac"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C9",
-                    "pos": {
-                        "x": 131.572,
-                        "y": 91.44
-                    },
-                    "uuid": "f982d151-a9e3-4932-b002-31e9f3e45ee3"
-                },
-                {
-                    "description": "Pad 2 [GND] de C9 en F.Cu",
-                    "pos": {
-                        "x": 131.572,
-                        "y": 92.39
-                    },
-                    "uuid": "bcccf2e8-9c55-4c17-a620-a5a462395b5f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R15",
-                    "pos": {
-                        "x": 134.0,
-                        "y": 77.5
-                    },
-                    "uuid": "010ff67b-d2b2-49d3-bf75-b3f2df47637f"
-                },
-                {
-                    "description": "Pad 1 [+3V3_BUCK] de R15 en F.Cu",
-                    "pos": {
-                        "x": 133.0875,
-                        "y": 77.5
-                    },
-                    "uuid": "1fca9c99-2a79-4da8-8c38-e011f0f81fce"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R15",
-                    "pos": {
-                        "x": 134.0,
-                        "y": 77.5
-                    },
-                    "uuid": "010ff67b-d2b2-49d3-bf75-b3f2df47637f"
-                },
-                {
-                    "description": "Pad 2 [HBS_DOUT] de R15 en F.Cu",
-                    "pos": {
-                        "x": 134.9125,
-                        "y": 77.5
-                    },
-                    "uuid": "c1fcfc91-d5dd-45b3-ac8c-7e4fe3d8b841"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C17",
-                    "pos": {
-                        "x": 134.046,
-                        "y": 80.0
-                    },
-                    "uuid": "91b1a24a-531f-49be-86c9-a0f880f228e6"
-                },
-                {
-                    "description": "Pad 2 [GND] de C17 en F.Cu",
-                    "pos": {
-                        "x": 134.996,
-                        "y": 80.0
-                    },
-                    "uuid": "a5b47832-7bc0-4fe9-b6a0-119bcfe4340b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R5",
-                    "pos": {
-                        "x": 137.0,
-                        "y": 84.582
-                    },
-                    "uuid": "822fd47d-ec7c-478b-a9a8-4f25a7f31948"
-                },
-                {
-                    "description": "Pad 1 [Net-(U2-SRA)] de R5 en F.Cu",
-                    "pos": {
-                        "x": 136.0875,
-                        "y": 84.582
-                    },
-                    "uuid": "abd7bbfe-9d9e-49a1-81a1-3d7c3ef1e849"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de R5",
-                    "pos": {
-                        "x": 137.0,
-                        "y": 84.582
-                    },
-                    "uuid": "822fd47d-ec7c-478b-a9a8-4f25a7f31948"
-                },
-                {
-                    "description": "Pad 2 [GND] de R5 en F.Cu",
-                    "pos": {
-                        "x": 137.9125,
-                        "y": 84.582
-                    },
-                    "uuid": "bdbc7c81-a929-4c82-9bdd-bf8329478f32"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C13",
-                    "pos": {
-                        "x": 141.732,
-                        "y": 80.5
-                    },
-                    "uuid": "b887aec6-c669-435b-b65d-9162fc4832b9"
-                },
-                {
-                    "description": "Pad 1 [+3V3_BUCK] de C13 en F.Cu",
-                    "pos": {
-                        "x": 140.257,
-                        "y": 80.5
-                    },
-                    "uuid": "5574af5d-0f2d-466e-adfa-519b023f40e0"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C17",
-                    "pos": {
-                        "x": 134.046,
-                        "y": 80.0
-                    },
-                    "uuid": "91b1a24a-531f-49be-86c9-a0f880f228e6"
-                },
-                {
-                    "description": "Pad 1 [+3V3_BUCK] de C17 en F.Cu",
-                    "pos": {
-                        "x": 133.096,
-                        "y": 80.0
-                    },
-                    "uuid": "a14e929c-b9e1-4c3e-8f29-43ca5c6a75bb"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de C13",
-                    "pos": {
-                        "x": 141.732,
-                        "y": 80.5
-                    },
-                    "uuid": "b887aec6-c669-435b-b65d-9162fc4832b9"
-                },
-                {
-                    "description": "Pad 2 [GND] de C13 en F.Cu",
-                    "pos": {
-                        "x": 143.207,
-                        "y": 80.5
-                    },
-                    "uuid": "7c28bada-762d-4691-a5c4-b2670a4d7b34"
+                    "uuid": "6b4835b0-a60c-40a6-ab80-0a05580252a1"
                 }
             ],
             "severity": "warning",
@@ -2468,20 +590,135 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Campo de referencia de R13",
+                    "description": "Campo de referencia de J1",
                     "pos": {
-                        "x": 121.9708,
-                        "y": 86.36
+                        "x": 106.172,
+                        "y": 87.884
                     },
-                    "uuid": "e4959ed8-e8a1-4754-887d-5fc94f8f26a9"
+                    "uuid": "fb154599-a7b2-49ab-82a1-71b6e26bf384"
                 },
                 {
-                    "description": "Pad 2 [Net-(U2-BIO)] de R13 en F.Cu",
+                    "description": "Pad PTH 1 [Net-(D1-K)] de J1",
                     "pos": {
-                        "x": 121.9708,
-                        "y": 84.8975
+                        "x": 105.872,
+                        "y": 89.134
                     },
-                    "uuid": "156fa807-9697-4c77-bdf4-9940cd7a2071"
+                    "uuid": "94e5aa3f-0af1-4b56-83fe-0156a6cca153"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Campo de referencia de J1",
+                    "pos": {
+                        "x": 106.172,
+                        "y": 87.884
+                    },
+                    "uuid": "fb154599-a7b2-49ab-82a1-71b6e26bf384"
+                },
+                {
+                    "description": "Pad PTH 2 [Net-(D2-K)] de J1",
+                    "pos": {
+                        "x": 105.872,
+                        "y": 86.634
+                    },
+                    "uuid": "c4166ef0-fc56-4b2b-9454-9fe8467d9c2a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Campo de referencia de D1",
+                    "pos": {
+                        "x": 112.522,
+                        "y": 89.916
+                    },
+                    "uuid": "b83f3689-2cff-4dab-ab18-4703a449b3a0"
+                },
+                {
+                    "description": "Pad 1 [Net-(D1-K)] de D1 en F.Cu",
+                    "pos": {
+                        "x": 110.522,
+                        "y": 89.916
+                    },
+                    "uuid": "a1a06b2b-a796-4555-b41f-3aa955129739"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Campo de referencia de D1",
+                    "pos": {
+                        "x": 112.522,
+                        "y": 89.916
+                    },
+                    "uuid": "b83f3689-2cff-4dab-ab18-4703a449b3a0"
+                },
+                {
+                    "description": "Pad 2 [Net-(D1-A)] de D1 en F.Cu",
+                    "pos": {
+                        "x": 114.522,
+                        "y": 89.916
+                    },
+                    "uuid": "ff063350-020f-482a-9590-de31ce52b839"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Campo de referencia de D3",
+                    "pos": {
+                        "x": 112.522,
+                        "y": 93.726
+                    },
+                    "uuid": "b18afe9f-2f0c-4642-89f1-c6a3107f0595"
+                },
+                {
+                    "description": "Pad 2 [Net-(D1-K)] de D3 en F.Cu",
+                    "pos": {
+                        "x": 110.522,
+                        "y": 93.726
+                    },
+                    "uuid": "b789a5be-20cb-4f7d-bd6c-a175bd99534f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Campo de referencia de D3",
+                    "pos": {
+                        "x": 112.522,
+                        "y": 93.726
+                    },
+                    "uuid": "b18afe9f-2f0c-4642-89f1-c6a3107f0595"
+                },
+                {
+                    "description": "Pad 1 [Net-(D3-K)] de D3 en F.Cu",
+                    "pos": {
+                        "x": 114.522,
+                        "y": 93.726
+                    },
+                    "uuid": "15444eb8-90b5-49c3-9b08-7745ac1af483"
                 }
             ],
             "severity": "warning",
@@ -2528,52 +765,6 @@
                         "y": 91.472
                     },
                     "uuid": "9273f4c7-2eff-4cec-9941-30f7b743ae62"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de D7",
-                    "pos": {
-                        "x": 118.364,
-                        "y": 78.486
-                    },
-                    "uuid": "fe8c0654-2b3c-4f38-8b60-cf343856e44d"
-                },
-                {
-                    "description": "Pad 1 [Net-(D7-A1)] de D7 en F.Cu",
-                    "pos": {
-                        "x": 118.364,
-                        "y": 80.486
-                    },
-                    "uuid": "6b4835b0-a60c-40a6-ab80-0a05580252a1"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de D7",
-                    "pos": {
-                        "x": 118.364,
-                        "y": 78.486
-                    },
-                    "uuid": "fe8c0654-2b3c-4f38-8b60-cf343856e44d"
-                },
-                {
-                    "description": "Pad 2 [GND] de D7 en F.Cu",
-                    "pos": {
-                        "x": 118.364,
-                        "y": 76.486
-                    },
-                    "uuid": "60c2d1d0-88ac-4d27-883a-32ffddfe8a82"
                 }
             ],
             "severity": "warning",
