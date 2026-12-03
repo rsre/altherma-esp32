@@ -35,30 +35,16 @@ The existing stock snapshots for retained components are unchanged.
 
 U4 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
 
-R9 uses standard 1206 lands instead of 0805. Its copper pad gap is 1.8 mm,
-up from 0.8 mm, leaving more room for a trace between the pads under the
-body. Resistance and tolerance remain 82 Ω ±1%; the larger part is rated
-250 mW. The PCB position, orientation and existing routing are preserved.
-LCSC reported 56,800 immediately available at the new manifest timestamp on
-2 December 2026; this is a dated snapshot, not reserved stock. The R9 record
-and BOM row carry the new MPN, footprint, datasheet and source hash.
-
 ## Electrical checks behind the selections
 
 U1's H8 selection uses the same pin definitions and recommended land pattern
 as the N4 in the [Espressif module datasheet](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf).
 The 3.3 V supply, reset/boot circuitry and antenna exclusion are retained.
-The PCB is currently unrouted following manual placement edits.
-Firmware must configure 8 MB flash and a matching partition table to use the
-additional capacity. The higher module temperature rating does not establish
-the board's operating temperature range. LCSC's live product-page inventory
-reported 295 immediately available units at the U1 check timestamp in the manifest.
 
 CA-IF42088 is not treated as a generic label replacement for MAX22088. Its
 manufacturer datasheet identifies pad 24 as **DTA**, rather than NC. At the
 9.6 kbit/s target, the recommended DTA resistance is 120–200 kΩ; R15 = 180 kΩ
-sets a nominal 180 µs dynamic-termination interval. U5 directly drives DIN/RST at 3.3 V. DOUT remains open drain and uses R16 to
-+3V3_BUCK ahead of U6. The 100 nF active-inductor
+sets a nominal 180 µs dynamic-termination interval. U5 directly drives DIN/RST at 3.3 V. DOUT remains open drain and uses R16 to +3V3_BUCK ahead of U6. The 100 nF active-inductor
 capacitors, threshold divider, 62 kΩ slew resistor and 330 µF VRAW reservoir
 are retained. The CA part specifies up to 300 mA from its active inductor and
 90 mA from its internal VCC LDO. These are device limits, not Daikin-port
@@ -75,7 +61,6 @@ with R11 = 20 kΩ pulling the input up to 3.3 V during reset. Q6, R54 and R55
 are removed. LOW enables transmission; HIGH disables it. Firmware must
 initialize GPIO0 HIGH before enabling its output. The existing power return joins
 both isolator grounds; this is not whole-board galvanic isolation.
-The manifest records the new part's own stock timestamp and source hash.
 
 The CA part has a **28 V absolute maximum** on HP/VRAW. D5 is **SMBJ16A** (16 V standoff,
 26 V maximum tabulated clamp at the rated 10/1000 µs pulse). This selection
@@ -85,9 +70,7 @@ effects and layout overshoot against the 28 V limit. The tabulated TVS value
 alone does not establish protection for every surge waveform.
 
 P1/P2 powers the controller; X10A supplies only its isolated UART side.
-The USB connector, isolated converter, USB data isolator and qualification
-circuits have been removed from the schematic, PCB and purchasing lists.
-Firmware installation uses J3 UART0 with a 3.3 V logic adapter.
+Firmware installation uses J3 UART with a 3.3 V logic adapter.
 
 U3 now uses AP63203WU-7 for direct 3.3 V conversion. The former LDO, D11,
 C30, C34 and the LDO copper spreader are removed. JP1 connects +3V3_BUCK to +3V3;
@@ -97,12 +80,7 @@ The existing 4.7 µH inductor is within the manufacturer’s 2.2–10 µH applic
 range; Table 2 gives 3.9 µH as a typical AP63203 choice. At 24 V input,
 4.7 µH gives about 0.55 A nominal ripple at 1.1 MHz. The 4 ms soft start
 charges 76 µF nominal combined output/MCU bulk capacitance at about 63 mA
-before load current (bias and tolerance reduce actual capacitance). Verify
-startup, ripple and Wi-Fi load transients on hardware.
-
-LCSC’s live product page reported **zero immediate stock** for C780769 at the
-new record’s timestamp. Recheck or obtain that exact MPN before ordering;
-the older selection timestamps remain unchanged.
+before load current (bias and tolerance reduce actual capacitance).
 
 R1 uses Vishay's pulse-withstanding 0.75 W CRCW1206-HP series; R2/R3 use the
 0.5 W UNI-ROYAL PS06 anti-surge series. D6/D7 remain SMAJ5.0A on the AC
@@ -132,8 +110,7 @@ External assemblies not implied by the PCB order list:
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
 AP63203, CA-IS3720, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
-Datasheets for removed USB, sensor, regulator and guard components have been
-removed. The [MAX22088 reference](../../docs/max22088.pdf) remains useful for
+The [MAX22088 reference](../../docs/max22088.pdf) remains useful for
 comparison with Greg Davill's HBS circuit; the fitted transceiver is CA-IF42088.
 
 LCSC part pages and datasheet URLs for every other selected line are in the
@@ -150,20 +127,3 @@ The normal design generator also applies these selections. This tool does not
 refresh stock or approve a different MPN. Replacing a part requires checking
 its ratings, pinout and mechanical drawing, updating the manifest/recipes and
 PCB as needed, and repeating ERC/DRC and schematic parity checks.
-
-## HBS digital supply (2 December 2026)
-
-U5.8, U6.1, C16/C17 and R16 use +3V3_BUCK. U5 drives U2 DIN/RST directly.
-U7/U8, R17/R18/R19/R22 and C19/C22 have been removed, along with their
-three purchasing lines. C15–C18 remain the isolators' local supply bypasses.
-The VCC rail retains C9/C10 and R6's threshold divider only.
-Power-transition behavior remains unmeasured.
-
-## R13 sourcing correction
-
-R13 is 1 kΩ ±1% across HBS_AIO/HBS_BIO, in the user-selected 1206 package.
-Its copied 4.7 Ω fields are corrected to UNI-ROYAL 1206W4F1001T5E,
-[LCSC C4410](https://www.lcsc.com/product-detail/C4410.html), rated 250 mW.
-The live product-page check recorded 489,200 immediately available
-pieces, minimum/order increment 100, at the timestamp in
-`lcsc-parts.json`. The added PCB footprint is left unrouted.

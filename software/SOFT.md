@@ -17,12 +17,9 @@ transmitter. Initialize the output latch HIGH before enabling the GPIO output.
 R11 (20 kΩ) pulls the input up to 3.3 V while the GPIO is high impedance during reset.
 The previous Q6 inverter and its R54/R55 base resistors have been removed;
 firmware written for the former HIGH-to-enable convention must invert its
-control polarity. U5 directly drives U2 DIN/RST. The added hardware guard
-has been removed; the active-low GPIO0 convention remains unchanged.
+control polarity. U5 directly drives U2 DIN/RST.
 No firmware implementation is currently included here.
 
 ## Scope
 
-Control and telemetry use the Daikin P1/P2 and X10A interfaces. GPIO20,
-GPIO21 and GPIO22 are unused; external pump control and temperature sensor
-support are removed. Firmware installation uses the J3 UART0 header.
+Control and telemetry use the Daikin P1/P2 and X10A interfaces. Firmware installation uses the J3 UART header.
