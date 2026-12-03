@@ -4,7 +4,8 @@ The selected family is **D6V7**.
 
 The editable schematic is consolidated on one sheet, with logical blocks for
 the controller, P1/P2 and bus power, isolated X10A, HBS signal isolators.
-The older unreferenced peripheral sheet files are not part of the active design.
+The obsolete peripheral sheet files have been removed; the root schematic is
+the active design.
 
 ## PCB editing units and grid
 
@@ -43,8 +44,7 @@ electrical performance or compatibility with every unit in the family.
 
 ## HBS power-supply change
 
-[HBS-001](HBS-POWER-SUPPLY-ISSUE.md) records the VCC/VRAW guidance and the
-implemented supply change. U5/U6 HBS-side supplies and R16 now use
+U5/U6 HBS-side supplies and R16 use
 `+3V3_BUCK` before JP1. U5 drives U2 DIN/RST directly. The added U7/U8 guard
 and its six supporting passives have been removed. VCC supplies local
 transceiver capacitors and the receiver-threshold divider. Power sequencing

@@ -14,11 +14,10 @@ choices from possible further changes; proposals below have not been applied.
 
 Greg powers the HBS-side signal isolators from transceiver VCC while his
 buck uses VRAW. Our U5/U6 HBS-side supplies and DOUT pull-up now use
-+3V3_BUCK before JP1, following the concern in [HBS-001](hardware/altherma/HBS-POWER-SUPPLY-ISSUE.md).
++3V3_BUCK before JP1.
 Our U5 directly drives DIN/RST. The added U7/U8 supervision and six supporting
 passives have been removed. VCC remains local to the transceiver's decoupling
-and threshold divider. Power sequencing and bus margins remain unmeasured;
-[HBS-001](hardware/altherma/HBS-POWER-SUPPLY-ISSUE.md) records that limitation.
+and threshold divider. Power sequencing and bus margins remain unmeasured.
 
 ## System differences
 

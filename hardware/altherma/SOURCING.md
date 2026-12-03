@@ -157,8 +157,7 @@ U5.8, U6.1, C16/C17 and R16 use +3V3_BUCK. U5 drives U2 DIN/RST directly.
 U7/U8, R17/R18/R19/R22 and C19/C22 have been removed, along with their
 three purchasing lines. C15–C18 remain the isolators' local supply bypasses.
 The VCC rail retains C9/C10 and R6's threshold divider only.
-See [HBS-001](HBS-POWER-SUPPLY-ISSUE.md) for the supply change and recorded
-power-transition uncertainty.
+Power-transition behavior remains unmeasured.
 
 ## R13 sourcing correction
 

@@ -44,8 +44,8 @@ unchanged manufacturer file; its path and alignment are set in `build_design.py`
 
 The KiCad files are ordinary editable sources. **Do not regenerate over manual
 edits:** both build scripts replace their corresponding deliverables.
-The current schematic is consolidated into the root sheet; old peripheral sheet
-files are unreferenced. `--controller-only` requires a split hierarchy and refuses
+The current schematic is consolidated into the root sheet; obsolete peripheral
+sheet files have been removed. `--controller-only` requires a split hierarchy and refuses
 the flattened design. Edit the active sheet directly. U5/U6 HBS-side supplies
 and R16 use +3V3_BUCK. U5 drives U2 DIN/RST directly; U7/U8 and their support
 parts are removed. VCC retains only transceiver-local capacitors and threshold bias.
