@@ -6,6 +6,35 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Include the latest manual schematic organization of the X10A and buck
+  blocks and R11 pull-up, preserving the direct-GPIO pin groups. Refresh
+  the schematic PDF/netlist, ERC and PCB parity report for this saved sheet.
+
+- Remove U5/U6 CA-IS3720HS signal isolators, their C15–C18 bypass capacitors
+  and the redundant R15 receiver pull-up. Connect GPIO1 directly to U2 DIN
+  (pin 2), GPIO6 to open-drain DOUT (pin 1), and GPIO0 to RST (pin 3).
+  Retain R10 = 4.7 kΩ for RX, R12 = 10 kΩ for TX idle and R11 = 20 kΩ
+  for transmit disable, all pulled up to switched +3V3. Document that their
+  HIGH bias requires valid controller power and that JP1 does not disconnect
+  the signal pins or guarantee transmitter disable with the controller off.
+- Keep references sequential while retaining all surviving symbol, footprint
+  and pad identities, PCB placements and text styles. Capacitor mapping:
+  C19→C15, C20→C16, C21→C17, C22→C18, C23→C19, C24→C20, C25→C21,
+  C26→C22. Resistor mapping: R16→R15, R17→R16, R18→R17, R19→R18, R20→R19.
+  Keep C1–C14, R1–R14 and U1–U4 unchanged.
+- Prune 52 PCB trace branches serving the deleted components. Preserve the
+  remaining copper, all vias, zone boundaries and isolation/antenna rules;
+  leave the three new direct HBS signal connections unrouted. Update recipes,
+  checks, sourcing records, BOMs, current instructions, reference comparison
+  and review exports. The BOM contains 59 fitted references in 32 purchasing
+  lines. Retire the unused isolator symbol definitions and local datasheet.
+- Verify direct pin groups and pull-up rails, sequential references, retained
+  geometry, manifest/BOM consistency and isolated recipe generation. ERC,
+  schematic parity, hardware connectivity and the X10A clearance negative
+  control pass. DRC retains the same 12 errors and 2 warnings from the saved
+  manual layout; unrouted connections increase from 2 to 5. No PCB routing
+  or additional ground pours are generated.
+
 - Save the subsequent manual PCB rearrangement with the wider U2 input
   approaches: reduce the outline from approximately 66.04 × 71.12 mm to
   49.39 × 63.53 mm, move the buck/UART/X10A sections, mounting holes and

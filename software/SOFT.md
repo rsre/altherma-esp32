@@ -11,11 +11,13 @@ RX = GPIO6 (module pad 15), enable = GPIO0 (module pad 12).
 
 ## HBS transmit control
 
-GPIO0 (`P1P2_ENABLE`) connects directly to U5 pin 3. Configure the firmware
+GPIO0 (`P1P2_ENABLE`) connects directly to U2 RST (pin 3). Configure the firmware
 for active-low transmit enable: drive LOW to transmit and HIGH to disable the
 transmitter. Initialize the output latch HIGH before enabling the GPIO output.
-R11 (20 kΩ) pulls the input up to 3.3 V while the GPIO is high impedance during reset.
-U5 directly drives U2 DIN/RST.
+R11 (20 kΩ) pulls the input up to 3.3 V while +3V3 is valid and the GPIO is high impedance during reset.
+GPIO1 directly drives U2 DIN (pin 2). GPIO6 reads U2 DOUT (pin 1),
+with R10 (4.7 kΩ) pulling the open-drain output up to +3V3.
+JP1 switches controller power; it does not disconnect these signal pins.
 No firmware implementation is currently included here.
 Hardware and firmware changes are recorded in [CHANGELOG.md](../CHANGELOG.md).
 

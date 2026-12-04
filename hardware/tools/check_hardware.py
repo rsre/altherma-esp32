@@ -27,22 +27,17 @@ def check_netlist():
         ('J3','1'):'GND',('J3','2'):'UART0_TX',('J3','3'):'UART0_RX',('J3','4'):'+3V3',
         ('U1','30'):'UART0_RX',('U1','31'):'UART0_TX',
         ('U1','12'):'P1P2_ENABLE',('U1','13'):'P1P2_TX',('U1','15'):'P1P2_RX',
-        ('U2','1'):'HBS_DOUT',('U2','2'):'HBS_DIN',('U2','3'):'HBS_RST',
-        ('U5','1'):'+3V3',('U5','2'):'P1P2_TX',('U5','3'):'P1P2_ENABLE',('U5','4'):'GND',
-        ('U5','8'):'+3V3_BUCK',('U5','7'):'HBS_DIN',('U5','6'):'HBS_RST',('U5','5'):'GND',
-        ('U6','1'):'+3V3_BUCK',('U6','2'):'HBS_DOUT',('U6','3'):'GND',('U6','4'):'GND',
-        ('U6','8'):'+3V3',('U6','7'):'P1P2_RX',('U6','5'):'GND',
-        ('R15','1'):'+3V3_BUCK',('R15','2'):'HBS_DOUT',
+        ('U2','1'):'P1P2_RX',('U2','2'):'P1P2_TX',('U2','3'):'P1P2_ENABLE',
         ('JP1','1'):'+3V3_BUCK',('JP1','2'):'+3V3',
         ('U3','1'):'+3V3_BUCK',('U3','2'):'HBS_VRAW',('U3','3'):'HBS_VRAW',
         ('U3','4'):'GND',('U3','5'):'BUCK_SW',('U3','6'):'BUCK_BST',
         ('L1','1'):'BUCK_SW',('L1','2'):'+3V3_BUCK',
         ('C13','1'):'+3V3_BUCK',('C14','1'):'+3V3_BUCK',
         ('C11','1'):'HBS_VRAW',('C11','2'):'GND',
-        ('C26','1'):'HBS_VRAW',('C26','2'):'GND',
+        ('C22','1'):'HBS_VRAW',('C22','2'):'GND',
         ('C12','1'):'BUCK_BST',('C12','2'):'BUCK_SW',
         ('C13','2'):'GND',('C14','2'):'GND',
-        ('C24','1'):'+3V3',('C24','2'):'GND',
+        ('C20','1'):'+3V3',('C20','2'):'GND',
         ('J1','1'):'P1',('J1','2'):'P2',
         ('D1','1'):'P1',('D1','2'):'BUS_NEG',('D2','1'):'P2',('D2','2'):'BUS_NEG',
         ('D3','1'):'BUS_POS',('D3','2'):'P1',('D4','1'):'BUS_POS',('D4','2'):'P2',
@@ -63,10 +58,13 @@ def check_netlist():
         assert nets.get(pin)==net,(pin,nets.get(pin),net)
     for pin in ['6','17','18','26','27','28']:
         assert nets['U1',pin].startswith('unconnected-'),('Unused GPIO connected',pin)
-    assert nets['U6','6'].startswith('unconnected-')
-    assert {pin for pin,net in nets.items() if net=='P1P2_ENABLE'}=={('U1','12'),('U5','3'),('R11','2')}
-    for ref,power in [('C15','+3V3'),('C16','+3V3_BUCK'),('C17','+3V3_BUCK'),('C18','+3V3')]:
-        assert nets[ref,'1']==power and nets[ref,'2']=='GND',(ref,'isolator bypass')
+    for name,pins_expected in {
+        'P1P2_ENABLE':{('U1','12'),('U2','3'),('R11','2')},
+        'P1P2_TX':{('U1','13'),('U2','2'),('R12','2')},
+        'P1P2_RX':{('U1','15'),('U2','1'),('R10','2'),('TP2','1')},
+    }.items():
+        assert {pin for pin,net in nets.items() if net==name}==pins_expected,(name,'direct HBS GPIO path')
+    assert nets['R10','1']==nets['R11','1']==nets['R12','1']=='+3V3'
     domains={}
     for (ref,pin),name in nets.items():
         if name.startswith('unconnected-'):continue
@@ -100,12 +98,12 @@ def check_netlist():
     assert set(values)=={p['ref'] for p in design}, 'Schematic and design component lists differ'
     for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R14':'180k 1%',
                       'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
-                      'U5':'CA-IS3720HS','U6':'CA-IS3720HS','U3':'AP63203WU-7','R11':'20k 1%','R13':'1k 1%'}.items():
+                      'U3':'AP63203WU-7','R11':'20k 1%','R13':'1k 1%'}.items():
         assert values[ref]==value,(ref,values[ref])
     # Table 2 lists nominal capacitor values. Bias derating and ripple-current
     # heating require manufacturer curves/bench checks; this is not that proof.
     buck_caps={}
-    for ref,capacitance,min_voltage in [('C11',10,32),('C26',.1,50),('C12',.1,6.3),
+    for ref,capacitance,min_voltage in [('C11',10,32),('C22',.1,50),('C12',.1,6.3),
                                         ('C13',22,6.3),('C14',22,6.3)]:
         match=re.fullmatch(r'(\d+(?:\.\d+)?)(u|n)F (\d+(?:\.\d+)?)V (X[57]R)',values[ref])
         assert match,(ref,'buck capacitor specification',values[ref])
@@ -117,13 +115,13 @@ def check_netlist():
     return dict(scope='Daikin P1/P2 and X10A only',unused_gpios=[20,21,22],
                 barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
                 purchasing_lines=len(manifest['parts']),programming='J3 UART0, 3.3 V logic',
-                controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect',hbs_signal_isolators=['U5','U6'],
-                hbs_isolator_default_output='HIGH when the receiving supply is valid',
-                hbs_drive_guard='none; U5 directly drives U2 DIN/RST',
-                hbs_external_logic_supply='+3V3_BUCK; controller side +3V3 after JP1',
-                hbs_transmit_enable='GPIO0 directly to U5.3; active LOW; R11=20k pull-up',
+                controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect',hbs_signal_isolators=[],
+                hbs_logic='direct GPIO; DOUT open-drain with R10 pull-up to +3V3',
+                hbs_drive_guard='none; GPIOs directly drive U2 DIN/RST',
+                hbs_external_logic_supply='+3V3 pull-ups after JP1; shared GND',
+                hbs_transmit_enable='GPIO0 directly to U2.3; active LOW; R11=20k pull-up',
                 hbs_whole_board_galvanic_isolation=False,shared_power_return='GND',
-                test_points={'TP1':'+3V3_BUCK before JP1','TP2':'P1P2_RX after U6'},
+                test_points={'TP1':'+3V3_BUCK before JP1','TP2':'P1P2_RX directly from U2 DOUT'},
                 supply_probe_access='J3.1 GND; J3.4 +3V3 after JP1',
                 buck_converter=dict(part='AP63203WU-7',inductance_uH=3.9,
                                     capacitors=buck_caps,feedback='direct output sense before JP1',

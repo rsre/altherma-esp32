@@ -55,9 +55,9 @@ front-layer main feeds; necessary ESP32 main-feed layer transitions use paired
 1.0 mm / 0.65 mm vias with nearby ground returns. Sense U3 feedback at C13
 before JP1, with a separate quiet connection. Preserve module ground stitching,
 solid local decoupling returns and the antenna/isolation exclusions. Keep
-U3 pin 4 and C11/C26 ground solidly connected, with a broad local return and
+U3 pin 4 and C11/C22 ground solidly connected, with a broad local return and
 nearby ground vias. HBS_VRAW uses paired 0.6 mm / 0.3 mm transition vias.
-C26 is the 100 nF / 50 V MLCC input bypass, in parallel with C11 and placed
+C22 is the 100 nF / 50 V MLCC input bypass, in parallel with C11 and placed
 between C11 and U3 beside the regulator's VIN/GND pins.
 The P1/P2 connector, bridge, TVS and AC-coupling input network uses the
 `P1P2` netclass with 25 mil main routing and 10 mil U2 approaches where
@@ -95,8 +95,8 @@ The KiCad files are ordinary editable sources. **Do not regenerate over manual
 edits:** both build scripts replace their corresponding deliverables.
 The current schematic uses a single root sheet. `--controller-only` requires
 a split hierarchy and refuses the flattened design. Edit the active sheet
-directly. U5/U6 HBS-side supplies
-and R15 use +3V3_BUCK. U5 drives U2 DIN/RST directly. VCC supplies only
+directly. GPIO1/GPIO0 directly drive U2 DIN/RST; GPIO6 reads U2 DOUT.
+R10/R11/R12 pull the three logic signals up to switched +3V3. VCC supplies only
 transceiver-local capacitors and threshold bias.
 
 ```sh
@@ -108,10 +108,11 @@ python3 hardware/tools/build_board.py
 `--controller-only` rebuilds the controller sheet while preserving
 the edited P1/P2, X10A and HBS sheets. Omitting
 it regenerates all four sheets from the recipes and discards manual layouts.
-`c6_controller.py` defines the controller; `hbs_isolators.py` defines the fitted
-HBS signal isolators. Keep their two supply references on GND with the
-shared-ground P1/P2 power path; do not claim whole-board galvanic
-isolation. `c6_routing.py` pre-routes the
+`c6_controller.py` defines the controller and its RX/TX pull-ups;
+`hbs_interface.py` defines the direct-HBS transmit-enable pull-up.
+P1/P2 logic shares GND with the controller; preserve the separate X10A_GND
+domain. JP1 switches controller power without disconnecting HBS GPIOs;
+R11 provides TX disable only while +3V3 is valid. `c6_routing.py` pre-routes the
 main regulator connections before general routing.
 
 `KICAD_SHARE` can override the installed symbol/footprint root; `KICAD_CLI`

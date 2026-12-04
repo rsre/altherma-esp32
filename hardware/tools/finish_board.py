@@ -31,10 +31,10 @@ def main():
     for layer in [pcb.F_Cu,pcb.B_Cu]:
         polygon_zone(board,mainpoly,layer,ground)
         polygon_zone(board,primarypoly,layer,primary)
-    # C20 lies beside the isolation exclusion; use a solid primary-ground
+    # C16 lies beside the isolation exclusion; use a solid primary-ground
     # connection rather than leaving a single narrow thermal spoke.
     for footprint in board.GetFootprints():
-        if footprint.GetReference()=='C20':
+        if footprint.GetReference()=='C16':
             footprint.FindPadByNumber('2').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
         if footprint.GetReference()=='J2':
             # Adjacent primary supply/signal pads can leave the bottom
@@ -42,7 +42,7 @@ def main():
             footprint.FindPadByNumber('5').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
         # Join module/regulator grounds and local decoupling returns
         # directly to the plane instead of using narrow thermal spokes.
-        if footprint.GetReference() in ['U1','U3','C11','C26','C22','C23','C24']:
+        if footprint.GetReference() in ['U1','U3','C11','C22','C18','C19','C20']:
             for pad in footprint.Pads():
                 if pad.GetNetname()=='GND':
                     pad.SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)

@@ -1,11 +1,11 @@
 # LCSC sourcing
 
-All **66 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **33 purchasing lines**. The selections
+All **59 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **32 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). H8 module, HBS isolator, AP63203, C8, C12 and L1 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). H8 module, AP63203, C8, C12 and L1 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -24,7 +24,6 @@ recorded in [CHANGELOG.md](../../CHANGELOG.md).
 | --- | --- | --- | --- |
 | U1 | Espressif ESP32-C6-MINI-1-H8 | [C42403058](https://www.lcsc.com/product-detail/C42403058.html) | 8 MB flash; −40 to +105 °C module rating; MINI-1 land pattern and antenna exclusion |
 | U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | QFN24 land pattern; R14 = 180 kΩ on DTA pin 24 |
-| U5, U6 | Chipanalog CA-IS3720HS | [C428882](https://www.lcsc.com/product-detail/C428882.html) | Same fitted two-channel parts as Greg Davill; default HIGH, 2.5–5.5 V supplies; separate +3V3 and +3V3_BUCK supply pins |
 | U3 | Diodes AP63203WU-7 | [C780769](https://www.lcsc.com/product-detail/C780769.html) | Fixed 3.3 V buck from VRAW; TSOT26 pinout and land pattern |
 | R9 | UNI-ROYAL 1206W4F820JT5E | [C17980](https://www.lcsc.com/product-detail/C17980.html) | 82 Ω ±1%, 250 mW, 1206; 1.8 mm copper pad gap for routing beneath the body |
 | D5 | MDD SMBJ16A | [C2993982](https://www.lcsc.com/product-detail/C2993982.html) | 16 V standoff / 26 V tabulated clamp for the CA part’s 28 V absolute maximum |
@@ -50,23 +49,19 @@ The controller uses a 3.3 V supply and Espressif's reset/boot arrangement.
 
 The CA-IF42088 manufacturer datasheet identifies pad 24 as **DTA**. At the
 9.6 kbit/s target, the recommended DTA resistance is 120–200 kΩ; R14 = 180 kΩ
-sets a nominal 180 µs dynamic-termination interval. U5 directly drives DIN/RST at 3.3 V. DOUT remains open drain and uses R15 to +3V3_BUCK ahead of U6. The 100 nF active-inductor
+sets a nominal 180 µs dynamic-termination interval. DIN/RST connect directly to ESP32 GPIO1/GPIO0 at 3.3 V. DOUT is open drain and uses R10 to +3V3 at GPIO6. The 100 nF active-inductor
 capacitors, threshold divider, 62 kΩ slew resistor and 330 µF VRAW reservoir
 complete the transceiver circuit. The CA part specifies up to 300 mA from its active inductor and
 90 mA from its internal VCC LDO. These are device limits, not Daikin-port
 current ratings.
 
-U5 and U6 use the exact C428882 part in [Greg Davill's assembly BOM](https://github.com/gregdavill/daikin-esp/blob/main/pcb/hb-bob/BOM-hb-bob-r1p0.csv).
-The [manufacturer datasheet](../../docs/lcsc/CA-IS3720.pdf) identifies the
-SOIC8 pin map (1 VDDA, 2 VI1, 3 VI2, 4 GNDA, 5 GNDB, 6 VO2, 7 VO1, 8 VDDB),
-2.5–5.5 V supplies and HIGH default outputs on input-power loss while the
-output-side supply is valid. U5 carries
-DIN and RST toward U2; U6 carries DOUT back to the MCU, with its spare input
-grounded and spare output unconnected. C15-C18 are 100 nF local bypasses.
-R15 = 20 kΩ pulls DOUT up to +3V3_BUCK. GPIO0 directly drives U5 pin 3,
-with R11 = 20 kΩ pulling the input up to 3.3 V during reset. LOW enables transmission; HIGH disables it. Firmware must
-initialize GPIO0 HIGH before enabling its output. The P1/P2 power return joins
-both isolator grounds; this is not whole-board galvanic isolation.
+The P1/P2 GPIO interface uses direct, non-inverting connections. R10 = 4.7 kΩ
+pulls U2 DOUT up to the switched +3V3 rail. R12 = 10 kΩ biases DIN HIGH;
+R11 = 20 kΩ biases RST HIGH while +3V3 is valid. GPIO0 drives U2 pin 3:
+LOW enables transmission; HIGH disables it. Initialize GPIO0 HIGH before
+enabling its output. JP1 switches controller power without disconnecting the
+HBS signal pins; power-off behavior and bus margins require bench verification.
+VCC supplies only transceiver-local capacitors and threshold bias.
 
 The CA part has a **28 V absolute maximum** on HP/VRAW. D5 is **SMBJ16A** (16 V standoff,
 26 V maximum tabulated clamp at the rated 10/1000 µs pulse). This selection
@@ -80,7 +75,7 @@ Firmware installation uses J3 UART with a 3.3 V logic adapter.
 
 U3 AP63203WU-7 converts VRAW directly to 3.3 V. JP1 connects +3V3_BUCK to +3V3;
 feedback stays on +3V3_BUCK before the jumper. C13/C14 provide 2 × 22 µF
-ceramic output capacitance, with C24 providing 22 µF local bypass after JP1.
+ceramic output capacitance, with C20 providing 22 µF local bypass after JP1.
 L1 uses the 3.9 µH value recommended for AP63203 in Table 2. At 24 V input,
 it gives about 0.66 A nominal inductor ripple at 1.1 MHz in continuous conduction.
 The [MNR40 manufacturer datasheet](../../docs/lcsc/MNR40-Series.pdf), pages 1
@@ -106,7 +101,7 @@ C12's 50 V rating covers the bootstrap differential voltage; C13/C14's
 | Function | Datasheet recommendation | Fitted implementation |
 | --- | --- | --- |
 | Input bypass | 10 µF nominal, low-ESR ceramic or suitable electrolytic | C11, 10 µF / 50 V X7R, Samsung CL32B106KBJNNNE, between VIN and GND |
-| Additional high-frequency input bypass | Parallel ceramic bypass beside VIN/GND | C26, 100 nF / 50 V X7R, Yageo CC0805KRX7R9BB104 (C49678), 0805, between C11 and U3 |
+| Additional high-frequency input bypass | Parallel ceramic bypass beside VIN/GND | C22, 100 nF / 50 V X7R, Yageo CC0805KRX7R9BB104 (C49678), 0805, between C11 and U3 |
 | Bootstrap | 100 nF ceramic between BST and SW | C12, 100 nF / 50 V X7R, Samsung CL10B104KB8NNNC (C1591), imperial 0603 (1608 metric) |
 | Output filter | 2 × 22 µF nominal, low-ESR ceramic | C13/C14, each 22 µF / 25 V X7R, Samsung CL32B226KAJNNNE, before JP1 |
 | Feedback | Direct output sense for fixed 3.3 V AP63203 | U3 pin 1 on +3V3_BUCK; no external divider or feed-forward capacitor |
@@ -123,7 +118,7 @@ field sized for the space between its pads.
 This verifies nominal part selection and schematic topology. Effective capacitance
 under DC bias, input ripple-current heating and transient stability require
 manufacturer characteristic data and bench verification. C8 is the upstream
-general-purpose reservoir; C24 is additional switched-rail bypass after JP1.
+general-purpose reservoir; C20 is additional switched-rail bypass after JP1.
 
 The PCB routing is edited manually. Its current DRC report, including unrouted
 connections, governs layout status; nominal component agreement does not establish
@@ -156,7 +151,7 @@ External assemblies not implied by the PCB order list:
 ## Source documents and maintenance
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
-AP63203, CA-IS3720, TS5215A, MNR40, SMBJ TVS and the 1812 capacitor.
+AP63203, TS5215A, MNR40, SMBJ TVS and the 1812 capacitor.
 The [MAX22088 reference](../../docs/max22088.pdf) remains useful for
 comparison with Greg Davill's HBS circuit; the fitted transceiver is CA-IF42088.
 

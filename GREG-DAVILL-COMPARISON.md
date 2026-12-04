@@ -13,11 +13,12 @@ Project history is recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## HBS digital-supply difference
 
-Greg powers the HBS-side signal isolators from transceiver VCC while his
-buck uses VRAW. Our U5/U6 HBS-side supplies and DOUT pull-up use
-+3V3_BUCK before JP1.
-Our U5 directly drives DIN/RST. VCC is local to the transceiver's decoupling
-and threshold divider. Power sequencing and bus margins remain unmeasured.
+Greg powers his HBS-side signal isolators from transceiver VCC while his
+buck uses VRAW. Our ESP32 GPIOs connect directly to U2 DIN, RST and DOUT;
+R10/R11/R12 pull the logic signals up to switched +3V3 after JP1. VCC is
+local to transceiver decoupling and threshold bias. Both the shared-ground
+power path and direct GPIO connections are non-isolated. Power sequencing
+and bus margins remain unmeasured.
 
 ## System differences
 
@@ -26,8 +27,8 @@ and threshold divider. Power sequencing and bus margins remain unmeasured.
 | Controller | ESP32-C3-MINI-1 | ESP32-C6-MINI-1-H8, with a different GPIO assignment |
 | Board arrangement | Separate HBS breakout and ESP32 controller | One board containing the controller, HBS and X10A interfaces |
 | HBS transceiver | MAX22088 | Chipanalog CA-IF42088 |
-| Isolation location | Two fitted CA-IS3720HS devices on transmit, receive and reset signals | Same two fitted CA-IS3720HS devices; additional X10A isolation |
-| HBS digital supply | Transceiver VCC | Buck 3.3 V; direct U5-to-U2 DIN/RST connections |
+| Isolation location | Two fitted CA-IS3720HS devices on transmit, receive and reset signals | Direct HBS GPIO connections; separate X10A UART isolation |
+| HBS digital supply | Transceiver VCC | Direct ESP32 3.3 V logic; R10/R11/R12 pull-ups after JP1 |
 | Controller supply | AOZ1280 buck converts VRAW directly to 3.3 V | AP63203 converts VRAW directly to 3.3 V |
 | Supply connection | Controller powered through its VRAW header | P1/P2 supply through the 3.3 V buck; JP1 disconnects controller power |
 | X10A | No interface | Isolated UART using ISO6721, including 5 V/3.3 V translation |
@@ -36,18 +37,15 @@ and threshold divider. Power sequencing and bus margins remain unmeasured.
 | Indicators | Power and communication LEDs, with buffered activity indication | Those LEDs and their buffer are omitted |
 | Programming | UART test points and boot test point | UART0 header J3, BOOT and RESET buttons |
 
-Both designs fit the two HBS signal isolators. Greg's
-[assembly BOM](https://github.com/gregdavill/daikin-esp/blob/main/pcb/hb-bob/BOM-hb-bob-r1p0.csv)
-lists C428882, the same CA-IS3720HS selection used here. With the controller
-powered through the breakout's VRAW/GND connection, tracing Greg's schematics
-shows a shared controller/HBS return. Our controller and UART0 header also
-share HBS ground. The fitted signal isolators therefore do not establish
-whole-board galvanic isolation in this power configuration. Our X10A interface
-has a separate ground domain.
+Greg fits two HBS signal isolators, listed as C428882 in his
+[assembly BOM](https://github.com/gregdavill/daikin-esp/blob/main/pcb/hb-bob/BOM-hb-bob-r1p0.csv).
+With his controller powered through VRAW/GND, tracing the two reference
+schematics shows a shared controller/HBS return. Our HBS GPIOs connect
+directly and share GND with P1/P2; X10A has a separate ground domain.
 
-Both designs leave native USB unconnected. Transmit enable also matches:
-GPIO drives the isolator directly, with a **20 kΩ input pull-up**; LOW enables
-transmission.
+Both designs leave native USB unconnected. Both use a 20 kΩ transmit-enable
+pull-up and active-low control. Greg drives an isolator input; our GPIO0
+drives U2 RST directly.
 
 ## P1/P2 circuit differences
 
@@ -91,16 +89,14 @@ Manufacturer sources: [CA-IF42088](docs/lcsc/CA-IF42088.pdf),
 
 ### 4. HBS signal isolators and grounds
 
-The two CA-IS3720HS devices match Greg's fitted arrangement. U5 carries
-DIN and RST toward the transceiver; U6 returns DOUT. Their separate supply pins
-both use buck-derived 3.3 V, with JP1 switching the controller side. Greg uses
-VCC on the HBS side. The
-HIGH-default variant needs a valid receiving supply. U5 connects directly
-to U2 DIN/RST; there is no added buffer or supply supervisor. [Isolator datasheet](docs/lcsc/CA-IS3720.pdf).
-
-Their presence does not remove the shared power-return connection described
-above. Full controller-to-HBS isolation would require a different power and
-ground architecture; adding more signal isolators alone would not achieve it.
+Greg uses two CA-IS3720HS devices for DIN, RST and DOUT. Our GPIO1/GPIO0
+connect directly to U2 DIN/RST; GPIO6 reads open-drain DOUT through a
+4.7 kΩ pull-up to switched +3V3. R11 holds RST HIGH while that rail is valid.
+The direct interface has no isolator default-output behavior when the
+controller loses power. JP1 switches its supply without disconnecting GPIOs.
+Full controller-to-HBS isolation would require isolated power and separate
+grounds in addition to signal isolation. X10A retains its separate UART
+isolation circuit and functional-isolation layout rules.
 
 ### 5. Buck converter
 
@@ -169,7 +165,7 @@ J3's 3.3 V pin is a reference. There is no automatic DTR/RTS reset circuit.
 The programming ground shares HBS ground, so this header does not isolate a
 connected computer. J3 also provides GND and controller +3V3 probe access,
 so separate ground/controller-supply pads are omitted. TP1 provides access
-to the buck output before JP1; TP2 exposes HBS receive after U6. See the [programming procedure](docs/esp32-c6/esp32-c6-mini-1.md).
+to the buck output before JP1; TP2 exposes U2 DOUT at the ESP32 receive input. See the [programming procedure](docs/esp32-c6/esp32-c6-mini-1.md).
 
 ### 12. Rectifier
 
@@ -295,18 +291,13 @@ our intended termination timing.
 
 ### 19. Transmit-enable path and pull-up
 
-GPIO0 drives U5 pin 3 directly. R11 is **20 kΩ**, matching Greg's input
-pull-up value, using our 0805 selection C4328. LOW enables the
-transmitter; HIGH disables it. Initialize the GPIO output latch HIGH before
-enabling its output.
-
-At 3.3 V, the resistor draws approximately **165 µA while the GPIO is LOW**,
-compared with 330 µA for 10 kΩ. It provides the default HIGH when the GPIO
-is high impedance. Using the isolator's 20 µA input-leakage limit alone,
-20 kΩ gives a 0.4 V drop, leaving about 2.9 V at nominal supply, above its
-2.0 V HIGH-input requirement. This is a nominal-supply leakage check, not a
-complete power-sequencing or noise-margin test.
-[Isolator electrical specifications](docs/lcsc/CA-IS3720.pdf).
+GPIO0 drives U2 RST (pin 3) directly. R11 is 20 kΩ, matching Greg's
+pull-up value but serving the transceiver input directly. LOW enables TX;
+HIGH disables it. Initialize the GPIO output latch HIGH before enabling its
+output. At 3.3 V the pull-up supplies approximately 165 µA while GPIO0 is LOW.
+Its reset-time HIGH bias requires valid +3V3. JP1 opens controller power;
+it does not disconnect the GPIOs or guarantee a disabled transmitter.
+Power sequencing, input leakage and noise margins require bench verification.
 
 Current control requirements are recorded in [software notes](software/SOFT.md);
 no firmware implementation is currently included in this repository.

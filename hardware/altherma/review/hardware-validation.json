@@ -10,23 +10,20 @@
     "barrier_crossing_components": [
       "U4"
     ],
-    "fitted_references": 66,
-    "purchasing_lines": 33,
+    "fitted_references": 59,
+    "purchasing_lines": 32,
     "programming": "J3 UART0, 3.3 V logic",
     "controller_power": "P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect",
-    "hbs_signal_isolators": [
-      "U5",
-      "U6"
-    ],
-    "hbs_isolator_default_output": "HIGH when the receiving supply is valid",
-    "hbs_drive_guard": "none; U5 directly drives U2 DIN/RST",
-    "hbs_external_logic_supply": "+3V3_BUCK; controller side +3V3 after JP1",
-    "hbs_transmit_enable": "GPIO0 directly to U5.3; active LOW; R11=20k pull-up",
+    "hbs_signal_isolators": [],
+    "hbs_logic": "direct GPIO; DOUT open-drain with R10 pull-up to +3V3",
+    "hbs_drive_guard": "none; GPIOs directly drive U2 DIN/RST",
+    "hbs_external_logic_supply": "+3V3 pull-ups after JP1; shared GND",
+    "hbs_transmit_enable": "GPIO0 directly to U2.3; active LOW; R11=20k pull-up",
     "hbs_whole_board_galvanic_isolation": false,
     "shared_power_return": "GND",
     "test_points": {
       "TP1": "+3V3_BUCK before JP1",
-      "TP2": "P1P2_RX after U6"
+      "TP2": "P1P2_RX directly from U2 DOUT"
     },
     "supply_probe_access": "J3.1 GND; J3.4 +3V3 after JP1",
     "buck_converter": {
@@ -38,7 +35,7 @@
           "rated_V": 50.0,
           "dielectric": "X7R"
         },
-        "C26": {
+        "C22": {
           "nominal_uF": 0.1,
           "rated_V": 50.0,
           "dielectric": "X7R"

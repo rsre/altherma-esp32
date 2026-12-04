@@ -5,7 +5,7 @@ Targeting a Daikin D6V7 through its P1/P2 and X10A interfaces.
 ## Features
 
 - ESP32-C6-MINI-1-H8 with 8 MB flash for control, with UART firmware installation and onboard 3.3 V regulation.
-- Uses the Chipanalog CA-IF42088 HBS transceiver and two fitted CA-IS3720HS signal isolators, following Greg Davill's arrangement. The P1/P2 power supply retains a shared ground.
+- Uses the Chipanalog CA-IF42088 HBS transceiver with direct 3.3 V ESP32 GPIO connections. P1/P2 logic and power share a ground.
 - Every fitted PCB component has an [LCSC ordering code](hardware/altherma/SOURCING.md).
 - Connects also on port X10A for extra information.
 

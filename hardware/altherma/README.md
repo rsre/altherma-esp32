@@ -3,7 +3,7 @@
 The selected family is **D6V7**.
 
 The schematic contains logical blocks for the controller, P1/P2 and bus power,
-isolated X10A and HBS signal isolators.
+isolated X10A and direct HBS GPIO signaling.
 
 Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 
@@ -11,7 +11,7 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 
 - `review/schematic.pdf`: the current consolidated sheet.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 33 grouped LCSC purchasing lines for 66 fitted references.
+- `review/lcsc-bom.csv`: 32 grouped LCSC purchasing lines for 59 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
@@ -22,9 +22,10 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints.
 - `design.json`: input to the board placement script.
 
-The saved PCB has 12 DRC errors, 2 warnings and 2 unrouted connections at
-R17/C21 on +3V3. Open findings include X10A isolation clearances, the H1
-antenna/courtyard overlap and C21's ground thermal. Schematic parity and ERC
+The saved PCB has 12 DRC errors, 2 warnings and 5 unrouted connections,
+including the three direct HBS signal paths and existing +3V3 gaps at R16/C17.
+Open findings include X10A isolation clearances, the H1 antenna/courtyard
+overlap and C17's ground thermal. Schematic parity and ERC
 pass; [review/drc.json](review/drc.json) records the current layout findings.
 
 ## Circuit
@@ -35,15 +36,16 @@ A separate AP63203 buck converts VRAW directly to 3.3 V. The transceiver's inter
 supplies its own circuit; it is not the ESP32 power source.
 C8 is a general-purpose 330 µF / 35 V aluminium electrolytic reservoir on
 VRAW. C11 is the local 10 µF ceramic input bypass for the buck converter.
-C26 is a parallel 100 nF / 50 V X7R MLCC between C11 and U3, beside the
+C22 is a parallel 100 nF / 50 V X7R MLCC between C11 and U3, beside the
 regulator's VIN/GND pins, for high-frequency input bypassing.
 L1 is a 3.9 µH MNR4030T3R9MT shielded inductor in a 4 × 4 mm body,
 matching the AP63203 recommended nominal inductance. See
 [sourcing notes](SOURCING.md) for maximum resistance and current/thermal limits.
 
-U5/U6 CA-IS3720HS devices carry DIN, RST and DOUT, matching Greg Davill's
-fitted two-isolator arrangement. U5 directly drives U2 DIN/RST; U6 returns
-receive data at 3.3 V.
+GPIO1 connects directly to U2 DIN (pin 2), GPIO6 reads U2's open-drain
+DOUT (pin 1), and GPIO0 drives U2 RST (pin 3). R10 = 4.7 kΩ pulls DOUT
+up to +3V3; R12 = 10 kΩ biases DIN HIGH and R11 = 20 kΩ biases RST HIGH.
+All three pull-ups use the switched controller rail and share GND.
 **LOW enables transmission; HIGH disables it.** Initialize GPIO0 HIGH before
 enabling its output.
 
@@ -52,12 +54,6 @@ Chipanalog section 11.1 specifies TVS protection with series
 rail clamps.
 C10 is **22 µF / 25 V in 1210** to leave effective-capacitance
 margin for the VCC reservoir.
-
-The two CA-IS3720HS parts have separate supply pins for switched +3V3 and
-+3V3_BUCK, with C15-C18 providing local bypassing. Both sides use `GND`:
-the P1/P2 controller power path joins their returns. They therefore
-do not provide complete galvanic isolation of the ESP32 or UART header from
-the bus.
 
 X10A is an **isolated UART data interface**. J2 pin 1 supplies the Daikin
 side of **ISO6721BDR**, its decoupling and RX pull-up only. The controller
@@ -68,15 +64,17 @@ path connects X10A to the controller supply. The isolator translates between
 
 U3 AP63203WU-7 supplies `+3V3_BUCK` directly from VRAW. Removing
 JP1 disconnects controller power; U3 feedback and C13/C14 remain connected
-before the jumper, as do the HBS-side U5/U6 supplies. C24 provides local
-22 µF decoupling on the switched rail.
+before the jumper. C20 provides local
+22 µF decoupling on the switched rail. JP1 switches controller power; the
+HBS signal pins remain connected. R11 disables TX during reset while +3V3
+is valid; opening JP1 does not guarantee a disabled transmitter.
 
 Both 3.3 V rails, HBS_VRAW and HBS_VCC use 25 mil (0.635 mm) main feeds and
 10 mil (0.254 mm) distribution branches or short fine-pitch escapes at U2.
 The `Power` netclass supplies the main-route defaults. HBS_VRAW uses a
 bottom-layer feed to C8 through paired 0.6 mm / 0.3 mm vias. The local buck
-connections use traces and local copper zones. U3 pin 4 and C11/C26 ground
-pads use solid plane connections; C26 sits closer to U3 than the 10 µF C11.
+connections use traces and local copper zones. U3 pin 4 and C11/C22 ground
+pads use solid plane connections; C22 sits closer to U3 than the 10 µF C11.
 HBS_VCC connects U2 pin 17 to C9/C10 and R6, with a short 10 mil escape
 before the 25 mil local distribution path.
 The ESP32 feed uses the front layer with a short bottom-layer hop around the
@@ -84,7 +82,7 @@ reset-capacitor pads; each transition has two 1.0 mm / 0.65 mm vias and nearby
 ground returns. U3's feedback senses the output before JP1 through a separate
 0.2 mm trace mainly on the bottom layer, with two 0.6 mm / 0.3 mm transition
 vias. Twelve ground-stitching vias surround the module's ground lands,
-with local ground vias for C22/C23 and solid ground connections for C22/C23/C24.
+with local ground vias for C18/C19 and solid ground connections for C18/C19/C20.
 See [Espressif's power-layout guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html#power-supply).
 
 The P1/P2 connector input network uses 25 mil main feeds through J1, the
@@ -119,7 +117,7 @@ separate ground domain with 3 mm functional clearance and copper exclusions.
 | Point | Connection | Purpose |
 | --- | --- | --- |
 | TP1 | +3V3_BUCK, before JP1 | Check the buck output independently of the controller, including with JP1 open |
-| TP2 | P1P2_RX, after U6 | Inspect the HBS receive pulses delivered to the ESP32 |
+| TP2 | P1P2_RX, directly from U2 DOUT | Inspect U2 DOUT and the ESP32 receive input |
 
 J3 pin 1 provides controller/HBS GND and pin 4 provides +3V3 after JP1.
 
@@ -129,7 +127,7 @@ J3 pin 1 provides controller/HBS GND and pin 4 provides +3V3 after JP1.
 | --- | --- |
 | 1 | P1/P2 transmit (module pad 13) |
 | 6 | P1/P2 receive (module pad 15) |
-| 0 | P1/P2 enable (module pad 12): active LOW, directly drives U5 pin 3; R11 pulls up to 3.3 V; initialize HIGH |
+| 0 | P1/P2 enable (module pad 12): active LOW, directly drives U2 RST (pin 3); R11 pulls up to 3.3 V; initialize HIGH |
 | 18 | X10A transmit |
 | 19 | X10A receive |
 | 3 / 7 | Unused |
@@ -152,7 +150,7 @@ UART symbols. Firmware protocol support for the exact unit must be confirmed.
   adapted from Espressif's reference; P1/P2 supplies the controller and J3
   provides UART firmware installation.
 - [LCSC sourcing notes and manufacturer PDFs](SOURCING.md): CA-IF42088,
-  AP63203, CA-IS3720HS, ISO6721, the inductor,
+  AP63203, ISO6721, the inductor,
   connectors, switches and passives.
 - [AP63203 datasheet](../../docs/lcsc/AP63203.pdf),
   3.3 V fixed-output circuit and inductor/output-capacitor selection.

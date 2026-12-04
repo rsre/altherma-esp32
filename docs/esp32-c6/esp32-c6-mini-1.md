@@ -31,10 +31,10 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 | --- | --- | --- |
 | 3 | 3V3 | +3V3 input; **never 5 V** |
 | 8 | EN | ESP_EN; 10 kΩ pull-up, 1 µF delay, SW1 reset |
-| 12 | GPIO0 | P1P2_ENABLE; directly drives U5 pin 3; LOW enables TX, HIGH disables; R11 pull-up |
-| 13 | GPIO1 | P1P2_TX to U5 |
+| 12 | GPIO0 | P1P2_ENABLE; directly drives U2 RST pin 3; LOW enables TX, HIGH disables; R11 pull-up |
+| 13 | GPIO1 | P1P2_TX directly to U2 DIN pin 2 |
 | 6 | GPIO3 | Unused; marked unconnected |
-| 15 | GPIO6 | P1P2_RX from U6 |
+| 15 | GPIO6 | P1P2_RX directly from U2 DOUT pin 1 |
 | 16 | GPIO7 | Unused |
 | 17 | GPIO12 | Unused; marked unconnected |
 | 18 | GPIO13 | Unused; marked unconnected |
@@ -57,14 +57,15 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 The P1/P2-derived AP63203 buck supplies +3V3_BUCK directly. JP1 connects
 that rail to +3V3. Feedback and the two 22 µF output capacitors remain before
 JP1, so opening the jumper disconnects the controller without opening feedback.
-C24 provides 22 µF local decoupling on +3V3.
-U5/U6 CA-IS3720HS carry HBS logic between switched +3V3 and +3V3_BUCK.
-U5 drives U2 DIN/RST directly.
+C20 provides 22 µF local decoupling on +3V3.
+GPIO1 directly drives U2 DIN; GPIO6 reads U2's open-drain DOUT with the
+R10 4.7 kΩ pull-up to +3V3. R12 biases DIN HIGH. GPIO0 directly drives U2
+RST: LOW enables TX, HIGH disables it. Initialize its output latch HIGH
+before enabling the GPIO output. R11 is a 20 kΩ pull-up to +3V3 and disables
+TX while GPIO0 is high impedance and +3V3 is valid. JP1 switches controller
+power without disconnecting the signal pins; it does not guarantee TX disable.
 VCC supplies only transceiver-local capacitors and receiver-threshold bias.
-Their grounds are joined by the P1/P2 power return; the ESP32 is not
-galvanically isolated from P1/P2. GPIO0 directly drives U5: LOW enables TX,
-HIGH disables it. Initialize the output latch HIGH before enabling the output;
-R11 is a 20 kΩ pull-up to 3.3 V and disables TX while GPIO0 is high impedance.
+P1/P2 logic shares GND with the ESP32 and UART header.
 Firmware must use this active-low convention.
 X10A retains its separate UART isolation. J3 shares controller/P1/P2 ground. Use an isolated UART adapter when the programming
 computer needs to remain isolated from that ground.
@@ -91,7 +92,7 @@ current board and DRC report before fabrication.
 
 The carrier uses 25 mil main 3.3 V feeds and 10 mil power branches. Its short
 main-feed layer hop uses paired vias at each transition. Twelve ground vias
-stitch the module's ground-land region to both ground pours; C22/C23 have
+stitch the module's ground-land region to both ground pours; C18/C19 have
 nearby ground vias. The [hardware notes](../../hardware/altherma/README.md)
 describe the supply routing and regulator sense connection.
 

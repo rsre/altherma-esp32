@@ -196,8 +196,6 @@ def setup_libraries():
     custom('CA_IF42088', [(n, *hbspins[n]) for n in left], [(n, *hbspins[n]) for n in right],
            'CA_IF42088_QFN24', 'https://www.lcsc.com/datasheet/C39673499.pdf',
            'CA-IF42088; QFN24 4x4mm; DTA pin 24; exposed pad numbered 25 locally')
-    from hbs_isolators import setup_symbols
-    setup_symbols(custom)
 
     from logo_footprint import NAME as LOGO_NAME, make_footprint
     footprints[LOGO_NAME]=make_footprint()
@@ -309,7 +307,7 @@ def make_circuit():
     p=Sheet('p1p2','P1/P2 transceiver and bus power',2)
     x=Sheet('x10a','Isolated X10A UART',3)
     h=Sheet('hbs','HBS digital signal interface',4)
-    from hbs_isolators import populate as populate_hbs
+    from hbs_interface import populate as populate_hbs
     populate_hbs(h)
 
     from c6_controller import populate
@@ -327,7 +325,7 @@ def make_circuit():
     p.add('D5','TVS','SMBJ16A','SMB',{'1':'BUS_POS','2':'BUS_NEG'},177.8,53.34,76,88,90)
     p.add('R1','R','1R 1% pulse-rated','R1206',{'1':'BUS_POS','2':'HBS_HP'},177.8,78.74,76,94)
     p.add('U2','CA_IF42088','CA-IF42088','CA_IF42088_QFN24',
-          {'1':'HBS_DOUT','2':'HBS_DIN','3':'HBS_RST','4':'HBS_CAPN','5':'HBS_HNA',
+          {'1':'P1P2_RX','2':'P1P2_TX','3':'P1P2_ENABLE','4':'HBS_CAPN','5':'HBS_HNA',
            '7':'HBS_BIO','8':'BUS_NEG','9':'GND','10':'HBS_HP','11':'HBS_AIO',
            '12':'HBS_TERM','14':'HBS_HPA','15':'HBS_CAPP','16':'GND','17':'HBS_VCC',
            '18':'HBS_VRAW','19':'HBS_VRAW','20':'GND','21':'HBS_TVL','22':'HBS_TVT',
@@ -363,13 +361,13 @@ def make_circuit():
           {'1':'+3V3_BUCK','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
         ('C11','C','10uF 50V X7R','C1210','HBS_VRAW','GND',119.38,224.79,92,124),
-        ('C26','C','100nF 50V X7R','C0805','HBS_VRAW','GND',144.78,224.79,98,126),
+        ('C22','C','100nF 50V X7R','C0805','HBS_VRAW','GND',144.78,224.79,98,126),
         ('C12','C','100nF 50V X7R','C0603','BUCK_BST','BUCK_SW',160.02,224.79,97,122),
         ('L1','L','3.9uH MNR4030T3R9MT','L_MNR4030','BUCK_SW','+3V3_BUCK',200.66,224.79,103,126),
         ('C13','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',241.3,224.79,104,132),
         ('C14','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',281.94,224.79,109,132),
     ]: p.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nGPIO0 drives U5 directly: LOW enables TX; HIGH or high-impedance disables TX through R11.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
+    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nGPIO0 drives U2 RST directly: LOW enables TX; HIGH or high-impedance disables TX through R11.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)
     p.add('#FLG04','FLAG','PWR_FLAG','',{'1':'HBS_HP'},388.62,224.79,0,0,bom=False)
 
@@ -380,11 +378,11 @@ def make_circuit():
           {'1':'X10A_5V','2':'DAIKIN_RX','3':'DAIKIN_TX','4':'X10A_GND',
            '5':'GND','6':'X10A_RX','7':'X10A_TX','8':'+3V3'},152.4,152.4,89,76)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
-        ('C19','C','10uF 16V','C0805','X10A_5V','X10A_GND',40.64,203.2,68,62),
-        ('C20','C','100nF 16V','C0805','X10A_5V','X10A_GND',91.44,203.2,83,76),
-        ('C21','C','100nF 16V','C0805','+3V3','GND',193.04,203.2,95,76),
-        ('R16','R','10k 1%','R0805','X10A_5V','DAIKIN_TX',243.84,203.2,78,78),
-        ('R17','R','10k 1%','R0805','+3V3','X10A_TX',294.64,203.2,99,72),
+        ('C15','C','10uF 16V','C0805','X10A_5V','X10A_GND',40.64,203.2,68,62),
+        ('C16','C','100nF 16V','C0805','X10A_5V','X10A_GND',91.44,203.2,83,76),
+        ('C17','C','100nF 16V','C0805','+3V3','GND',193.04,203.2,95,76),
+        ('R15','R','10k 1%','R0805','X10A_5V','DAIKIN_TX',243.84,203.2,78,78),
+        ('R16','R','10k 1%','R0805','+3V3','X10A_TX',294.64,203.2,99,72),
     ]: x.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
     x.note('ISO6721BDR: default HIGH (UART idle) when the opposite side loses power.\nX10A pin 1 supplies only the Daikin-side isolator and its pull-up.\nNo power crosses the isolation barrier to the ESP32 supply.\nThe controller-side isolator uses the P1/P2-derived 3.3V rail.',270,75,1.2)
     x.note('ISOLATION: keep copper and test equipment grounds apart across the marked barrier.\nFunctional isolation for X10A; no mains switching on this PCB.',30,249,1.3)
@@ -402,7 +400,7 @@ def make_circuit():
         'C9':(94,103),'C10':(94,99),'R5':(86,116),'R9':(94,106),
         'R10':(120,102),'R11':(99,73),'R12':(120,110),
         'R14':(99,114),
-        'U3':(101,126),'C11':(95,124),'C26':(98,127),'C12':(100,121),'L1':(108,126),
+        'U3':(101,126),'C11':(95,124),'C22':(98,127),'C12':(100,121),'L1':(108,126),
         'C13':(106,133),'C14':(113,133),
         'TP1':(115,86),'TP2':(103,99),
     }
