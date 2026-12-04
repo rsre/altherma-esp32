@@ -41,7 +41,7 @@ REFERENCE_STYLES = {
     'JST_EH_5': ReferenceStyle(.8, .6, .1, x=5, y=1.6),
     'TP1': ReferenceStyle(.5, .4, .08, y=-1.55),
     'M3': ReferenceStyle(.8, .6, .1, y=2.4),
-    'RS_Logo_12mm_SilkScreen': ReferenceStyle(.8, .6, .1),
+    'RS_Logo_6mm_SilkScreen': ReferenceStyle(.8, .6, .1),
 }
 
 

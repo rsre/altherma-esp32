@@ -6,6 +6,22 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Reduce the RS logo uniformly to half width and half height: 12 mm to 6 mm
+  nominal height, with visible artwork changing from 11.256 × 11.9976 mm to
+  5.628 × 5.9988 mm. Scale its filled silkscreen contours, stroke and
+  courtyard about the footprint origin, retaining its angle and UUIDs.
+  Include the subsequently saved LOGO1 placement and manual H2,
+  footprint-geometry, ground-fill and board-outline edits; retain all copper
+  routing and component values.
+- Use RS_Logo_6mm_SilkScreen in the library, reference style and generator.
+  Update the logo-placement helper to accept existing size variants, and
+  replace the 12 mm library footprint and footprint preview with 6 mm files.
+  Refresh routing export and PCB previews. No component purchases change.
+- Verify exact 0.5 artwork scaling and agreement with the SVG generator;
+  schematic parity passes. DRC retains the saved board's 22 errors,
+  2 warnings and two unrouted connections, including its pre-existing
+  malformed outline and copper-to-edge findings; no new violations appear.
+
 - Save manual +3V3 distribution rerouting and revised layer-transition vias,
   including two additional 0.6 mm / 0.3 mm vias. Include the latest saved
   P1P2_TX, P1P2_RX and P1P2_ENABLE routing edits, ground-fill update and H2

@@ -19,13 +19,13 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
   P1/P2 protection connectivity and a deliberately failing
   X10A (1.8 mm) clearance control.
 - PCB SVG/PNG previews in `review/` show the current component placement.
-- `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints.
+- `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints. The RS logo uses a 6 mm nominal height.
 - `design.json`: input to the board placement script.
 
-The saved PCB has 5 DRC layout errors involving H2: antenna exclusion,
-courtyard overlaps with U1/C14/J3 and a plated-hole/courtyard conflict.
-Two connections remain unrouted: ESP_EN at U1 pin 8 and HBS_VCC at R6 pad 1.
-ERC, schematic parity and hardware connectivity pass;
+The saved PCB has 22 DRC layout errors and 2 warnings, including a malformed
+outline, copper-to-edge clearances, keepout/courtyard conflicts and silkscreen
+edge clearance. Two connections remain unrouted: ESP_EN at U1 pin 8 and
+HBS_VCC at R6 pad 1. ERC, schematic parity and hardware connectivity pass;
 [review/drc.json](review/drc.json) records the current layout findings.
 
 ## Circuit

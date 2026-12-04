@@ -73,7 +73,7 @@ connected directly inward to its exposed ground pad.
 
 ### Logo maintenance
 
-The normal design and board generators include `Altherma:RS_Logo_12mm_SilkScreen`.
+The normal design and board generators include `Altherma:RS_Logo_6mm_SilkScreen`.
 To regenerate just the logo and update its footprint on the existing routed PCB,
 run this with KiCad's Python:
 

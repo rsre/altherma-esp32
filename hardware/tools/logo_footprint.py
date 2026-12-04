@@ -18,10 +18,10 @@ from sexpr import Atom as A, dump, parse
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'hardware/altherma'
 SOURCE=ROOT/'extra/RS.svg'
-NAME='RS_Logo_12mm_SilkScreen'
-HEIGHT=12.0
+NAME='RS_Logo_6mm_SilkScreen'
+HEIGHT=6.0
 POSITION=(170.0,55.0)
-TOLERANCE=.008  # Maximum curve-to-chord deviation in millimetres.
+TOLERANCE=.004  # Maximum curve-to-chord deviation in millimetres.
 
 
 def midpoint(a,b):
@@ -97,21 +97,22 @@ def make_footprint():
     xs=[x for poly in polygons for x,y in poly]; ys=[y for poly in polygons for x,y in poly]
     cx,cy=(min(xs)+max(xs))/2,(min(ys)+max(ys))/2
     footprint=parse(f'''(footprint "{NAME}" (version 20260206) (generator "pcbnew")
-      (layer "F.Cu") (descr "RS logo from extra/RS.svg; 12mm nominal height; filled front silkscreen")
+      (layer "F.Cu") (descr "RS logo from extra/RS.svg; {HEIGHT:g}mm nominal height; filled front silkscreen")
       (tags "logo RS silkscreen")
-      (property "Reference" "REF**" (at 0 -7 0) (layer "F.SilkS") (hide yes)
+      (property "Reference" "REF**" (at 0 {-HEIGHT*7/12:g} 0) (layer "F.SilkS") (hide yes)
         (effects (font (size 1 1) (thickness 0.15))))
-      (property "Value" "{NAME}" (at 0 7 0) (layer "F.Fab") (hide yes)
+      (property "Value" "{NAME}" (at 0 {HEIGHT*7/12:g} 0) (layer "F.Fab") (hide yes)
         (effects (font (size 1 1) (thickness 0.15))))
       (attr board_only exclude_from_pos_files exclude_from_bom))''')
     for polygon in polygons:
         vertices=[[A('xy'),A(f'{(x-cx)*scale:.6f}'),A(f'{(y-cy)*scale:.6f}')] for x,y in polygon]
         footprint.append([A('fp_poly'),[A('pts'),*vertices],
-            parse('(stroke (width 0.01) (type solid))'),parse('(fill yes)'),parse('(layer "F.SilkS")')])
+            parse(f'(stroke (width {HEIGHT/1200:g}) (type solid))'),parse('(fill yes)'),parse('(layer "F.SilkS")')])
     left,right=(min(xs)-cx)*scale,(max(xs)-cx)*scale
     top,bottom=(min(ys)-cy)*scale,(max(ys)-cy)*scale
-    footprint.append(parse(f'''(fp_rect (start {left-.25:.6f} {top-.25:.6f})
-      (end {right+.25:.6f} {bottom+.25:.6f}) (stroke (width 0.05) (type solid))
+    margin=HEIGHT/48
+    footprint.append(parse(f'''(fp_rect (start {left-margin:.6f} {top-margin:.6f})
+      (end {right+margin:.6f} {bottom+margin:.6f}) (stroke (width 0.05) (type solid))
       (fill none) (layer "F.CrtYd"))'''))
     from footprint_references import apply_to_library
     apply_to_library(footprint)
@@ -131,7 +132,7 @@ def add_logo(board):
     if logo is None: raise RuntimeError('Generate the RS footprint before placing it')
     existing=next((fp for fp in board.GetFootprints() if fp.GetReference()=='LOGO1'),None)
     if existing:
-        if existing.GetFPID().GetLibItemName()!=NAME:
+        if not re.fullmatch(r'RS_Logo_\d+(?:\.\d+)?mm_SilkScreen',str(existing.GetFPID().GetLibItemName())):
             raise RuntimeError('LOGO1 already belongs to a different footprint')
         logo.SetPosition(existing.GetPosition());logo.SetOrientation(existing.GetOrientation())
         logo.SetUuid(existing.m_Uuid)

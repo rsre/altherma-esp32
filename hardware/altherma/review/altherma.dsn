@@ -21,8 +21,8 @@
       )
     )
     (boundary
-      (path pcb 0  152347 -79756  97231.2 -79781.4  97231.2 -40665.4  152248 -40614.6
-            152347 -79756)
+      (path pcb 0  152372 -79806.4  97206.2 -79806.4  97206.2 -40589.6  152372 -40589.6
+            152372 -79806.4)
     )
     (plane HBS_VRAW (polygon F.Cu 0  110327 -56718.2  107533 -56718.2  107533 -49352.2  110327 -49352.2
             110327 -56718.2))
@@ -47,7 +47,7 @@
   (placement
     (component M3
       (place H1 99136.2 -42545 front 0 (PN M3))
-      (place H2 150012.4 -48336.2 front 0 (PN M3))
+      (place H2 149834.6 -43103.8 front 0 (PN M3))
       (place H4 149961.6 -77393.8 front 0 (PN M3))
       (place H3 100050.6 -77012.8 front 0 (PN M3))
     )
@@ -161,8 +161,8 @@
     (component Altherma:Header4
       (place J3 138531.6 -48006 front 90 (PN UART))
     )
-    (component Altherma:RS_Logo_12mm_SilkScreen
-      (place LOGO1 113489.2 -115083.2 front 0 (PN RS_Logo_12mm_SilkScreen))
+    (component Altherma:RS_Logo_6mm_SilkScreen
+      (place LOGO1 100939.6 -59893.2 front 0 (PN RS_Logo_6mm_SilkScreen))
     )
   )
   (library
@@ -990,8 +990,8 @@
       (pin Round[A]Pad_1700.000000_um 3 0 -5080)
       (pin Round[A]Pad_1700.000000_um 4 0 -7620)
     )
-    (image Altherma:RS_Logo_12mm_SilkScreen
-      (outline (polygon signal 0  5873 -6243.8  -5873 -6243.8  -5873 6243.8  5873 6243.8))
+    (image Altherma:RS_Logo_6mm_SilkScreen
+      (outline (polygon signal 0  2934 -3119.4  -2934 -3119.4  -2934 3119.4  2934 3119.4))
     )
     (padstack Round[A]Pad_1700.000000_um
       (shape (circle F.Cu 1700))
