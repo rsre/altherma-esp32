@@ -6,6 +6,15 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Save manual schematic cleanup: move SW1 and its junction, remove the TP2
+  P1P2_RX test-point symbol and stub, and consolidate wires. All retained
+  components, values and pin groups remain electrically unchanged.
+- Refresh the schematic PDF, XML netlist, ERC, PCB parity and hardware-check
+  records. ERC passes. The unchanged PCB retains TP2, producing one extra-
+  footprint parity warning; design metadata/recipes also retain TP2, so the
+  hardware connectivity validator fails pending synchronization. Existing PCB
+  layout findings remain 9 errors, 2 warnings and six unrouted connections.
+
 - Change D5 from MDD SMBJ16A (C2993982) to unidirectional SMBJ24A
   (C123819), keeping its SMB footprint, cathode/anode connections, UUIDs,
   placement and all PCB copper. Update native part fields, recipes, value

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-smbj24a-slzc2wvh/after/altherma.kicad_sch</source>
-    <date>2026-12-04T17:56:16</date>
+    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-schematic-commit-hr9mbp3d/after/altherma.kicad_sch</source>
+    <date>2026-12-04T18:07:55</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1800,30 +1800,6 @@
         </unit>
       </units>
     </comp>
-    <comp ref="TP2">
-      <value>P1P2_RX</value>
-      <footprint>Altherma:TP1</footprint>
-      <fields>
-        <field name="Footprint">Altherma:TP1</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="TP" description="test point"/>
-      <property name="Sheetname" value="altherma"/>
-      <property name="Sheetfile" value="altherma.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>836987a8-34e0-4fb2-83bb-babe358b7881</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
     <comp ref="U1">
       <value>ESP32-C6-MINI-1-H8</value>
       <footprint>Altherma:ESP32_C6_MINI_1</footprint>
@@ -2628,7 +2604,6 @@
     </net>
     <net code="34" name="P1P2_RX" class="Default">
       <node ref="R10" pin="2" pintype="passive"/>
-      <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="15" pinfunction="IO6_15" pintype="bidirectional"/>
       <node ref="U2" pin="1" pinfunction="DOUT_1" pintype="open_collector"/>
     </net>

@@ -25,8 +25,11 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 The saved PCB has 9 DRC errors, 2 warnings and 6 unrouted connections,
 including the direct HBS signal paths, TP2 and existing +3V3 gaps at R16/C15.
 Open findings include X10A isolation clearances, the H1 antenna/courtyard
-overlap and C15's ground thermal. Schematic parity and ERC
-pass; [review/drc.json](review/drc.json) records the current layout findings.
+overlap and C15's ground thermal. ERC passes. The schematic has TP1 only;
+TP2 remains on the PCB and in the generator metadata, producing one extra-
+footprint parity warning and a failing hardware connectivity check pending
+synchronization. [review/drc.json](review/drc.json) records the current layout
+and parity findings.
 
 ## Circuit
 
