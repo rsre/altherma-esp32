@@ -57,7 +57,10 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 The P1/P2-derived AP63203 buck supplies +3V3_BUCK directly. JP1 connects
 that rail to +3V3. Feedback and the two 22 µF output capacitors remain before
 JP1, so opening the jumper disconnects the controller without opening feedback.
-C18 provides 22 µF local decoupling on +3V3.
+C16 (100 nF) and C17 (22 µF) provide external supply decoupling, matching
+[Figure 9-1 of the module datasheet, page 40](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf#page=40).
+JP1 is a normally closed copper bridge: cut to disconnect power and solder
+to reconnect.
 GPIO1 directly drives U2 DIN; GPIO6 reads U2's open-drain DOUT with the
 R10 4.7 kΩ pull-up to +3V3. R12 biases DIN HIGH. GPIO0 directly drives U2
 RST: LOW enables TX, HIGH disables it. Initialize its output latch HIGH
@@ -74,7 +77,7 @@ computer needs to remain isolated from that ground.
   Hold BOOT, tap RESET, then release BOOT to force ROM download mode.
 - **J3**: 1 GND, 2 ESP TX/GPIO16, 3 ESP RX/GPIO17, 4 +3V3 reference.
   Cross TX/RX to a **3.3 V logic** USB-UART adapter. Power the board through
-  P1/P2 with JP1 fitted; leave the adapter's power output disconnected.
+  P1/P2 with JP1 closed; leave the adapter's power output disconnected.
   J3 has no DTR/RTS automatic-reset circuit; use the buttons for recovery.
 - Firmware must target ESP32-C6 and configure 8 MB flash with a matching
   partition table to use the full capacity. GPIO20/21/22 are unconnected;
@@ -92,8 +95,8 @@ current board and DRC report before fabrication.
 
 The carrier uses 25 mil main 3.3 V feeds and 10 mil power branches. Its short
 main-feed layer hop uses paired vias at each transition. Twelve ground vias
-stitch the module's ground-land region to both ground pours; C16/C17 have
-nearby ground vias. The [hardware notes](../../hardware/altherma/README.md)
+stitch the module's ground-land region to both ground pours; C16 has
+a nearby ground via and C17 has a solid ground connection. The [hardware notes](../../hardware/altherma/README.md)
 describe the supply routing and regulator sense connection.
 
 GND and X10A_GND are separate domains with a 3 mm functional-isolation

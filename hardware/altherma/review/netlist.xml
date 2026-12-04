@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-schematic-commit-hr9mbp3d/after/altherma.kicad_sch</source>
-    <date>2026-12-04T18:07:55</date>
+    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-remove-c17-opnpgl8r/after/altherma.kicad_sch</source>
+    <date>2026-12-04T19:07:55</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -553,39 +553,6 @@
       </units>
     </comp>
     <comp ref="C17">
-      <value>10uF 16V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156</datasheet>
-      <fields>
-        <field name="Manufacturer">Taiyo Yuden</field>
-        <field name="MPN">EMK212BB7106KG-T</field>
-        <field name="LCSC">C2182156</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2182156.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Taiyo Yuden"/>
-      <property name="MPN" value="EMK212BB7106KG-T"/>
-      <property name="LCSC" value="C2182156"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2182156.html"/>
-      <property name="Sheetname" value="altherma"/>
-      <property name="Sheetfile" value="altherma.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>7f790d7e-3d3c-595f-b4b0-220d2862571c</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C18">
       <value>22uF 25V X7R</value>
       <footprint>Altherma:C1210</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
@@ -618,7 +585,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C19">
+    <comp ref="C18">
       <value>1uF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</datasheet>
@@ -651,7 +618,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C20">
+    <comp ref="C19">
       <value>100nF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
@@ -1021,28 +988,21 @@
     </comp>
     <comp ref="JP1">
       <value>DAIKIN POWER ENABLE</value>
-      <footprint>Altherma:Header2</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/c97166a9fa81fc94cb289f4b496e4403.pdf?productCode=C124375</datasheet>
+      <footprint>Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm</footprint>
+      <description>Solder Jumper, 2-pole, closed/bridged</description>
       <fields>
-        <field name="Manufacturer">Ckmtw</field>
-        <field name="MPN">B-2100S02P-A110</field>
-        <field name="LCSC">C124375</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C124375.html</field>
-        <field name="Footprint">Altherma:Header2</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/c97166a9fa81fc94cb289f4b496e4403.pdf?productCode=C124375</field>
-        <field name="Description"/>
+        <field name="Footprint">Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Solder Jumper, 2-pole, closed/bridged</field>
       </fields>
-      <libsource lib="Altherma" part="J2" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="Manufacturer" value="Ckmtw"/>
-      <property name="MPN" value="B-2100S02P-A110"/>
-      <property name="LCSC" value="C124375"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C124375.html"/>
+      <libsource lib="Jumper" part="SolderJumper_2_Bridged" description="Solder Jumper, 2-pole, closed/bridged"/>
       <property name="Sheetname" value="altherma"/>
       <property name="Sheetfile" value="altherma.kicad_sch"/>
-      <property name="ki_keywords" value="connector"/>
-      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="solder jumper SPST"/>
+      <property name="ki_fp_filters" value="SolderJumper*Bridged*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0845257f-f5af-52ee-adfb-b8d93f054859</tstamps>
+      <tstamps>de1e735f-5962-4044-92f5-de0cfcee1b68</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1776,30 +1736,6 @@
         </unit>
       </units>
     </comp>
-    <comp ref="TP1">
-      <value>+3V3_BUCK</value>
-      <footprint>Altherma:TP1</footprint>
-      <fields>
-        <field name="Footprint">Altherma:TP1</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="TP" description="test point"/>
-      <property name="Sheetname" value="altherma"/>
-      <property name="Sheetfile" value="altherma.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>de1e95a0-a35e-5538-b879-cbc2747ad533</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
     <comp ref="U1">
       <value>ESP32-C6-MINI-1-H8</value>
       <footprint>Altherma:ESP32_C6_MINI_1</footprint>
@@ -2330,23 +2266,6 @@
         <pin num="2" name="2" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Altherma" part="TP">
-      <description>test point</description>
-      <footprints>
-        <fp>Pin*</fp>
-        <fp>Test*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">TP</field>
-        <field name="Value">TestPoint</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description">test point</field>
-      </fields>
-      <pins>
-        <pin num="1" name="1" type="passive"/>
-      </pins>
-    </libpart>
     <libpart lib="Altherma" part="TVS">
       <description>Bidirectional transient-voltage-suppression diode</description>
       <footprints>
@@ -2367,10 +2286,30 @@
         <pin num="2" name="A2" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Jumper" part="SolderJumper_2_Bridged">
+      <description>Solder Jumper, 2-pole, closed/bridged</description>
+      <footprints>
+        <fp>SolderJumper*Bridged*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">SolderJumper_2_Bridged</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Solder Jumper, 2-pole, closed/bridged</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
   </libparts>
   <libraries>
     <library logical="Altherma">
       <uri>${KIPRJMOD}/lib/Altherma.kicad_sym</uri>
+    </library>
+    <library logical="Jumper">
+      <uri>${KICAD10_SYMBOL_DIR}/Jumper.kicad_sym</uri>
     </library>
   </libraries>
   <nets>
@@ -2378,9 +2317,8 @@
       <node ref="C15" pin="1" pintype="passive"/>
       <node ref="C16" pin="1" pintype="passive"/>
       <node ref="C17" pin="1" pintype="passive"/>
-      <node ref="C18" pin="1" pintype="passive"/>
       <node ref="J3" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
-      <node ref="JP1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="JP1" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="R10" pin="1" pintype="passive"/>
       <node ref="R11" pin="1" pintype="passive"/>
       <node ref="R12" pin="1" pintype="passive"/>
@@ -2394,13 +2332,12 @@
     <net code="2" name="+3V3_BUCK" class="Power">
       <node ref="C11" pin="1" pintype="passive"/>
       <node ref="C12" pin="1" pintype="passive"/>
-      <node ref="JP1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="JP1" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U3" pin="1" pinfunction="FB_1" pintype="input"/>
     </net>
     <net code="3" name="ESP_EN" class="Default">
-      <node ref="C19" pin="1" pintype="passive"/>
+      <node ref="C18" pin="1" pintype="passive"/>
       <node ref="R17" pin="2" pintype="passive"/>
       <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="8" pinfunction="EN_8" pintype="input"/>
@@ -2413,7 +2350,6 @@
       <node ref="C17" pin="2" pintype="passive"/>
       <node ref="C18" pin="2" pintype="passive"/>
       <node ref="C19" pin="2" pintype="passive"/>
-      <node ref="C20" pin="2" pintype="passive"/>
       <node ref="C6" pin="2" pintype="passive"/>
       <node ref="C7" pin="2" pintype="passive"/>
       <node ref="C8" pin="2" pintype="passive"/>
@@ -2462,7 +2398,7 @@
       <node ref="U2" pin="17" pinfunction="VCC_17" pintype="power_out"/>
     </net>
     <net code="6" name="HBS_VRAW" class="Power">
-      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="C19" pin="1" pintype="passive"/>
       <node ref="C6" pin="1" pintype="passive"/>
       <node ref="C9" pin="1" pintype="passive"/>
       <node ref="U2" pin="18" pinfunction="VRAW_18" pintype="power_out"/>

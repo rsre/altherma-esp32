@@ -160,12 +160,13 @@ header and test points provide electrical access for diagnosis.
 
 Both designs use UART access rather than connected native USB. J3 and the
 BOOT/RESET buttons provide a convenient installation interface on our board.
-Use 3.3 V logic, cross TX/RX, and power the board through P1/P2 with JP1 fitted;
+Use 3.3 V logic, cross TX/RX, and power the board through P1/P2 with JP1 closed;
 J3's 3.3 V pin is a reference. There is no automatic DTR/RTS reset circuit.
 The programming ground shares HBS ground, so this header does not isolate a
 connected computer. J3 also provides GND and controller +3V3 probe access,
-so separate ground/controller-supply pads are omitted. TP1 provides access
-to the buck output before JP1; TP2 exposes U2 DOUT at the ESP32 receive input. See the [programming procedure](docs/esp32-c6/esp32-c6-mini-1.md).
+so separate test-point pads are omitted. Probe the buck output at C11/C12
+or JP1 pad 1, and U2 DOUT at R10 pad 2. JP1 is a normally closed solder bridge.
+See the [programming procedure](docs/esp32-c6/esp32-c6-mini-1.md).
 
 ### 12. Rectifier
 

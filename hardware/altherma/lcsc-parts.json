@@ -2,7 +2,7 @@
   "schema_version": 1,
   "checked_at": "2026-11-27T23:30:26+00:00",
   "stock_source": "LCSC product-detail __NEXT_DATA__.props.pageProps.webData.overseasStockVO.shipImmediately",
-  "scope": "Daikin controller PCB components only; copper test points, mounting holes and board logo need no component purchase. Cables and mating housings are not included.",
+  "scope": "Daikin controller purchased PCB components only; the JP1 solder bridge, mounting holes and board logo need no component purchase. Cables and mating housings are not included.",
   "parts": [
     {
       "references": [
@@ -301,7 +301,7 @@
         "C14",
         "C15",
         "C16",
-        "C20"
+        "C19"
       ],
       "lcsc": "C49678",
       "manufacturer": "YAGEO",
@@ -354,7 +354,7 @@
       "references": [
         "C5",
         "C7",
-        "C19"
+        "C18"
       ],
       "lcsc": "C126592",
       "manufacturer": "muRata",
@@ -426,8 +426,7 @@
     },
     {
       "references": [
-        "C13",
-        "C17"
+        "C13"
       ],
       "lcsc": "C2182156",
       "manufacturer": "Taiyo Yuden",
@@ -476,7 +475,7 @@
       "references": [
         "C11",
         "C12",
-        "C18",
+        "C17",
         "C8"
       ],
       "lcsc": "C309062",
@@ -497,7 +496,7 @@
       "evidence_sha256": "adddea31843577cc29ebd206ff93e25ddee29ccae9e274e037b7451d180b9b3d",
       "value": "22uF 25V X7R",
       "footprint": "C1210",
-      "note": "22 uF / 25 V X7R in 1210. C13/C14 filter the buck output, C24 bypasses the switched 3.3 V rail, and C10 is the transceiver VCC reservoir. Check effective capacitance at operating bias.",
+      "note": "22 uF / 25 V X7R in 1210. C11/C12 filter the buck output, C17 bypasses the controller rail after JP1, and C8 is the transceiver VCC reservoir. Check effective capacitance at operating bias.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },
@@ -913,41 +912,6 @@
     },
     {
       "references": [
-        "JP1"
-      ],
-      "lcsc": "C124375",
-      "manufacturer": "Ckmtw",
-      "mpn": "B-2100S02P-A110",
-      "package": "Through Hole,P=2.54mm",
-      "url": "https://www.lcsc.com/product-detail/C124375.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/c97166a9fa81fc94cb289f4b496e4403.pdf?productCode=C124375",
-      "stock": 85500,
-      "minimum_order": 20,
-      "order_multiple": 20,
-      "specifications": {
-        "Connector Type": "Through Hole",
-        "Voltage Rating (Max)": "250V",
-        "Contact Material": "Brass",
-        "Number of Rows": "1",
-        "Pitch": "2.54mm",
-        "Circluar Pins/Square Pins": "Square pin",
-        "Current Rating": "3A",
-        "Insulation Height": "2.54mm",
-        "Length of Mating Pin": "6mm",
-        "Number of PINs": "2P",
-        "Operating Temperature": "-40℃~+105℃",
-        "Length of End Connection Pin": "3mm",
-        "Contact Plating": "Gold",
-        "Color": "Black",
-        "Pin Structure": "1x2P",
-        "Row Spacing": "-"
-      },
-      "evidence_sha256": "23e4affdd60ca00acf5a6cd144e2d2a73e5958c56accc7808fb9aac672b2d075",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "references": [
         "SW1",
         "SW2"
       ],
@@ -1013,17 +977,5 @@
       "note": "1k across HBS_AIO/HBS_BIO; 1206, 250mW, 1%."
     }
   ],
-  "accessories": [
-    {
-      "description": "JP1 2.54mm shunt, fit for Daikin-powered operation",
-      "quantity": 1,
-      "lcsc": "C5305",
-      "mpn": "2.54",
-      "manufacturer": "BOOMELE(Boom Precision Elec)",
-      "url": "https://www.lcsc.com/product-detail/C5305.html",
-      "stock": 974600,
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    }
-  ]
+  "accessories": []
 }

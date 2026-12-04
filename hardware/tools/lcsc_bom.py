@@ -168,7 +168,7 @@ def update_project():
         for key in ['value','footprint','datasheet','manufacturer','mpn','lcsc','url']:
             if key in chosen:part[key]=chosen[key]
         if part['ref'] in TYPE_CHANGES:part['symbol']=TYPE_CHANGES[part['ref']]
-    assert set(selections)=={p['ref'] for p in parts if not p['ref'].startswith('TP')}
+    assert set(selections)=={p['ref'] for p in parts if p.get('bom') is not False and not p['ref'].startswith('TP')}
     (OUT/'design.json').write_text(json.dumps(parts,indent=2)+'\n')
     with (OUT/'review/bom.csv').open('w') as f:
         fields=['Reference','Value','Footprint','Manufacturer','MPN','LCSC','Supplier URL','Datasheet']

@@ -125,6 +125,7 @@ def setup_libraries():
         'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
         'AP2112K': 'Regulator_Linear:AP2112K-3.3',
         'SW': 'Switch:SW_Push',
+        'SolderJumper_2_Bridged': 'Jumper:SolderJumper_2_Bridged',
     }.items():
         standard(name, source)
     from schematic_power import ground_definitions
@@ -236,7 +237,7 @@ class Sheet:
           (in_bom {'yes' if bom else 'no'}) (on_board {'yes' if fp else 'no'}) (dnp no) (uuid "{ident}")
           (property "Reference" "{ref}" (at {x} {y-4} 0) {effects(1.0)})
           (property "Value" "{value}" (at {x} {y-2} 0) {effects(1.0)})
-          (property "Footprint" "{'Altherma:'+fp if fp else ''}" (at {x} {y} 0) {effects(1, '(hide yes)')})
+          (property "Footprint" "{(fp if ':' in fp else 'Altherma:'+fp) if fp else ''}" (at {x} {y} 0) {effects(1, '(hide yes)')})
           (property "Datasheet" {json.dumps(prop(libsym,'Datasheet')[2])} (at {x} {y} 0) {effects(1, '(hide yes)')})
           (instances (project "altherma" (path "/{uid('controller')}{'/'+self.uuid if self.name!='controller' else ''}" (reference "{ref}") (unit 1)))))''')
         if selected:
@@ -278,6 +279,7 @@ class Sheet:
             parts.append(dict(ref=ref, symbol=symbol, value=value, footprint=fp, nets=nets,
                               x=bx, y=by, angle=angle, uuid=ident, sheet=self.name,
                               sheet_uuid=self.uuid, datasheet=selected['datasheet'] if selected else prop(libsym,'Datasheet')[2],
+                              **({'bom':False} if not bom else {}),
                               **({k:selected[k] for k in ['manufacturer','mpn','lcsc','url']} if selected else {})))
 
     def save(self, sheets=()):
@@ -359,7 +361,7 @@ def make_circuit():
           {'1':'+3V3_BUCK','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
         ('C9','C','10uF 50V X7R','C1210','HBS_VRAW','GND',119.38,224.79,92,124),
-        ('C20','C','100nF 50V X7R','C0805','HBS_VRAW','GND',144.78,224.79,98,126),
+        ('C19','C','100nF 50V X7R','C0805','HBS_VRAW','GND',144.78,224.79,98,126),
         ('C10','C','100nF 50V X7R','C0603','BUCK_BST','BUCK_SW',160.02,224.79,97,122),
         ('L1','L','3.9uH MNR4030T3R9MT','L_MNR4030','BUCK_SW','+3V3_BUCK',200.66,224.79,103,126),
         ('C11','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',241.3,224.79,104,132),
@@ -398,9 +400,8 @@ def make_circuit():
         'C7':(94,103),'C8':(94,99),'R5':(86,116),'R9':(94,106),
         'R10':(120,102),'R11':(99,73),'R12':(120,110),
         'R14':(99,114),
-        'U3':(101,126),'C9':(95,124),'C20':(98,127),'C10':(100,121),'L1':(108,126),
+        'U3':(101,126),'C9':(95,124),'C19':(98,127),'C10':(100,121),'L1':(108,126),
         'C11':(106,133),'C12':(113,133),
-        'TP1':(115,86),'TP2':(103,99),
     }
     for part in parts:
         if part['ref'] in placement:
@@ -416,8 +417,9 @@ def make_circuit():
         writer=csv.DictWriter(f,fieldnames=['Reference','Value','Footprint','Datasheet'])
         writer.writeheader()
         for part in parts:
-            if part['ref'].startswith('TP'): continue
-            writer.writerow(dict(Reference=part['ref'],Value=part['value'],Footprint='Altherma:'+part['footprint'],Datasheet=part['datasheet']))
+            if part.get('bom') is False or part['ref'].startswith('TP'): continue
+            fp=part['footprint']
+            writer.writerow(dict(Reference=part['ref'],Value=part['value'],Footprint=fp if ':' in fp else 'Altherma:'+fp,Datasheet=part['datasheet']))
     print(f'Generated {len(parts)} placed components, {len(symbols)} symbols and {len(footprints)} footprints.')
 
 
@@ -448,9 +450,10 @@ def update_controller():
                               lineterminator='\n')
         writer.writeheader()
         for part in combined:
-            if part['ref'].startswith('TP'): continue
+            if part.get('bom') is False or part['ref'].startswith('TP'): continue
+            fp=part['footprint']
             writer.writerow(dict(Reference=part['ref'], Value=part['value'],
-                Footprint='Altherma:'+part['footprint'], Datasheet=part['datasheet']))
+                Footprint=fp if ':' in fp else 'Altherma:'+fp, Datasheet=part['datasheet']))
 
 
 if __name__ == '__main__':

@@ -6,6 +6,29 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Remove the additional ESP32 supply capacitor C17 (10 µF). Keep C16
+  (100 nF) and original C18 (22 µF), matching the external module circuit
+  in ESP32-C6-MINI-1/1U datasheet v1.5, §9, Figure 9-1, page 40.
+- Renumber original C18→C17, C19→C18 and C20→C19 across the schematic,
+  PCB, BOMs, sourcing records, recipes, validation and current documentation.
+  Preserve retained UUIDs, positions and routing. Remove four dedicated
+  schematic branch wires, two redundant junctions and two PCB capacitor
+  stubs; retain the nearby ground via. No new routing or zones are added.
+- Synchronize metadata, recipes and current documentation with the saved
+  manual JP1 solder-bridge replacement and TP1/TP2 removals. Exclude JP1
+  from purchased parts and remove its header/shunt sourcing. Support its
+  library-qualified footprint in the board generator. The BOM contains
+  55 purchased references in 32 ordering lines. The nominal output/controller
+  bulk capacitance is 66 µF, corresponding to about 54 mA of charging current
+  over the buck's 4 ms soft start, before load current and bias derating.
+
+- Validate that all retained pin groups, footprint/pad identities, placements,
+  track/via geometry and zone boundaries are preserved. ERC, schematic parity,
+  hardware connectivity and the X10A clearance negative control pass. Isolated
+  recipe generation agrees on every reference, UUID, value, footprint and pin
+  group. DRC retains the latest saved layout's 6 errors, 17 warnings and four
+  unrouted connections. Refill existing zones and refresh review exports and previews.
+
 - Save manual schematic cleanup: move SW1 and its junction, remove the TP2
   P1P2_RX test-point symbol and stub, and consolidate wires. All retained
   components, values and pin groups remain electrically unchanged.

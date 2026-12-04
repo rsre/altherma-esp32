@@ -1,7 +1,7 @@
 # LCSC sourcing
 
-All **57 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **33 purchasing lines**. The selections
+All **55 purchased PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **32 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
@@ -93,7 +93,7 @@ Firmware installation uses J3 UART with a 3.3 V logic adapter.
 
 U3 AP63203WU-7 converts VRAW directly to 3.3 V. JP1 connects +3V3_BUCK to +3V3;
 feedback stays on +3V3_BUCK before the jumper. C11/C12 provide 2 × 22 µF
-ceramic output capacitance, with C18 providing 22 µF local bypass after JP1.
+ceramic output capacitance, with C17 providing 22 µF local bypass after JP1.
 L1 uses the 3.9 µH value recommended for AP63203 in Table 2. At 24 V input,
 it gives about 0.66 A nominal inductor ripple at 1.1 MHz in continuous conduction.
 The [MNR40 manufacturer datasheet](../../docs/lcsc/MNR40-Series.pdf), pages 1
@@ -104,7 +104,7 @@ the buck datasheet's 35% current margin up to approximately 1.55 A load,
 subject to temperature and layout. This selection serves the controller load;
 continuous 2 A output is not validated, and the actual P1/P2 power budget is
 model dependent. The 4 ms soft start
-charges 76 µF nominal combined output/MCU bulk capacitance at about 63 mA
+charges 66 µF nominal combined output/MCU bulk capacitance at about 54 mA
 before load current (bias and tolerance reduce actual capacitance).
 
 ### AP63203 component audit
@@ -119,7 +119,7 @@ C10's 50 V rating covers the bootstrap differential voltage; C11/C12's
 | Function | Datasheet recommendation | Fitted implementation |
 | --- | --- | --- |
 | Input bypass | 10 µF nominal, low-ESR ceramic or suitable electrolytic | C9, 10 µF / 50 V X7R, Samsung CL32B106KBJNNNE, between VIN and GND |
-| Additional high-frequency input bypass | Parallel ceramic bypass beside VIN/GND | C20, 100 nF / 50 V X7R, Yageo CC0805KRX7R9BB104 (C49678), 0805, between C9 and U3 |
+| Additional high-frequency input bypass | Parallel ceramic bypass beside VIN/GND | C19, 100 nF / 50 V X7R, Yageo CC0805KRX7R9BB104 (C49678), 0805, between C9 and U3 |
 | Bootstrap | 100 nF ceramic between BST and SW | C10, 100 nF / 50 V X7R, Samsung CL10B104KB8NNNC (C1591), imperial 0603 (1608 metric) |
 | Output filter | 2 × 22 µF nominal, low-ESR ceramic | C11/C12, each 22 µF / 25 V X7R, Samsung CL32B226KAJNNNE, before JP1 |
 | Feedback | Direct output sense for fixed 3.3 V AP63203 | U3 pin 1 on +3V3_BUCK; no external divider or feed-forward capacitor |
@@ -136,7 +136,10 @@ field sized for the space between its pads.
 This verifies nominal part selection and schematic topology. Effective capacitance
 under DC bias, input ripple-current heating and transient stability require
 manufacturer characteristic data and bench verification. C6 is the upstream
-general-purpose reservoir; C18 is additional switched-rail bypass after JP1.
+general-purpose reservoir. The controller's C16 = 100 nF and C17 = 22 µF
+are the external supply-decoupling pair shown in the
+[MINI-1 peripheral schematic, Figure 9-1, page 40](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf#page=40).
+Effective capacitance and the actual controller supply transients need bench checks.
 
 The PCB routing is edited manually. Its current DRC report, including unrouted
 connections, governs layout status; nominal component agreement does not establish
@@ -156,11 +159,9 @@ Coupling-capacitor effective capacitance at bus bias, buck stability and thermal
 
 ## Parts outside the fitted PCB BOM
 
-JP1 needs one **2.54 mm shunt**, [BOOMELE C5305](https://www.lcsc.com/product-detail/C5305.html),
-in addition to its two-pin header. It is listed as an accessory in the sourcing
-manifest. Fit it for P1/P2-powered operation.
-
-Test points, mounting holes and the RS logo are PCB features and do not require component purchases.
+JP1 is a normally closed copper solder bridge and needs no purchased header
+or shunt. Cut the bridge to disconnect controller power; solder it to reconnect.
+Mounting holes and the RS logo also need no component purchases.
 
 External assemblies not implied by the PCB order list:
 

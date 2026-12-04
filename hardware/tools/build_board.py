@@ -129,14 +129,21 @@ def main():
     for i,name in enumerate(names,1):
         nets[name]=pcb.NETINFO_ITEM(board,name,i); board.Add(nets[name])
     for part in parts:
-        fp=pcb.FootprintLoad(str(OUT/'lib/Altherma.pretty'),part['footprint'])
+        fp_name=part['footprint']
+        library,name=fp_name.split(':',1) if ':' in fp_name else ('Altherma',fp_name)
+        if library=='Altherma':
+            library_path=OUT/'lib/Altherma.pretty'
+        else:
+            from build_design import KICAD
+            library_path=KICAD/f'footprints/{library}.pretty'
+        fp=pcb.FootprintLoad(str(library_path),name)
         if not fp:
             raise RuntimeError('Cannot load '+part['footprint'])
         fp.SetReference(part['ref']); fp.SetValue(part['value'])
         fp.SetField('Datasheet',part['datasheet'])
         for field,key in [('Manufacturer','manufacturer'),('MPN','mpn'),('LCSC','lcsc'),('LCSC URL','url')]:
             if key in part: fp.SetField(field,part[key])
-        fp.SetFPID(pcb.LIB_ID('Altherma',part['footprint']))
+        fp.SetFPID(pcb.LIB_ID(library,name))
         path=pcb.KIID_PATH()
         # Path links a board footprint to the exact hierarchical schematic instance.
         hierarchy=components[part['ref']].find('sheetpath').get('tstamps').strip('/')

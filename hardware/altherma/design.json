@@ -676,7 +676,7 @@
     "url": "https://www.lcsc.com/product-detail/C138687.html"
   },
   {
-    "ref": "C20",
+    "ref": "C19",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0805",
@@ -1010,24 +1010,21 @@
   },
   {
     "ref": "JP1",
-    "symbol": "J2",
+    "symbol": "SolderJumper_2_Bridged",
     "value": "DAIKIN POWER ENABLE",
-    "footprint": "Header2",
+    "footprint": "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm",
     "nets": {
       "1": "+3V3_BUCK",
       "2": "+3V3"
     },
-    "x": 123.0,
-    "y": 72.275,
-    "angle": 180.0,
-    "uuid": "0845257f-f5af-52ee-adfb-b8d93f054859",
+    "x": 120.4468,
+    "y": 56.0324,
+    "angle": 0,
+    "uuid": "de1e735f-5962-4044-92f5-de0cfcee1b68",
     "sheet": "controller",
     "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/c97166a9fa81fc94cb289f4b496e4403.pdf?productCode=C124375",
-    "manufacturer": "Ckmtw",
-    "mpn": "B-2100S02P-A110",
-    "lcsc": "C124375",
-    "url": "https://www.lcsc.com/product-detail/C124375.html"
+    "datasheet": "",
+    "bom": false
   },
   {
     "ref": "C16",
@@ -1053,27 +1050,6 @@
   {
     "ref": "C17",
     "symbol": "C",
-    "value": "10uF 16V X7R",
-    "footprint": "C0805",
-    "nets": {
-      "1": "+3V3",
-      "2": "GND"
-    },
-    "x": 121.5,
-    "y": 48.0,
-    "angle": 90.0,
-    "uuid": "7f790d7e-3d3c-595f-b4b0-220d2862571c",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156",
-    "manufacturer": "Taiyo Yuden",
-    "mpn": "EMK212BB7106KG-T",
-    "lcsc": "C2182156",
-    "url": "https://www.lcsc.com/product-detail/C2182156.html"
-  },
-  {
-    "ref": "C18",
-    "symbol": "C",
     "value": "22uF 25V X7R",
     "footprint": "C1210",
     "nets": {
@@ -1093,7 +1069,7 @@
     "url": "https://www.lcsc.com/product-detail/C309062.html"
   },
   {
-    "ref": "C19",
+    "ref": "C18",
     "symbol": "C",
     "value": "1uF 50V X7R",
     "footprint": "C0805",
@@ -1240,38 +1216,6 @@
     "mpn": "B-2100S04P-A110",
     "lcsc": "C124378",
     "url": "https://www.lcsc.com/product-detail/C124378.html"
-  },
-  {
-    "ref": "TP1",
-    "symbol": "TP",
-    "value": "+3V3_BUCK",
-    "footprint": "TP1",
-    "nets": {
-      "1": "+3V3_BUCK"
-    },
-    "x": 123.0,
-    "y": 77.0,
-    "angle": 90.0,
-    "uuid": "de1e95a0-a35e-5538-b879-cbc2747ad533",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
-  },
-  {
-    "ref": "TP2",
-    "symbol": "TP",
-    "value": "P1P2_RX",
-    "footprint": "TP1",
-    "nets": {
-      "1": "P1P2_RX"
-    },
-    "x": 129.0,
-    "y": 61.0,
-    "angle": 0,
-    "uuid": "836987a8-34e0-4fb2-83bb-babe358b7881",
-    "sheet": "controller",
-    "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": ""
   },
   {
     "ref": "R13",
