@@ -6,6 +6,11 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Extend the buck's local front-layer GND zone 0.254 mm to the right and
+  refresh its fill plus the surrounding ground plane. Preserve all component
+  placements, pads, tracks and vias; update PCB review exports. DRC and
+  schematic parity pass with zero findings and zero unrouted connections.
+
 - Include the latest manual buck layout: move U3, L1, C8 and C11–C14/C26,
   retain the revised traces, and preserve local HBS_VRAW, +3V3_BUCK, SW and
   GND copper zones plus the current zone defaults. Refill existing zones
