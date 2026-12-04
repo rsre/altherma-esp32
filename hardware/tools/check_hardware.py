@@ -38,6 +38,10 @@ def check_netlist():
         ('U3','4'):'GND',('U3','5'):'BUCK_SW',('U3','6'):'BUCK_BST',
         ('L1','1'):'BUCK_SW',('L1','2'):'+3V3_BUCK',
         ('C13','1'):'+3V3_BUCK',('C14','1'):'+3V3_BUCK',
+        ('C11','1'):'HBS_VRAW',('C11','2'):'GND',
+        ('C26','1'):'HBS_VRAW',('C26','2'):'GND',
+        ('C12','1'):'BUCK_BST',('C12','2'):'BUCK_SW',
+        ('C13','2'):'GND',('C14','2'):'GND',
         ('C24','1'):'+3V3',('C24','2'):'GND',
         ('J1','1'):'P1',('J1','2'):'P2',
         ('D1','1'):'P1',('D1','2'):'BUS_NEG',('D2','1'):'P2',('D2','2'):'BUS_NEG',
@@ -82,6 +86,13 @@ def check_netlist():
         assert sorted(numbers)==list(range(1,len(numbers)+1)),(prefix,'non-sequential references',numbers)
     assert {p['ref'] for p in design if p['ref'].startswith('TP')}=={'TP1','TP2'}
     assert aliases['+3V3_BUCK'] != aliases['+3V3'], 'JP1 must disconnect the controller'
+    # AP63203 Figure 21: fixed-output FB senses the output directly; the
+    # bootstrap capacitor is between BST and SW, never BST and ground.
+    for name,group_pins in {
+        'BUCK_BST':{('U3','6'),('C12','1')},
+        'BUCK_SW':{('U3','5'),('C12','2'),('L1','1')},
+    }.items():
+        assert {pin for pin,net in nets.items() if net==name}==group_pins,(name,'buck pin group')
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())
     fitted={ref for line in manifest['parts'] for ref in line['references']}
     assert fitted=={p['ref'] for p in design if not p['ref'].startswith('TP')}
@@ -91,6 +102,18 @@ def check_netlist():
                       'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
                       'U5':'CA-IS3720HS','U6':'CA-IS3720HS','U3':'AP63203WU-7','R11':'20k 1%','R13':'1k 1%'}.items():
         assert values[ref]==value,(ref,values[ref])
+    # Table 2 lists nominal capacitor values. Bias derating and ripple-current
+    # heating require manufacturer curves/bench checks; this is not that proof.
+    buck_caps={}
+    for ref,capacitance,min_voltage in [('C11',10,32),('C26',.1,50),('C12',.1,6.3),
+                                        ('C13',22,6.3),('C14',22,6.3)]:
+        match=re.fullmatch(r'(\d+(?:\.\d+)?)(u|n)F (\d+(?:\.\d+)?)V (X[57]R)',values[ref])
+        assert match,(ref,'buck capacitor specification',values[ref])
+        nominal=float(match[1])*(.001 if match[2]=='n' else 1)
+        voltage=float(match[3])
+        assert abs(nominal-capacitance)<1e-9 and voltage>=min_voltage,(ref,'buck capacitor specification',values[ref])
+        buck_caps[ref]={'nominal_uF':nominal,'rated_V':voltage,'dielectric':match[4]}
+    assert values['L1'].startswith('3.9uH '),('L1','AP63203 Table 2 inductance',values['L1'])
     return dict(scope='Daikin P1/P2 and X10A only',unused_gpios=[20,21,22],
                 barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
                 purchasing_lines=len(manifest['parts']),programming='J3 UART0, 3.3 V logic',
@@ -101,7 +124,11 @@ def check_netlist():
                 hbs_transmit_enable='GPIO0 directly to U5.3; active LOW; R11=20k pull-up',
                 hbs_whole_board_galvanic_isolation=False,shared_power_return='GND',
                 test_points={'TP1':'+3V3_BUCK before JP1','TP2':'P1P2_RX after U6'},
-                supply_probe_access='J3.1 GND; J3.4 +3V3 after JP1')
+                supply_probe_access='J3.1 GND; J3.4 +3V3 after JP1',
+                buck_converter=dict(part='AP63203WU-7',inductance_uH=3.9,
+                                    capacitors=buck_caps,feedback='direct output sense before JP1',
+                                    enable='tied to VIN',bootstrap='BST to SW',
+                                    validation_scope='Nominal values and schematic topology; bias, ripple heating, layout and thermal behavior need separate verification'))
 
 
 def negative_control(cli):

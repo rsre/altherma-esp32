@@ -42,7 +42,7 @@ def main():
             footprint.FindPadByNumber('5').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
         # Join module/regulator grounds and local decoupling returns
         # directly to the plane instead of using narrow thermal spokes.
-        if footprint.GetReference() in ['U1','U3','C11','C22','C23','C24']:
+        if footprint.GetReference() in ['U1','U3','C11','C26','C22','C23','C24']:
             for pad in footprint.Pads():
                 if pad.GetNetname()=='GND':
                     pad.SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)

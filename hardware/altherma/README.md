@@ -11,7 +11,7 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 
 - `review/schematic.pdf`: the current consolidated sheet.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 32 grouped LCSC purchasing lines for 65 fitted references.
+- `review/lcsc-bom.csv`: 33 grouped LCSC purchasing lines for 66 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
@@ -30,6 +30,11 @@ A separate AP63203 buck converts VRAW directly to 3.3 V. The transceiver's inter
 supplies its own circuit; it is not the ESP32 power source.
 C8 is a general-purpose 330 µF / 35 V aluminium electrolytic reservoir on
 VRAW. C11 is the local 10 µF ceramic input bypass for the buck converter.
+C26 is a parallel 100 nF / 50 V X7R MLCC between C11 and U3, beside the
+regulator's VIN/GND pins, for high-frequency input bypassing.
+L1 is a 3.9 µH MNR4030T3R9MT shielded inductor in a 4 × 4 mm body,
+matching the AP63203 recommended nominal inductance. See
+[sourcing notes](SOURCING.md) for maximum resistance and current/thermal limits.
 
 U5/U6 CA-IS3720HS devices carry DIN, RST and DOUT, matching Greg Davill's
 fitted two-isolator arrangement. U5 directly drives U2 DIN/RST; U6 returns
@@ -64,15 +69,16 @@ before the jumper, as do the HBS-side U5/U6 supplies. C24 provides local
 Both 3.3 V rails, HBS_VRAW and HBS_VCC use 25 mil (0.635 mm) main feeds and
 10 mil (0.254 mm) distribution branches or short fine-pitch escapes at U2.
 The `Power` netclass supplies the main-route defaults. HBS_VRAW uses a
-bottom-layer feed to C8 through paired 0.6 mm / 0.3 mm vias, followed by a
-front-layer path through C11 to U3 VIN/EN. U3 pin 4 and C11 ground have solid
-plane connections, a 25 mil local return and nearby ground vias.
+bottom-layer feed to C8 through paired 0.6 mm / 0.3 mm vias. The local buck
+connections use traces and local copper zones. U3 pin 4 and C11/C26 ground
+pads use solid
+plane connections; C26 sits closer to U3 than the 10 µF C11.
 HBS_VCC connects U2 pin 17 to C9/C10 and R6, with a short 10 mil escape
 before the 25 mil local distribution path.
 The ESP32 feed uses the front layer with a short bottom-layer hop around the
 reset-capacitor pads; each transition has two 1.0 mm / 0.65 mm vias and nearby
-ground returns. U3 senses C13 through a separate 10 mil feedback connection
-before JP1. Twelve ground-stitching vias surround the module's ground lands,
+ground returns. U3's feedback net senses the output before JP1; the buck area
+is not fully routed. Twelve ground-stitching vias surround the module's ground lands,
 with local ground vias for C22/C23 and solid ground connections for C22/C23/C24.
 See [Espressif's power-layout guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html#power-supply).
 

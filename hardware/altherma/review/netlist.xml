@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-c8-general-z5_79opw/after/altherma.kicad_sch</source>
-    <date>2026-12-04T12:04:52</date>
+    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-c12-0603-nw8vkidd/after/altherma.kicad_sch</source>
+    <date>2026-12-04T14:09:06</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -389,22 +389,22 @@
     </comp>
     <comp ref="C12">
       <value>100nF 50V X7R</value>
-      <footprint>Altherma:C0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <footprint>Altherma:C0603</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1591</datasheet>
       <fields>
-        <field name="Manufacturer">YAGEO</field>
-        <field name="MPN">CC0805KRX7R9BB104</field>
-        <field name="LCSC">C49678</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
-        <field name="Footprint">Altherma:C0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics</field>
+        <field name="MPN">CL10B104KB8NNNC</field>
+        <field name="LCSC">C1591</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C1591.html</field>
+        <field name="Footprint">Altherma:C0603</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1591</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="YAGEO"/>
-      <property name="MPN" value="CC0805KRX7R9BB104"/>
-      <property name="LCSC" value="C49678"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
+      <property name="MPN" value="CL10B104KB8NNNC"/>
+      <property name="LCSC" value="C1591"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C1591.html"/>
       <property name="Sheetname" value="altherma"/>
       <property name="Sheetfile" value="altherma.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -849,6 +849,39 @@
         </unit>
       </units>
     </comp>
+    <comp ref="C26">
+      <value>100nF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
+      <fields>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
+        <field name="LCSC">C49678</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C49678.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C49678.html"/>
+      <property name="Sheetname" value="altherma"/>
+      <property name="Sheetfile" value="altherma.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>15eeac73-f48e-4f83-b076-fa5852d87af4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="D1">
       <value>SS14</value>
       <footprint>Altherma:SMA</footprint>
@@ -1218,23 +1251,23 @@
       </units>
     </comp>
     <comp ref="L1">
-      <value>4.7uH MNR6028T4R7MT</value>
-      <footprint>Altherma:L_MNR6028</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/913e78181c8b05041d49af3423392980.pdf?productCode=C18222083</datasheet>
+      <value>3.9uH MNR4030T3R9MT</value>
+      <footprint>Altherma:L_MNR4030</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23076ea633e7837e641bcd02d024c729.pdf?productCode=C18222026</datasheet>
       <fields>
         <field name="Manufacturer">MetalLions</field>
-        <field name="MPN">MNR6028T4R7MT</field>
-        <field name="LCSC">C18222083</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C18222083.html</field>
-        <field name="Footprint">Altherma:L_MNR6028</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/913e78181c8b05041d49af3423392980.pdf?productCode=C18222083</field>
+        <field name="MPN">MNR4030T3R9MT</field>
+        <field name="LCSC">C18222026</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C18222026.html</field>
+        <field name="Footprint">Altherma:L_MNR4030</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/23076ea633e7837e641bcd02d024c729.pdf?productCode=C18222026</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Altherma" part="L" description="Inductor"/>
       <property name="Manufacturer" value="MetalLions"/>
-      <property name="MPN" value="MNR6028T4R7MT"/>
-      <property name="LCSC" value="C18222083"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C18222083.html"/>
+      <property name="MPN" value="MNR4030T3R9MT"/>
+      <property name="LCSC" value="C18222026"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C18222026.html"/>
       <property name="Sheetname" value="altherma"/>
       <property name="Sheetfile" value="altherma.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
@@ -2745,6 +2778,7 @@
       <node ref="C23" pin="2" pintype="passive"/>
       <node ref="C24" pin="2" pintype="passive"/>
       <node ref="C25" pin="2" pintype="passive"/>
+      <node ref="C26" pin="2" pintype="passive"/>
       <node ref="C8" pin="2" pintype="passive"/>
       <node ref="C9" pin="2" pintype="passive"/>
       <node ref="D6" pin="2" pinfunction="A2_2" pintype="passive"/>
@@ -2810,6 +2844,7 @@
     </net>
     <net code="9" name="HBS_VRAW" class="Power">
       <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C26" pin="1" pintype="passive"/>
       <node ref="C8" pin="1" pintype="passive"/>
       <node ref="U2" pin="18" pinfunction="VRAW_18" pintype="power_out"/>
       <node ref="U2" pin="19" pinfunction="EN_19" pintype="input"/>

@@ -6,6 +6,74 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Include the latest manual buck layout: move U3, L1, C8 and C11–C14/C26,
+  retain the revised traces, and preserve local HBS_VRAW, +3V3_BUCK, SW and
+  GND copper zones plus the current zone defaults. Refill existing zones
+  without moving components or changing routing; refresh the routing export,
+  PCB previews and electrical reports. The completed saved board passes ERC,
+  DRC and schematic parity with zero findings and zero unrouted connections;
+  hardware connectivity and the 3 mm X10A clearance negative control pass.
+
+- Reduce C12's bootstrap capacitor from 0805 Yageo CC0805KRX7R9BB104
+  (C49678) to imperial 0603 Samsung CL10B104KB8NNNC (C1591), retaining
+  100 nF / 50 V X7R and the direct BST-to-SW connection. Preserve its PCB
+  center, orientation, footprint/pad identities and all existing routing.
+  Add the local C0603 land pattern, matching 3D-model reference, smaller
+  centered PCB reference text and generator support. Update schematic/PCB
+  sourcing fields, BOMs and the timestamped stock/specification record;
+  66 fitted references now use 33 purchasing lines.
+- Verify C12's 0603 lands/model and unchanged BST/SW topology, footprint/pad
+  identities, placements and existing tracks/vias. ERC, schematic parity,
+  hardware connectivity and the X10A clearance negative control pass. After
+  refilling existing zones, DRC matches the saved layout: 11 unrouted items
+  and one existing dangling-track warning. Refresh review exports and keep
+  the silkscreen reference within the board's minimum height/stroke limits.
+- Add C26, a 100 nF / 50 V X7R 0805 MLCC in parallel with C11 on HBS_VRAW
+  and GND. Reuse Yageo CC0805KRX7R9BB104 (C49678) and its existing dated
+  sourcing line. Keep capacitor references sequential through C26; no existing
+  capacitor is renamed. The BOM now has 66 fitted references in 32 purchasing lines.
+- Place C26 between C11 and U3, beside VIN/GND. Shift C11 1.905 mm right to
+  provide courtyard clearance; preserve all other placements and existing tracks.
+  Wire the schematic directly into the local input/ground rails with junction
+  dots, and move the two value fields below the ground rail for readability.
+  Update the circuit recipes, net-group definitions and hardware checks.
+- Verify C26 shares C11/U3 VIN and GND, all existing tracks are retained and
+  no new clearance/courtyard findings appear. ERC, schematic parity, connectivity
+  and X10A negative control pass. PCB routing has 11 unconnected items,
+  including the new VIN branch, and the pre-existing dangling-track warning.
+  Refresh BOMs, netlist, schematic PDF, routing export and PCB previews.
+- Audit the remaining buck components against AP63203 Figure 21, Table 2 and
+  capacitor-selection guidance. C11 (10 µF / 50 V X7R), C12 (100 nF / 50 V X7R)
+  and C13/C14 (2 × 22 µF / 25 V X7R) already match the nominal recommendations.
+  Verify direct feedback before JP1, EN-to-VIN and the BST-to-SW capacitor;
+  record DC-bias, ripple-heating and unfinished-layout validation limits.
+- Align C12/C13/C14 recipe annotations with the fitted selections and extend
+  hardware checks to reject wrong buck capacitor values, insufficient voltage
+  ratings, misplaced bootstrap connections and incorrect feedback/enable nets.
+- Run the extended buck checks and reject an intentionally incorrect 10 nF
+  bootstrap capacitor in a temporary netlist. ERC, schematic parity and the
+  X10A negative control pass; the saved layout still has its existing 10
+  unrouted connections and one dangling-track warning. No further component
+  substitutions or PCB edits are needed for nominal capacitor agreement.
+- Match AP63203 Table 2 by changing L1 from 4.7 µH MNR6028T4R7MT to
+  3.9 µH MNR4030T3R9MT (LCSC C18222026). Reduce its body from 6 × 6 mm
+  to 4 × 4 mm, with 3.0 mm maximum height. Preserve its placement, angle,
+  footprint/pad identities, schematic wiring and existing PCB tracks.
+- Use the manufacturer land pattern (1.1 × 3.7 mm pads, 1.9 mm gap), a
+  matching local STEP model and the current MNR40 datasheet. Update recipes,
+  reference styles, sourcing, BOMs and design fields; retire the MNR6028
+  footprint/model/datasheet. Record 57 mΩ typical / 74 mΩ maximum DCR and
+  conservative 3.0 A saturation / 2.1 A thermal ratings. Document the controller
+  load scope and lack of validation for sustained 2 A output.
+- Preserve the latest manual buck-area placement and routing edits, including
+  its incomplete routes, while refreshing the schematic, routing and PCB review
+  files. Keep component-selection validation separate from the existing layout
+  findings.
+- Verify exact manufacturer lands, sourcing/BOM consistency, model references
+  and library generation. ERC, schematic parity, connectivity and the X10A
+  negative control pass. DRC findings are unchanged from the saved manual
+  layout: 10 unrouted connections and one dangling +3V3_BUCK track warning.
+
 - Change C8 from the low-impedance Rubycon 35ZLH330MEFC10X12.5 (C75177)
   to the general-purpose Nichicon UVZ1V331MPD (C445105). Keep 330 µF / 35 V,
   the CP10 footprint, polarity, placement and copper unchanged. Remove the

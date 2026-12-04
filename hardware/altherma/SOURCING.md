@@ -1,11 +1,11 @@
 # LCSC sourcing
 
-All **65 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **32 purchasing lines**. The selections
+All **66 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **33 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). H8 module, HBS isolator, AP63203 and C8 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). H8 module, HBS isolator, AP63203, C8, C12 and L1 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -28,7 +28,7 @@ recorded in [CHANGELOG.md](../../CHANGELOG.md).
 | U3 | Diodes AP63203WU-7 | [C780769](https://www.lcsc.com/product-detail/C780769.html) | Fixed 3.3 V buck from VRAW; TSOT26 pinout and land pattern |
 | R9 | UNI-ROYAL 1206W4F820JT5E | [C17980](https://www.lcsc.com/product-detail/C17980.html) | 82 Ω ±1%, 250 mW, 1206; 1.8 mm copper pad gap for routing beneath the body |
 | D5 | MDD SMBJ16A | [C2993982](https://www.lcsc.com/product-detail/C2993982.html) | 16 V standoff / 26 V tabulated clamp for the CA part’s 28 V absolute maximum |
-| L1 | MetalLions MNR6028T4R7MT | [C18222083](https://www.lcsc.com/product-detail/C18222083.html) | 4.7 µH ±20%, Isat ≥3 A, DCR ≤39 mΩ; manufacturer land dimensions |
+| L1 | MetalLions MNR4030T3R9MT | [C18222026](https://www.lcsc.com/product-detail/C18222026.html) | 3.9 µH ±20%; 4 × 4 × 3 mm; conservative Isat 3 A / Irms 2.1 A; DCR 57 mΩ typical, 74 mΩ maximum |
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | Manufacturer-sized lands; top two contacts common, bottom two contacts common |
 | C1–C4 | PSA FS43X226K500ERG | [C22388553](https://www.lcsc.com/product-detail/C22388553.html) | 22 µF / 50 V X7R in 1812; two parallel capacitors per bus leg |
 | C8 | Nichicon UVZ1V331MPD | [C445105](https://www.lcsc.com/product-detail/C445105.html) | General-purpose 330 µF / 35 V electrolytic; 10 × 12.5 mm body, 5 mm lead spacing; CP10 footprint |
@@ -81,11 +81,55 @@ Firmware installation uses J3 UART with a 3.3 V logic adapter.
 U3 AP63203WU-7 converts VRAW directly to 3.3 V. JP1 connects +3V3_BUCK to +3V3;
 feedback stays on +3V3_BUCK before the jumper. C13/C14 provide 2 × 22 µF
 ceramic output capacitance, with C24 providing 22 µF local bypass after JP1.
-The 4.7 µH inductor is within the manufacturer’s 2.2–10 µH application
-range; Table 2 gives 3.9 µH as a typical AP63203 choice. At 24 V input,
-4.7 µH gives about 0.55 A nominal ripple at 1.1 MHz. The 4 ms soft start
+L1 uses the 3.9 µH value recommended for AP63203 in Table 2. At 24 V input,
+it gives about 0.66 A nominal inductor ripple at 1.1 MHz in continuous conduction.
+The [MNR40 manufacturer datasheet](../../docs/lcsc/MNR40-Series.pdf), pages 1
+and 4–5, defines the package, lands and current ratings. Use 74 mΩ maximum
+DCR, 3.0 A saturation and 2.1 A thermal-current figures; LCSC's 57 mΩ,
+3.3 A and 2.3 A figures are typical values. The 2.1 A thermal figure provides
+the buck datasheet's 35% current margin up to approximately 1.55 A load,
+subject to temperature and layout. This selection serves the controller load;
+continuous 2 A output is not validated, and the actual P1/P2 power budget is
+model dependent. The 4 ms soft start
 charges 76 µF nominal combined output/MCU bulk capacitance at about 63 mA
 before load current (bias and tolerance reduce actual capacitance).
+
+### AP63203 component audit
+
+The fitted parts match the nominal selections in
+[Table 2 and Figure 21, pages 12–14](https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf#page=12).
+Voltage ratings below are those of the selected parts, not values prescribed
+by Table 2. C11's 50 V rating exceeds the regulator's 32 V input range;
+C12's 50 V rating covers the bootstrap differential voltage; C13/C14's
+25 V ratings provide margin above the 3.3 V output.
+
+| Function | Datasheet recommendation | Fitted implementation |
+| --- | --- | --- |
+| Input bypass | 10 µF nominal, low-ESR ceramic or suitable electrolytic | C11, 10 µF / 50 V X7R, Samsung CL32B106KBJNNNE, between VIN and GND |
+| Additional high-frequency input bypass | Parallel ceramic bypass beside VIN/GND | C26, 100 nF / 50 V X7R, Yageo CC0805KRX7R9BB104 (C49678), 0805, between C11 and U3 |
+| Bootstrap | 100 nF ceramic between BST and SW | C12, 100 nF / 50 V X7R, Samsung CL10B104KB8NNNC (C1591), imperial 0603 (1608 metric) |
+| Output filter | 2 × 22 µF nominal, low-ESR ceramic | C13/C14, each 22 µF / 25 V X7R, Samsung CL32B226KAJNNNE, before JP1 |
+| Feedback | Direct output sense for fixed 3.3 V AP63203 | U3 pin 1 on +3V3_BUCK; no external divider or feed-forward capacitor |
+| Enable | EN may connect directly to VIN for automatic startup | U3 pins 2 and 3 share HBS_VRAW |
+| Power ground | Ground return for IC and input/output bypass | U3 pin 4 and C11/C13/C14 returns share GND |
+
+[Samsung's input-capacitor data](https://product.samsungsem.com/mlcc/CL32B106KBJNNN.do)
+and [output-capacitor data](https://product.samsungsem.com/mlcc/CL32B226KAJNNN.do)
+confirm the selected capacitance, ±10% tolerance, dielectric and voltage ratings.
+The [Samsung bootstrap-capacitor specification](https://product.samsungsem.com/mlcc/CL10B104KB8NNN.do)
+confirms 100 nF, ±10%, 50 V and X7R in a 1.6 × 0.8 mm body. C12 uses the
+local C0603 footprint with its matching 0603 STEP model and a centered reference
+field sized for the space between its pads.
+This verifies nominal part selection and schematic topology. Effective capacitance
+under DC bias, input ripple-current heating and transient stability require
+manufacturer characteristic data and bench verification. C8 is the upstream
+general-purpose reservoir; C24 is additional switched-rail bypass after JP1.
+
+The PCB routing is edited manually. Its current DRC report, including unrouted
+connections, governs layout status; nominal component agreement does not establish
+compliance with the layout recommendations on page 15. Those recommendations
+include a short input switching loop, nearby bootstrap capacitor, quiet output
+sense connection, capacitor ground vias and a broad ground plane under U3.
 
 R1 uses Vishay's pulse-withstanding 0.75 W CRCW1206-HP series; R2/R3 use the
 0.5 W UNI-ROYAL PS06 anti-surge series. D6/D7 are SMAJ5.0A on the AC
@@ -112,7 +156,7 @@ External assemblies not implied by the PCB order list:
 ## Source documents and maintenance
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
-AP63203, CA-IS3720, TS5215A, MNR6028, SMBJ TVS and the 1812 capacitor.
+AP63203, CA-IS3720, TS5215A, MNR40, SMBJ TVS and the 1812 capacitor.
 The [MAX22088 reference](../../docs/max22088.pdf) remains useful for
 comparison with Greg Davill's HBS circuit; the fitted transceiver is CA-IF42088.
 

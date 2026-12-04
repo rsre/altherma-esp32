@@ -74,17 +74,17 @@ def qfn24():
     return [('QFN24_body', body, MOLD), *terminals]
 
 
-def mnr6028():
-    # docs/lcsc/MNR6028.pdf, p1: A/B=6.0±0.3, C=2.8 max,
-    # D=4.9±0.3, E=1.55±0.3, F=2.9±0.2 mm. Rotate the bottom-view
+def mnr4030():
+    # docs/lcsc/MNR40-Series.pdf, p1: A/B=4.0±0.2, C=3.0 max,
+    # D=3.3±0.2, E=0.95±0.2, F=2.1±0.2 mm. Rotate the bottom-view
     # terminal layout 90 degrees to match the PCB's left/right pads.
     terminals = []
-    for pin, x in [(1, -3), (2, 1.45)]:
-        terminals.append((f'Terminal_{pin}', box(x, -2.45, 0, 1.55, 4.9, .15), TIN))
+    for pin, x in [(1, -2), (2, 1.05)]:
+        terminals.append((f'Terminal_{pin}', box(x, -1.65, 0, .95, 3.3, .15), TIN))
     # Corner relief, terminal thickness and body detail are illustrative;
-    # the 6 x 6 x 2.8 mm envelope and terminal spans follow the drawing.
-    body = chamfered_body(6, 6, 2.65, .15, .45)
-    return [('MNR6028_ferrite_body', body, FERRITE), *terminals]
+    # the 4 x 4 x 3.0 mm envelope and terminal spans follow the drawing.
+    body = chamfered_body(4, 4, 2.85, .15, .3)
+    return [('MNR4030_ferrite_body', body, FERRITE), *terminals]
 
 
 def write_step(path, solids):
@@ -108,4 +108,4 @@ def write_step(path, solids):
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     write_step(OUT / 'CA-IF42088.step', qfn24())
-    write_step(OUT / 'MNR6028.step', mnr6028())
+    write_step(OUT / 'MNR4030.step', mnr4030())

@@ -705,8 +705,8 @@
       "2": "GND",
       "1": "HBS_VRAW"
     },
-    "x": 139.5,
-    "y": 99.0,
+    "x": 149.0472,
+    "y": 94.0816,
     "angle": -90.0,
     "uuid": "e559e675-7d8d-4798-8455-8b11b33981ec",
     "sheet": "p1p2",
@@ -718,18 +718,18 @@
     "url": "https://www.lcsc.com/product-detail/C138687.html"
   },
   {
-    "ref": "C12",
+    "ref": "C26",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0805",
     "nets": {
-      "1": "BUCK_BST",
-      "2": "BUCK_SW"
+      "1": "HBS_VRAW",
+      "2": "GND"
     },
-    "x": 140.0,
-    "y": 94.5,
-    "angle": 0,
-    "uuid": "e065a27a-cc8f-4e04-899c-4d1372135ab1",
+    "x": 146.3802,
+    "y": 91.44,
+    "angle": 90.0,
+    "uuid": "15eeac73-f48e-4f83-b076-fa5852d87af4",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
     "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678",
@@ -739,10 +739,31 @@
     "url": "https://www.lcsc.com/product-detail/C49678.html"
   },
   {
+    "ref": "C12",
+    "symbol": "C",
+    "value": "100nF 50V X7R",
+    "footprint": "C0603",
+    "nets": {
+      "1": "BUCK_BST",
+      "2": "BUCK_SW"
+    },
+    "x": 140.1318,
+    "y": 90.9574,
+    "angle": 90.0,
+    "uuid": "e065a27a-cc8f-4e04-899c-4d1372135ab1",
+    "sheet": "p1p2",
+    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1591",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10B104KB8NNNC",
+    "lcsc": "C1591",
+    "url": "https://www.lcsc.com/product-detail/C1591.html"
+  },
+  {
     "ref": "L1",
     "symbol": "L",
-    "value": "4.7uH MNR6028T4R7MT",
-    "footprint": "L_MNR6028",
+    "value": "3.9uH MNR4030T3R9MT",
+    "footprint": "L_MNR4030",
     "nets": {
       "2": "+3V3_BUCK",
       "1": "BUCK_SW"
@@ -753,11 +774,11 @@
     "uuid": "e97a0cdf-5a02-448e-ad44-b46a8bd5064d",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/913e78181c8b05041d49af3423392980.pdf?productCode=C18222083",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/23076ea633e7837e641bcd02d024c729.pdf?productCode=C18222026",
     "manufacturer": "MetalLions",
-    "mpn": "MNR6028T4R7MT",
-    "lcsc": "C18222083",
-    "url": "https://www.lcsc.com/product-detail/C18222083.html"
+    "mpn": "MNR4030T3R9MT",
+    "lcsc": "C18222026",
+    "url": "https://www.lcsc.com/product-detail/C18222026.html"
   },
   {
     "ref": "C13",

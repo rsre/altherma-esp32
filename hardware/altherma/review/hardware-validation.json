@@ -10,8 +10,8 @@
     "barrier_crossing_components": [
       "U4"
     ],
-    "fitted_references": 65,
-    "purchasing_lines": 32,
+    "fitted_references": 66,
+    "purchasing_lines": 33,
     "programming": "J3 UART0, 3.3 V logic",
     "controller_power": "P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect",
     "hbs_signal_isolators": [
@@ -28,7 +28,42 @@
       "TP1": "+3V3_BUCK before JP1",
       "TP2": "P1P2_RX after U6"
     },
-    "supply_probe_access": "J3.1 GND; J3.4 +3V3 after JP1"
+    "supply_probe_access": "J3.1 GND; J3.4 +3V3 after JP1",
+    "buck_converter": {
+      "part": "AP63203WU-7",
+      "inductance_uH": 3.9,
+      "capacitors": {
+        "C11": {
+          "nominal_uF": 10.0,
+          "rated_V": 50.0,
+          "dielectric": "X7R"
+        },
+        "C26": {
+          "nominal_uF": 0.1,
+          "rated_V": 50.0,
+          "dielectric": "X7R"
+        },
+        "C12": {
+          "nominal_uF": 0.1,
+          "rated_V": 50.0,
+          "dielectric": "X7R"
+        },
+        "C13": {
+          "nominal_uF": 22.0,
+          "rated_V": 25.0,
+          "dielectric": "X7R"
+        },
+        "C14": {
+          "nominal_uF": 22.0,
+          "rated_V": 25.0,
+          "dielectric": "X7R"
+        }
+      },
+      "feedback": "direct output sense before JP1",
+      "enable": "tied to VIN",
+      "bootstrap": "BST to SW",
+      "validation_scope": "Nominal values and schematic topology; bias, ripple heating, layout and thermal behavior need separate verification"
+    }
   },
   "isolation_drc_negative_control": {
     "passed": true,

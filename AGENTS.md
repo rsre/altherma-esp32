@@ -55,8 +55,10 @@ front-layer main feeds; necessary ESP32 main-feed layer transitions use paired
 1.0 mm / 0.65 mm vias with nearby ground returns. Sense U3 feedback at C13
 before JP1, with a separate quiet connection. Preserve module ground stitching,
 solid local decoupling returns and the antenna/isolation exclusions. Keep
-U3 pin 4 and C11 ground solidly connected, with a broad local return and
+U3 pin 4 and C11/C26 ground solidly connected, with a broad local return and
 nearby ground vias. HBS_VRAW uses paired 0.6 mm / 0.3 mm transition vias.
+C26 is the 100 nF / 50 V MLCC input bypass, in parallel with C11 and placed
+between C11 and U3 beside the regulator's VIN/GND pins.
 The P1/P2 connector, bridge, TVS and AC-coupling input network uses the
 `P1P2` netclass with 25 mil main routing and 10 mil U2 approaches where
 fine-pitch pads or passive-component clearances limit width. Keep U2 pin 9

@@ -35,6 +35,31 @@ def annotate(node,part):
     prop(node,'Datasheet')[2]=part['datasheet']
 
 
+def configure_mnr4030(fp):
+    """Apply MNR4030 manufacturer geometry to the existing inductor scaffold."""
+    child(fp,'descr')[1]='MetalLions MNR4030; manufacturer 1.9mm gap, 1.1x3.7mm lands'
+    child(fp,'tags')[1]='MetalLions MNR4030 shielded SMD power inductor'
+    child(fp,'model')[1]='${KIPRJMOD}/lib/3dmodels/MNR4030.step'
+    lines=children(fp,'fp_line')
+    silk=[n for n in lines if child(n,'layer')[1]=='F.SilkS']
+    outer=[max(abs(float(child(n,end)[axis])) for n in silk for end in ['start','end'])
+           for axis in [1,2]]
+    for line in lines:
+        layer=child(line,'layer')[1]
+        if layer not in ['F.SilkS','F.Fab','F.CrtYd']:continue
+        for end in ['start','end']:
+            xy=child(line,end)
+            for axis in [1,2]:
+                value=float(xy[axis])
+                if not value:continue
+                if layer=='F.SilkS':extent=2.25 if abs(abs(value)-outer[axis-1])<.001 else 1.2
+                else:extent=2.0 if layer=='F.Fab' else 2.35
+                xy[axis]=A(str(extent if value>0 else -extent))
+    for pad in children(fp,'pad'):
+        child(pad,'at')[1]=A('-1.5' if pad[1]=='1' else '1.5')
+        child(pad,'size')[1:]=[A('1.1'),A('3.7')]
+
+
 def configure_footprints(fps):
     # Chipanalog datasheet v1.00 p22: 4x4, 0.5 pitch, 0.8x0.3 lands, 2.6 EP.
     ca=fps['CA_IF42088_QFN24']
@@ -48,12 +73,8 @@ def configure_footprints(fps):
         if abs(x)>1.5: at[1]=A(str(-1.955 if x<0 else 1.955))
         else: at[2]=A(str(-1.955 if y<0 else 1.955))
         child(pad,'size')[1:]=[A('.8'),A('.3')] if abs(x)>1.5 else [A('.3'),A('.8')]
-    # MNR6028 manufacturer land pattern: 2.8 gap, 1.7 x 5.7 lands.
-    fp=fps['L_MNR6028']; child(fp,'descr')[1]='MetalLions MNR6028; manufacturer 2.8mm gap, 1.7x5.7mm lands'
-    child(fp,'model')[1]='${KIPRJMOD}/lib/3dmodels/MNR6028.step'
-    for pad in children(fp,'pad'):
-        child(pad,'at')[1]=A('-2.25' if pad[1]=='1' else '2.25')
-        child(pad,'size')[1:]=[A('1.7'),A('5.7')]
+    # MNR40 manufacturer land pattern, p1: 1.9 gap, 1.1 x 3.7 lands.
+    configure_mnr4030(fps['L_MNR4030'])
     # TS5215A manufacturer drawing: top contacts common, bottom contacts common.
     fp=fps['SW_TS5215A'];child(fp,'descr')[1]='SHOU HAN TS5215A 160gf; two-pole numbering, 7.4x4.6 overall land pattern'
     for pad in children(fp,'pad'):

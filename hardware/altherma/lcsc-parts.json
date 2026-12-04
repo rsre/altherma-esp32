@@ -102,7 +102,7 @@
       "lifecycle": "normal",
       "checked_at": "2026-11-29T23:56:17+00:00",
       "value": "AP63203WU-7",
-      "note": "Fixed 3.3 V buck from VRAW. FB senses before JP1. The 4.7 uH inductor is within the manufacturer 2.2–10 uH application range. Immediate inventory was zero at the recorded check timestamp; recheck availability before ordering."
+      "note": "Fixed 3.3 V buck from VRAW. FB senses before JP1. The 3.9 uH inductor matches the AP63203 Table 2 nominal recommendation. Immediate inventory was zero at the recorded check timestamp; recheck availability before ordering."
     },
     {
       "references": [
@@ -229,31 +229,43 @@
       "references": [
         "L1"
       ],
-      "lcsc": "C18222083",
+      "lcsc": "C18222026",
       "manufacturer": "MetalLions",
-      "mpn": "MNR6028T4R7MT",
-      "package": "SMD,6x6mm",
-      "url": "https://www.lcsc.com/product-detail/C18222083.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/913e78181c8b05041d49af3423392980.pdf?productCode=C18222083",
-      "stock": 2010,
+      "mpn": "MNR4030T3R9MT",
+      "package": "SMD,4x4mm",
+      "url": "https://www.lcsc.com/product-detail/C18222026.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/23076ea633e7837e641bcd02d024c729.pdf?productCode=C18222026",
+      "stock": 110,
       "minimum_order": 10,
       "order_multiple": 10,
       "specifications": {
-        "Current Rating": "3.4A",
-        "Inductance": "4.7uH",
+        "Inductance": "3.9uH",
         "Tolerance": "±20%",
-        "Current - Saturation(Isat)": "3.3A",
-        "DC Resistance(DCR)": "32mΩ",
+        "DC Resistance(DCR)": "74mΩ max; 57mΩ typ",
+        "Current - Saturation(Isat)": "3.0A conservative table value; 3.3A typ (30% inductance drop)",
+        "Current Rating": "2.10A conservative table value; 2.30A typ (40 C rise at 20 C ambient)",
         "Magnetic Core": "Ferrite",
         "Type": "Magnetic Shielded Inductor",
-        "Application Grade": "Consumer grade"
+        "Operating Temperature": "-40℃~+125℃ including self-heating",
+        "Dimensions": "4.0±0.2 x 4.0±0.2 x 3.0mm max height",
+        "Recommended lands": "1.1 x 3.7mm, 1.9mm copper gap"
       },
-      "evidence_sha256": "618d9951611d07f095768101be048f0d02362a729aae721a2c8b39c6a8e21d3b",
-      "value": "4.7uH MNR6028T4R7MT",
-      "footprint": "L_MNR6028",
-      "note": "4.7uH ±20%, Isat >=3.0A, Irms >=3.08A, DCR <=39mohm.",
+      "evidence_sha256": "46ca933c76aad83e561ed865e6e95f232bd652d4442718ae604a7c05dd16cae4",
+      "value": "3.9uH MNR4030T3R9MT",
+      "footprint": "L_MNR4030",
+      "note": "Matches AP63203 Table 2 nominal inductance. Use manufacturer conservative current figures and maximum DCR, not catalog typical ratings. Sized for the ESP32 controller load; 2.1 A thermal figure provides 35% margin only up to approximately 1.55 A load. Full 2 A converter output is not validated. Actual P1/P2 power budget remains model dependent.",
       "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
+      "checked_at": "2026-12-04T11:59:46.636357+00:00",
+      "datasheet_sha256": "c7a3783908a80c99ba322fcc724c5ddae2c0ddad22c03fada7b8fd7b6bfb2720",
+      "catalog_specifications": {
+        "Current Rating": "2.3A",
+        "Inductance": "3.9uH",
+        "Tolerance": "±20%",
+        "Current - Saturation(Isat)": "3.3A",
+        "DC Resistance(DCR)": "57mΩ",
+        "Type": "Magnetic Shielded Inductor",
+        "Application Grade": "Consumer grade"
+      }
     },
     {
       "references": [
@@ -288,14 +300,14 @@
       "references": [
         "C5",
         "C6",
-        "C12",
         "C20",
         "C21",
         "C22",
         "C15",
         "C16",
         "C17",
-        "C18"
+        "C18",
+        "C26"
       ],
       "lcsc": "C49678",
       "manufacturer": "YAGEO",
@@ -316,6 +328,33 @@
       "value": "100nF 50V X7R",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "value": "100nF 50V X7R",
+      "footprint": "C0603",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL10B104KB8NNNC",
+      "lcsc": "C1591",
+      "url": "https://www.lcsc.com/product-detail/C1591.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1591",
+      "references": [
+        "C12"
+      ],
+      "package": "0603",
+      "stock": 902100,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "checked_at": "2026-12-04T13:05:28.077812+00:00",
+      "evidence_sha256": "ba79e2afcd0f44fae1b803382741bb67b759e14552b052832b718fcdf2598279",
+      "datasheet_sha256": "96baebe4bd0ce363e87be28b5b003f511f1502e084a6fc4f02333ded56c808f6",
+      "specifications": {
+        "Capacitance": "100nF",
+        "Temperature Coefficient": "X7R",
+        "Tolerance": "±10%",
+        "Voltage Rating": "50V"
+      },
+      "manufacturer_specification": "https://product.samsungsem.com/mlcc/CL10B104KB8NNN.do",
+      "note": "100 nF / 50 V X7R bootstrap MLCC between U3 BST and SW. Imperial 0603 (1608 metric), 1.60 x 0.80 x 0.80 mm nominal."
     },
     {
       "references": [

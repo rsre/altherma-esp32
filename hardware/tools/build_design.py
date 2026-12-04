@@ -138,6 +138,7 @@ def setup_libraries():
         'SW_TS5215A': 'Button_Switch_SMD:SW_SPST_TL3342',
         'R0805': 'Resistor_SMD:R_0805_2012Metric',
         'R1206': 'Resistor_SMD:R_1206_3216Metric',
+        'C0603': 'Capacitor_SMD:C_0603_1608Metric',
         'C0805': 'Capacitor_SMD:C_0805_2012Metric',
         'C1210': 'Capacitor_SMD:C_1210_3225Metric',
         'C1812': 'Capacitor_SMD:C_1812_4532Metric',
@@ -147,7 +148,7 @@ def setup_libraries():
         'TSOT26': 'Package_TO_SOT_SMD:TSOT-23-6',
         'TSSOP16': 'Package_SO:TSSOP-16_4.4x5mm_P0.65mm',
         'SOIC8': 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
-        'L_MNR6028': 'Inductor_SMD:L_Bourns-SRN6028',
+        'L_MNR4030': 'Inductor_SMD:L_Bourns-SRN6028',
         'CA_IF42088_QFN24': 'Package_DFN_QFN:TQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm',
         'JST_EH_2': 'Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical',
         'JST_EH_5': 'Connector_JST:JST_EH_B5B-EH-A_1x05_P2.50mm_Vertical',
@@ -362,10 +363,11 @@ def make_circuit():
           {'1':'+3V3_BUCK','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
         ('C11','C','10uF 50V X7R','C1210','HBS_VRAW','GND',119.38,224.79,92,124),
-        ('C12','C','100nF 50V','C0805','BUCK_BST','BUCK_SW',160.02,224.79,97,122),
-        ('L1','L','4.7uH MNR6028T4R7MT','L_MNR6028','BUCK_SW','+3V3_BUCK',200.66,224.79,103,126),
-        ('C13','C','22uF 10V X7R','C1210','+3V3_BUCK','GND',241.3,224.79,104,132),
-        ('C14','C','22uF 10V X7R','C1210','+3V3_BUCK','GND',281.94,224.79,109,132),
+        ('C26','C','100nF 50V X7R','C0805','HBS_VRAW','GND',144.78,224.79,98,126),
+        ('C12','C','100nF 50V X7R','C0603','BUCK_BST','BUCK_SW',160.02,224.79,97,122),
+        ('L1','L','3.9uH MNR4030T3R9MT','L_MNR4030','BUCK_SW','+3V3_BUCK',200.66,224.79,103,126),
+        ('C13','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',241.3,224.79,104,132),
+        ('C14','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',281.94,224.79,109,132),
     ]: p.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
     p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nGPIO0 drives U5 directly: LOW enables TX; HIGH or high-impedance disables TX through R11.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)
@@ -400,7 +402,7 @@ def make_circuit():
         'C9':(94,103),'C10':(94,99),'R5':(86,116),'R9':(94,106),
         'R10':(120,102),'R11':(99,73),'R12':(120,110),
         'R14':(99,114),
-        'U3':(101,126),'C11':(95,124),'C12':(100,121),'L1':(108,126),
+        'U3':(101,126),'C11':(95,124),'C26':(98,127),'C12':(100,121),'L1':(108,126),
         'C13':(106,133),'C14':(113,133),
         'TP1':(115,86),'TP2':(103,99),
     }
