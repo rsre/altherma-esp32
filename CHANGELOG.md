@@ -6,6 +6,16 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Save manual refinements to the controller power/reset and boot placement,
+  JP1, P1/P2/HBS and X10A blocks, VRAW reservoir, mounting holes and logo,
+  with revised routing, vias and zone geometry. Component values and all
+  schematic pin groups remain unchanged; preserve the saved board geometry.
+- Refresh PCB previews, routing export and the layout report. Schematic parity,
+  hardware connectivity and the X10A clearance negative control pass; the
+  unchanged schematic retains its passing ERC result. There are no DRC
+  layout violations. Two unrouted connections remain: ESP_EN at U1 pin 8
+  and HBS_VCC at R6 pad 1.
+
 - Save the compacted PCB outline, lower mounting-hole and logo placements,
   revised buck and P1/P2/HBS component organization, relocated reset/boot
   buttons, routing, vias, zones and editor routing presets. Component values
