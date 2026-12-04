@@ -6,6 +6,13 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Save manual J3-area +3V3 rerouting and UART TX/RX trace refinements,
+  retaining component placements, vias and board outline. Refresh routing
+  export, PCB previews and the DRC report from the saved layout. The board
+  retains 19 DRC errors, 5 warnings, four unrouted connections and five
+  mounting-hole parity findings; the unchanged schematic retains passing
+  ERC and hardware-connectivity results.
+
 - Replace the J3 1×4 UART header with a 2×2, 2.54 mm straight male header,
   Ckmtw B-2100S04P-B110 (LCSC C124362). Use an odd/even two-row schematic
   symbol and local Header2x2 footprint with the matching STEP model. Keep
