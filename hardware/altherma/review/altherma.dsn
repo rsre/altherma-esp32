@@ -182,7 +182,7 @@
       (place J3 138755.2 -50627.2 front 90 (PN UART))
     )
     (component Altherma:RS_Logo_6mm_SilkScreen
-      (place LOGO1 102031.8 -59258.2 front 90 (PN RS_Logo_6mm_SilkScreen))
+      (place LOGO1 101066.6 -58953.4 front 0 (PN RS_Logo_6mm_SilkScreen))
     )
   )
   (library
@@ -1008,7 +1008,7 @@
       (pin Round[A]Pad_1700.000000_um 4 2540 -2540)
     )
     (image Altherma:RS_Logo_6mm_SilkScreen
-      (outline (polygon signal 0  -2934 -3119.4  -2934 3119.4  2934 3119.4  2934 -3119.4))
+      (outline (polygon signal 0  2934 -3119.4  -2934 -3119.4  -2934 3119.4  2934 3119.4))
     )
     (padstack Round[A]Pad_1700.000000_um
       (shape (circle F.Cu 1700))

@@ -6,6 +6,15 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-05
 
+- Save the revised logo position/orientation and U1 editor metadata. Align
+  the CP10 library polarity mark with the placed C6 footprint; retain its
+  pad dimensions, pitch and drill sizes. Preserve all component pads,
+  copper routing, vias and board outline.
+- Refresh the routing export, PCB previews and DRC report. Two DRC errors
+  remain (antenna exclusion and courtyard overlap), with no warnings,
+  four unrouted connections and five mounting-hole parity findings. The
+  unchanged schematic retains passing ERC and hardware-connectivity results.
+
 - Save manual U4, H2 and logo placement edits, X10A TX/RX and +3V3
   routing refinements, two relocated vias, board-outline adjustments and
   the C6 polarity-mark position. Preserve the saved geometry during checks.

@@ -5276,7 +5276,7 @@
 			(at -4.1 0 0)
 			(unlocked yes)
 			(layer "F.SilkS")
-			(uuid "29de305c-fd6a-4091-9cef-4b86933f5adb")
+			(uuid "b0097b3f-6b29-4e1a-95c0-611270d1b792")
 			(effects
 				(font
 					(size 0.8 0.6)
@@ -5288,7 +5288,7 @@
 			(at 0 6.9 0)
 			(unlocked yes)
 			(layer "F.Fab")
-			(uuid "ad488243-934a-4581-8bb2-a174e828952c")
+			(uuid "59acbe6a-e7bc-4b84-b477-ce7c31092f39")
 			(effects
 				(font
 					(size 1 1)
@@ -5301,7 +5301,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "cf0fb1a3-fa9b-430d-9f67-2f09cd4d941e")
+			(uuid "1e463b4b-89d0-4fe9-88b1-4493c7db967f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5314,7 +5314,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "2ad04d33-0852-456a-9f97-993b2c9769d2")
+			(uuid "bceadf1a-6e67-4950-9941-80342ffa3007")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5378,16 +5378,6 @@
 		(path "/7495af4c-5102-591d-bc22-0d5daf8b9e51")
 		(sheetname "/")
 		(sheetfile "altherma.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "8" "12" "13" "5" "6" "9" "10" "15" "16" "22" "23" "32" "33" "34"
-					"35" "3" "53" "38" "52" "51" "43" "42" "14" "50" "49" "48" "1" "47"
-					"46" "41" "45" "11" "40" "39" "2" "36" "37" "44" "4" "7" "21" "31" "30"
-					"17" "18" "19" "20" "24" "25" "26" "27" "28" "29"
-				)
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17313,14 +17303,14 @@
 	(footprint "Altherma:RS_Logo_6mm_SilkScreen"
 		(layer "F.Cu")
 		(uuid "f7366dc3-e558-5826-88e3-4f64f9e327b8")
-		(at 102.0318 59.2582 90)
+		(at 101.0666 58.9534)
 		(descr "RS logo from extra/RS.svg; 6mm nominal height; filled front silkscreen")
 		(tags "logo RS silkscreen")
 		(property "Reference" "LOGO1"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "66212434-8534-4327-82f5-96ec8e72d9ce")
+			(uuid "14cd4a92-1785-44f0-8346-8747e466fcf3")
 			(effects
 				(font
 					(size 0.8 0.6)
@@ -17329,10 +17319,10 @@
 			)
 		)
 		(property "Value" "RS_Logo_6mm_SilkScreen"
-			(at 0 3.5 90)
+			(at 0 3.5 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "2dcbfce1-306b-43ac-8875-cd106d0ab711")
+			(uuid "a5cb2961-5560-4f1f-8806-f73bb8484242")
 			(effects
 				(font
 					(size 1 1)
@@ -17341,10 +17331,10 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "dc7a6646-2772-41fd-a53e-0279a42e1105")
+			(uuid "d1293e61-986c-4b5e-bdc6-1335f830fe1a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17352,10 +17342,10 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "177f42c7-d83a-4870-bec0-d6e820b2cd18")
+			(uuid "88ed4643-b8ba-4f01-ac9e-ae1349ce7536")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17953,7 +17943,7 @@
 		(uuid "6bcabd44-4c1b-46c7-9bd8-ff3c861e1017")
 	)
 	(gr_text "BOOT"
-		(at 142.0368 64.5414 90)
+		(at 137.0838 60.9854 0)
 		(layer "F.SilkS")
 		(uuid "fb1764ac-272e-498e-a7d4-07411924fdec")
 		(effects
@@ -17964,7 +17954,7 @@
 		)
 	)
 	(gr_text "RESET"
-		(at 142.1638 71.3486 90)
+		(at 137.16 75.1332 0)
 		(layer "F.SilkS")
 		(uuid "fb84b036-e88f-44ae-a8af-41ab675675c0")
 		(effects
@@ -17975,7 +17965,7 @@
 		)
 	)
 	(gr_text "X10A"
-		(at 142.4432 60.4012 90)
+		(at 143.256 75.1078 0)
 		(layer "F.SilkS")
 		(uuid "954a0516-375d-4474-9639-6d41d5a8c392")
 		(effects
@@ -17986,7 +17976,7 @@
 		)
 	)
 	(gr_text "UART"
-		(at 143.7132 51.2318 90)
+		(at 144.4752 51.0794 0)
 		(layer "F.SilkS")
 		(uuid "659196bf-2824-45df-8016-90ff1dc80a4e")
 		(effects
@@ -17997,7 +17987,7 @@
 		)
 	)
 	(gr_text "P1/P2"
-		(at 102.9462 75.1078 90)
+		(at 101.3714 73.6092 0)
 		(layer "F.SilkS")
 		(uuid "ace7b703-a646-42a4-b024-478271418afa")
 		(effects
@@ -18008,7 +17998,7 @@
 		)
 	)
 	(gr_text "REV 0.1"
-		(at 141.5796 78.2828 0)
+		(at 105.1306 43.1546 0)
 		(layer "F.SilkS")
 		(uuid "60dc312d-5be0-4b8f-833f-5600ba29d20c")
 		(effects
@@ -18030,7 +18020,7 @@
 		)
 	)
 	(gr_text "ALTHERMA/ESP32"
-		(at 126.7714 77.851 0)
+		(at 129.794 77.5716 0)
 		(layer "F.SilkS")
 		(uuid "be98cc2b-f91b-4510-be6b-a69aaf732a92")
 		(effects
