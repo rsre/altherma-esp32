@@ -23,12 +23,12 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints. The RS logo uses a 6 mm nominal height.
 - `design.json`: input to the board placement script.
 
-The PCB layout is in progress, with unresolved outline and routing findings.
+The PCB layout has no reported DRC layout errors, warnings or unrouted connections.
 Review reports are validation snapshots. Each fabrication export records its
 own source hash and DRC report; use that report to assess its files. The
 checked schematic passes ERC and hardware connectivity. The PCB has five
-mounting-hole parity findings, two DRC errors, no warnings and four unrouted
-connections.
+mounting-hole parity findings. The custom antenna clearance requires RF validation;
+see the [module layout notes](../../docs/esp32-c6/esp32-c6-mini-1.md#pcb-and-validation-limits).
 See [review/drc.json](review/drc.json) and the fabrication snapshot notes.
 
 ## Circuit

@@ -161,8 +161,19 @@ def setup_libraries():
         copy_footprint(name, source)
 
     # Edge-mounted MINI-1: antenna overhangs the carrier's upper edge.
-    # Keep full Fab/courtyard/antenna exclusion; clip only off-board silkscreen.
+    # Project antenna exclusion and right courtyard boundary; RF validation
+    # is required for these custom margins. Clip off-board silkscreen only.
     module = footprints['ESP32_C6_MINI_1']
+    antenna = next(z for z in children(module, 'zone') if child(z, 'name')[1] == 'Antenna')
+    child(child(antenna, 'polygon'), 'pts')[1:] = [
+        [A('xy'), A(str(x)), A(str(y))]
+        for x, y in [(14, -5.6), (-18.5, -5.6), (-18.5, -26), (14, -26)]
+    ]
+    for line in children(module, 'fp_line'):
+        if child(line, 'layer')[1] == 'F.CrtYd':
+            for point in ['start', 'end']:
+                if float(child(line, point)[1]) == 21.6:
+                    child(line, point)[1] = A('14')
     # Espressif's STEP origin is at the lower-left of the module body.
     # Align its 13.2 x 16.6 mm outline to this footprint's body centre and
     # put the lowest terminal faces on the PCB surface (model +Y is antenna).

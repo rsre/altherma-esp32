@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-05T00:10:20",
+    "date": "2026-12-05T00:28:37",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -115,138 +115,6 @@
         }
     ],
     "source": "altherma.kicad_pcb",
-    "unconnected_items": [
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [+3V3] de R11 en F.Cu",
-                    "pos": {
-                        "x": 123.27,
-                        "y": 59.436
-                    },
-                    "uuid": "e21e18b6-5053-4621-a766-6e0e47c4fc4f"
-                },
-                {
-                    "description": "Pista [+3V3] en (B.Cu), longitud 8.7122 mm",
-                    "pos": {
-                        "x": 132.9436,
-                        "y": 61.4172
-                    },
-                    "uuid": "4be946b6-7a89-40b2-b04a-90a4bfb21796"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad PTH 2 [Net-(J2-Pin_2)] de J2",
-                    "pos": {
-                        "x": 145.2118,
-                        "y": 68.9356
-                    },
-                    "uuid": "7268e6d2-83be-43de-ac73-074e129a543f"
-                },
-                {
-                    "description": "Pista [Net-(J2-Pin_2)] en (F.Cu), longitud 0.8095 mm",
-                    "pos": {
-                        "x": 145.7706,
-                        "y": 56.264334
-                    },
-                    "uuid": "963863f1-0c4e-4119-84c2-f7f6eda3eda1"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pista [HBS_VCC] en (F.Cu), longitud 1.4460 mm",
-                    "pos": {
-                        "x": 127.8456,
-                        "y": 72.5715
-                    },
-                    "uuid": "5632e9ac-5145-4b45-8092-c7bf02800852"
-                },
-                {
-                    "description": "Pad 1 [HBS_VCC] de R6 en F.Cu",
-                    "pos": {
-                        "x": 129.5559,
-                        "y": 74.0806
-                    },
-                    "uuid": "5e603312-794a-4792-844a-87ad0f4e0be4"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pista [Net-(U1-IO9)] en (F.Cu), longitud 3.8605 mm",
-                    "pos": {
-                        "x": 133.8815,
-                        "y": 60.579
-                    },
-                    "uuid": "f83fa7a4-46a2-40ec-8aad-16414c5fe72d"
-                },
-                {
-                    "description": "Pista [Net-(U1-IO9)] en (F.Cu), longitud 6.1000 mm",
-                    "pos": {
-                        "x": 134.0338,
-                        "y": 62.738
-                    },
-                    "uuid": "61b5de73-14ac-42d9-b01d-7c60452cb727"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        }
-    ],
-    "violations": [
-        {
-            "description": "Elementos no permitidos (área restringida 'Antenna' de U1)",
-            "items": [
-                {
-                    "description": "Huella H2",
-                    "pos": {
-                        "x": 146.4086,
-                        "y": 48.103104
-                    },
-                    "uuid": "323eba74-20ef-45f6-9697-f02c5894f100"
-                }
-            ],
-            "severity": "error",
-            "type": "items_not_allowed"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Huella H2",
-                    "pos": {
-                        "x": 146.4086,
-                        "y": 48.103104
-                    },
-                    "uuid": "323eba74-20ef-45f6-9697-f02c5894f100"
-                },
-                {
-                    "description": "Huella U1",
-                    "pos": {
-                        "x": 129.9,
-                        "y": 51.8
-                    },
-                    "uuid": "4753216d-fefe-4d56-8f4a-7a150bcb948f"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        }
-    ]
+    "unconnected_items": [],
+    "violations": []
 }

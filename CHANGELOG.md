@@ -6,6 +6,18 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-05
 
+- Save manual X10A supply/UART routing, BOOT/+3V3/HBS_VCC connections
+  and an additional via. Narrow U1's antenna rule area from local
+  X = −21.6…+21.6 mm to −18.5…+14 mm, keeping its Y limits and all
+  copper/component prohibitions. Move the right antenna courtyard boundary
+  to +14 mm; preserve pad geometry and module placement. Synchronize
+  the footprint-library generator and document the custom RF margins.
+- Refresh the routing export, footprint/PCB previews and DRC report. No
+  DRC layout errors, warnings or unrouted connections remain; five
+  mounting-hole parity findings remain. The unchanged schematic retains
+  passing ERC and hardware-connectivity results. RF performance with
+  the narrower antenna clearance is not validated.
+
 - Save the revised logo position/orientation and U1 editor metadata. Align
   the CP10 library polarity mark with the placed C6 footprint; retain its
   pad dimensions, pitch and drill sizes. Preserve all component pads,

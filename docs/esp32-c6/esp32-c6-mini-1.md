@@ -87,8 +87,11 @@ computer needs to remain isolated from that ground.
 ## PCB and validation limits
 
 The project-local module footprint comes from KiCad 10's ESP32-C6-MINI-1
-land pattern, including all 53 numbered pads, nine exposed-pad solder lands
-and the antenna exclusion on both copper layers. Only the off-board
+land pattern, including all 53 numbered pads and nine exposed-pad solder lands.
+Its custom antenna exclusion spans local X = −18.5 to +14 mm and
+Y = −26 to −5.6 mm on both copper layers; the right courtyard boundary
+is at X = +14 mm. These margins require RF validation and do not retain
+the stock footprint's 15 mm lateral antenna clearance. The off-board
 silkscreen outline is clipped. Keep the module antenna beyond the carrier
 edge and keep the enclosure, cables and metal clear of the antenna. The PCB
 has manual placement, routing and ground-zone work in progress; review the
