@@ -89,6 +89,12 @@ edge and keep the enclosure, cables and metal clear of the antenna. The PCB
 has manual placement, routing and ground-zone work in progress; review the
 current board and DRC report before fabrication.
 
+The carrier uses 25 mil main 3.3 V feeds and 10 mil power branches. Its short
+main-feed layer hop uses paired vias at each transition. Twelve ground vias
+stitch the module's ground-land region to both ground pours; C22/C23 have
+nearby ground vias. The [hardware notes](../../hardware/altherma/README.md)
+describe the supply routing and regulator sense connection.
+
 GND and X10A_GND are separate domains with a 3 mm functional-isolation
 rule and copper exclusions. General hole clearance is 0.25 mm. Verify UART
 ROM flashing and reset/boot operation on hardware before release.

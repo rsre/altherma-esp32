@@ -48,6 +48,16 @@ when KiCad assigns automatic names to unlabelled internal nets. The board and
 isolation rules use the exported KiCad names; circuit recipes retain descriptive
 names for maintenance.
 
+Power routing uses 25 mil (0.635 mm) main feeds on +3V3, +3V3_BUCK,
+HBS_VRAW and HBS_VCC, with 10 mil (0.254 mm) distribution/sense branches and
+short U2 fine-pitch escapes. Keep all four rails in the `Power` netclass. Prefer
+front-layer main feeds; necessary ESP32 main-feed layer transitions use paired
+1.0 mm / 0.65 mm vias with nearby ground returns. Sense U3 feedback at C13
+before JP1, with a separate quiet connection. Preserve module ground stitching,
+solid local decoupling returns and the antenna/isolation exclusions. Keep
+U3 pin 4 and C11 ground solidly connected, with a broad local return and
+nearby ground vias. HBS_VRAW uses paired 0.6 mm / 0.3 mm transition vias.
+
 ### Logo maintenance
 
 The normal design and board generators include `Altherma:RS_Logo_12mm_SilkScreen`.

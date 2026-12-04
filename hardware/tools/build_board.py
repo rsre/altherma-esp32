@@ -13,7 +13,8 @@ from footprint_references import apply_to_board as style_reference
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/'hardware/altherma'
-POWER_NETS = ['+3V3_BUCK', '+3V3']
+POWER_NETS = ['+3V3_BUCK', '+3V3', 'HBS_VRAW', 'HBS_VCC']
+POWER_TRACK_WIDTH = .635  # 25 mil main supply routing
 
 
 def sync_dsn_netclasses(path,aliases=None):
@@ -37,7 +38,7 @@ def sync_dsn_netclasses(path,aliases=None):
                 if depth==0:
                     end=start+token.end();break
         spans.append((start,end,parse(source[start:end])))
-    groups=[('Power',power_nets,650,150)]
+    groups=[('Power',power_nets,round(POWER_TRACK_WIDTH*1000),150)]
     assigned={n for _,names,_,_ in groups for n in names}
     original=next(n for _,_,n in spans if n[1]=='kicad_default')
     members={n for _,_,c in spans for n in c[2:] if not isinstance(n,list)}
@@ -213,7 +214,8 @@ def main():
     power=next((c for c in classes if c['name']=='Power'),None)
     if power is None:
         power=copy.deepcopy(classes[0]);power['name']='Power';classes.append(power)
-    power.update(clearance=.15,track_width=.65)
+    power.update(clearance=.15,track_width=POWER_TRACK_WIDTH,
+                 via_diameter=1.0,via_drill=.65,priority=0)
     patterns=project['net_settings'].setdefault('netclass_patterns',[])
     patterns[:]=[p for p in patterns if p.get('netclass')!='Power']
     patterns.extend({'netclass':'Power','pattern':aliases.get(name,name)} for name in POWER_NETS)

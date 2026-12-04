@@ -59,6 +59,21 @@ JP1 disconnects controller power; U3 feedback and C13/C14 remain connected
 before the jumper, as do the HBS-side U5/U6 supplies. C24 provides local
 22 µF decoupling on the switched rail.
 
+Both 3.3 V rails, HBS_VRAW and HBS_VCC use 25 mil (0.635 mm) main feeds and
+10 mil (0.254 mm) distribution branches or short fine-pitch escapes at U2.
+The `Power` netclass supplies the main-route defaults. HBS_VRAW uses a
+bottom-layer feed to C8 through paired 0.6 mm / 0.3 mm vias, followed by a
+front-layer path through C11 to U3 VIN/EN. U3 pin 4 and C11 ground have solid
+plane connections, a 25 mil local return and nearby ground vias.
+HBS_VCC connects U2 pin 17 to C9/C10 and R6, with a short 10 mil escape
+before the 25 mil local distribution path.
+The ESP32 feed uses the front layer with a short bottom-layer hop around the
+reset-capacitor pads; each transition has two 1.0 mm / 0.65 mm vias and nearby
+ground returns. U3 senses C13 through a separate 10 mil feedback connection
+before JP1. Twelve ground-stitching vias surround the module's ground lands,
+with local ground vias for C22/C23 and solid ground connections for C22/C23/C24.
+See [Espressif's power-layout guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html#power-supply).
+
 Firmware installation uses J3 UART with 3.3 V logic. Connect adapter GND to
 pin 1, adapter RX to pin 2 (ESP TX), and adapter TX to pin 3 (ESP RX). Pin 4 is
 a 3.3 V reference; leave the adapter's power output disconnected. Power the

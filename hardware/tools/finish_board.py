@@ -40,12 +40,14 @@ def main():
             # Adjacent primary supply/signal pads can leave the bottom
             # thermal island detached; join the through-hole ground solidly.
             footprint.FindPadByNumber('5').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
-        # The C6 perimeter ground lands are small; join them directly to the
-        # plane instead of forcing two thermal spokes between signal traces.
-        if footprint.GetReference()=='U1':
+        # Join module/regulator grounds and local decoupling returns
+        # directly to the plane instead of using narrow thermal spokes.
+        if footprint.GetReference() in ['U1','U3','C11','C22','C23','C24']:
             for pad in footprint.Pads():
                 if pad.GetNetname()=='GND':
                     pad.SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
+        if footprint.GetReference()=='U2':
+            footprint.FindPadByNumber('20').SetLocalZoneConnection(pcb.ZONE_CONNECTION_FULL)
     pcb.ZONE_FILLER(board).Fill(board.Zones())
     pcb.SaveBoard(str(filename),board)
     print('Added separate ground pours; exposed-pad ground vias were placed before routing.')

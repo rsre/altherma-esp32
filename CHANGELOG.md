@@ -6,6 +6,48 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Widen HBS_VCC routing through C9/C10 and R6 to 25 mil (0.635 mm), keeping
+  a short 10 mil (0.254 mm) escape from U2 pin 17 for fine-pitch clearance.
+  Add HBS_VCC to the Power netclass and routing export; preserve all component
+  placements, net connections and other routing. ERC, DRC and schematic parity
+  pass; refresh the routing export and PCB review files.
+- Widen HBS_VRAW main routing to 25 mil (0.635 mm), retaining short 10 mil
+  escapes at U2's fine-pitch VRAW/EN pads. Feed C8 on the bottom layer through
+  paired 0.6 mm / 0.3 mm vias; widen the existing C8–C11–U3 input path.
+  Add HBS_VRAW to the Power netclass and routing export.
+- Fix U3 pin 4's starved ground thermal: the inherited 0.5 mm gap/spoke
+  settings left only one connected spoke on its 0.6 mm-high pad. Use solid
+  U3/C11 ground connections, a 25 mil local return and two nearby ground vias.
+  Give U2 pin 20 a solid connection and local ground via beside the VRAW
+  transition. Preserve component positions and all unrelated routing.
+- Validate the widened VRAW route, solid ground returns and drill-to-paste
+  separation. ERC, DRC, connectivity and schematic parity pass with zero
+  findings; the 3 mm X10A negative control passes. Refresh routing and review
+  files. Include the latest manual C11/ground-via placement, R12/P1P2 routing
+  adjustments and removal of the dangling ESP_EN stub.
+- Apply [Espressif's power-layout guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html#power-supply)
+  to the two-layer carrier: use continuous 25 mil (0.635 mm) main paths on
+  +3V3_BUCK and +3V3, with 10 mil (0.254 mm) distribution/sense branches.
+  Restore a Power netclass with 25 mil routing and 1.0 mm / 0.65 mm preferred
+  vias; carry the same main width into the routing export.
+- Keep the main feed predominantly on the front layer. Bypass the narrow
+  reset-capacitor corridor with a short bottom-layer hop, using two power vias
+  at each transition and nearby ground returns. Adjust the buck trunk around
+  the isolator pad row without moving components or changing other signals.
+- Route U3 feedback separately from C13, before JP1, with a 10 mil sense
+  connection and small vias whose drills stay outside solder-paste lands.
+  Add 12 module ground-stitching vias, local C22/C23 ground vias and solid
+  module/C22/C23/C24 ground connections; refill the existing ground pours.
+- Update the Power netclass/export defaults, 10 mil template pad connections,
+  ground-connection defaults and current hardware notes. Preserve every
+  footprint identity, position and value, all original non-power tracks/vias,
+  both ground domains and the antenna/isolation exclusions.
+- Verify uninterrupted 25 mil paths, 10 mil branch widths, intended via nets
+  and drill-to-paste separation. ERC, connectivity, schematic parity and the
+  3 mm X10A negative control pass; no unconnected items or new DRC findings
+  remained at this stage, apart from the pre-existing dangling ESP_EN stub
+  subsequently removed above. Refresh the routing export and PCB previews/reports.
+
 - Include subsequent manual PCB placement, routing, ground-via, zone-fill and
   text adjustments. Refresh the routing export, both PCB SVG views, top render
   and DRC report from the saved board. No unconnected items or schematic-parity
