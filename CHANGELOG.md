@@ -6,6 +6,20 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Save manual schematic organization of the external module decoupling:
+  place C17 beside C16 and share wired supply/ground connections. Remove
+  the redundant ground symbol; all component values and pin groups remain
+  unchanged.
+- Save the reorganized buck, P1/P2 input/protection and HBS placement,
+  revised controller decoupling/reset placements, boot-switch relocation,
+  routing, vias and zone geometry. Preserve the saved board while refreshing
+  the schematic PDF/netlist, PCB previews, routing export and check reports.
+- ERC, schematic parity, hardware connectivity and the X10A clearance negative
+  control pass. The saved layout has 20 DRC errors, 8 warnings and ten
+  unrouted connections. Findings include X10A clearances, HBS_VRAW vias near
+  the ESP32 exposed ground pad, H1 antenna/courtyard overlap, C15/C18 ground
+  thermals and incomplete power/boot routing.
+
 - Remove the additional ESP32 supply capacitor C17 (10 µF). Keep C16
   (100 nF) and original C18 (22 µF), matching the external module circuit
   in ESP32-C6-MINI-1/1U datasheet v1.5, §9, Figure 9-1, page 40.

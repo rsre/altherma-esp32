@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-04T19:07:58",
+    "date": "2026-12-04T19:38:59",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -82,20 +82,158 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [Net-(U1-IO9)] de SW2 en F.Cu",
+                    "description": "Zona [HBS_VRAW] en F.Cu, prioridad 3",
                     "pos": {
-                        "x": 139.15,
-                        "y": 61.45
+                        "x": 120.7262,
+                        "y": 66.3702
                     },
-                    "uuid": "9c2eda48-c403-4e33-afe0-ad29614a6d94"
+                    "uuid": "121abccd-9a41-4aa7-bc53-cb4cdea716b9"
                 },
                 {
-                    "description": "Pad 2 [Net-(U1-IO9)] de R19 en F.Cu",
+                    "description": "Pad PTH 1 [HBS_VRAW] de C6",
                     "pos": {
-                        "x": 133.9069,
-                        "y": 61.1632
+                        "x": 112.287923,
+                        "y": 74.5744
                     },
-                    "uuid": "753d6200-0717-4113-b5ae-486f2bc860a3"
+                    "uuid": "642cc98b-c2ff-452f-b072-ab97dd39569c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [HBS_VRAW] de C9 en F.Cu",
+                    "pos": {
+                        "x": 119.1768,
+                        "y": 68.3278
+                    },
+                    "uuid": "9c45ddc7-604e-4d85-ac25-2e812ae159eb"
+                },
+                {
+                    "description": "Pista [HBS_VRAW] en (F.Cu), longitud 0.7800 mm",
+                    "pos": {
+                        "x": 136.5916,
+                        "y": 69.5864
+                    },
+                    "uuid": "503eafb4-13c2-4208-8ea7-7b9a179f0c57"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.8875,
+                        "y": 52.7875
+                    },
+                    "uuid": "d26967e6-2333-4711-a2c1-f7057853c2f9"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 128.9125,
+                        "y": 52.7875
+                    },
+                    "uuid": "a0b91316-8275-437a-8454-66b3cca4bd38"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [HBS_VRAW] en (F.Cu), longitud 0.7620 mm",
+                    "pos": {
+                        "x": 137.4506,
+                        "y": 69.5074
+                    },
+                    "uuid": "8e1744d2-3e4b-467f-ae38-5fb9be23a674"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.8875,
+                        "y": 52.7875
+                    },
+                    "uuid": "d26967e6-2333-4711-a2c1-f7057853c2f9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [GND] de SW2 en F.Cu",
+                    "pos": {
+                        "x": 157.1202,
+                        "y": 58.6212
+                    },
+                    "uuid": "cb2f75ce-4400-4cc5-84f7-53fb10ce809a"
+                },
+                {
+                    "description": "Zona [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 166.624,
+                        "y": 38.862
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [GND] de SW2 en F.Cu",
+                    "pos": {
+                        "x": 157.1202,
+                        "y": 64.7212
+                    },
+                    "uuid": "47beff88-50ae-4550-b854-09af5a5d5d19"
+                },
+                {
+                    "description": "Pad 1 [GND] de SW2 en F.Cu",
+                    "pos": {
+                        "x": 157.1202,
+                        "y": 58.6212
+                    },
+                    "uuid": "cb2f75ce-4400-4cc5-84f7-53fb10ce809a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [Net-(U1-IO9)] en (F.Cu), longitud 6.1000 mm",
+                    "pos": {
+                        "x": 153.4202,
+                        "y": 64.7212
+                    },
+                    "uuid": "08d7c80f-034d-4e8b-9eb0-98ab0b327559"
+                },
+                {
+                    "description": "Pista [Net-(U1-IO9)] en (F.Cu), longitud 4.4563 mm",
+                    "pos": {
+                        "x": 133.9,
+                        "y": 56.7
+                    },
+                    "uuid": "e9292ba7-db56-4e38-b3e1-35bb5f5d2514"
                 }
             ],
             "severity": "error",
@@ -115,8 +253,8 @@
                 {
                     "description": "Pista [+3V3_BUCK] en (B.Cu), longitud 7.4930 mm",
                     "pos": {
-                        "x": 119.0498,
-                        "y": 57.876877
+                        "x": 122.555,
+                        "y": 60.7314
                     },
                     "uuid": "335cf685-77d5-426a-a52f-35aca7f57903"
                 }
@@ -142,23 +280,115 @@
             "type": "items_not_allowed"
         },
         {
-            "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 1.7652 mm)",
+            "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.9030 mm)",
             "items": [
                 {
-                    "description": "Pad 2 [GND] de C15 en F.Cu",
+                    "description": "Pista [Net-(U1-IO9)] en (F.Cu), longitud 6.1000 mm",
                     "pos": {
-                        "x": 141.666,
-                        "y": 58.9026
+                        "x": 153.4202,
+                        "y": 64.7212
                     },
-                    "uuid": "0fadb78f-e702-4326-b297-04872ec4f63f"
+                    "uuid": "08d7c80f-034d-4e8b-9eb0-98ab0b327559"
                 },
                 {
-                    "description": "Pad 1 [Net-(J2-Pin_1)] de U4 en F.Cu",
+                    "description": "Pista [Net-(J2-Pin_1)] en (F.Cu), longitud 11.1760 mm",
                     "pos": {
-                        "x": 144.5118,
-                        "y": 57.0317
+                        "x": 150.3172,
+                        "y": 57.9628
                     },
-                    "uuid": "cf70f1ac-92bd-44d0-be6f-b0fb8b74a890"
+                    "uuid": "49f2bef7-35d8-4162-808a-b0efde379d51"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.5530 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [Net-(U1-IO9)] de SW2 en F.Cu",
+                    "pos": {
+                        "x": 153.4202,
+                        "y": 58.6212
+                    },
+                    "uuid": "9c2eda48-c403-4e33-afe0-ad29614a6d94"
+                },
+                {
+                    "description": "Pista [Net-(J2-Pin_1)] en (F.Cu), longitud 1.0803 mm",
+                    "pos": {
+                        "x": 149.5533,
+                        "y": 57.1989
+                    },
+                    "uuid": "abfc66e5-79b4-40a5-91c9-98d8f3ca771e"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.5530 mm)",
+            "items": [
+                {
+                    "description": "Pista [Net-(J2-Pin_1)] en (F.Cu), longitud 11.1760 mm",
+                    "pos": {
+                        "x": 150.3172,
+                        "y": 57.9628
+                    },
+                    "uuid": "49f2bef7-35d8-4162-808a-b0efde379d51"
+                },
+                {
+                    "description": "Pad 2 [Net-(U1-IO9)] de SW2 en F.Cu",
+                    "pos": {
+                        "x": 153.4202,
+                        "y": 58.6212
+                    },
+                    "uuid": "9c2eda48-c403-4e33-afe0-ad29614a6d94"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen (clase de nodo 'Power' margen 0.1500 mm; real 0.0712 mm)",
+            "items": [
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 128.9125,
+                        "y": 52.7875
+                    },
+                    "uuid": "a0b91316-8275-437a-8454-66b3cca4bd38"
+                },
+                {
+                    "description": "Pad 49 [GND] de U1 en F.Cu",
+                    "pos": {
+                        "x": 127.925,
+                        "y": 51.8
+                    },
+                    "uuid": "c3244183-0703-42c8-8079-d872263aebb5"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen (clase de nodo 'Power' margen 0.1500 mm; real 0.0712 mm)",
+            "items": [
+                {
+                    "description": "Pad 49 [GND] de U1 en F.Cu",
+                    "pos": {
+                        "x": 131.875,
+                        "y": 51.8
+                    },
+                    "uuid": "a33e7e73-df4a-4769-b6ef-20d0f9296cd4"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.8875,
+                        "y": 52.7875
+                    },
+                    "uuid": "d26967e6-2333-4711-a2c1-f7057853c2f9"
                 }
             ],
             "severity": "error",
@@ -188,6 +418,29 @@
             "type": "clearance"
         },
         {
+            "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 1.7652 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] de C15 en F.Cu",
+                    "pos": {
+                        "x": 141.666,
+                        "y": 58.9026
+                    },
+                    "uuid": "0fadb78f-e702-4326-b297-04872ec4f63f"
+                },
+                {
+                    "description": "Pad 1 [Net-(J2-Pin_1)] de U4 en F.Cu",
+                    "pos": {
+                        "x": 144.5118,
+                        "y": 57.0317
+                    },
+                    "uuid": "cf70f1ac-92bd-44d0-be6f-b0fb8b74a890"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
             "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.1579 mm)",
             "items": [
                 {
@@ -209,6 +462,190 @@
             ],
             "severity": "error",
             "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.2212 mm)",
+            "items": [
+                {
+                    "description": "Pad 49 [GND] de U1 en F.Cu",
+                    "pos": {
+                        "x": 127.925,
+                        "y": 51.8
+                    },
+                    "uuid": "c3244183-0703-42c8-8079-d872263aebb5"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 128.9125,
+                        "y": 52.7875
+                    },
+                    "uuid": "a0b91316-8275-437a-8454-66b3cca4bd38"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.2212 mm)",
+            "items": [
+                {
+                    "description": "Pad 49 [GND] de U1 en F.Cu",
+                    "pos": {
+                        "x": 127.925,
+                        "y": 53.775
+                    },
+                    "uuid": "5e311627-6dd0-4d97-8f85-6a76022e88f4"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 128.9125,
+                        "y": 52.7875
+                    },
+                    "uuid": "a0b91316-8275-437a-8454-66b3cca4bd38"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.2212 mm)",
+            "items": [
+                {
+                    "description": "Pad 49 [GND] de U1 en F.Cu",
+                    "pos": {
+                        "x": 129.9,
+                        "y": 51.8
+                    },
+                    "uuid": "c2f7d964-8846-4af8-9624-ac4ce0de0053"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.8875,
+                        "y": 52.7875
+                    },
+                    "uuid": "d26967e6-2333-4711-a2c1-f7057853c2f9"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.2212 mm)",
+            "items": [
+                {
+                    "description": "Pad 49 [GND] de U1 en F.Cu",
+                    "pos": {
+                        "x": 129.9,
+                        "y": 51.8
+                    },
+                    "uuid": "c2f7d964-8846-4af8-9624-ac4ce0de0053"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 128.9125,
+                        "y": 52.7875
+                    },
+                    "uuid": "a0b91316-8275-437a-8454-66b3cca4bd38"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.2212 mm)",
+            "items": [
+                {
+                    "description": "Pad 49 [GND] de U1 en F.Cu",
+                    "pos": {
+                        "x": 129.9,
+                        "y": 53.775
+                    },
+                    "uuid": "3b0c9ca3-8684-41c5-80da-698a28318469"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.8875,
+                        "y": 52.7875
+                    },
+                    "uuid": "d26967e6-2333-4711-a2c1-f7057853c2f9"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.2212 mm)",
+            "items": [
+                {
+                    "description": "Pad 49 [GND] de U1 en F.Cu",
+                    "pos": {
+                        "x": 129.9,
+                        "y": 53.775
+                    },
+                    "uuid": "3b0c9ca3-8684-41c5-80da-698a28318469"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 128.9125,
+                        "y": 52.7875
+                    },
+                    "uuid": "a0b91316-8275-437a-8454-66b3cca4bd38"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.2212 mm)",
+            "items": [
+                {
+                    "description": "Pad 49 [GND] de U1 en F.Cu",
+                    "pos": {
+                        "x": 131.875,
+                        "y": 51.8
+                    },
+                    "uuid": "a33e7e73-df4a-4769-b6ef-20d0f9296cd4"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.8875,
+                        "y": 52.7875
+                    },
+                    "uuid": "d26967e6-2333-4711-a2c1-f7057853c2f9"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.2212 mm)",
+            "items": [
+                {
+                    "description": "Pad 49 [GND] de U1 en F.Cu",
+                    "pos": {
+                        "x": 131.875,
+                        "y": 53.775
+                    },
+                    "uuid": "56b9f63e-2e4b-42e9-9bd7-b14030c7c6d8"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.8875,
+                        "y": 52.7875
+                    },
+                    "uuid": "d26967e6-2333-4711-a2c1-f7057853c2f9"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
         },
         {
             "description": "Courtyards overlap",
@@ -245,6 +682,29 @@
                     "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
                 },
                 {
+                    "description": "Pad 2 [GND] de C18 en F.Cu",
+                    "pos": {
+                        "x": 119.7254,
+                        "y": 54.5338
+                    },
+                    "uuid": "92037fdc-41c8-4fee-a216-31148ffd9a77"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Conexión de alivio térmico a zona incompleta (capa F.Cu; zona cantidad de radios mínima 2; real 1)",
+            "items": [
+                {
+                    "description": "Zona [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 166.624,
+                        "y": 38.862
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                },
+                {
                     "description": "Pad 2 [GND] de C15 en F.Cu",
                     "pos": {
                         "x": 141.666,
@@ -255,6 +715,66 @@
             ],
             "severity": "error",
             "type": "starved_thermal"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [+3V3] en (F.Cu), longitud 1.3008 mm",
+                    "pos": {
+                        "x": 120.7335,
+                        "y": 51.582
+                    },
+                    "uuid": "fa408d72-f1c3-4fcb-b087-1b85f5698e97"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 128.9125,
+                        "y": 52.7875
+                    },
+                    "uuid": "a0b91316-8275-437a-8454-66b3cca4bd38"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.8875,
+                        "y": 52.7875
+                    },
+                    "uuid": "d26967e6-2333-4711-a2c1-f7057853c2f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [HBS_VRAW] en (B.Cu), longitud 3.5746 mm",
+                    "pos": {
+                        "x": 137.4506,
+                        "y": 68.7454
+                    },
+                    "uuid": "7be74572-b523-4239-af8e-1af391bd16f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
         },
         {
             "description": "Track has unconnected end",
@@ -275,319 +795,43 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.079477,
-                        "y": 75.9016
-                    },
-                    "uuid": "530ccdc5-ee7b-4c4e-ae74-d377c797464b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.119477,
-                        "y": 75.9046
-                    },
-                    "uuid": "5f305931-3399-4895-a347-b17e96d7a50a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.159477,
-                        "y": 75.9076
-                    },
-                    "uuid": "d45db069-4d37-409a-9b3f-8b2261cdbe6b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.199477,
-                        "y": 75.9106
-                    },
-                    "uuid": "b3a7159b-96a8-400f-876e-10a12b021393"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.239477,
-                        "y": 75.9126
-                    },
-                    "uuid": "5d31105c-3a9c-4d51-b320-138e0bb12db1"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.279477,
-                        "y": 75.9146
-                    },
-                    "uuid": "45c2fcd6-d79e-4a9b-8d8b-5f822b9d5f1a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.319477,
-                        "y": 75.9166
-                    },
-                    "uuid": "96eab915-0cfb-45e4-b71e-ca736e6379a2"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.359477,
-                        "y": 75.9176
-                    },
-                    "uuid": "859552f5-0470-48ee-a744-c03648bf0b00"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.399477,
-                        "y": 75.9196
-                    },
-                    "uuid": "abfc2565-19ad-4935-8d9e-72658ccabf86"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.439477,
-                        "y": 75.9196
-                    },
-                    "uuid": "ea68b442-56f1-4e57-a5a5-76925daf8d07"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.479477,
-                        "y": 75.9206
-                    },
-                    "uuid": "bd89e89c-b136-4dbc-8804-68be4f132e7d"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de C6",
-                    "pos": {
-                        "x": 109.6518,
-                        "y": 70.8406
-                    },
-                    "uuid": "087cf7ca-1aec-45cb-a273-842dda7d296d"
-                },
-                {
-                    "description": "Segmento de C6 en F.Silkscreen",
-                    "pos": {
-                        "x": 109.519477,
-                        "y": 75.9206
-                    },
-                    "uuid": "fc1da2eb-7521-4022-9610-4920458514d6"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de JP1",
-                    "pos": {
-                        "x": 120.4468,
-                        "y": 54.2324
-                    },
-                    "uuid": "4bcf3397-adcb-4961-863d-dc9453ff2835"
-                },
-                {
-                    "description": "Campo de referencia de C18",
-                    "pos": {
-                        "x": 120.4214,
-                        "y": 53.4416
-                    },
-                    "uuid": "5789dc36-f7ec-4e8f-8f03-47044c7499e5"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Campo de referencia de JP1",
-                    "pos": {
-                        "x": 120.4468,
-                        "y": 54.2324
-                    },
-                    "uuid": "4bcf3397-adcb-4961-863d-dc9453ff2835"
-                },
-                {
                     "description": "Segmento de C18 en F.Silkscreen",
                     "pos": {
-                        "x": 120.682652,
-                        "y": 54.1766
+                        "x": 120.936652,
+                        "y": 55.2688
                     },
                     "uuid": "5533ee8f-057b-4be0-9c1e-a9f49ed6f813"
+                },
+                {
+                    "description": "Campo de referencia de JP1",
+                    "pos": {
+                        "x": 119.9134,
+                        "y": 55.8072
+                    },
+                    "uuid": "a98fcc45-f953-4aaf-af3f-fc80282a73f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de U2 en F.Silkscreen",
+                    "pos": {
+                        "x": 137.4516,
+                        "y": 73.2264
+                    },
+                    "uuid": "7e5b15c9-7bb0-47c9-a0f4-136dec41bdf6"
+                },
+                {
+                    "description": "Campo de referencia de U2",
+                    "pos": {
+                        "x": 137.1016,
+                        "y": 73.2714
+                    },
+                    "uuid": "b9152dd6-dfd5-4af1-84aa-6e5585318fd9"
                 }
             ],
             "severity": "warning",
@@ -599,39 +843,16 @@
                 {
                     "description": "Campo de referencia de JP1",
                     "pos": {
-                        "x": 120.4468,
-                        "y": 54.2324
+                        "x": 119.9134,
+                        "y": 55.8072
                     },
-                    "uuid": "4bcf3397-adcb-4961-863d-dc9453ff2835"
-                },
-                {
-                    "description": "Pad 1 [ESP_EN] de C18 en F.Cu",
-                    "pos": {
-                        "x": 121.3714,
-                        "y": 53.4416
-                    },
-                    "uuid": "bb9ddd9b-8f32-4d5b-adec-57bebbc06dc9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Campo de referencia de JP1",
-                    "pos": {
-                        "x": 120.4468,
-                        "y": 54.2324
-                    },
-                    "uuid": "4bcf3397-adcb-4961-863d-dc9453ff2835"
+                    "uuid": "a98fcc45-f953-4aaf-af3f-fc80282a73f1"
                 },
                 {
                     "description": "Pad 2 [GND] de C18 en F.Cu",
                     "pos": {
-                        "x": 119.4714,
-                        "y": 53.4416
+                        "x": 119.7254,
+                        "y": 54.5338
                     },
                     "uuid": "92037fdc-41c8-4fee-a216-31148ffd9a77"
                 }
