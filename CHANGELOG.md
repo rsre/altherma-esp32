@@ -4,6 +4,16 @@ Significant project changes, newest first. Dated entries summarize Git history;
 commit IDs identify the detailed changes. Current operation and circuit details
 belong in the READMEs, sourcing notes and design files.
 
+## 2026-12-05
+
+- Save manual U4, H2 and logo placement edits, X10A TX/RX and +3V3
+  routing refinements, two relocated vias, board-outline adjustments and
+  the C6 polarity-mark position. Preserve the saved geometry during checks.
+- Refresh the routing export, PCB previews and DRC report. The saved layout
+  has three DRC errors, one warning, four unrouted connections and five
+  mounting-hole parity findings. The unchanged schematic retains passing
+  ERC and hardware-connectivity results.
+
 ## 2026-12-04
 
 - Save manual J3-area +3V3 rerouting and UART TX/RX trace refinements,

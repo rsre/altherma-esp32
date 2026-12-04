@@ -27,7 +27,7 @@ The PCB layout is in progress, with unresolved outline and routing findings.
 Review reports are validation snapshots. Each fabrication export records its
 own source hash and DRC report; use that report to assess its files. The
 checked schematic passes ERC and hardware connectivity. The PCB has five
-mounting-hole parity findings, 19 DRC errors, 5 warnings and four unrouted
+mounting-hole parity findings, three DRC errors, one warning and four unrouted
 connections.
 See [review/drc.json](review/drc.json) and the fabrication snapshot notes.
 

@@ -21,8 +21,28 @@
       )
     )
     (boundary
-      (path pcb 0  148974 -79813.6  97203.2 -79813.6  97203.2 -40637.4  148974 -40637.4
-            148974 -79813.6)
+      (path pcb 0  106030 -40664.9  106346 -40706.6  106655 -40789.2  106950 -40911.4
+            107226 -41071.1  107480 -41265.5  107706 -41491.3  107900 -41744.6
+            108060 -42021.1  108182 -42316.1  108264 -42624.6  108306 -42941.2
+            108309 -43100.8  108303 -43232.3  108305 -43392  108347 -43708.5
+            108429 -44017  108552 -44312  108711 -44588.5  108906 -44841.8
+            109131 -45067.6  109385 -45262  109661 -45421.7  109956 -45543.9
+            110265 -45626.5  110581 -45668.2  110741 -45670.7  146409 -45664.7
+            146568 -45667.2  146885 -45708.9  147193 -45791.5  147488 -45913.7
+            147765 -46073.4  148018 -46267.8  148244 -46493.6  148438 -46746.9
+            148598 -47023.4  148720 -47318.4  148803 -47626.9  148844 -47943.5
+            148847 -48103.1  148949 -77346  148946 -77505.6  148904 -77822.2
+            148822 -78130.7  148700 -78425.7  148540 -78702.2  148346 -78955.5
+            148120 -79181.3  147866 -79375.7  147590 -79535.4  147295 -79657.6
+            146986 -79740.2  146670 -79781.9  146510 -79784.4  99692 -79788.6
+            99532.1 -79786.1  99214.9 -79744.4  98906 -79661.6  98610.5 -79539.2
+            98333.4 -79379.2  98079.7 -79184.5  97853.5 -78958.3  97658.8 -78704.6
+            97498.8 -78427.5  97376.4 -78132  97293.6 -77823.1  97251.9 -77505.9
+            97249.4 -77346  97228.2 -43100.8  97230.7 -42941.2  97272.4 -42624.6
+            97355 -42316.1  97477.2 -42021.1  97636.9 -41744.6  97831.3 -41491.3
+            98057.1 -41265.5  98310.4 -41071.1  98586.9 -40911.4  98881.9 -40789.2
+            99190.4 -40706.6  99507 -40664.9  99666.6 -40662.4  105870 -40662.4
+            106030 -40664.9)
     )
     (plane HBS_VRAW (polygon F.Cu 0  110327 -56718.2  107533 -56718.2  107533 -49352.2  110327 -49352.2
             110327 -56718.2))
@@ -74,7 +94,7 @@
       (place C3 123043.2 -71629.9 front -90 (PN "100nF 50V X7R"))
     )
     (component Altherma:SOIC8
-      (place U4 140893.8 -54948.9 front 180 (PN ISO6721BDR))
+      (place U4 140882.6 -55143.4 front 180 (PN ISO6721BDR))
     )
     (component Altherma:C0603
       (place C10 111191 -47447.2 front 0 (PN "100nF 50V X7R"))
@@ -94,7 +114,7 @@
       (place R11 124182.5 -59436 front 0 (PN "20k 1%"))
     )
     (component MountingHole:MountingHole_2.7mm_M2.5_ISO14580
-      (place H2 146380.2 -48615.6 front 0 (PN MountingHole_2.7mm_M2.5_ISO14580))
+      (place H2 146408.6 -48103.104 front 0 (PN MountingHole_2.7mm_M2.5_ISO14580))
       (place H1 99666.61 -43100.81 front 0 (PN MountingHole_2.7mm_M2.5_ISO14580))
       (place H4 99692.01 -77345.99 front 0 (PN MountingHole_2.7mm_M2.5_ISO14580))
       (place H4_1 146510.191 -77345.991 front 0 (PN MountingHole_2.7mm_M2.5_ISO14580))
@@ -162,7 +182,7 @@
       (place J3 138755.2 -50627.2 front 90 (PN UART))
     )
     (component Altherma:RS_Logo_6mm_SilkScreen
-      (place LOGO1 100939.6 -59893.2 front 0 (PN RS_Logo_6mm_SilkScreen))
+      (place LOGO1 102031.8 -59258.2 front 90 (PN RS_Logo_6mm_SilkScreen))
     )
   )
   (library
@@ -592,7 +612,6 @@
       (outline (path signal 120  6220 3478  6220 1240))
       (outline (path signal 120  6260 3435  6260 -3435))
       (outline (path signal 120  6300 3391  6300 -3391))
-      (outline (path signal 120  -2479.65 3375  -2479.65 2375))
       (outline (path signal 120  6340 3347  6340 -3347))
       (outline (path signal 120  6380 3301  6380 -3301))
       (outline (path signal 120  6420 3254  6420 -3254))
@@ -601,15 +620,16 @@
       (outline (path signal 120  6540 3105  6540 -3105))
       (outline (path signal 120  6580 3053  6580 -3053))
       (outline (path signal 120  6620 3000  6620 -3000))
+      (outline (path signal 120  -500 3000  -500 2000))
       (outline (path signal 120  6660 2945  6660 -2945))
       (outline (path signal 120  6700 2888  6700 -2888))
-      (outline (path signal 120  -2979.65 2875  -1979.65 2875))
       (outline (path signal 120  6740 2830  6740 -2830))
       (outline (path signal 120  6780 2770  6780 -2770))
       (outline (path signal 120  6820 2708  6820 -2708))
       (outline (path signal 120  6860 2644  6860 -2644))
       (outline (path signal 120  6900 2578  6900 -2578))
       (outline (path signal 120  6940 2510  6940 -2510))
+      (outline (path signal 120  -1000 2500  0 2500))
       (outline (path signal 120  6980 2439  6980 -2439))
       (outline (path signal 120  7020 2365  7020 -2365))
       (outline (path signal 120  7060 2288  7060 -2288))
@@ -988,7 +1008,7 @@
       (pin Round[A]Pad_1700.000000_um 4 2540 -2540)
     )
     (image Altherma:RS_Logo_6mm_SilkScreen
-      (outline (polygon signal 0  2934 -3119.4  -2934 -3119.4  -2934 3119.4  2934 3119.4))
+      (outline (polygon signal 0  -2934 -3119.4  -2934 3119.4  2934 3119.4  2934 -3119.4))
     )
     (padstack Round[A]Pad_1700.000000_um
       (shape (circle F.Cu 1700))
@@ -1434,21 +1454,20 @@
     (wire (path F.Cu 635  124000 -49400  123997 -49403)(net +3V3)(type route))
     (wire (path F.Cu 635  122023 -49403  121437 -49989)(net +3V3)(type route))
     (wire (path F.Cu 635  131191 -58701.3  131269 -58623.2)(net +3V3)(type route))
-    (wire (path F.Cu 254  138303 -56969.7  138419 -56853.9)(net +3V3)(type route))
     (wire (path F.Cu 254  132916 -61444.5  132944 -61417.2)(net +3V3)(type route))
+    (wire (path F.Cu 254  138303 -57785  138303 -58826.4)(net +3V3)(type route))
     (wire (path F.Cu 254  132056 -60579  132056 -62509.4)(net +3V3)(type route))
-    (wire (path F.Cu 254  138303 -57632.6  138303 -56969.7)(net +3V3)(type route))
     (wire (path F.Cu 635  120792 -52857.4  119105 -52857.4)(net +3V3)(type route))
-    (wire (path F.Cu 254  138252 -58877.2  138303 -58826.4)(net +3V3)(type route))
     (wire (path F.Cu 635  120792 -57978  120792 -56438.8)(net +3V3)(type route))
-    (wire (path F.Cu 254  138303 -58826.4  138303 -57632.6)(net +3V3)(type route))
     (wire (path F.Cu 254  132944 -62306.2  132766 -62484)(net +3V3)(type route))
+    (wire (path F.Cu 254  138303 -57785  138303 -56969.7)(net +3V3)(type route))
     (wire (path F.Cu 254  128725 -59436  128725 -61415.3)(net +3V3)(type route))
+    (wire (path F.Cu 254  138303 -56969.7  138419 -56853.9)(net +3V3)(type route))
     (wire (path F.Cu 254  132766 -62484  132053 -62484)(net +3V3)(type route))
     (wire (path F.Cu 254  131191 -61417.2  131191 -58701.3)(net +3V3)(type route))
     (wire (path F.Cu 254  137592 -58877.2  137312 -58597.8  136650 -58597.8)(net +3V3)(type route))
     (wire (path F.Cu 254  132944 -61417.2  132944 -62306.2)(net +3V3)(type route))
-    (wire (path F.Cu 254  138252 -58877.2  137592 -58877.2)(net +3V3)(type route))
+    (wire (path F.Cu 254  138303 -58826.4  138252 -58877.2  137592 -58877.2)(net +3V3)(type route))
     (wire (path F.Cu 635  119105 -52857.4  119080 -52882.8)(net +3V3)(type route))
     (wire (path F.Cu 635  128725 -61415.3  128727 -61417.2)(net +3V3)(type route))
     (wire (path F.Cu 635  120792 -56438.8  120792 -52857.4)(net +3V3)(type route))
@@ -1456,14 +1475,15 @@
     (wire (path F.Cu 254  127684 -61391.8  128702 -61391.8)(net +3V3)(type route))
     (wire (path F.Cu 635  123997 -49403  122023 -49403)(net +3V3)(type route))
     (wire (path F.Cu 254  131955 -60629.8  132082 -60502.8)(net +3V3)(type route))
-    (wire (path B.Cu 635  142748 -49540  141295 -48087.2)(net +3V3)(type route))
+    (wire (path B.Cu 635  137338 -57785  133706 -61417.2)(net +3V3)(type route))
     (wire (path B.Cu 635  124231 -61417.2  120792 -57978)(net +3V3)(type route))
-    (wire (path B.Cu 635  138303 -57632.6  137490 -57632.6)(net +3V3)(type route))
+    (wire (path B.Cu 635  133706 -61417.2  128727 -61417.2)(net +3V3)(type route))
+    (wire (path B.Cu 635  142748 -49540  141295 -48087.2)(net +3V3)(type route))
     (wire (path B.Cu 635  132944 -61417.2  124231 -61417.2)(net +3V3)(type route))
-    (wire (path B.Cu 635  137490 -57632.6  133706 -61417.2  128727 -61417.2)(net +3V3)(type route))
-    (wire (path B.Cu 635  138303 -57632.6  142748 -53187.6)(net +3V3)(type route))
+    (wire (path B.Cu 635  142748 -53340  142748 -49540)(net +3V3)(type route))
+    (wire (path B.Cu 635  138303 -57785  142748 -53340)(net +3V3)(type route))
     (wire (path B.Cu 635  120792 -57978  120792 -52857.4)(net +3V3)(type route))
-    (wire (path B.Cu 635  142748 -53187.6  142748 -51409.6  142748 -49540)(net +3V3)(type route))
+    (wire (path B.Cu 635  138303 -57785  137338 -57785)(net +3V3)(type route))
     (wire (path F.Cu 200  126552 -62475  126552 -65532)(net P1P2_RX)(type route))
     (wire (path F.Cu 200  126900 -60373.9  126797 -60477.4)(net P1P2_RX)(type route))
     (wire (path F.Cu 200  126900 -58087.9  126900 -59436)(net P1P2_RX)(type route))
@@ -1553,19 +1573,20 @@
     (wire (path F.Cu 200  145034 -52501.8  145733 -52501.8)(net X10A_GND)(type route))
     (wire (path F.Cu 200  146533 -60114.3  145212 -61435.6)(net X10A_GND)(type route))
     (wire (path F.Cu 200  144492 -53043.9  145034 -52501.8)(net X10A_GND)(type route))
+    (wire (path F.Cu 200  136931 -54813.2  137236 -54508.4)(net X10A_RX)(type route))
+    (wire (path F.Cu 200  136931 -55168.8  136931 -54813.2)(net X10A_RX)(type route))
+    (wire (path F.Cu 200  137236 -54508.4  138408 -54508.4)(net X10A_RX)(type route))
     (wire (path F.Cu 200  136300 -55800  136931 -55168.8)(net X10A_RX)(type route))
     (wire (path F.Cu 200  135800 -55800  136300 -55800)(net X10A_RX)(type route))
-    (wire (path F.Cu 200  136931 -54635.4  137253 -54313.9)(net X10A_RX)(type route))
-    (wire (path F.Cu 200  136931 -55168.8  136931 -54635.4)(net X10A_RX)(type route))
-    (wire (path F.Cu 200  137253 -54313.9  138419 -54313.9)(net X10A_RX)(type route))
-    (wire (path F.Cu 200  137253 -55583.9  136931 -55905.4  136931 -57251.6)(net X10A_TX)(type route))
     (wire (path F.Cu 200  134825 -58597.8  134825 -56825.1)(net X10A_TX)(type route))
     (wire (path F.Cu 200  135224 -58597.8  134825 -58597.8)(net X10A_TX)(type route))
-    (wire (path F.Cu 200  136174 -57647.8  135224 -58597.8)(net X10A_TX)(type route))
-    (wire (path F.Cu 200  136931 -57251.6  136535 -57647.8)(net X10A_TX)(type route))
-    (wire (path F.Cu 200  134825 -56825.1  134700 -56700)(net X10A_TX)(type route))
+    (wire (path F.Cu 200  137287 -55778.4  136931 -56134)(net X10A_TX)(type route))
     (wire (path F.Cu 200  136535 -57647.8  136174 -57647.8)(net X10A_TX)(type route))
-    (wire (path F.Cu 200  138419 -55583.9  137253 -55583.9)(net X10A_TX)(type route))
+    (wire (path F.Cu 200  136931 -56134  136931 -57251.6)(net X10A_TX)(type route))
+    (wire (path F.Cu 200  136174 -57647.8  135224 -58597.8)(net X10A_TX)(type route))
+    (wire (path F.Cu 200  134825 -56825.1  134700 -56700)(net X10A_TX)(type route))
+    (wire (path F.Cu 200  136931 -57251.6  136535 -57647.8)(net X10A_TX)(type route))
+    (wire (path F.Cu 200  138408 -55778.4  137287 -55778.4)(net X10A_TX)(type route))
     (wire (path F.Cu 200  110710 -48946.9  111770 -48946.9)(net "Net-(U3-BST)")(type route))
     (wire (path F.Cu 200  110416 -48653.4  110710 -48946.9)(net "Net-(U3-BST)")(type route))
     (wire (path F.Cu 200  110416 -47447.2  110416 -48653.4)(net "Net-(U3-BST)")(type route))
@@ -1713,7 +1734,7 @@
     (via "Via[0-1]_600:300_um"  120792 -57978 (net +3V3)(type route))
     (via "Via[0-1]_600:300_um"  128727 -61417.2 (net +3V3)(type route))
     (via "Via[0-1]_600:300_um"  120792 -52857.4 (net +3V3)(type route))
-    (via "Via[0-1]_600:300_um"  138303 -57632.6 (net +3V3)(type route))
+    (via "Via[0-1]_600:300_um"  138303 -57785 (net +3V3)(type route))
     (via "Via[0-1]_600:300_um"  128905 -62484 (net ESP_EN)(type route))
     (via "Via[0-1]_600:300_um"  122326 -60597.6 (net ESP_EN)(type route))
     (via "Via[0-1]_600:300_um"  127336 -69596 (net HBS_VRAW)(type route))
@@ -1739,7 +1760,7 @@
     (via "Via[0-1]_600:300_um"  110835 -57226.2 (net GND)(type route))
     (via "Via[0-1]_600:300_um"  111597 -57988.2 (net GND)(type route))
     (via "Via[0-1]_600:300_um"  135850 -56750 (net GND)(type route))
-    (via "Via[0-1]_600:300_um"  136906 -53086 (net GND)(type route))
+    (via "Via[0-1]_600:300_um"  136881 -53238.4 (net GND)(type route))
     (via "Via[0-1]_600:300_um"  130888 -52787.5 (net GND)(type route))
     (via "Via[0-1]_600:300_um"  108362 -68402.2 (net GND)(type route))
     (via "Via[0-1]_600:300_um"  129900 -55000 (net GND)(type route))
