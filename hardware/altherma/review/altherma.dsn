@@ -116,8 +116,8 @@
     (component MountingHole:MountingHole_2.7mm_M2.5_ISO14580
       (place H2 146408.6 -48103.104 front 0 (PN MountingHole_2.7mm_M2.5_ISO14580))
       (place H1 99666.61 -43100.81 front 0 (PN MountingHole_2.7mm_M2.5_ISO14580))
-      (place H4 99692.01 -77345.99 front 0 (PN MountingHole_2.7mm_M2.5_ISO14580))
-      (place H4_1 146510.191 -77345.991 front 0 (PN MountingHole_2.7mm_M2.5_ISO14580))
+      (place H3 99692.01 -77345.99 front 0 (PN MountingHole_2.7mm_M2.5_ISO14580))
+      (place H4 146510.191 -77345.991 front 0 (PN MountingHole_2.7mm_M2.5_ISO14580))
     )
     (component Altherma:SW_TS5215A
       (place SW1 137160 -71369.8 front 0 (PN RESET))

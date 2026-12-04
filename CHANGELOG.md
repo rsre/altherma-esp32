@@ -6,6 +6,16 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-05
 
+- Mark all four unconnected mechanical mounting holes as board-only, retaining
+  their BOM/placement-file exclusions, UUIDs, positions and drill geometry.
+  Rename the lower-left duplicate H4 (UUID
+  6598cc64-737f-47bd-8420-b1628f41e01e) to H3; retain H1, H2 and the
+  lower-right H4. No schematic or electrical component references change.
+- Refresh the routing export, PCB previews and DRC report. Schematic parity
+  and layout DRC pass with no findings, warnings or unrouted connections.
+  Verify that only mounting-hole attributes and the H3 reference change;
+  all other board geometry, placement, routing and zone data are preserved.
+
 - Save manual X10A supply/UART routing, BOOT/+3V3/HBS_VCC connections
   and an additional via. Narrow U1's antenna rule area from local
   X = −21.6…+21.6 mm to −18.5…+14 mm, keeping its Y limits and all

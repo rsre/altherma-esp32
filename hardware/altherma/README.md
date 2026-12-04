@@ -26,8 +26,9 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 The PCB layout has no reported DRC layout errors, warnings or unrouted connections.
 Review reports are validation snapshots. Each fabrication export records its
 own source hash and DRC report; use that report to assess its files. The
-checked schematic passes ERC and hardware connectivity. The PCB has five
-mounting-hole parity findings. The custom antenna clearance requires RF validation;
+checked design passes ERC, hardware connectivity and schematic parity.
+H1–H4 are board-only mechanical holes, excluded from the BOM and placement
+files. The custom antenna clearance requires RF validation;
 see the [module layout notes](../../docs/esp32-c6/esp32-c6-mini-1.md#pcb-and-validation-limits).
 See [review/drc.json](review/drc.json) and the fabrication snapshot notes.
 
