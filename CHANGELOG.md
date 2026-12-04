@@ -6,6 +6,17 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Save the compacted PCB outline, lower mounting-hole and logo placements,
+  revised buck and P1/P2/HBS component organization, relocated reset/boot
+  buttons, routing, vias, zones and editor routing presets. Component values
+  and schematic pin groups remain unchanged; preserve all saved geometry.
+- Refresh the PCB previews, routing export and DRC report. Schematic parity,
+  hardware connectivity and the X10A clearance negative control pass; the
+  unchanged schematic retains its passing ERC result. The current PCB has
+  8 DRC errors, 2 warnings and eleven unrouted connections. Findings include
+  X10A clearances, H1 antenna/courtyard and R5/C6 courtyard overlaps, C15/C18
+  ground thermals, dangling tracks and incomplete power/reset/boot routing.
+
 - Save manual schematic organization of the external module decoupling:
   place C17 beside C16 and share wired supply/ground connections. Remove
   the redundant ground symbol; all component values and pin groups remain

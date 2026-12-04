@@ -22,13 +22,12 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints.
 - `design.json`: input to the board placement script.
 
-The saved PCB has 20 DRC errors, 8 warnings and 10 unrouted connections.
-Unrouted items involve the two 3.3 V rails, HBS_VRAW, ground and the GPIO9
-boot signal. Open findings include X10A isolation clearances, HBS_VRAW via
-clearance to the ESP32 exposed ground pad, H1 antenna/courtyard overlap,
-C15/C18 ground thermals, dangling copper and silkscreen issues. ERC, schematic
-parity, hardware connectivity and the X10A clearance negative control pass;
-[review/drc.json](review/drc.json) records the current layout findings.
+The saved PCB has 8 DRC errors, 2 warnings and 11 unrouted connections.
+Unrouted items involve +3V3, HBS_VCC, ground and the reset/boot signals.
+Open findings include X10A isolation clearances, H1 antenna/courtyard and
+R5/C6 courtyard overlaps, C15/C18 ground thermals and dangling tracks.
+ERC, schematic parity, hardware connectivity and the X10A clearance negative
+control pass; [review/drc.json](review/drc.json) records the current layout findings.
 
 ## Circuit
 
