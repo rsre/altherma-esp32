@@ -22,6 +22,11 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints.
 - `design.json`: input to the board placement script.
 
+The saved PCB has 12 DRC errors, 2 warnings and 2 unrouted connections at
+R17/C21 on +3V3. Open findings include X10A isolation clearances, the H1
+antenna/courtyard overlap and C21's ground thermal. Schematic parity and ERC
+pass; [review/drc.json](review/drc.json) records the current layout findings.
+
 ## Circuit
 
 P1/P2 feeds a Schottky bridge and the CA-IF42088 active inductor.
@@ -82,12 +87,14 @@ vias. Twelve ground-stitching vias surround the module's ground lands,
 with local ground vias for C22/C23 and solid ground connections for C22/C23/C24.
 See [Espressif's power-layout guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html#power-supply).
 
-The P1/P2 connector input network uses 25 mil traces through J1, the D1–D4
-bridge, D5–D7 protection, C1–C4 AC coupling and the R1/R2/R3/R9/R13 branches.
-U2 approaches use 10 mil traces where fine-pitch pads and adjacent passives
-limit clearance. The `P1P2` netclass supplies 25 mil routing defaults for
-these nets. U2 pin 9 connects directly inward to its exposed ground pad.
-The rectifier-return branch from D5 pin 2 toward U2 pin 8 uses 10 mil traces.
+The P1/P2 connector input network uses 25 mil main feeds through J1, the
+D1–D4 bridge, D5–D7 protection and C1–C4 AC coupling. AIO between R2, R13
+and U2 pin 11 uses 8 mil traces. HP and HN use 25 mil feeds and 18 mil
+sections through the R9 pad corridor, narrowing to 12 mil at U2; HN has
+one short 10 mil bend between R9 and U2. Other U2 approaches use 10 mil
+where fine-pitch pads and adjacent passives limit clearance. The `P1P2`
+netclass supplies 25 mil routing defaults. U2 pin 9 connects directly
+inward to its exposed ground pad.
 
 Firmware installation uses J3 UART with 3.3 V logic. Connect adapter GND to
 pin 1, adapter RX to pin 2 (ESP TX), and adapter TX to pin 3 (ESP RX). Pin 4 is

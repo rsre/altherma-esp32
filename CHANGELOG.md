@@ -6,6 +6,36 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Save the subsequent manual PCB rearrangement with the wider U2 input
+  approaches: reduce the outline from approximately 66.04 × 71.12 mm to
+  49.39 × 63.53 mm, move the buck/UART/X10A sections, mounting holes and
+  logo, and retain the associated trace/via and copper-zone edits. Preserve
+  the saved geometry while refilling existing zones and refreshing review
+  reports, routing export and PCB previews.
+- Record the current layout findings separately from the earlier passing
+  input-routing checks: schematic parity and ERC pass; DRC reports 12 errors,
+  2 warnings and 2 unrouted connections. Findings include 3 mm X10A isolation
+  violations, H1 in the antenna exclusion/courtyard, C21's starved ground
+  thermal, silkscreen issues and incomplete +3V3 connections at R17/C21.
+  Keep these layout findings open; the connectivity/X10A negative control
+  verifies the schematic topology and rule enforcement, not a clean PCB.
+
+- Narrow the local AIO connection between R2, R13 and U2 pin 11 to 8 mil
+  (0.2032 mm). Reroute HP and HN with 25 mil (0.635 mm) feeds and 18 mil
+  (0.4572 mm) sections through the R9 pad corridor. Use 12 mil (0.3048 mm)
+  pin entries; retain a short 10 mil (0.254 mm) HN bend where the R9 pad
+  and U2 fan-in constrain clearance. Keep the 0.15 mm clearance rules.
+- Move the local ground via from (124.4092, 87.592) mm to
+  (123.35, 87.592) mm to clear the wider HP path. Preserve component
+  positions, pad/net assignments, other routing, zone boundaries and U2's
+  direct pin-9-to-exposed-pad ground connection. Update current routing
+  notes and agent instructions with the local width exceptions.
+- Verify all intended AIO/HP/HN pin groups through the new routing, and
+  check the relocated via drill against every SMD paste land. ERC, DRC,
+  schematic parity, hardware connectivity and the X10A clearance negative
+  control pass; there are zero unrouted connections. Refresh existing
+  copper fills, review reports, routing export and PCB previews.
+
 - Reroute U3's output feedback from the front-layer 25 mil path to a separate
   0.2 mm path mainly on the bottom layer, with two 0.6 mm / 0.3 mm transition
   vias. Keep the sense connection on +3V3_BUCK before JP1 and preserve all

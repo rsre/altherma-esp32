@@ -61,7 +61,10 @@ C26 is the 100 nF / 50 V MLCC input bypass, in parallel with C11 and placed
 between C11 and U3 beside the regulator's VIN/GND pins.
 The P1/P2 connector, bridge, TVS and AC-coupling input network uses the
 `P1P2` netclass with 25 mil main routing and 10 mil U2 approaches where
-fine-pitch pads or passive-component clearances limit width. Keep U2 pin 9
+fine-pitch pads or passive-component clearances limit width. The local AIO
+connection uses 8 mil traces. HP/HN use 25 mil feeds, 18 mil sections through
+the R9 pad corridor and 12 mil pin entries; HN retains one short 10 mil bend
+between R9 and U2. Keep U2 pin 9
 connected directly inward to its exposed ground pad.
 
 ### Logo maintenance
