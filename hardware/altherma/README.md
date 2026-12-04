@@ -22,9 +22,10 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints.
 - `design.json`: input to the board placement script.
 
-The saved PCB has no DRC layout violations and two unrouted connections:
-ESP_EN at U1 pin 8 and HBS_VCC at R6 pad 1. ERC, schematic parity, hardware
-connectivity and the X10A clearance negative control pass;
+The saved PCB has 5 DRC layout errors involving H2: antenna exclusion,
+courtyard overlaps with U1/C14/J3 and a plated-hole/courtyard conflict.
+Two connections remain unrouted: ESP_EN at U1 pin 8 and HBS_VCC at R6 pad 1.
+ERC, schematic parity and hardware connectivity pass;
 [review/drc.json](review/drc.json) records the current layout findings.
 
 ## Circuit

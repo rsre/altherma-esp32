@@ -6,6 +6,17 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Save manual +3V3 distribution rerouting and revised layer-transition vias,
+  including two additional 0.6 mm / 0.3 mm vias. Include the latest saved
+  P1P2_TX, P1P2_RX and P1P2_ENABLE routing edits, ground-fill update and H2
+  mounting-hole relocation. Component values and all other footprint
+  identities and placements remain unchanged.
+- Refresh the routing export, PCB previews and DRC report. Schematic parity
+  passes. The H2 placement has five DRC errors: antenna exclusion, courtyard
+  overlaps with U1/C14/J3 and a plated hole inside H2's courtyard. The same
+  two unrouted connections remain: ESP_EN at U1 pin 8 and HBS_VCC at R6
+  pad 1. The unchanged schematic retains passing ERC and connectivity results.
+
 - Save manual refinements to the controller power/reset and boot placement,
   JP1, P1/P2/HBS and X10A blocks, VRAW reservoir, mounting holes and logo,
   with revised routing, vias and zone geometry. Component values and all
