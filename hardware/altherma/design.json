@@ -107,7 +107,7 @@
   {
     "ref": "D5",
     "symbol": "TVS",
-    "value": "SMBJ16A",
+    "value": "SMBJ24A",
     "footprint": "SMB",
     "nets": {
       "2": "BUS_NEG",
@@ -119,11 +119,11 @@
     "uuid": "31dbf91f-f36b-4417-9c65-146f1e7aa3fe",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C2993982",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C123819",
     "manufacturer": "MDD(Microdiode Semiconductor)",
-    "mpn": "SMBJ16A",
-    "lcsc": "C2993982",
-    "url": "https://www.lcsc.com/product-detail/C2993982.html"
+    "mpn": "SMBJ24A",
+    "lcsc": "C123819",
+    "url": "https://www.lcsc.com/product-detail/C123819.html"
   },
   {
     "ref": "R1",

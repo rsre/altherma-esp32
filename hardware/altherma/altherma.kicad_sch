@@ -10262,7 +10262,7 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ16A"
+		(property "Value" "SMBJ24A"
 			(at 215.138 201.93 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10283,7 +10283,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C2993982"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C123819"
 			(at 252.73 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -10315,7 +10315,7 @@
 				)
 			)
 		)
-		(property "MPN" "SMBJ16A"
+		(property "MPN" "SMBJ24A"
 			(at 199.39 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -10326,7 +10326,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2993982"
+		(property "LCSC" "C123819"
 			(at 199.39 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -10337,7 +10337,7 @@
 				)
 			)
 		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C2993982.html"
+		(property "LCSC URL" "https://www.lcsc.com/product-detail/C123819.html"
 			(at 199.39 204.47 0)
 			(hide yes)
 			(show_name no)

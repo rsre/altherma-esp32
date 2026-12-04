@@ -52,7 +52,7 @@ drives U2 RST directly.
 | Circuit | Greg's design | Our design |
 | --- | --- | --- |
 | Rectifier | Two BAT54S dual Schottky packages | Four individual SS14 diodes |
-| Main TVS | 24 V bidirectional TVS across the incoming bus | D5, SMBJ16A unidirectional TVS across the rectified supply |
+| Main TVS | 24 V bidirectional TVS across the incoming bus | D5, SMBJ24A unidirectional TVS across the rectified supply |
 | AC coupling | One 10 µF capacitor per bus leg | One 2.2 µF / 50 V X7R 0805 capacitor per leg; 57.6 kbit/s target |
 | Signal protection | BSD9C051V bidirectional TVSs on the IC side of the 4.7 Ω resistors; schematic labels say 5.6 V | D6/D7, SMAJ5.0A unidirectional TVSs on the coupling side of those resistors |
 | VRAW reservoir | 220 µF | C6, 330 µF / 35 V |
@@ -194,18 +194,21 @@ across the incoming pair, preserving polarity-independent wiring there.
 Putting a unidirectional TVS directly across that pair could forward-bias it
 when the connection is reversed.
 
-SMBJ16A has **16 V standoff** and a **26 V maximum tabulated clamp at its rated
-10/1000 µs pulse current**. It does not clamp at 16 V. Our selection is a
-conservative external clamp choice, conditional on normal rectified bus
-voltage staying at or below 16 V. Both transceivers have a 28 V HP/VRAW
-absolute maximum; the difference is not forced by different chip voltage
-limits. See the [MDD TVS datasheet](docs/lcsc/SMBJ-MDD.pdf) and the transceiver
+Both designs specify a **24 V standoff** main TVS. Our MDD SMBJ24A has
+26.7–29.5 V breakdown and a **38.9 V maximum tabulated clamp at 15.5 A**
+for a 10/1000 µs pulse. It does not clamp at 24 V. Both transceivers have
+a 28 V HP/VRAW absolute maximum; our D5's rated clamp exceeds that limit.
+The shared nominal standoff voltage does not establish equivalent surge
+performance, since polarity, placement and the surrounding circuit differ.
+See the [MDD TVS datasheet](docs/lcsc/SMBJ-MDD.pdf) and the transceiver
 sources in item 3.
 
-R1 and the internal protection also participate in surge handling. A TVS part
-number alone does not establish pin protection: pulse current, temperature,
-layout overshoot and the normal bus voltage must fit the complete circuit.
-Neither Greg's 24 V label nor our 16 V label is the actual surge clamp voltage.
+R1 and the internal protection also participate in surge handling. Our
+selection does not establish complete pin protection: pulse current,
+temperature, layout overshoot and the normal bus voltage require checks
+against the complete circuit. The buck input and reservoir voltage ratings
+also require validation against residual surges; see
+[sourcing limits](hardware/altherma/SOURCING.md#electrical-checks-behind-the-selections).
 
 ### 14. Signal TVSs: part, position and polarity
 

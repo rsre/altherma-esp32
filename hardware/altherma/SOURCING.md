@@ -5,7 +5,7 @@ number and LCSC order code, grouped into **33 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). H8 module, AP63203, C6, C10, L1, coupling-capacitor and R14 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). H8 module, AP63203, C6, C10, L1, coupling-capacitor, R14 and D5 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -26,7 +26,7 @@ recorded in [CHANGELOG.md](../../CHANGELOG.md).
 | U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | QFN24 land pattern; R14 = 33 kΩ on DTA pin 24; 57.6 kbit/s target |
 | U3 | Diodes AP63203WU-7 | [C780769](https://www.lcsc.com/product-detail/C780769.html) | Fixed 3.3 V buck from VRAW; TSOT26 pinout and land pattern |
 | R9 | UNI-ROYAL 1206W4F820JT5E | [C17980](https://www.lcsc.com/product-detail/C17980.html) | 82 Ω ±1%, 250 mW, 1206; 1.8 mm copper pad gap for routing beneath the body |
-| D5 | MDD SMBJ16A | [C2993982](https://www.lcsc.com/product-detail/C2993982.html) | 16 V standoff / 26 V tabulated clamp for the CA part’s 28 V absolute maximum |
+| D5 | MDD SMBJ24A | [C123819](https://www.lcsc.com/product-detail/C123819.html) | 24 V standoff; 38.9 V tabulated clamp exceeds U2’s 28 V absolute maximum; complete surge protection remains unvalidated |
 | L1 | MetalLions MNR4030T3R9MT | [C18222026](https://www.lcsc.com/product-detail/C18222026.html) | 3.9 µH ±20%; 4 × 4 × 3 mm; conservative Isat 3 A / Irms 2.1 A; DCR 57 mΩ typical, 74 mΩ maximum |
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | Manufacturer-sized lands; top two contacts common, bottom two contacts common |
 | C1/C2 | Samsung CL21B225KBYNNNE | [C2762602](https://www.lcsc.com/product-detail/C2762602.html) | 2.2 µF / 50 V X7R, imperial 0805; one per bus leg |
@@ -73,12 +73,20 @@ enabling its output. JP1 switches controller power without disconnecting the
 HBS signal pins; power-off behavior and bus margins require bench verification.
 VCC supplies only transceiver-local capacitors and threshold bias.
 
-The CA part has a **28 V absolute maximum** on HP/VRAW. D5 is **SMBJ16A** (16 V standoff,
-26 V maximum tabulated clamp at the rated 10/1000 µs pulse). This selection
-assumes the rectified bus stays at or below 16 V during normal operation;
-confirm this on the exact unit. Measure actual clamp voltage, temperature
-effects and layout overshoot against the 28 V limit. The tabulated TVS value
-alone does not establish protection for every surge waveform.
+D5 is the unidirectional **SMBJ24A**, fitted across the rectified supply with
+its cathode on BUS_POS and anode on BUS_NEG. The
+[MDD family datasheet](../../docs/lcsc/SMBJ-MDD.pdf) specifies **24 V standoff**,
+26.7–29.5 V breakdown at 1 mA, and **38.9 V maximum clamp at 15.5 A** for a
+10/1000 µs pulse (600 W rating). The 24 V marking is not its clamp voltage.
+The CA-IF42088 specifies **28 V absolute maxima** for HP–GND, HP–HN and
+VRAW–GND. D5's rated clamp exceeds these limits; this selection alone does
+not establish U2 pin protection. R1 and internal protection participate in
+the surge path, but actual pin voltages, current sharing, temperature and
+layout overshoot require validation. Verify normal rectified bus voltage
+against the TVS standoff rating on the target unit. The downstream AP63203
+has a 32 V recommended input maximum and C6 is rated 35 V; those limits also
+require checking against the actual residual surge voltage. Complete surge
+protection remains an unresolved validation item.
 
 P1/P2 powers the controller; X10A supplies only its isolated UART side.
 Firmware installation uses J3 UART with a 3.3 V logic adapter.

@@ -6,6 +6,24 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Change D5 from MDD SMBJ16A (C2993982) to unidirectional SMBJ24A
+  (C123819), keeping its SMB footprint, cathode/anode connections, UUIDs,
+  placement and all PCB copper. Update native part fields, recipes, value
+  checks, sourcing evidence, BOMs, current documentation and review exports.
+- Document D5's 24 V standoff, 26.7–29.5 V breakdown and 38.9 V maximum
+  clamp at 15.5 A for a 10/1000 µs pulse. The rated clamp exceeds U2's
+  28 V absolute maximum; complete surge protection remains unvalidated.
+  Include the downstream 32 V recommended buck-input limit and 35 V
+  reservoir rating in the required residual-surge checks.
+
+- Include saved manual PCB edits: relocate C1/C2 and TP2, revise the P1/P2
+  coupling and +3V3_BUCK routing, and add one via. Preserve this saved geometry
+  while refreshing the PCB previews, routing export and layout report.
+- Verify D5's retained footprint and pin connections. Schematic parity,
+  hardware connectivity and the X10A clearance negative control pass;
+  the unchanged schematic retains its passing ERC result. The current board
+  has 9 DRC errors, 2 warnings and six unrouted connections, including TP2.
+
 - Set the HBS target to 57.6 kbit/s. Replace the two parallel 22 µF / 50 V
   1812 capacitors per bus leg with one 2.2 µF / 50 V X7R 0805 capacitor per
   leg: Samsung CL21B225KBYNNNE (LCSC C2762602). Retain original C1 and C3

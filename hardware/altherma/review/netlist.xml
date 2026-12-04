@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-hbs-57600-ov3dznqk/after/altherma.kicad_sch</source>
-    <date>2026-12-04T17:43:14</date>
+    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-smbj24a-slzc2wvh/after/altherma.kicad_sch</source>
+    <date>2026-12-04T17:56:16</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -817,23 +817,23 @@
       </units>
     </comp>
     <comp ref="D5">
-      <value>SMBJ16A</value>
+      <value>SMBJ24A</value>
       <footprint>Altherma:SMB</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C2993982</datasheet>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C123819</datasheet>
       <fields>
         <field name="Manufacturer">MDD(Microdiode Semiconductor)</field>
-        <field name="MPN">SMBJ16A</field>
-        <field name="LCSC">C2993982</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2993982.html</field>
+        <field name="MPN">SMBJ24A</field>
+        <field name="LCSC">C123819</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C123819.html</field>
         <field name="Footprint">Altherma:SMB</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C2993982</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C123819</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Altherma" part="TVS" description="Bidirectional transient-voltage-suppression diode"/>
       <property name="Manufacturer" value="MDD(Microdiode Semiconductor)"/>
-      <property name="MPN" value="SMBJ16A"/>
-      <property name="LCSC" value="C2993982"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2993982.html"/>
+      <property name="MPN" value="SMBJ24A"/>
+      <property name="LCSC" value="C123819"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C123819.html"/>
       <property name="Sheetname" value="altherma"/>
       <property name="Sheetfile" value="altherma.kicad_sch"/>
       <property name="ki_keywords" value="diode TVS thyrector"/>

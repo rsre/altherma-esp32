@@ -97,7 +97,7 @@ def check_netlist():
     assert fitted=={p['ref'] for p in design if not p['ref'].startswith('TP')}
     values={c.get('ref'):c.findtext('value') for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
     assert set(values)=={p['ref'] for p in design}, 'Schematic and design component lists differ'
-    for ref,value in {'C1':'2.2uF 50V X7R','C2':'2.2uF 50V X7R','D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R14':'33k 1%',
+    for ref,value in {'C1':'2.2uF 50V X7R','C2':'2.2uF 50V X7R','D5':'SMBJ24A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R14':'33k 1%',
                       'C8':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
                       'U3':'AP63203WU-7','R11':'20k 1%','R13':'1k 1%'}.items():
         assert values[ref]==value,(ref,values[ref])

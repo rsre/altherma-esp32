@@ -22,8 +22,8 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints.
 - `design.json`: input to the board placement script.
 
-The saved PCB has 12 DRC errors, 2 warnings and 5 unrouted connections,
-including the three direct HBS signal paths and existing +3V3 gaps at R16/C15.
+The saved PCB has 9 DRC errors, 2 warnings and 6 unrouted connections,
+including the direct HBS signal paths, TP2 and existing +3V3 gaps at R16/C15.
 Open findings include X10A isolation clearances, the H1 antenna/courtyard
 overlap and C15's ground thermal. Schematic parity and ERC
 pass; [review/drc.json](review/drc.json) records the current layout findings.
@@ -96,7 +96,9 @@ sections through the R9 pad corridor, narrowing to 12 mil at U2; HN has
 one short 10 mil bend between R9 and U2. Other U2 approaches use 10 mil
 where fine-pitch pads and adjacent passives limit clearance. The `P1P2`
 netclass supplies 25 mil routing defaults. U2 pin 9 connects directly
-inward to its exposed ground pad.
+inward to its exposed ground pad. D5 is an SMBJ24A with 24 V standoff;
+its 38.9 V rated clamp exceeds U2's 28 V absolute maximum. Complete surge
+protection requires validation; see [sourcing limits](SOURCING.md#electrical-checks-behind-the-selections).
 
 Firmware installation uses J3 UART with 3.3 V logic. Connect adapter GND to
 pin 1, adapter RX to pin 2 (ESP TX), and adapter TX to pin 3 (ESP RX). Pin 4 is

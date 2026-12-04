@@ -322,7 +322,7 @@ def make_circuit():
         ('D3',{'1':'BUS_POS','2':'P1'},91.44,78.74,63,94),
         ('D4',{'1':'BUS_POS','2':'P2'},132.08,78.74,69,94),
     ]: p.add(ref,'D','SS14','SMA',nets,sx_,sy,bx,by,90)
-    p.add('D5','TVS','SMBJ16A','SMB',{'1':'BUS_POS','2':'BUS_NEG'},177.8,53.34,76,88,90)
+    p.add('D5','TVS','SMBJ24A','SMB',{'1':'BUS_POS','2':'BUS_NEG'},177.8,53.34,76,88,90)
     p.add('R1','R','1R 1% pulse-rated','R1206',{'1':'BUS_POS','2':'HBS_HP'},177.8,78.74,76,94)
     p.add('U2','CA_IF42088','CA-IF42088','CA_IF42088_QFN24',
           {'1':'P1P2_RX','2':'P1P2_TX','3':'P1P2_ENABLE','4':'HBS_CAPN','5':'HBS_HNA',
