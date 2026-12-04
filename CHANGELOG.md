@@ -6,6 +6,14 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Reroute U3's output feedback from the front-layer 25 mil path to a separate
+  0.2 mm path mainly on the bottom layer, with two 0.6 mm / 0.3 mm transition
+  vias. Keep the sense connection on +3V3_BUCK before JP1 and preserve all
+  component placements. Include the associated ground-via adjustments and
+  refreshed existing copper fills, routing export and PCB previews. DRC and
+  schematic parity pass with zero findings and zero unrouted connections.
+  Update the current routing description to reflect the completed feedback route.
+
 - Refine the manual buck layout: straighten the 25 mil +3V3_BUCK trace
   around C12, reshape the SW copper zone, add a short C12-to-SW trace,
   adjust the local GND-zone boundary and move one ground via 0.1016 mm.

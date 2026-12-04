@@ -71,14 +71,14 @@ Both 3.3 V rails, HBS_VRAW and HBS_VCC use 25 mil (0.635 mm) main feeds and
 The `Power` netclass supplies the main-route defaults. HBS_VRAW uses a
 bottom-layer feed to C8 through paired 0.6 mm / 0.3 mm vias. The local buck
 connections use traces and local copper zones. U3 pin 4 and C11/C26 ground
-pads use solid
-plane connections; C26 sits closer to U3 than the 10 µF C11.
+pads use solid plane connections; C26 sits closer to U3 than the 10 µF C11.
 HBS_VCC connects U2 pin 17 to C9/C10 and R6, with a short 10 mil escape
 before the 25 mil local distribution path.
 The ESP32 feed uses the front layer with a short bottom-layer hop around the
 reset-capacitor pads; each transition has two 1.0 mm / 0.65 mm vias and nearby
-ground returns. U3's feedback net senses the output before JP1; the buck area
-is not fully routed. Twelve ground-stitching vias surround the module's ground lands,
+ground returns. U3's feedback senses the output before JP1 through a separate
+0.2 mm trace mainly on the bottom layer, with two 0.6 mm / 0.3 mm transition
+vias. Twelve ground-stitching vias surround the module's ground lands,
 with local ground vias for C22/C23 and solid ground connections for C22/C23/C24.
 See [Espressif's power-layout guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html#power-supply).
 
