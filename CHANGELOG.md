@@ -6,6 +6,58 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Replace the J3 1×4 UART header with a 2×2, 2.54 mm straight male header,
+  Ckmtw B-2100S04P-B110 (LCSC C124362). Use an odd/even two-row schematic
+  symbol and local Header2x2 footprint with the matching STEP model. Keep
+  pin 1 GND, pin 2 ESP TX, pin 3 ESP RX and pin 4 +3V3 reference, including
+  existing symbol/footprint/pad UUIDs and the PCB pin-1 position/orientation.
+- Reposition only J3's schematic stubs/labels and fields for the two-row
+  symbol. Update its sourcing timestamp/evidence, BOMs, design metadata,
+  recipe, reference style, pinout documentation and validation expectation.
+  The supplier catalogue verifies 2.54 mm pin/row pitch; recommended lands
+  remain unverified because its PDF cannot be retrieved. Use standard KiCad
+  1.0 mm holes and 1.7 mm pads; remove the unused Header4 library footprint.
+- Preserve surrounding component placement and routing. Pins 2–4 move with
+  the new footprint and require checking/routing in the manual layout.
+  Existing Gerber snapshots require regeneration for this connector change.
+- Verify passing ERC, unchanged electrical pin groups, sourcing/BOM agreement
+  and the 1.5 mm isolation negative control. Preserve the saved board's
+  19 DRC errors, 5 warnings, 8 unrouted connections and 5 mounting-hole
+  parity findings; no additional findings appear with the new header.
+- Include the subsequent manual J3 placement and three added routing
+  segments, along with board-outline edits. Refresh the PCB previews,
+  routing export and DRC report from that saved layout: 19 errors,
+  5 warnings, four unrouted connections and the same five mounting-hole
+  parity findings remain. Preserve placements and routing during checks.
+
+- Reduce the X10A-to-controller functional-isolation clearance from 3 mm to
+  1.5 mm, retaining separate GND/X10A_GND domains and explicit millimeter
+  units in the rule. Update the board generator and current documentation.
+- Change the temporary isolation DRC control to insert a 1.0 mm gap and
+  require the reported minimum to be 1.5000 mm. Preserve all component
+  placements and routing while refilling existing zones for the new clearance.
+- Verify schematic parity, hardware connectivity and the revised clearance
+  negative control. Keep the latest saved layout's other 10 DRC errors,
+  11 warnings and 15 unrouted connections visible in the report. Refresh
+  the board previews and routing export. Existing Gerber packages remain
+  pinned to their recorded source/rule hashes and require regeneration for
+  the 1.5 mm rule.
+
+- Generate a JLCPCB Gerber/Excellon review package from the saved working
+  PCB based on 7e8e0fd, input SHA-256
+  8e492d8b1b884f165578eec82bcf5ad56ac74ce574cff75f39f542afb7cb7a44. Store it under
+  hardware/altherma/fabrication/jlcpcb/7e8e0fd-working-8e492d8b/.
+  Include nine Gerber layers, separate PTH/NPTH drills and Gerber job metadata
+  in a flat ZIP, with a source/output manifest, drill report and DRC outside it.
+- Use Protel extensions, X2 layer metadata, 4.6 mm Gerber coordinates and
+  absolute-origin decimal Excellon output. Refill existing zones on a temporary
+  copy; preserve repository schematic, PCB geometry and routing. Match all
+  53 plated and 4 non-plated hole locations/diameters to the board and
+  verify the archive's file contents and checksums.
+- Mark this export review-only: it has 9 DRC errors, 5 warnings,
+  2 malformed-outline findings and 11 unrouted connections. Schematic
+  parity passes. No external CAM or visual Gerber validation is claimed.
+
 - Reduce the RS logo uniformly to half width and half height: 12 mm to 6 mm
   nominal height, with visible artwork changing from 11.256 × 11.9976 mm to
   5.628 × 5.9988 mm. Scale its filled silkscreen contours, stroke and

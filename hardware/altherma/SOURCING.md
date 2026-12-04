@@ -5,7 +5,7 @@ number and LCSC order code, grouped into **32 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). H8 module, AP63203, C6, C10, L1, coupling-capacitor, R14 and D5 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). H8 module, AP63203, C6, C10, L1, coupling-capacitor, R14, D5 and J3 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -25,6 +25,7 @@ recorded in [CHANGELOG.md](../../CHANGELOG.md).
 | U1 | Espressif ESP32-C6-MINI-1-H8 | [C42403058](https://www.lcsc.com/product-detail/C42403058.html) | 8 MB flash; −40 to +105 °C module rating; MINI-1 land pattern and antenna exclusion |
 | U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | QFN24 land pattern; R14 = 33 kΩ on DTA pin 24; 57.6 kbit/s target |
 | U3 | Diodes AP63203WU-7 | [C780769](https://www.lcsc.com/product-detail/C780769.html) | Fixed 3.3 V buck from VRAW; TSOT26 pinout and land pattern |
+| J3 | Ckmtw B-2100S04P-B110 | [C124362](https://www.lcsc.com/product-detail/C124362.html) | Straight male 2×2, 2.54 mm pitch and row spacing; 1 GND, 2 ESP TX, 3 ESP RX, 4 +3V3 reference |
 | R9 | UNI-ROYAL 1206W4F820JT5E | [C17980](https://www.lcsc.com/product-detail/C17980.html) | 82 Ω ±1%, 250 mW, 1206; 1.8 mm copper pad gap for routing beneath the body |
 | D5 | MDD SMBJ24A | [C123819](https://www.lcsc.com/product-detail/C123819.html) | 24 V standoff; 38.9 V tabulated clamp exceeds U2’s 28 V absolute maximum; complete surge protection remains unvalidated |
 | L1 | MetalLions MNR4030T3R9MT | [C18222026](https://www.lcsc.com/product-detail/C18222026.html) | 3.9 µH ±20%; 4 × 4 × 3 mm; conservative Isat 3 A / Irms 2.1 A; DCR 57 mΩ typical, 74 mΩ maximum |
@@ -89,7 +90,11 @@ require checking against the actual residual surge voltage. Complete surge
 protection remains an unresolved validation item.
 
 P1/P2 powers the controller; X10A supplies only its isolated UART side.
-Firmware installation uses J3 UART with a 3.3 V logic adapter.
+Firmware installation uses the J3 2×2, 2.54 mm male UART header with a
+3.3 V logic adapter. Its standard KiCad land pattern uses 1.0 mm plated
+holes and 1.7 mm pads. Pin 1 is square. The supplier listing confirms the
+2.54 mm pitch and row spacing; the manufacturer PDF is unavailable to the
+export tooling, so its recommended land pattern is not independently verified.
 
 U3 AP63203WU-7 converts VRAW directly to 3.3 V. JP1 connects +3V3_BUCK to +3V3;
 feedback stays on +3V3_BUCK before the jumper. C11/C12 provide 2 × 22 µF

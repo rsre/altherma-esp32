@@ -35,7 +35,7 @@ and bus margins remain unmeasured.
 | Temperature sensors | No dedicated connections | No dedicated connections |
 | Pump control | No dedicated outputs | No dedicated outputs |
 | Indicators | Power and communication LEDs, with buffered activity indication | Those LEDs and their buffer are omitted |
-| Programming | UART test points and boot test point | UART0 header J3, BOOT and RESET buttons |
+| Programming | UART test points and boot test point | 2×2, 2.54 mm UART0 header J3, BOOT and RESET buttons |
 
 Greg fits two HBS signal isolators, listed as C428882 in his
 [assembly BOM](https://github.com/gregdavill/daikin-esp/blob/main/pcb/hb-bob/BOM-hb-bob-r1p0.csv).
@@ -135,7 +135,7 @@ VRAW interconnection used by Greg's two-board arrangement.
 X10A is an added function for our Altherma application. ISO6721 translates
 between the interface's 5 V side and the controller's 3.3 V side. X10A powers
 only its own side of the isolator; it does not power the ESP32. Its return
-stays separate from controller/HBS GND, with a 3 mm functional-clearance rule.
+stays separate from controller/HBS GND, with a 1.5 mm functional-clearance rule.
 See the [interface and connector description](hardware/altherma/README.md).
 
 ### 8. Temperature sensors

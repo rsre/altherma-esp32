@@ -879,20 +879,20 @@
       "references": [
         "J3"
       ],
-      "lcsc": "C124378",
+      "lcsc": "C124362",
       "manufacturer": "Ckmtw",
-      "mpn": "B-2100S04P-A110",
+      "mpn": "B-2100S04P-B110",
       "package": "Through Hole,P=2.54mm",
-      "url": "https://www.lcsc.com/product-detail/C124378.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/219f7e7eb5f34457895b2c164313179f.pdf?productCode=C124378",
-      "stock": 68150,
-      "minimum_order": 10,
-      "order_multiple": 10,
+      "url": "https://www.lcsc.com/product-detail/C124362.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f1e3228f4f7a49d49737122348437589.pdf?productCode=C124362",
+      "stock": 3600,
+      "minimum_order": 20,
+      "order_multiple": 20,
       "specifications": {
         "Connector Type": "Through Hole",
-        "Voltage Rating (Max)": "250V",
+        "Voltage Rating (Max)": "-",
         "Contact Material": "Brass",
-        "Number of Rows": "1",
+        "Number of Rows": "2",
         "Pitch": "2.54mm",
         "Circluar Pins/Square Pins": "Square pin",
         "Current Rating": "3A",
@@ -903,12 +903,14 @@
         "Length of End Connection Pin": "3mm",
         "Contact Plating": "Gold",
         "Color": "Black",
-        "Pin Structure": "1x4P",
-        "Row Spacing": "-"
+        "Pin Structure": "2x2P",
+        "Row Spacing": "2.54mm"
       },
-      "evidence_sha256": "3ff93e1ac6167c9e40add07053388efbb9a87118497b2cd8cdd662a7df0852eb",
+      "evidence_sha256": "f8315659f0a4d6e4999707fe1e8a5ce4ce361417cb7495b55ea5fd32ce3c35b4",
       "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
+      "checked_at": "2026-12-04T22:19:11+00:00",
+      "footprint": "Header2x2",
+      "note": "2x2 straight male header; 2.54mm pin pitch and row spacing. Pin 1 GND, 2 ESP TX, 3 ESP RX, 4 +3V3 reference. Catalog dimensions verified; standard KiCad 1.0mm drills and 1.7mm lands. Manufacturer PDF could not be retrieved for independent land-pattern verification."
     },
     {
       "references": [

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-layout-commit-yjddd12h/after/altherma.kicad_sch</source>
-    <date>2026-12-04T19:38:56</date>
+    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-uart-2x2-r5nupq8f/after/altherma.kicad_sch</source>
+    <date>2026-12-04T23:25:27</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -953,34 +953,34 @@
     </comp>
     <comp ref="J3">
       <value>UART</value>
-      <footprint>Altherma:Header4</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/219f7e7eb5f34457895b2c164313179f.pdf?productCode=C124378</datasheet>
+      <footprint>Altherma:Header2x2</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/f1e3228f4f7a49d49737122348437589.pdf?productCode=C124362</datasheet>
       <fields>
         <field name="Manufacturer">Ckmtw</field>
-        <field name="MPN">B-2100S04P-A110</field>
-        <field name="LCSC">C124378</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C124378.html</field>
-        <field name="Footprint">Altherma:Header4</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/219f7e7eb5f34457895b2c164313179f.pdf?productCode=C124378</field>
+        <field name="MPN">B-2100S04P-B110</field>
+        <field name="LCSC">C124362</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C124362.html</field>
+        <field name="Footprint">Altherma:Header2x2</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/f1e3228f4f7a49d49737122348437589.pdf?productCode=C124362</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Altherma" part="J4" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <libsource lib="Altherma" part="J4" description="Generic connector, double row, 02x02, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="Manufacturer" value="Ckmtw"/>
-      <property name="MPN" value="B-2100S04P-A110"/>
-      <property name="LCSC" value="C124378"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C124378.html"/>
+      <property name="MPN" value="B-2100S04P-B110"/>
+      <property name="LCSC" value="C124362"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C124362.html"/>
       <property name="Sheetname" value="altherma"/>
       <property name="Sheetfile" value="altherma.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
-      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <property name="ki_fp_filters" value="Connector*:*_2x??_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>3a26cc71-4342-56a4-bb3b-d0c70f274668</tstamps>
       <units>
         <unit name="A">
           <pins>
             <pin num="1"/>
-            <pin num="2"/>
             <pin num="3"/>
+            <pin num="2"/>
             <pin num="4"/>
           </pins>
         </unit>
@@ -2177,16 +2177,16 @@
       </pins>
     </libpart>
     <libpart lib="Altherma" part="J4">
-      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <description>Generic connector, double row, 02x02, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <footprints>
-        <fp>Connector*:*_1x??_*</fp>
+        <fp>Connector*:*_2x??_*</fp>
       </footprints>
       <fields>
         <field name="Reference">J</field>
-        <field name="Value">Conn_01x04</field>
+        <field name="Value">Conn_02x02_Odd_Even</field>
         <field name="Footprint"/>
         <field name="Datasheet"/>
-        <field name="Description">Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+        <field name="Description">Generic connector, double row, 02x02, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</field>
       </fields>
       <pins>
         <pin num="1" name="Pin_1" type="passive"/>

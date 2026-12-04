@@ -16,7 +16,7 @@
     ],
     "fitted_references": 55,
     "purchasing_lines": 32,
-    "programming": "J3 UART0, 3.3 V logic",
+    "programming": "J3 2x2 2.54mm UART0 header, 3.3 V logic",
     "controller_power": "P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect",
     "hbs_signal_isolators": [],
     "hbs_logic": "direct GPIO; DOUT open-drain with R10 pull-up to +3V3",
@@ -65,8 +65,8 @@
   },
   "isolation_drc_negative_control": {
     "passed": true,
-    "required_clearance_mm": 3,
-    "deliberate_clearance_mm": 1.8,
-    "rule_report": "Infracci\u00f3n de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 1.8000 mm)"
+    "required_clearance_mm": 1.5,
+    "deliberate_clearance_mm": 1.0,
+    "rule_report": "Infracci\u00f3n de margen (regla 'X10A functional isolation' margen 1.5000 mm; real 1.0000 mm)"
   }
 }

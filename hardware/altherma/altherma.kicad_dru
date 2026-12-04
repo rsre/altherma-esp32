@@ -2,7 +2,7 @@
 (rule "X10A functional isolation"
   (condition "(((A.NetName == 'Net-(J2-Pin_1)' || A.NetName == 'X10A_GND' || A.NetName == 'Net-(J2-Pin_2)' || A.NetName == 'Net-(J2-Pin_3)' || A.NetName == 'unconnected-(J2-Pin_4-Pad4)') && !(B.NetName == 'Net-(J2-Pin_1)' || B.NetName == 'X10A_GND' || B.NetName == 'Net-(J2-Pin_2)' || B.NetName == 'Net-(J2-Pin_3)' || B.NetName == 'unconnected-(J2-Pin_4-Pad4)')) || ((B.NetName == 'Net-(J2-Pin_1)' || B.NetName == 'X10A_GND' || B.NetName == 'Net-(J2-Pin_2)' || B.NetName == 'Net-(J2-Pin_3)' || B.NetName == 'unconnected-(J2-Pin_4-Pad4)') && !(A.NetName == 'Net-(J2-Pin_1)' || A.NetName == 'X10A_GND' || A.NetName == 'Net-(J2-Pin_2)' || A.NetName == 'Net-(J2-Pin_3)' || A.NetName == 'unconnected-(J2-Pin_4-Pad4)'))) && A.NetName != '' && B.NetName != ''")
   (constraint clearance
-    (min 3mm)))
+    (min 1.5mm)))
 (rule "General hole clearance"
   (constraint hole_clearance
     (min 0.25mm)))

@@ -52,5 +52,5 @@ R18,10k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1002T5E,C17414,https://www.lcsc.com/p
 R19,10k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1002T5E,C17414,https://www.lcsc.com/product-detail/C17414.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414
 SW1,RESET,Altherma:SW_TS5215A,SHOU HAN,TS5215A 160gf,C412369,https://www.lcsc.com/product-detail/C412369.html,https://datasheet.lcsc.com/datasheet/pdf/1db8d028670a7dd172b4f41b8dcd0abb.pdf?productCode=C412369
 SW2,BOOT,Altherma:SW_TS5215A,SHOU HAN,TS5215A 160gf,C412369,https://www.lcsc.com/product-detail/C412369.html,https://datasheet.lcsc.com/datasheet/pdf/1db8d028670a7dd172b4f41b8dcd0abb.pdf?productCode=C412369
-J3,UART0 FLASH 3V3 LOGIC,Altherma:Header4,Ckmtw,B-2100S04P-A110,C124378,https://www.lcsc.com/product-detail/C124378.html,https://datasheet.lcsc.com/datasheet/pdf/219f7e7eb5f34457895b2c164313179f.pdf?productCode=C124378
+J3,UART,Altherma:Header2x2,Ckmtw,B-2100S04P-B110,C124362,https://www.lcsc.com/product-detail/C124362.html,https://datasheet.lcsc.com/datasheet/pdf/f1e3228f4f7a49d49737122348437589.pdf?productCode=C124362
 R13,1k 1%,Altherma:R1206,UNI-ROYAL,1206W4F1001T5E,C4410,https://www.lcsc.com/product-detail/C4410.html,https://datasheet.lcsc.com/datasheet/pdf/f42da6c80a0747bae77c2f98f4e46d1d.pdf?productCode=C4410

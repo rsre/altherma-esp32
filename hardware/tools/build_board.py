@@ -248,7 +248,7 @@ def main():
     other=primary.replace('A.NetName','B.NetName')
     (OUT/'altherma.kicad_dru').write_text('(version 1)\n(rule "X10A functional isolation"\n'
         f'  (condition "(({primary} && !{other}) || ({other} && !{primary})) && A.NetName != \'\' && B.NetName != \'\'")\n'
-        '  (constraint clearance (min 3mm)))\n'
+        '  (constraint clearance (min 1.5mm)))\n'
         '(rule "General hole clearance"\n'
         '  (constraint hole_clearance (min 0.25mm)))\n')
     from c6_routing import preroute

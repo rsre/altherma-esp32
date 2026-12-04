@@ -120,7 +120,7 @@ def setup_libraries():
         'AP63203': 'Regulator_Switching:AP63203WU',
         'ISO6721': 'Isolator:ISO6721BD',
         'J2': 'Connector_Generic:Conn_01x02',
-        'J4': 'Connector_Generic:Conn_01x04', 'J5': 'Connector_Generic:Conn_01x05',
+        'J4': 'Connector_Generic:Conn_02x02_Odd_Even', 'J5': 'Connector_Generic:Conn_01x05',
         'TP': 'Connector:TestPoint', 'FLAG': 'power:PWR_FLAG', 'GND': 'power:GND',
         'ESP32_C6_MINI_1': 'RF_Module:ESP32-C6-MINI-1',
         'AP2112K': 'Regulator_Linear:AP2112K-3.3',
@@ -154,7 +154,7 @@ def setup_libraries():
         'JST_EH_2': 'Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical',
         'JST_EH_5': 'Connector_JST:JST_EH_B5B-EH-A_1x05_P2.50mm_Vertical',
         'Header2': 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical',
-        'Header4': 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',
+        'Header2x2': 'Connector_PinHeader_2.54mm:PinHeader_2x02_P2.54mm_Vertical',
         'TP1': 'TestPoint:TestPoint_Pad_D1.5mm',
         'M3': 'MountingHole:MountingHole_3.2mm_M3',
     }.items():

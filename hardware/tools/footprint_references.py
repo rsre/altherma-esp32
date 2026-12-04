@@ -36,7 +36,7 @@ REFERENCE_STYLES = {
     'TSOT26': ReferenceStyle(.6, .45, .08, angle=90),
     # Header2's pin-one silk divider occupies the space between its two pins.
     'Header2': ReferenceStyle(.5, .4, .08, x=.65, y=-1.3),
-    'Header4': ReferenceStyle(.5, .4, .08, y=3.81),
+    'Header2x2': ReferenceStyle(.5, .4, .08, x=2.54, y=1.27),
     'JST_EH_2': ReferenceStyle(.8, .6, .1, x=1.25, y=1.6),
     'JST_EH_5': ReferenceStyle(.8, .6, .1, x=5, y=1.6),
     'TP1': ReferenceStyle(.5, .4, .08, y=-1.55),

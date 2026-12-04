@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-04T21:43:54",
+    "date": "2026-12-04T23:35:13",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -29,27 +29,134 @@
         "warning"
     ],
     "kicad_version": "10.0.8",
-    "schematic_parity": [],
+    "schematic_parity": [
+        {
+            "description": "Duplicate footprints",
+            "items": [
+                {
+                    "description": "Huella H4",
+                    "pos": {
+                        "x": 146.510191,
+                        "y": 77.345991
+                    },
+                    "uuid": "c0a7df82-2b09-42d2-b342-07ab9825f49e"
+                },
+                {
+                    "description": "Huella H4",
+                    "pos": {
+                        "x": 99.69201,
+                        "y": 77.34599
+                    },
+                    "uuid": "6598cc64-737f-47bd-8420-b1628f41e01e"
+                }
+            ],
+            "severity": "warning",
+            "type": "duplicate_footprints"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Huella H2",
+                    "pos": {
+                        "x": 146.3802,
+                        "y": 48.6156
+                    },
+                    "uuid": "323eba74-20ef-45f6-9697-f02c5894f100"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Huella H1",
+                    "pos": {
+                        "x": 99.66661,
+                        "y": 43.10081
+                    },
+                    "uuid": "3a871ecd-36d3-4fef-8a26-bea9c6628604"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Huella H4",
+                    "pos": {
+                        "x": 99.69201,
+                        "y": 77.34599
+                    },
+                    "uuid": "6598cc64-737f-47bd-8420-b1628f41e01e"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Huella H4",
+                    "pos": {
+                        "x": 146.510191,
+                        "y": 77.345991
+                    },
+                    "uuid": "c0a7df82-2b09-42d2-b342-07ab9825f49e"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        }
+    ],
     "source": "altherma.kicad_pcb",
     "unconnected_items": [
         {
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 8 [ESP_EN] de U1 en F.Cu",
+                    "description": "Pista [+3V3] en (B.Cu), longitud 8.7122 mm",
                     "pos": {
-                        "x": 124.0,
-                        "y": 53.4
+                        "x": 132.9436,
+                        "y": 61.4172
                     },
-                    "uuid": "ca83592b-0a0c-4742-979b-f43d007a4b37"
+                    "uuid": "4be946b6-7a89-40b2-b04a-90a4bfb21796"
                 },
                 {
-                    "description": "Pista [ESP_EN] en (F.Cu), longitud 1.9437 mm",
+                    "description": "Pad 1 [+3V3] de R11 en F.Cu",
                     "pos": {
-                        "x": 133.8815,
-                        "y": 62.5094
+                        "x": 123.27,
+                        "y": 59.436
                     },
-                    "uuid": "ed7f8175-8cd9-4148-9f6c-d6fa30a50b58"
+                    "uuid": "e21e18b6-5053-4621-a766-6e0e47c4fc4f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad PTH 2 [Net-(J2-Pin_2)] de J2",
+                    "pos": {
+                        "x": 145.2118,
+                        "y": 68.9356
+                    },
+                    "uuid": "7268e6d2-83be-43de-ac73-074e129a543f"
+                },
+                {
+                    "description": "Pista [Net-(J2-Pin_2)] en (F.Cu), longitud 0.8095 mm",
+                    "pos": {
+                        "x": 145.7706,
+                        "y": 56.264334
+                    },
+                    "uuid": "963863f1-0c4e-4119-84c2-f7f6eda3eda1"
                 }
             ],
             "severity": "error",
@@ -77,6 +184,29 @@
             ],
             "severity": "error",
             "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [Net-(U1-IO9)] de R19 en F.Cu",
+                    "pos": {
+                        "x": 133.8815,
+                        "y": 60.579
+                    },
+                    "uuid": "753d6200-0717-4113-b5ae-486f2bc860a3"
+                },
+                {
+                    "description": "Pista [Net-(U1-IO9)] en (F.Cu), longitud 6.1000 mm",
+                    "pos": {
+                        "x": 134.0338,
+                        "y": 62.738
+                    },
+                    "uuid": "61b5de73-14ac-42d9-b01d-7c60452cb727"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
         }
     ],
     "violations": [
@@ -84,27 +214,12 @@
             "description": "Elementos no permitidos (área restringida 'Antenna' de U1)",
             "items": [
                 {
-                    "description": "Pad NPTH de H2",
-                    "pos": {
-                        "x": 149.8346,
-                        "y": 43.1038
-                    },
-                    "uuid": "e6762a46-d8d2-47b2-8d44-90e3d32f3248"
-                }
-            ],
-            "severity": "error",
-            "type": "items_not_allowed"
-        },
-        {
-            "description": "Elementos no permitidos (área restringida 'Antenna' de U1)",
-            "items": [
-                {
                     "description": "Huella H2",
                     "pos": {
-                        "x": 149.8346,
-                        "y": 43.1038
+                        "x": 146.3802,
+                        "y": 48.6156
                     },
-                    "uuid": "9f54656c-2eab-40aa-b014-cbf1ee1d600c"
+                    "uuid": "323eba74-20ef-45f6-9697-f02c5894f100"
                 }
             ],
             "severity": "error",
@@ -114,35 +229,35 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "Huella U1",
+                    "description": "Huella U4",
                     "pos": {
-                        "x": 129.9,
-                        "y": 51.8
+                        "x": 140.8938,
+                        "y": 54.9489
                     },
-                    "uuid": "4753216d-fefe-4d56-8f4a-7a150bcb948f"
+                    "uuid": "1417ab44-cf04-482b-9334-6f7f4e58bba6"
                 },
                 {
-                    "description": "Huella H2",
+                    "description": "Huella J3",
                     "pos": {
-                        "x": 149.8346,
-                        "y": 43.1038
+                        "x": 138.7552,
+                        "y": 50.6272
                     },
-                    "uuid": "9f54656c-2eab-40aa-b014-cbf1ee1d600c"
+                    "uuid": "da74b794-7fc7-4621-9e97-3ce239ff0032"
                 }
             ],
             "severity": "error",
             "type": "courtyards_overlap"
         },
         {
-            "description": "NPTH inside courtyard",
+            "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "Pad NPTH de H2",
+                    "description": "Huella H2",
                     "pos": {
-                        "x": 149.8346,
-                        "y": 43.1038
+                        "x": 146.3802,
+                        "y": 48.6156
                     },
-                    "uuid": "e6762a46-d8d2-47b2-8d44-90e3d32f3248"
+                    "uuid": "323eba74-20ef-45f6-9697-f02c5894f100"
                 },
                 {
                     "description": "Huella U1",
@@ -154,18 +269,18 @@
                 }
             ],
             "severity": "error",
-            "type": "npth_inside_courtyard"
+            "type": "courtyards_overlap"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2964 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 36 [GND] de U1 en F.Cu",
@@ -180,15 +295,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2963 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 37 [GND] de U1 en F.Cu",
@@ -203,15 +318,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2963 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 38 [GND] de U1 en F.Cu",
@@ -226,15 +341,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2962 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 39 [GND] de U1 en F.Cu",
@@ -249,15 +364,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2961 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 40 [GND] de U1 en F.Cu",
@@ -272,15 +387,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2961 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 41 [GND] de U1 en F.Cu",
@@ -295,15 +410,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2960 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 42 [GND] de U1 en F.Cu",
@@ -318,15 +433,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2959 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 43 [GND] de U1 en F.Cu",
@@ -341,15 +456,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2959 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 44 [GND] de U1 en F.Cu",
@@ -364,15 +479,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2958 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 45 [GND] de U1 en F.Cu",
@@ -387,15 +502,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2957 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 46 [GND] de U1 en F.Cu",
@@ -410,15 +525,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2957 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 47 [GND] de U1 en F.Cu",
@@ -433,15 +548,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2956 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 48 [GND] de U1 en F.Cu",
@@ -456,15 +571,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2965 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 50 [GND] de U1 en F.Cu",
@@ -479,15 +594,15 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.3228 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.5000 mm; real 0.2955 mm)",
             "items": [
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Pad 53 [GND] de U1 en F.Cu",
@@ -505,66 +620,20 @@
             "description": "La placa tiene un contorno mal formado (no es una forma cerrada)",
             "items": [
                 {
+                    "description": "Arco en Edge.Cuts",
+                    "pos": {
+                        "x": 146.4086,
+                        "y": 48.638
+                    },
+                    "uuid": "ea0f7bcf-fd26-4ca1-a910-60778a9044eb"
+                },
+                {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 137.16,
-                        "y": 40.64
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
                     "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
-                },
-                {
-                    "description": "Segmento en Edge.Cuts",
-                    "pos": {
-                        "x": 137.2108,
-                        "y": 46.1772
-                    },
-                    "uuid": "2e53cfc6-2a79-4a62-a894-f342852d29c7"
-                }
-            ],
-            "severity": "error",
-            "type": "invalid_outline"
-        },
-        {
-            "description": "La placa tiene un contorno mal formado (no es una forma cerrada)",
-            "items": [
-                {
-                    "description": "Segmento en Edge.Cuts",
-                    "pos": {
-                        "x": 121.902055,
-                        "y": 46.1772
-                    },
-                    "uuid": "7618ff98-4331-4614-8b9d-e84fed116dcb"
-                },
-                {
-                    "description": "Segmento en Edge.Cuts",
-                    "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
-                    },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
-                }
-            ],
-            "severity": "error",
-            "type": "invalid_outline"
-        },
-        {
-            "description": "La placa tiene un contorno mal formado (no es una forma cerrada)",
-            "items": [
-                {
-                    "description": "Segmento en Edge.Cuts",
-                    "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
-                    },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
-                },
-                {
-                    "description": "Segmento en Edge.Cuts",
-                    "pos": {
-                        "x": 137.2108,
-                        "y": 46.1772
-                    },
-                    "uuid": "2e53cfc6-2a79-4a62-a894-f342852d29c7"
                 }
             ],
             "severity": "error",
@@ -576,10 +645,10 @@
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Segmento de U1 en F.Silkscreen",
@@ -599,10 +668,10 @@
                 {
                     "description": "Segmento en Edge.Cuts",
                     "pos": {
-                        "x": 121.92,
-                        "y": 46.1772
+                        "x": 110.741009,
+                        "y": 46.205591
                     },
-                    "uuid": "1594211e-4b82-4738-bc1f-50cc3c19e6b7"
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
                 },
                 {
                     "description": "Segmento de U1 en F.Silkscreen",
@@ -615,6 +684,75 @@
             ],
             "severity": "warning",
             "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Texto de PCB 'UART' en F.Silkscreen",
+                    "pos": {
+                        "x": 138.6332,
+                        "y": 50.4952
+                    },
+                    "uuid": "659196bf-2824-45df-8016-90ff1dc80a4e"
+                },
+                {
+                    "description": "Segmento de J3 en F.Silkscreen",
+                    "pos": {
+                        "x": 137.3752,
+                        "y": 52.0072
+                    },
+                    "uuid": "efadb275-a2e8-40f8-8876-d7e1bb4adbbf"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de J3 en F.Silkscreen",
+                    "pos": {
+                        "x": 140.0252,
+                        "y": 52.0072
+                    },
+                    "uuid": "39932023-00bd-4aeb-ab0e-fc6c86e7d5ca"
+                },
+                {
+                    "description": "Texto de PCB 'UART' en F.Silkscreen",
+                    "pos": {
+                        "x": 138.6332,
+                        "y": 50.4952
+                    },
+                    "uuid": "659196bf-2824-45df-8016-90ff1dc80a4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Texto de PCB 'UART' en F.Silkscreen",
+                    "pos": {
+                        "x": 138.6332,
+                        "y": 50.4952
+                    },
+                    "uuid": "659196bf-2824-45df-8016-90ff1dc80a4e"
+                },
+                {
+                    "description": "Pad PTH 1 [GND] de J3",
+                    "pos": {
+                        "x": 138.7552,
+                        "y": 50.6272
+                    },
+                    "uuid": "18b194ad-5e78-40f3-9c2d-011070b36b5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
         }
     ]
 }

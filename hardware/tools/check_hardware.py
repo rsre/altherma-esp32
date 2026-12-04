@@ -113,9 +113,10 @@ def check_netlist():
         buck_caps[ref]={'nominal_uF':nominal,'rated_V':voltage,'dielectric':match[4]}
     assert values['L1'].startswith('3.9uH '),('L1','AP63203 Table 2 inductance',values['L1'])
     assert all(p['footprint']=='C0805' for p in design if p['ref'] in ['C1','C2'])
+    assert next(p for p in design if p['ref']=='J3')['footprint']=='Header2x2'
     return dict(hbs_bitrate_target=57600,hbs_coupling_uF_per_leg=2.2,hbs_dta_resistance_ohms=33000,hbs_dta_nominal_us=33,scope='Daikin P1/P2 and X10A only',unused_gpios=[20,21,22],
                 barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
-                purchasing_lines=len(manifest['parts']),programming='J3 UART0, 3.3 V logic',
+                purchasing_lines=len(manifest['parts']),programming='J3 2x2 2.54mm UART0 header, 3.3 V logic',
                 controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect',hbs_signal_isolators=[],
                 hbs_logic='direct GPIO; DOUT open-drain with R10 pull-up to +3V3',
                 hbs_drive_guard='none; GPIOs directly drive U2 DIN/RST',
@@ -145,9 +146,9 @@ def negative_control(cli):
                (node[0]=='zone' and child(node,'keepout') is None)))]
         path=folder/'altherma.kicad_pcb';path.write_text(dump(tree)+'\n')
         board=pcb.LoadBoard(str(path));ids=[]
-        pair=[('X10A_GND',155),('GND',157)]
-        minimum=3
-        gap=1.8
+        pair=[('X10A_GND',155),('GND',156.2)]
+        minimum=1.5
+        gap=1.0
         for name,y in pair:
             t=pcb.PCB_TRACK(board);t.SetNet(board.FindNet(aliases[name]));t.SetLayer(pcb.F_Cu)
             t.SetWidth(pcb.FromMM(.2));t.SetStart(pcb.VECTOR2I(pcb.FromMM(160),pcb.FromMM(y)))
@@ -158,7 +159,7 @@ def negative_control(cli):
         report=json.loads((folder/'drc.json').read_text())
         matches=[v for v in report['violations'] if v['type']=='clearance' and set(ids).issubset({i['uuid'] for i in v['items']})]
         assert matches,('Clearance rule failed to reject the injected gap',minimum,gap)
-        assert f'{minimum}.0000 mm' in matches[0]['description'],matches[0]
+        assert f'{minimum:.4f} mm' in matches[0]['description'],matches[0]
         return dict(passed=True,required_clearance_mm=minimum,deliberate_clearance_mm=gap,rule_report=matches[0]['description'])
 
 

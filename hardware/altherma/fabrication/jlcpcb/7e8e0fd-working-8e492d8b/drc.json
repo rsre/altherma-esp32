@@ -1,0 +1,565 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-04T22:04:04",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "altherma.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [+3V3] en (B.Cu), longitud 5.0800 mm",
+                    "pos": {
+                        "x": 129.3114,
+                        "y": 61.4172
+                    },
+                    "uuid": "df63471f-7b87-4614-a3fa-214e0cda4e37"
+                },
+                {
+                    "description": "Pad 1 [+3V3] de R11 en F.Cu",
+                    "pos": {
+                        "x": 123.27,
+                        "y": 59.436
+                    },
+                    "uuid": "e21e18b6-5053-4621-a766-6e0e47c4fc4f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [+3V3] en (B.Cu), longitud 4.9784 mm",
+                    "pos": {
+                        "x": 128.7272,
+                        "y": 61.4172
+                    },
+                    "uuid": "bd861ea6-01a5-4640-a793-48468f1d0ffa"
+                },
+                {
+                    "description": "Pad 1 [+3V3] de R12 en F.Cu",
+                    "pos": {
+                        "x": 127.6839,
+                        "y": 61.3918
+                    },
+                    "uuid": "5f0c58a5-5099-4722-81c3-1c1546bdd2a8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [+3V3] en (B.Cu), longitud 4.9784 mm",
+                    "pos": {
+                        "x": 128.7272,
+                        "y": 61.4172
+                    },
+                    "uuid": "bd861ea6-01a5-4640-a793-48468f1d0ffa"
+                },
+                {
+                    "description": "Pad 1 [+3V3] de R10 en F.Cu",
+                    "pos": {
+                        "x": 128.7253,
+                        "y": 59.436
+                    },
+                    "uuid": "996152d5-31aa-4fee-8849-3490f37bddb8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [+3V3] en (F.Cu), longitud 0.1796 mm",
+                    "pos": {
+                        "x": 131.9549,
+                        "y": 60.6298
+                    },
+                    "uuid": "fd316a20-e467-40eb-8cfa-f29494d6d031"
+                },
+                {
+                    "description": "Pad 2 [+3V3] de R18 en F.Cu",
+                    "pos": {
+                        "x": 131.2691,
+                        "y": 58.6232
+                    },
+                    "uuid": "698ae2e3-5105-4a04-9f29-745b63397522"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [+3V3] en (B.Cu), longitud 6.0707 mm",
+                    "pos": {
+                        "x": 133.7056,
+                        "y": 61.4172
+                    },
+                    "uuid": "2e43af97-1e44-4d04-8d56-09c10304344c"
+                },
+                {
+                    "description": "Pista [+3V3] en (F.Cu), longitud 1.9304 mm",
+                    "pos": {
+                        "x": 132.0565,
+                        "y": 60.579
+                    },
+                    "uuid": "52791c7a-588b-49de-a5cd-a2adbd69954b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [ESP_EN] de U1 en F.Cu",
+                    "pos": {
+                        "x": 124.0,
+                        "y": 53.4
+                    },
+                    "uuid": "ca83592b-0a0c-4742-979b-f43d007a4b37"
+                },
+                {
+                    "description": "Pad 2 [ESP_EN] de R17 en F.Cu",
+                    "pos": {
+                        "x": 130.2277,
+                        "y": 62.484
+                    },
+                    "uuid": "be5e79be-5440-4bba-8bc7-294d3f70cbe9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [ESP_EN] de R17 en F.Cu",
+                    "pos": {
+                        "x": 130.2277,
+                        "y": 62.484
+                    },
+                    "uuid": "be5e79be-5440-4bba-8bc7-294d3f70cbe9"
+                },
+                {
+                    "description": "Pad 1 [ESP_EN] de C18 en F.Cu",
+                    "pos": {
+                        "x": 130.5102,
+                        "y": 64.4398
+                    },
+                    "uuid": "bb9ddd9b-8f32-4d5b-adec-57bebbc06dc9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [ESP_EN] de C18 en F.Cu",
+                    "pos": {
+                        "x": 130.5102,
+                        "y": 64.4398
+                    },
+                    "uuid": "bb9ddd9b-8f32-4d5b-adec-57bebbc06dc9"
+                },
+                {
+                    "description": "Pista [ESP_EN] en (F.Cu), longitud 0.0530 mm",
+                    "pos": {
+                        "x": 133.8815,
+                        "y": 64.4531
+                    },
+                    "uuid": "ad3df0c2-97ee-4fc0-95c5-682f66834d97"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [ESP_EN] en (F.Cu), longitud 0.0530 mm",
+                    "pos": {
+                        "x": 133.8815,
+                        "y": 64.4531
+                    },
+                    "uuid": "ad3df0c2-97ee-4fc0-95c5-682f66834d97"
+                },
+                {
+                    "description": "Pista [ESP_EN] en (F.Cu), longitud 1.5361 mm",
+                    "pos": {
+                        "x": 133.919,
+                        "y": 68.387
+                    },
+                    "uuid": "162ebf6b-0db2-475a-b599-8386b3e7c0b0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zona [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 166.624,
+                        "y": 38.862
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                },
+                {
+                    "description": "Pad 2 [GND] de C18 en F.Cu",
+                    "pos": {
+                        "x": 132.4102,
+                        "y": 64.4398
+                    },
+                    "uuid": "92037fdc-41c8-4fee-a216-31148ffd9a77"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [HBS_VCC] de C8 en F.Cu",
+                    "pos": {
+                        "x": 127.8456,
+                        "y": 74.0175
+                    },
+                    "uuid": "0fcd082f-cf92-423a-88af-5255082f71ac"
+                },
+                {
+                    "description": "Pad 1 [HBS_VCC] de R6 en F.Cu",
+                    "pos": {
+                        "x": 129.5559,
+                        "y": 74.0806
+                    },
+                    "uuid": "5e603312-794a-4792-844a-87ad0f4e0be4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Elementos no permitidos (área restringida 'Antenna' de U1)",
+            "items": [
+                {
+                    "description": "Pad NPTH de H2",
+                    "pos": {
+                        "x": 149.8346,
+                        "y": 43.1038
+                    },
+                    "uuid": "e6762a46-d8d2-47b2-8d44-90e3d32f3248"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Elementos no permitidos (área restringida 'Antenna' de U1)",
+            "items": [
+                {
+                    "description": "Huella H2",
+                    "pos": {
+                        "x": 149.8346,
+                        "y": 43.1038
+                    },
+                    "uuid": "9f54656c-2eab-40aa-b014-cbf1ee1d600c"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Infracción de margen (clase de nodo 'Power' margen 0.1500 mm; real 0.0684 mm)",
+            "items": [
+                {
+                    "description": "Vía [+3V3] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 129.921,
+                        "y": 61.4172
+                    },
+                    "uuid": "5aee40ec-e3ad-4259-92f3-e631c437319c"
+                },
+                {
+                    "description": "Pad 2 [ESP_EN] de R17 en F.Cu",
+                    "pos": {
+                        "x": 130.2277,
+                        "y": 62.484
+                    },
+                    "uuid": "be5e79be-5440-4bba-8bc7-294d3f70cbe9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.2184 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [ESP_EN] de R17 en F.Cu",
+                    "pos": {
+                        "x": 130.2277,
+                        "y": 62.484
+                    },
+                    "uuid": "be5e79be-5440-4bba-8bc7-294d3f70cbe9"
+                },
+                {
+                    "description": "Vía [+3V3] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 129.921,
+                        "y": 61.4172
+                    },
+                    "uuid": "5aee40ec-e3ad-4259-92f3-e631c437319c"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Huella U1",
+                    "pos": {
+                        "x": 129.9,
+                        "y": 51.8
+                    },
+                    "uuid": "4753216d-fefe-4d56-8f4a-7a150bcb948f"
+                },
+                {
+                    "description": "Huella H2",
+                    "pos": {
+                        "x": 149.8346,
+                        "y": 43.1038
+                    },
+                    "uuid": "9f54656c-2eab-40aa-b014-cbf1ee1d600c"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad NPTH de H2",
+                    "pos": {
+                        "x": 149.8346,
+                        "y": 43.1038
+                    },
+                    "uuid": "e6762a46-d8d2-47b2-8d44-90e3d32f3248"
+                },
+                {
+                    "description": "Huella U1",
+                    "pos": {
+                        "x": 129.9,
+                        "y": 51.8
+                    },
+                    "uuid": "4753216d-fefe-4d56-8f4a-7a150bcb948f"
+                }
+            ],
+            "severity": "error",
+            "type": "npth_inside_courtyard"
+        },
+        {
+            "description": "La placa tiene un contorno mal formado (no es una forma cerrada)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 137.16,
+                        "y": 40.64
+                    },
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
+                },
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 152.2476,
+                        "y": 40.6146
+                    },
+                    "uuid": "a9691c86-1945-4f88-90c8-7c2278853359"
+                }
+            ],
+            "severity": "error",
+            "type": "invalid_outline"
+        },
+        {
+            "description": "La placa tiene un contorno mal formado (no es una forma cerrada) (espacio 15.2662 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 97.2312,
+                        "y": 40.6654
+                    },
+                    "uuid": "ec1f34cc-e59f-4f09-a571-1ae106b7c2be"
+                },
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 137.16,
+                        "y": 40.64
+                    },
+                    "uuid": "edddf7f2-d5de-4829-b8a1-11b079e57526"
+                }
+            ],
+            "severity": "error",
+            "type": "invalid_outline"
+        },
+        {
+            "description": "Conexión de alivio térmico a zona incompleta (capa F.Cu; zona cantidad de radios mínima 2; real 1)",
+            "items": [
+                {
+                    "description": "Zona [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 166.624,
+                        "y": 38.862
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                },
+                {
+                    "description": "Pad 2 [GND] de C18 en F.Cu",
+                    "pos": {
+                        "x": 132.4102,
+                        "y": 64.4398
+                    },
+                    "uuid": "92037fdc-41c8-4fee-a216-31148ffd9a77"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [+3V3] en (F.Cu), longitud 1.5392 mm",
+                    "pos": {
+                        "x": 120.7922,
+                        "y": 57.978
+                    },
+                    "uuid": "56bc65d8-150c-468c-b904-6ca93a34f4aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [+3V3] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 129.921,
+                        "y": 61.4172
+                    },
+                    "uuid": "5aee40ec-e3ad-4259-92f3-e631c437319c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [ESP_EN] en (F.Cu), longitud 1.5361 mm",
+                    "pos": {
+                        "x": 133.919,
+                        "y": 68.387
+                    },
+                    "uuid": "162ebf6b-0db2-475a-b599-8386b3e7c0b0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [ESP_EN] en (F.Cu), longitud 0.0530 mm",
+                    "pos": {
+                        "x": 133.8815,
+                        "y": 64.4531
+                    },
+                    "uuid": "ad3df0c2-97ee-4fc0-95c5-682f66834d97"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Conexión de cobre demasiado delgada (restricciones de configuración de placa ancho de conexión mínimo 0.1500 mm; real 0.1380 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Vía [+3V3] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 129.3114,
+                        "y": 61.4172
+                    },
+                    "uuid": "3f6d6441-b486-40cb-8818-62870ceca468"
+                },
+                {
+                    "description": "Vía [+3V3] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 128.7272,
+                        "y": 61.4172
+                    },
+                    "uuid": "c12117f4-3aa8-4e24-8f7f-dcb17c6d6805"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        }
+    ]
+}

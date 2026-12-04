@@ -1,18 +1,18 @@
-(footprint "Header4"
+(footprint "Header2x2"
   (version 20260206)
   (generator "kicad-footprint-generator")
   (layer "F.Cu")
-  (descr "Through hole straight pin header, 1x04, 2.54mm pitch, single row")
-  (tags "Through hole pin header THT 1x04 2.54mm single row")
+  (descr "Through hole straight pin header, 2x02, 2.54mm pitch, double rows")
+  (tags "Through hole pin header THT 2x02 2.54mm double row")
   (property "Reference" "REF**"
-  (at 0 3.81 0)
-  (layer "F.SilkS")
-  (effects
-    (font
-      (size 0.5 0.4)
-      (thickness 0.08))))
-  (property "Value" "Header4"
-    (at 0 10 0)
+    (at 2.54 1.27 0)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 0.5 0.4)
+        (thickness 0.08))))
+  (property "Value" "Header2x2"
+    (at 1.27 4.92 0)
     (layer "F.Fab")
     (effects
       (font
@@ -44,77 +44,91 @@
     (layer "F.SilkS"))
   (fp_line
     (start -1.38 1.27)
-    (end -1.38 9)
+    (end -1.38 3.92)
     (stroke
       (width 0.12)
       (type solid))
     (layer "F.SilkS"))
   (fp_line
     (start -1.38 1.27)
-    (end 1.38 1.27)
+    (end 1.27 1.27)
     (stroke
       (width 0.12)
       (type solid))
     (layer "F.SilkS"))
   (fp_line
-    (start -1.38 9)
-    (end 1.38 9)
+    (start -1.38 3.92)
+    (end 3.92 3.92)
     (stroke
       (width 0.12)
       (type solid))
     (layer "F.SilkS"))
   (fp_line
-    (start 1.38 1.27)
-    (end 1.38 9)
+    (start 1.27 -1.38)
+    (end 3.92 -1.38)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS"))
+  (fp_line
+    (start 1.27 1.27)
+    (end 1.27 -1.38)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS"))
+  (fp_line
+    (start 3.92 -1.38)
+    (end 3.92 3.92)
     (stroke
       (width 0.12)
       (type solid))
     (layer "F.SilkS"))
   (fp_rect
     (start -1.77 -1.77)
-    (end 1.77 9.39)
+    (end 4.32 4.32)
     (stroke
       (width 0.05)
       (type solid))
     (fill no)
     (layer "F.CrtYd"))
   (fp_line
-    (start -1.27 -0.635)
-    (end -0.635 -1.27)
+    (start -1.27 0)
+    (end 0 -1.27)
     (stroke
       (width 0.1)
       (type solid))
     (layer "F.Fab"))
   (fp_line
-    (start -1.27 8.89)
-    (end -1.27 -0.635)
+    (start -1.27 3.81)
+    (end -1.27 0)
     (stroke
       (width 0.1)
       (type solid))
     (layer "F.Fab"))
   (fp_line
-    (start -0.635 -1.27)
-    (end 1.27 -1.27)
+    (start 0 -1.27)
+    (end 3.81 -1.27)
     (stroke
       (width 0.1)
       (type solid))
     (layer "F.Fab"))
   (fp_line
-    (start 1.27 -1.27)
-    (end 1.27 8.89)
+    (start 3.81 -1.27)
+    (end 3.81 3.81)
     (stroke
       (width 0.1)
       (type solid))
     (layer "F.Fab"))
   (fp_line
-    (start 1.27 8.89)
-    (end -1.27 8.89)
+    (start 3.81 3.81)
+    (end -1.27 3.81)
     (stroke
       (width 0.1)
       (type solid))
     (layer "F.Fab"))
   (fp_text user "${REFERENCE}"
-    (at 0 3.81 90)
+    (at 1.27 1.27 90)
     (layer "F.Fab")
     (effects
       (font
@@ -127,25 +141,25 @@
     (layers "*.Cu" "*.Mask")
     (remove_unused_layers no))
   (pad "2" thru_hole circle
-    (at 0 2.54)
+    (at 2.54 0)
     (size 1.7 1.7)
     (drill 1)
     (layers "*.Cu" "*.Mask")
     (remove_unused_layers no))
   (pad "3" thru_hole circle
-    (at 0 5.08)
+    (at 0 2.54)
     (size 1.7 1.7)
     (drill 1)
     (layers "*.Cu" "*.Mask")
     (remove_unused_layers no))
   (pad "4" thru_hole circle
-    (at 0 7.62)
+    (at 2.54 2.54)
     (size 1.7 1.7)
     (drill 1)
     (layers "*.Cu" "*.Mask")
     (remove_unused_layers no))
   (embedded_fonts no)
-  (model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step"
+  (model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x02_P2.54mm_Vertical.step"
     (offset
       (xyz 0 0 0))
     (scale

@@ -100,7 +100,9 @@ edits:** both build scripts replace their corresponding deliverables.
 The current schematic uses a single root sheet. `--controller-only` requires
 a split hierarchy and refuses the flattened design. Edit the active sheet
 directly. GPIO1/GPIO0 directly drive U2 DIN/RST; GPIO6 reads U2 DOUT.
-R10/R11/R12 pull the three logic signals up to switched +3V3. VCC supplies only
+J3 is a 2×2, 2.54 mm male UART header: pin 1 GND, pin 2 ESP TX, pin 3
+ESP RX, pin 4 +3V3 reference. Preserve its odd/even pin numbering and square
+pin-1 marker. R10/R11/R12 pull the three logic signals up to switched +3V3. VCC supplies only
 transceiver-local capacitors and threshold bias.
 
 ```sh
@@ -149,13 +151,13 @@ python3 hardware/tools/check_hardware.py --negative-control
 ```
 
 The clearance values in `altherma.kicad_dru` include explicit `mm` units.
-Do not remove those units: the negative control must report a 3 mm minimum
-against its intentionally inserted 1.8 mm gap.
+Do not remove those units: the negative control must report a 1.5 mm minimum
+against its intentionally inserted 1.0 mm gap.
 
 ### Daikin-only scope
 
 The project contains controller, P1/P2, X10A and HBS interface blocks. GPIO20/21/22
-are unused and marked unconnected. Keep the 3 mm X10A isolation rules.
+are unused and marked unconnected. Keep the 1.5 mm X10A isolation rules.
 Preserve manual PCB placements and routing; do not route
 or add ground pours unless the user asks for that work. Checks should report
 unrouted connections honestly, while verifying ERC and schematic parity.

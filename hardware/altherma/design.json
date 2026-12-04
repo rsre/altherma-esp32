@@ -1197,25 +1197,25 @@
   {
     "ref": "J3",
     "symbol": "J4",
-    "value": "UART0 FLASH 3V3 LOGIC",
-    "footprint": "Header4",
+    "value": "UART",
+    "footprint": "Header2x2",
     "nets": {
       "4": "+3V3",
       "1": "GND",
       "3": "UART0_RX",
       "2": "UART0_TX"
     },
-    "x": 142.0,
-    "y": 47.42,
+    "x": 138.7552,
+    "y": 50.6272,
     "angle": 90.0,
     "uuid": "3a26cc71-4342-56a4-bb3b-d0c70f274668",
     "sheet": "controller",
     "sheet_uuid": "a75c1872-2d39-547a-a2b5-d08d69772e81",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/219f7e7eb5f34457895b2c164313179f.pdf?productCode=C124378",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f1e3228f4f7a49d49737122348437589.pdf?productCode=C124362",
     "manufacturer": "Ckmtw",
-    "mpn": "B-2100S04P-A110",
-    "lcsc": "C124378",
-    "url": "https://www.lcsc.com/product-detail/C124378.html"
+    "mpn": "B-2100S04P-B110",
+    "lcsc": "C124362",
+    "url": "https://www.lcsc.com/product-detail/C124362.html"
   },
   {
     "ref": "R13",

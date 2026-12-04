@@ -17,16 +17,19 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
 - `review/hardware-validation.json`: UART and power connectivity, X10A isolation,
   P1/P2 protection connectivity and a deliberately failing
-  X10A (1.8 mm) clearance control.
+  X10A (1.0 mm) clearance control.
 - PCB SVG/PNG previews in `review/` show the current component placement.
+- [JLCPCB fabrication snapshot](fabrication/jlcpcb/7e8e0fd-working-8e492d8b/README.md): review ZIP with Gerbers, split drills, source hashes and DRC report.
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints. The RS logo uses a 6 mm nominal height.
 - `design.json`: input to the board placement script.
 
-The saved PCB has 22 DRC layout errors and 2 warnings, including a malformed
-outline, copper-to-edge clearances, keepout/courtyard conflicts and silkscreen
-edge clearance. Two connections remain unrouted: ESP_EN at U1 pin 8 and
-HBS_VCC at R6 pad 1. ERC, schematic parity and hardware connectivity pass;
-[review/drc.json](review/drc.json) records the current layout findings.
+The PCB layout is in progress, with unresolved outline and routing findings.
+Review reports are validation snapshots. Each fabrication export records its
+own source hash and DRC report; use that report to assess its files. The
+checked schematic passes ERC and hardware connectivity. The PCB has five
+mounting-hole parity findings, 19 DRC errors, 5 warnings and four unrouted
+connections.
+See [review/drc.json](review/drc.json) and the fabrication snapshot notes.
 
 ## Circuit
 
@@ -64,7 +67,7 @@ side of **ISO6721BDR**, its decoupling and RX pull-up only. The controller
 side uses 3.3 V from P1/P2. No DC/DC converter or other power-transfer
 path connects X10A to the controller supply. The isolator translates between
 5 V and 3.3 V and defaults high for UART idle. `X10A_GND` stays separate from
-`GND`, with a 3 mm functional-isolation rule and copper exclusions.
+`GND`, with a 1.5 mm functional-isolation rule and copper exclusions.
 
 U3 AP63203WU-7 supplies `+3V3_BUCK` directly from VRAW. JP1 is a normally
 closed copper solder bridge. Cutting it disconnects controller power; U3 feedback and C11/C12 remain connected
@@ -100,14 +103,15 @@ inward to its exposed ground pad. D5 is an SMBJ24A with 24 V standoff;
 its 38.9 V rated clamp exceeds U2's 28 V absolute maximum. Complete surge
 protection requires validation; see [sourcing limits](SOURCING.md#electrical-checks-behind-the-selections).
 
-Firmware installation uses J3 UART with 3.3 V logic. Connect adapter GND to
+J3 is a 2×2, 2.54 mm male UART header for firmware installation with 3.3 V
+logic. Connect adapter GND to
 pin 1, adapter RX to pin 2 (ESP TX), and adapter TX to pin 3 (ESP RX). Pin 4 is
 a 3.3 V reference; leave the adapter's power output disconnected. Power the
 board from P1/P2 with JP1 closed. Hold BOOT, tap RESET, then release BOOT to
 enter ROM download mode. J3 has no automatic DTR/RTS reset circuit.
 The UART header shares controller/P1/P2 ground; use an isolated UART adapter
 when isolation from the programming computer is required. X10A remains a
-separate ground domain with 3 mm functional clearance and copper exclusions.
+separate ground domain with 1.5 mm functional clearance and copper exclusions.
 
 ## Connections
 
@@ -116,9 +120,16 @@ separate ground domain with 3 mm functional clearance and copper exclusions.
 | J1 | 1 P1, 2 P2 | Polarity-independent HBS data and power |
 | J2 | 1 +5 V, 2 Daikin TX, 3 Daikin RX, 4 NC, 5 X10A GND | Five-pin JST EH X10A carrier connector |
 | JP1 | 1 +3V3_BUCK, 2 +3V3 | Normally closed copper bridge; cut to disconnect power, solder to reconnect |
-| J3 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | UART firmware installation; 3.3 V logic adapter |
+| J3 | 1 GND, 2 TX, 3 RX, 4 +3V3 reference | 2×2, 2.54 mm male UART header; 3.3 V logic adapter |
 
 ## Probe access
+
+Orient the connector so the square pin-1 pad is at the upper left:
+
+```text
+1 GND     2 ESP TX
+3 ESP RX  4 +3V3 reference
+```
 
 J3 pin 1 provides controller/HBS GND and pin 4 provides +3V3 after JP1.
 Probe +3V3_BUCK at C11/C12 or JP1 pad 1; probe P1P2_RX at R10 pad 2.

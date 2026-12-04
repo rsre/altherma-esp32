@@ -25,7 +25,7 @@ def populate(c):
     add('SW2','SW','BOOT','SW_TS5215A',{'1':'GND','2':'BOOT_IO9'},140,64,180)
     add('R10','R','4.7k 1%','R0805',{'1':'+3V3','2':'P1P2_RX'},142,94)
     add('R12','R','10k 1%','R0805',{'1':'+3V3','2':'P1P2_TX'},137,111)
-    add('J3','J4','UART0 FLASH 3V3 LOGIC','Header4',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},144,85)
+    add('J3','J4','UART','Header2x2',{'1':'GND','2':'UART0_TX','3':'UART0_RX','4':'+3V3'},144,85)
     add('#FLG01','FLAG','PWR_FLAG','',{'1':'+3V3'},0,0,bom=False)
     add('#FLG07','FLAG','PWR_FLAG','',{'1':'+3V3_BUCK'},0,0,bom=False)
     add('#FLG02','FLAG','PWR_FLAG','',{'1':'GND'},0,0,bom=False)

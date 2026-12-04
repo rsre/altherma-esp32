@@ -75,7 +75,8 @@ computer needs to remain isolated from that ground.
 
 - **SW1 RESET** pulls EN low. **SW2 BOOT** pulls GPIO9 low; GPIO8 stays high.
   Hold BOOT, tap RESET, then release BOOT to force ROM download mode.
-- **J3**: 1 GND, 2 ESP TX/GPIO16, 3 ESP RX/GPIO17, 4 +3V3 reference.
+- **J3**, 2×2 male header at 2.54 mm pitch: 1 GND, 2 ESP TX/GPIO16,
+  3 ESP RX/GPIO17, 4 +3V3 reference. Square pad marks pin 1.
   Cross TX/RX to a **3.3 V logic** USB-UART adapter. Power the board through
   P1/P2 with JP1 closed; leave the adapter's power output disconnected.
   J3 has no DTR/RTS automatic-reset circuit; use the buttons for recovery.
@@ -99,7 +100,7 @@ stitch the module's ground-land region to both ground pours; C16 has
 a nearby ground via and C17 has a solid ground connection. The [hardware notes](../../hardware/altherma/README.md)
 describe the supply routing and regulator sense connection.
 
-GND and X10A_GND are separate domains with a 3 mm functional-isolation
+GND and X10A_GND are separate domains with a 1.5 mm functional-isolation
 rule and copper exclusions. General hole clearance is 0.25 mm. Verify UART
 ROM flashing and reset/boot operation on hardware before release.
 

@@ -28,6 +28,6 @@ SMAJ5.0A,"D6,D7",Altherma:SMA,C113952,MDD(Microdiode Semiconductor),SMAJ5.0A,2,3
 10k 1%,"R12,R15,R16,R17,R18,R19",Altherma:R0805,C17414,UNI-ROYAL,0805W8F1002T5E,6,30923500,100,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C17414.html
 P1 / P2,J1,Altherma:JST_EH_2,C160262,JST,B2B-EH-A(LF)(SN),1,79180,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C160262.html
 X10A 5-pin EH,J2,Altherma:JST_EH_5,C160256,JST,B5B-EH-A(LF)(SN),1,51150,10,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C160256.html
-UART0 FLASH 3V3 LOGIC,J3,Altherma:Header4,C124378,Ckmtw,B-2100S04P-A110,1,68150,10,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C124378.html
+UART,J3,Altherma:Header2x2,C124362,Ckmtw,B-2100S04P-B110,1,3600,20,2026-12-04T22:19:11+00:00,https://www.lcsc.com/product-detail/C124362.html
 RESET,"SW1,SW2",Altherma:SW_TS5215A,C412369,SHOU HAN,TS5215A 160gf,2,22280,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C412369.html
 1k 1%,R13,Altherma:R1206,C4410,UNI-ROYAL,1206W4F1001T5E,1,489200,100,2026-12-02T19:49:12.339074+00:00,https://www.lcsc.com/product-detail/C4410.html
