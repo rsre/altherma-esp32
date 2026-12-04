@@ -53,12 +53,12 @@ drives U2 RST directly.
 | --- | --- | --- |
 | Rectifier | Two BAT54S dual Schottky packages | Four individual SS14 diodes |
 | Main TVS | 24 V bidirectional TVS across the incoming bus | D5, SMBJ16A unidirectional TVS across the rectified supply |
-| AC coupling | One 10 µF capacitor per bus leg | Two parallel 22 µF capacitors per leg: 44 µF nominal |
+| AC coupling | One 10 µF capacitor per bus leg | One 2.2 µF / 50 V X7R 0805 capacitor per leg; 57.6 kbit/s target |
 | Signal protection | BSD9C051V bidirectional TVSs on the IC side of the 4.7 Ω resistors; schematic labels say 5.6 V | D6/D7, SMAJ5.0A unidirectional TVSs on the coupling side of those resistors |
-| VRAW reservoir | 220 µF | C8, 330 µF / 35 V |
-| Transceiver VCC reservoir | 10 µF plus 1 µF | C10/C9, 22 µF plus 1 µF |
+| VRAW reservoir | 220 µF | C6, 330 µF / 35 V |
+| Transceiver VCC reservoir | 10 µF plus 1 µF | C8/C7, 22 µF plus 1 µF |
 | AIO/BIO parallel resistor | R13, 1 kΩ across AIO/BIO | R13, 1 kΩ across the transceiver AIO/BIO nodes |
-| DTA configuration | No dedicated DTA resistor shown | R14, 180 kΩ, configures the CA-IF42088 termination interval |
+| DTA configuration | No dedicated DTA resistor shown | R14, 33 kΩ, sets nominal 33 µs termination for the 57.6 kbit/s target |
 
 ## Per-item analysis
 
@@ -124,7 +124,7 @@ this is not a statement of live availability. See [sourcing notes](hardware/alth
 
 ### 6. Supply connection and disconnect
 
-JP1 connects +3V3_BUCK to the controller's +3V3 rail. Feedback and C13/C14
+JP1 connects +3V3_BUCK to the controller's +3V3 rail. Feedback and C11/C12
 remain before the jumper, allowing the buck to regulate with JP1 open. It is
 a controller power disconnect, not a power-source selector. X10A and the UART
 adapter are not alternate controller supplies. This replaces the separate
@@ -218,7 +218,7 @@ be misleading. [Greg's fitted signal TVS](https://www.lcsc.com/product-detail/C1
 
 Our TVSs precede the 4.7 Ω resistors. Chipanalog section 11.1 describes external
 TVSs, series current limiting and internal clamps that steer residual current
-to VCC/GND. C10 helps absorb current entering VCC. Greg places his signal
+to VCC/GND. C8 helps absorb current entering VCC. Greg places his signal
 clamps on the IC side of those resistors. These complete protection paths
 need comparison; larger TVSs alone do not prove better protection.
 [CA-IF42088 application information](docs/lcsc/CA-IF42088.pdf).
@@ -238,42 +238,33 @@ is validated. [CA-IF42088 operating description](docs/lcsc/CA-IF42088.pdf).
 
 ### 15. AC coupling
 
-C1/C2 form one parallel pair and C3/C4 form the other: **44 µF nominal per
-bus leg**, compared with Greg's 10 µF. They block bus DC while passing the
-data pulses. Parallel connection increases capacitance; each capacitor
-still needs its own full applied-voltage rating.
+Our C1 and C2 are each 2.2 µF / 50 V X7R in 0805, one per bus leg,
+compared with Greg's 10 µF per leg. They block bus DC while passing data.
+The project target is 57.6 kbit/s, for which the CA-IF42088 typical application
+and Analog Devices' MAX22088 evaluation-guide table 2 use 2.2 µF coupling.
+The MAX guide is supporting reference guidance; it does not validate our
+CA implementation or the actual Daikin bus.
+[CA typical application](docs/lcsc/CA-IF42088.pdf#page=1),
+[MAX22088 evaluation-kit guide](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX22088EVKIT.pdf#page=4).
 
-The extra capacitance provides nominal margin for ceramic-capacitor DC-bias
-loss. Actual effective capacitance depends on the selected part and its
-operating voltage; the nominal 44 µF is not a measured value.
-[Murata explanation of DC-bias derating](https://www.murata.com/en-eu/support/faqs/capacitor/ceramiccapacitor/char/0005).
-
-At 9.6 kbit/s, longer pulses need sufficient coupling capacitance to limit
-droop. Analog Devices' MAX22088 evaluation-kit table 2 recommends 22 µF per
-leg at 9.6 kbit/s, versus 2.2 µF at higher rates. This is useful reference
-guidance, not a guarantee for our CA-IF42088 circuit or a demonstration that
-Greg's tested 10 µF choice is unsuitable.
-[MAX22088 evaluation-kit guide](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX22088EVKIT.pdf).
-
-A **single 22 µF / 50 V capacitor per leg** is a candidate for removing two
-components, subject to effective-capacitance and waveform checks. The need
-for our full 44 µF has not been established by measurement. This proposal
-has not been applied: all four 22 µF capacitors remain fitted.
+Each capacitor needs its full applied-voltage rating. Effective capacitance
+under DC bias and the resulting pulse droop require manufacturer-characteristic
+and bench checks. [Murata DC-bias explanation](https://www.murata.com/en-eu/support/faqs/capacitor/ceramiccapacitor/char/0005).
 
 ### 16. VRAW reservoir
 
-C8 is 330 µF rather than Greg's 220 µF. More capacitance provides more local
+C6 is 330 µF rather than Greg's 220 µF. More capacitance provides more local
 charge for load transients at the same voltage, while increasing startup
 charging demand. It does not increase the bus's sustainable current or energy
 supply. Its interaction with the active inductor and buck startup needs
 measurement under the actual ESP32 load; the larger value alone does
-not establish improved stability. C8 is a general-purpose Nichicon VZ
+not establish improved stability. C6 is a general-purpose Nichicon VZ
 electrolytic rated at 35 V, with no low-ESR requirement.
 
 ### 17. Transceiver VCC reservoir
 
 Our 22 µF plus 1 µF provides more nominal capacitance than Greg's 10 µF plus
-1 µF. The larger C10 leaves margin for DC-bias loss and absorption of residual
+1 µF. The larger C8 leaves margin for DC-bias loss and absorption of residual
 surge current steered into VCC. It supplies the transceiver's local analogue configuration;
 the external logic ICs and DOUT pull-up use the buck rail. Check effective capacitance and VCC
 overshoot as part of signal-protection validation.
@@ -282,12 +273,11 @@ overshoot as part of signal-protection validation.
 
 ### 18. Dynamic-termination configuration
 
-R14 = 180 kΩ configures CA-IF42088's DTA pin for a nominal 180 µs interval,
-within its 120–200 kΩ recommendation for 9.6 kbit/s. Greg's MAX22088 has no
-corresponding DTA resistor in the schematic. This is a transceiver-specific
-adaptation, so removing R14 just to match his component count would discard
-our intended termination timing.
-[CA-IF42088 dynamic-termination section](docs/lcsc/CA-IF42088.pdf).
+R14 = 33 kΩ configures CA-IF42088 DTA for a nominal 33 µs interval, close
+to the manufacturer's 34 µs unprogrammed default, for the 57.6 kbit/s target.
+Greg's MAX22088 has no corresponding DTA resistor in its schematic. Our
+selection follows the CA relation tDTA = RDTA / 1 kΩ (µs) and still requires
+waveform verification. [CA dynamic-termination section](docs/lcsc/CA-IF42088.pdf#page=16).
 
 ### 19. Transmit-enable path and pull-up
 

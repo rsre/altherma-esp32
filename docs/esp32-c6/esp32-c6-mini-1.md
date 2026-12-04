@@ -57,7 +57,7 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 The P1/P2-derived AP63203 buck supplies +3V3_BUCK directly. JP1 connects
 that rail to +3V3. Feedback and the two 22 µF output capacitors remain before
 JP1, so opening the jumper disconnects the controller without opening feedback.
-C20 provides 22 µF local decoupling on +3V3.
+C18 provides 22 µF local decoupling on +3V3.
 GPIO1 directly drives U2 DIN; GPIO6 reads U2's open-drain DOUT with the
 R10 4.7 kΩ pull-up to +3V3. R12 biases DIN HIGH. GPIO0 directly drives U2
 RST: LOW enables TX, HIGH disables it. Initialize its output latch HIGH
@@ -92,7 +92,7 @@ current board and DRC report before fabrication.
 
 The carrier uses 25 mil main 3.3 V feeds and 10 mil power branches. Its short
 main-feed layer hop uses paired vias at each transition. Twelve ground vias
-stitch the module's ground-land region to both ground pours; C18/C19 have
+stitch the module's ground-land region to both ground pours; C16/C17 have
 nearby ground vias. The [hardware notes](../../hardware/altherma/README.md)
 describe the supply routing and regulator sense connection.
 

@@ -1,11 +1,11 @@
 # LCSC sourcing
 
-All **59 fitted PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **32 purchasing lines**. The selections
+All **57 fitted PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **33 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). H8 module, AP63203, C8, C12 and L1 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). H8 module, AP63203, C6, C10, L1, coupling-capacitor and R14 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -23,37 +23,47 @@ recorded in [CHANGELOG.md](../../CHANGELOG.md).
 | References | Selected part | LCSC | Design consequence |
 | --- | --- | --- | --- |
 | U1 | Espressif ESP32-C6-MINI-1-H8 | [C42403058](https://www.lcsc.com/product-detail/C42403058.html) | 8 MB flash; −40 to +105 °C module rating; MINI-1 land pattern and antenna exclusion |
-| U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | QFN24 land pattern; R14 = 180 kΩ on DTA pin 24 |
+| U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | QFN24 land pattern; R14 = 33 kΩ on DTA pin 24; 57.6 kbit/s target |
 | U3 | Diodes AP63203WU-7 | [C780769](https://www.lcsc.com/product-detail/C780769.html) | Fixed 3.3 V buck from VRAW; TSOT26 pinout and land pattern |
 | R9 | UNI-ROYAL 1206W4F820JT5E | [C17980](https://www.lcsc.com/product-detail/C17980.html) | 82 Ω ±1%, 250 mW, 1206; 1.8 mm copper pad gap for routing beneath the body |
 | D5 | MDD SMBJ16A | [C2993982](https://www.lcsc.com/product-detail/C2993982.html) | 16 V standoff / 26 V tabulated clamp for the CA part’s 28 V absolute maximum |
 | L1 | MetalLions MNR4030T3R9MT | [C18222026](https://www.lcsc.com/product-detail/C18222026.html) | 3.9 µH ±20%; 4 × 4 × 3 mm; conservative Isat 3 A / Irms 2.1 A; DCR 57 mΩ typical, 74 mΩ maximum |
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | Manufacturer-sized lands; top two contacts common, bottom two contacts common |
-| C1–C4 | PSA FS43X226K500ERG | [C22388553](https://www.lcsc.com/product-detail/C22388553.html) | 22 µF / 50 V X7R in 1812; two parallel capacitors per bus leg |
-| C8 | Nichicon UVZ1V331MPD | [C445105](https://www.lcsc.com/product-detail/C445105.html) | General-purpose 330 µF / 35 V electrolytic; 10 × 12.5 mm body, 5 mm lead spacing; CP10 footprint |
+| C1/C2 | Samsung CL21B225KBYNNNE | [C2762602](https://www.lcsc.com/product-detail/C2762602.html) | 2.2 µF / 50 V X7R, imperial 0805; one per bus leg |
+| C6 | Nichicon UVZ1V331MPD | [C445105](https://www.lcsc.com/product-detail/C445105.html) | General-purpose 330 µF / 35 V electrolytic; 10 × 12.5 mm body, 5 mm lead spacing; CP10 footprint |
 
 U4 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
 
 ## Electrical checks behind the selections
 
-C8 uses the standard VZ series, with no low-ESR requirement. The
+C6 uses the standard VZ series, with no low-ESR requirement. The
 [Nichicon datasheet](../../docs/lcsc/Nichicon-VZ.pdf) specifies 350 mA RMS
 ripple current at 120 Hz / 105 °C and 1000-hour endurance at 105 °C
 (CAT.8100Z). These manufacturer ratings govern the selection; the distributor's
 10000-hour catalog entry is retained separately in the sourcing snapshot.
-C11 remains the 10 µF / 50 V X7R ceramic input bypass beside U3.
+C9 remains the 10 µF / 50 V X7R ceramic input bypass beside U3.
 
 U1 uses the MINI-1 pin definitions, recommended land pattern and antenna
 exclusion in the [Espressif module datasheet](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf).
 The controller uses a 3.3 V supply and Espressif's reset/boot arrangement.
 
-The CA-IF42088 manufacturer datasheet identifies pad 24 as **DTA**. At the
-9.6 kbit/s target, the recommended DTA resistance is 120–200 kΩ; R14 = 180 kΩ
-sets a nominal 180 µs dynamic-termination interval. DIN/RST connect directly to ESP32 GPIO1/GPIO0 at 3.3 V. DOUT is open drain and uses R10 to +3V3 at GPIO6. The 100 nF active-inductor
-capacitors, threshold divider, 62 kΩ slew resistor and 330 µF VRAW reservoir
-complete the transceiver circuit. The CA part specifies up to 300 mA from its active inductor and
-90 mA from its internal VCC LDO. These are device limits, not Daikin-port
-current ratings.
+The CA-IF42088 manufacturer datasheet identifies pad 24 as DTA. The HBS
+bitrate target is 57.6 kbit/s. C1/C2 each provide 2.2 µF / 50 V X7R coupling,
+matching the nominal capacitor values in the CA typical application and
+[MAX22088 evaluation-guide table 2 at 57.6 kbit/s](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX22088EVKIT.pdf#page=4).
+The selected Samsung part is imperial 0805. Nominal capacitance does not
+establish effective capacitance under bus DC bias; confirm signal amplitude
+and pulse droop on the target equipment.
+
+R14 uses UNI-ROYAL 0805W8F3302T5E ([C17633](https://www.lcsc.com/product-detail/C17633.html)),
+33 kΩ ±1% in 0805. The manufacturer's relation tDTA = RDTA / 1 kΩ (µs)
+gives approximately 33 µs, close to the 34 µs default with DTA unprogrammed.
+This is a timing selection for bench validation, not a measured interval.
+C3/C4 are 100 nF active-inductor capacitors, as recommended for 57.6 kbit/s;
+R5 = 62 kΩ sets the nominal 1 µs slew time. C5/R4 provide active-inductor
+damping and C6 is the 330 µF VRAW reservoir. The CA part specifies up to
+300 mA from its active inductor and 90 mA from VCC; these are device limits,
+not Daikin-port current ratings.
 
 The P1/P2 GPIO interface uses direct, non-inverting connections. R10 = 4.7 kΩ
 pulls U2 DOUT up to the switched +3V3 rail. R12 = 10 kΩ biases DIN HIGH;
@@ -74,8 +84,8 @@ P1/P2 powers the controller; X10A supplies only its isolated UART side.
 Firmware installation uses J3 UART with a 3.3 V logic adapter.
 
 U3 AP63203WU-7 converts VRAW directly to 3.3 V. JP1 connects +3V3_BUCK to +3V3;
-feedback stays on +3V3_BUCK before the jumper. C13/C14 provide 2 × 22 µF
-ceramic output capacitance, with C20 providing 22 µF local bypass after JP1.
+feedback stays on +3V3_BUCK before the jumper. C11/C12 provide 2 × 22 µF
+ceramic output capacitance, with C18 providing 22 µF local bypass after JP1.
 L1 uses the 3.9 µH value recommended for AP63203 in Table 2. At 24 V input,
 it gives about 0.66 A nominal inductor ripple at 1.1 MHz in continuous conduction.
 The [MNR40 manufacturer datasheet](../../docs/lcsc/MNR40-Series.pdf), pages 1
@@ -94,31 +104,31 @@ before load current (bias and tolerance reduce actual capacitance).
 The fitted parts match the nominal selections in
 [Table 2 and Figure 21, pages 12–14](https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf#page=12).
 Voltage ratings below are those of the selected parts, not values prescribed
-by Table 2. C11's 50 V rating exceeds the regulator's 32 V input range;
-C12's 50 V rating covers the bootstrap differential voltage; C13/C14's
+by Table 2. C9's 50 V rating exceeds the regulator's 32 V input range;
+C10's 50 V rating covers the bootstrap differential voltage; C11/C12's
 25 V ratings provide margin above the 3.3 V output.
 
 | Function | Datasheet recommendation | Fitted implementation |
 | --- | --- | --- |
-| Input bypass | 10 µF nominal, low-ESR ceramic or suitable electrolytic | C11, 10 µF / 50 V X7R, Samsung CL32B106KBJNNNE, between VIN and GND |
-| Additional high-frequency input bypass | Parallel ceramic bypass beside VIN/GND | C22, 100 nF / 50 V X7R, Yageo CC0805KRX7R9BB104 (C49678), 0805, between C11 and U3 |
-| Bootstrap | 100 nF ceramic between BST and SW | C12, 100 nF / 50 V X7R, Samsung CL10B104KB8NNNC (C1591), imperial 0603 (1608 metric) |
-| Output filter | 2 × 22 µF nominal, low-ESR ceramic | C13/C14, each 22 µF / 25 V X7R, Samsung CL32B226KAJNNNE, before JP1 |
+| Input bypass | 10 µF nominal, low-ESR ceramic or suitable electrolytic | C9, 10 µF / 50 V X7R, Samsung CL32B106KBJNNNE, between VIN and GND |
+| Additional high-frequency input bypass | Parallel ceramic bypass beside VIN/GND | C20, 100 nF / 50 V X7R, Yageo CC0805KRX7R9BB104 (C49678), 0805, between C9 and U3 |
+| Bootstrap | 100 nF ceramic between BST and SW | C10, 100 nF / 50 V X7R, Samsung CL10B104KB8NNNC (C1591), imperial 0603 (1608 metric) |
+| Output filter | 2 × 22 µF nominal, low-ESR ceramic | C11/C12, each 22 µF / 25 V X7R, Samsung CL32B226KAJNNNE, before JP1 |
 | Feedback | Direct output sense for fixed 3.3 V AP63203 | U3 pin 1 on +3V3_BUCK; no external divider or feed-forward capacitor |
 | Enable | EN may connect directly to VIN for automatic startup | U3 pins 2 and 3 share HBS_VRAW |
-| Power ground | Ground return for IC and input/output bypass | U3 pin 4 and C11/C13/C14 returns share GND |
+| Power ground | Ground return for IC and input/output bypass | U3 pin 4 and C9/C11/C12 returns share GND |
 
 [Samsung's input-capacitor data](https://product.samsungsem.com/mlcc/CL32B106KBJNNN.do)
 and [output-capacitor data](https://product.samsungsem.com/mlcc/CL32B226KAJNNN.do)
 confirm the selected capacitance, ±10% tolerance, dielectric and voltage ratings.
 The [Samsung bootstrap-capacitor specification](https://product.samsungsem.com/mlcc/CL10B104KB8NNN.do)
-confirms 100 nF, ±10%, 50 V and X7R in a 1.6 × 0.8 mm body. C12 uses the
+confirms 100 nF, ±10%, 50 V and X7R in a 1.6 × 0.8 mm body. C10 uses the
 local C0603 footprint with its matching 0603 STEP model and a centered reference
 field sized for the space between its pads.
 This verifies nominal part selection and schematic topology. Effective capacitance
 under DC bias, input ripple-current heating and transient stability require
-manufacturer characteristic data and bench verification. C8 is the upstream
-general-purpose reservoir; C20 is additional switched-rail bypass after JP1.
+manufacturer characteristic data and bench verification. C6 is the upstream
+general-purpose reservoir; C18 is additional switched-rail bypass after JP1.
 
 The PCB routing is edited manually. Its current DRC report, including unrouted
 connections, governs layout status; nominal component agreement does not establish
@@ -131,7 +141,7 @@ R1 uses Vishay's pulse-withstanding 0.75 W CRCW1206-HP series; R2/R3 use the
 coupling nodes, followed by R2/R3 and the transceiver's internal rail clamps,
 as described in Chipanalog section 11.1.
 
-C10 is 22 µF / 25 V in 1210, providing capacitance margin for absorbing
+C8 is 22 µF / 25 V in 1210, providing capacitance margin for absorbing
 residual surge current at VCC.
 
 Coupling-capacitor effective capacitance at bus bias, buck stability and thermal behavior remain bench release checks.
@@ -151,7 +161,7 @@ External assemblies not implied by the PCB order list:
 ## Source documents and maintenance
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
-AP63203, TS5215A, MNR40, SMBJ TVS and the 1812 capacitor.
+AP63203, TS5215A, MNR40, SMBJ TVS.
 The [MAX22088 reference](../../docs/max22088.pdf) remains useful for
 comparison with Greg Davill's HBS circuit; the fitted transceiver is CA-IF42088.
 

@@ -1,6 +1,10 @@
 {
   "status": "passed",
   "connectivity": {
+    "hbs_bitrate_target": 57600,
+    "hbs_coupling_uF_per_leg": 2.2,
+    "hbs_dta_resistance_ohms": 33000,
+    "hbs_dta_nominal_us": 33,
     "scope": "Daikin P1/P2 and X10A only",
     "unused_gpios": [
       20,
@@ -10,8 +14,8 @@
     "barrier_crossing_components": [
       "U4"
     ],
-    "fitted_references": 59,
-    "purchasing_lines": 32,
+    "fitted_references": 57,
+    "purchasing_lines": 33,
     "programming": "J3 UART0, 3.3 V logic",
     "controller_power": "P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect",
     "hbs_signal_isolators": [],
@@ -30,27 +34,27 @@
       "part": "AP63203WU-7",
       "inductance_uH": 3.9,
       "capacitors": {
-        "C11": {
+        "C9": {
           "nominal_uF": 10.0,
           "rated_V": 50.0,
           "dielectric": "X7R"
         },
-        "C22": {
+        "C20": {
           "nominal_uF": 0.1,
           "rated_V": 50.0,
           "dielectric": "X7R"
         },
-        "C12": {
+        "C10": {
           "nominal_uF": 0.1,
           "rated_V": 50.0,
           "dielectric": "X7R"
         },
-        "C13": {
+        "C11": {
           "nominal_uF": 22.0,
           "rated_V": 25.0,
           "dielectric": "X7R"
         },
-        "C14": {
+        "C12": {
           "nominal_uF": 22.0,
           "rated_V": 25.0,
           "dielectric": "X7R"

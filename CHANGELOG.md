@@ -6,6 +6,34 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Set the HBS target to 57.6 kbit/s. Replace the two parallel 22 µF / 50 V
+  1812 capacitors per bus leg with one 2.2 µF / 50 V X7R 0805 capacitor per
+  leg: Samsung CL21B225KBYNNNE (LCSC C2762602). Retain original C1 and C3
+  identities/centers; remove original C2/C4 and their redundant branches.
+  Record the selected part's own stock timestamp and evidence hashes.
+- Change R14 from 180 kΩ to 33 kΩ, UNI-ROYAL 0805W8F3302T5E (C17633),
+  retaining its footprint, UUID and placement. Its nominal 33 µs DTA interval
+  is close to the CA-IF42088's 34 µs unprogrammed default. Keep the 100 nF
+  active-inductor capacitors and 62 kΩ slew resistor. Update current rate,
+  coupling and timing notes; actual bus bias/waveforms still need verification.
+- Keep references consecutive with this old-to-new capacitor mapping:
+  C3→C2, C5→C3, C6→C4, C7→C5, C8→C6, C9→C7, C10→C8, C11→C9,
+  C12→C10, C13→C11, C14→C12, C15→C13, C16→C14, C17→C15, C18→C16,
+  C19→C17, C20→C18, C21→C19, C22→C20. Preserve all remaining symbol,
+  footprint and pad identities and placements; resistor references stay unchanged.
+- Remove two obsolete PCB branches and retarget four existing pad connections
+  to the smaller 0805 lands. Preserve all other copper, vias and zone boundaries.
+  Rename automatic net Net-(C7-Pad1) to Net-(C5-Pad1) consistently. Update
+  recipes, pin/value checks, sourcing records, BOMs, current instructions and
+  comparison notes; retire the unused PSA capacitor datasheet. The BOM has
+  57 fitted references in 33 purchasing lines.
+- Verify pin groups, values, sourcing/BOM consistency, 0805 lands/model, retained
+  geometry, sequential references and isolated recipe generation. ERC, schematic
+  parity, hardware connectivity and the X10A clearance negative control pass.
+  DRC retains the same 12 errors and 2 warnings, with five unrouted connections.
+  Refresh existing fills, schematic PDF/netlist, reports, routing export and
+  PCB previews. The isolator removal is committed separately as d647b54.
+
 - Include the latest manual schematic organization of the X10A and buck
   blocks and R11 pull-up, preserving the direct-GPIO pin groups. Refresh
   the schematic PDF/netlist, ERC and PCB parity report for this saved sheet.

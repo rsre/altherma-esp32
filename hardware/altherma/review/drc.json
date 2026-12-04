@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-04T17:34:28",
+    "date": "2026-12-04T17:43:17",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -44,12 +44,12 @@
                     "uuid": "c374cf05-26af-49ac-95c0-94098dbca731"
                 },
                 {
-                    "description": "Pista [+3V3] en (B.Cu), longitud 0.2514 mm",
+                    "description": "Pista [+3V3] en (B.Cu), longitud 1.2954 mm",
                     "pos": {
                         "x": 137.5156,
-                        "y": 58.8264
+                        "y": 57.531
                     },
-                    "uuid": "44227cc3-c29a-484a-80c9-7b8cd23cd671"
+                    "uuid": "25f49f16-1789-4f52-a345-d86a479b9ca2"
                 }
             ],
             "severity": "error",
@@ -67,7 +67,7 @@
                     "uuid": "c374cf05-26af-49ac-95c0-94098dbca731"
                 },
                 {
-                    "description": "Pad 1 [+3V3] de C17 en F.Cu",
+                    "description": "Pad 1 [+3V3] de C15 en F.Cu",
                     "pos": {
                         "x": 139.766,
                         "y": 58.9026
@@ -165,29 +165,6 @@
             "type": "items_not_allowed"
         },
         {
-            "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.8848 mm)",
-            "items": [
-                {
-                    "description": "Pista [+3V3_BUCK] en (B.Cu), longitud 3.4290 mm",
-                    "pos": {
-                        "x": 146.5834,
-                        "y": 74.1782
-                    },
-                    "uuid": "7a895de7-6345-4adb-b392-84cf8d4841a8"
-                },
-                {
-                    "description": "Pad PTH 1 [Net-(J2-Pin_1)] de J2",
-                    "pos": {
-                        "x": 148.336,
-                        "y": 70.3434
-                    },
-                    "uuid": "c5d1f871-a0fe-4aaa-9f8d-62a0520cc497"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
             "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.8441 mm)",
             "items": [
                 {
@@ -234,15 +211,15 @@
             "type": "clearance"
         },
         {
-            "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.4342 mm)",
+            "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.8848 mm)",
             "items": [
                 {
-                    "description": "Pista [+3V3_BUCK] en (F.Cu), longitud 0.8128 mm",
+                    "description": "Pista [+3V3_BUCK] en (B.Cu), longitud 3.4290 mm",
                     "pos": {
-                        "x": 145.6944,
-                        "y": 73.2536
+                        "x": 146.5834,
+                        "y": 74.1782
                     },
-                    "uuid": "2ee8bc0a-29d4-4467-98fa-7703119d86af"
+                    "uuid": "7a895de7-6345-4adb-b392-84cf8d4841a8"
                 },
                 {
                     "description": "Pad PTH 1 [Net-(J2-Pin_1)] de J2",
@@ -303,10 +280,56 @@
             "type": "clearance"
         },
         {
+            "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.4342 mm)",
+            "items": [
+                {
+                    "description": "Pista [+3V3_BUCK] en (F.Cu), longitud 0.8128 mm",
+                    "pos": {
+                        "x": 145.6944,
+                        "y": 73.2536
+                    },
+                    "uuid": "2ee8bc0a-29d4-4467-98fa-7703119d86af"
+                },
+                {
+                    "description": "Pad PTH 1 [Net-(J2-Pin_1)] de J2",
+                    "pos": {
+                        "x": 148.336,
+                        "y": 70.3434
+                    },
+                    "uuid": "c5d1f871-a0fe-4aaa-9f8d-62a0520cc497"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.1579 mm)",
+            "items": [
+                {
+                    "description": "Pad PTH 4 [+3V3] de J3",
+                    "pos": {
+                        "x": 146.1516,
+                        "y": 48.006
+                    },
+                    "uuid": "4834e891-28c8-4205-938e-5d8bc83e47e5"
+                },
+                {
+                    "description": "Pad 2 [X10A_GND] de C14 en F.Cu",
+                    "pos": {
+                        "x": 147.6908,
+                        "y": 51.472917
+                    },
+                    "uuid": "90c606a0-f634-4527-b22f-535cca7a8de2"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
             "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 1.7652 mm)",
             "items": [
                 {
-                    "description": "Pad 2 [GND] de C17 en F.Cu",
+                    "description": "Pad 2 [GND] de C15 en F.Cu",
                     "pos": {
                         "x": 141.666,
                         "y": 58.9026
@@ -329,7 +352,7 @@
             "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.6766 mm)",
             "items": [
                 {
-                    "description": "Pad 2 [GND] de C17 en F.Cu",
+                    "description": "Pad 2 [GND] de C15 en F.Cu",
                     "pos": {
                         "x": 141.666,
                         "y": 58.9026
@@ -343,29 +366,6 @@
                         "y": 55.7617
                     },
                     "uuid": "6a5c5ffe-ffef-4503-984b-050fdc7bbd20"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Infracción de margen (regla 'X10A functional isolation' margen 3.0000 mm; real 2.1579 mm)",
-            "items": [
-                {
-                    "description": "Pad PTH 4 [+3V3] de J3",
-                    "pos": {
-                        "x": 146.1516,
-                        "y": 48.006
-                    },
-                    "uuid": "4834e891-28c8-4205-938e-5d8bc83e47e5"
-                },
-                {
-                    "description": "Pad 2 [X10A_GND] de C16 en F.Cu",
-                    "pos": {
-                        "x": 147.6908,
-                        "y": 51.472917
-                    },
-                    "uuid": "90c606a0-f634-4527-b22f-535cca7a8de2"
                 }
             ],
             "severity": "error",
@@ -406,7 +406,7 @@
                     "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
                 },
                 {
-                    "description": "Pad 2 [GND] de C17 en F.Cu",
+                    "description": "Pad 2 [GND] de C15 en F.Cu",
                     "pos": {
                         "x": 141.666,
                         "y": 58.9026
@@ -444,7 +444,7 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Campo de referencia de C8",
+                    "description": "Campo de referencia de C6",
                     "pos": {
                         "x": 141.4672,
                         "y": 75.899923

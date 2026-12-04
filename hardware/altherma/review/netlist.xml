@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-isolator-removal-commit-85a9stdq/after/altherma.kicad_sch</source>
-    <date>2026-12-04T17:34:24</date>
+    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-hbs-57600-ov3dznqk/after/altherma.kicad_sch</source>
+    <date>2026-12-04T17:43:14</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -25,23 +25,23 @@
   </design>
   <components>
     <comp ref="C1">
-      <value>22uF 50V X7R</value>
-      <footprint>Altherma:C1812</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
+      <value>2.2uF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602</datasheet>
       <fields>
-        <field name="Manufacturer">PSA</field>
-        <field name="MPN">FS43X226K500ERG</field>
-        <field name="LCSC">C22388553</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
-        <field name="Footprint">Altherma:C1812</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics</field>
+        <field name="MPN">CL21B225KBYNNNE</field>
+        <field name="LCSC">C2762602</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2762602.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="PSA"/>
-      <property name="MPN" value="FS43X226K500ERG"/>
-      <property name="LCSC" value="C22388553"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
+      <property name="MPN" value="CL21B225KBYNNNE"/>
+      <property name="LCSC" value="C2762602"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2762602.html"/>
       <property name="Sheetname" value="altherma"/>
       <property name="Sheetfile" value="altherma.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -58,56 +58,23 @@
       </units>
     </comp>
     <comp ref="C2">
-      <value>22uF 50V X7R</value>
-      <footprint>Altherma:C1812</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
+      <value>2.2uF 50V X7R</value>
+      <footprint>Altherma:C0805</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602</datasheet>
       <fields>
-        <field name="Manufacturer">PSA</field>
-        <field name="MPN">FS43X226K500ERG</field>
-        <field name="LCSC">C22388553</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
-        <field name="Footprint">Altherma:C1812</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics</field>
+        <field name="MPN">CL21B225KBYNNNE</field>
+        <field name="LCSC">C2762602</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C2762602.html</field>
+        <field name="Footprint">Altherma:C0805</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="PSA"/>
-      <property name="MPN" value="FS43X226K500ERG"/>
-      <property name="LCSC" value="C22388553"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
-      <property name="Sheetname" value="altherma"/>
-      <property name="Sheetfile" value="altherma.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>8988fac1-faa8-4187-aaac-7d63ee77ef6f</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C3">
-      <value>22uF 50V X7R</value>
-      <footprint>Altherma:C1812</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
-      <fields>
-        <field name="Manufacturer">PSA</field>
-        <field name="MPN">FS43X226K500ERG</field>
-        <field name="LCSC">C22388553</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
-        <field name="Footprint">Altherma:C1812</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="PSA"/>
-      <property name="MPN" value="FS43X226K500ERG"/>
-      <property name="LCSC" value="C22388553"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
+      <property name="MPN" value="CL21B225KBYNNNE"/>
+      <property name="LCSC" value="C2762602"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C2762602.html"/>
       <property name="Sheetname" value="altherma"/>
       <property name="Sheetfile" value="altherma.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -123,40 +90,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C4">
-      <value>22uF 50V X7R</value>
-      <footprint>Altherma:C1812</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</datasheet>
-      <fields>
-        <field name="Manufacturer">PSA</field>
-        <field name="MPN">FS43X226K500ERG</field>
-        <field name="LCSC">C22388553</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C22388553.html</field>
-        <field name="Footprint">Altherma:C1812</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Altherma" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="PSA"/>
-      <property name="MPN" value="FS43X226K500ERG"/>
-      <property name="LCSC" value="C22388553"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C22388553.html"/>
-      <property name="Sheetname" value="altherma"/>
-      <property name="Sheetfile" value="altherma.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>fa031f27-bb61-47a4-bc40-496be9238c6f</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C5">
+    <comp ref="C3">
       <value>100nF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
@@ -189,7 +123,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C6">
+    <comp ref="C4">
       <value>100nF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
@@ -222,7 +156,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C7">
+    <comp ref="C5">
       <value>1uF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</datasheet>
@@ -255,7 +189,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C8">
+    <comp ref="C6">
       <value>330uF 35V</value>
       <footprint>Altherma:CP10</footprint>
       <datasheet>https://www.nichicon.co.jp/english/products/pdf/e-vz.pdf</datasheet>
@@ -288,7 +222,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C9">
+    <comp ref="C7">
       <value>1uF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</datasheet>
@@ -321,7 +255,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C10">
+    <comp ref="C8">
       <value>22uF 25V X7R</value>
       <footprint>Altherma:C1210</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
@@ -354,7 +288,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C11">
+    <comp ref="C9">
       <value>10uF 50V X7R</value>
       <footprint>Altherma:C1210</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/e42a32c717cc8f47823b44fed272ab10.pdf?productCode=C138687</datasheet>
@@ -387,7 +321,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C12">
+    <comp ref="C10">
       <value>100nF 50V X7R</value>
       <footprint>Altherma:C0603</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1591</datasheet>
@@ -420,7 +354,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C13">
+    <comp ref="C11">
       <value>22uF 25V X7R</value>
       <footprint>Altherma:C1210</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
@@ -453,7 +387,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C14">
+    <comp ref="C12">
       <value>22uF 25V X7R</value>
       <footprint>Altherma:C1210</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
@@ -486,7 +420,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C15">
+    <comp ref="C13">
       <value>10uF 16V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156</datasheet>
@@ -519,7 +453,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C16">
+    <comp ref="C14">
       <value>100nF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
@@ -552,7 +486,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C17">
+    <comp ref="C15">
       <value>100nF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
@@ -585,7 +519,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C18">
+    <comp ref="C16">
       <value>100nF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
@@ -618,7 +552,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C19">
+    <comp ref="C17">
       <value>10uF 16V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/f02636b5d57c42071f6cba2448a9b286.pdf?productCode=C2182156</datasheet>
@@ -651,7 +585,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C20">
+    <comp ref="C18">
       <value>22uF 25V X7R</value>
       <footprint>Altherma:C1210</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062</datasheet>
@@ -684,7 +618,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C21">
+    <comp ref="C19">
       <value>1uF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592</datasheet>
@@ -717,7 +651,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C22">
+    <comp ref="C20">
       <value>100nF 50V X7R</value>
       <footprint>Altherma:C0805</footprint>
       <datasheet>https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678</datasheet>
@@ -1581,23 +1515,23 @@
       </units>
     </comp>
     <comp ref="R14">
-      <value>180k 1%</value>
+      <value>33k 1%</value>
       <footprint>Altherma:R0805</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501</datasheet>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17633</datasheet>
       <fields>
         <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="MPN">0805W8F1803T5E</field>
-        <field name="LCSC">C17501</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17501.html</field>
+        <field name="MPN">0805W8F3302T5E</field>
+        <field name="LCSC">C17633</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C17633.html</field>
         <field name="Footprint">Altherma:R0805</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17633</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Altherma" part="R" description="Resistor"/>
       <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="MPN" value="0805W8F1803T5E"/>
-      <property name="LCSC" value="C17501"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17501.html"/>
+      <property name="MPN" value="0805W8F3302T5E"/>
+      <property name="LCSC" value="C17633"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C17633.html"/>
       <property name="Sheetname" value="altherma"/>
       <property name="Sheetfile" value="altherma.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2465,10 +2399,10 @@
   </libraries>
   <nets>
     <net code="1" name="+3V3" class="Power">
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="C16" pin="1" pintype="passive"/>
       <node ref="C17" pin="1" pintype="passive"/>
       <node ref="C18" pin="1" pintype="passive"/>
-      <node ref="C19" pin="1" pintype="passive"/>
-      <node ref="C20" pin="1" pintype="passive"/>
       <node ref="J3" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="JP1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R10" pin="1" pintype="passive"/>
@@ -2482,30 +2416,30 @@
       <node ref="U4" pin="8" pinfunction="VCC2_8" pintype="power_in"/>
     </net>
     <net code="2" name="+3V3_BUCK" class="Power">
-      <node ref="C13" pin="1" pintype="passive"/>
-      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
       <node ref="JP1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U3" pin="1" pinfunction="FB_1" pintype="input"/>
     </net>
     <net code="3" name="ESP_EN" class="Default">
-      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="C19" pin="1" pintype="passive"/>
       <node ref="R17" pin="2" pintype="passive"/>
       <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="8" pinfunction="EN_8" pintype="input"/>
     </net>
     <net code="4" name="GND" class="Default">
-      <node ref="C10" pin="2" pintype="passive"/>
       <node ref="C11" pin="2" pintype="passive"/>
-      <node ref="C13" pin="2" pintype="passive"/>
-      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
       <node ref="C17" pin="2" pintype="passive"/>
       <node ref="C18" pin="2" pintype="passive"/>
       <node ref="C19" pin="2" pintype="passive"/>
       <node ref="C20" pin="2" pintype="passive"/>
-      <node ref="C21" pin="2" pintype="passive"/>
-      <node ref="C22" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
       <node ref="C8" pin="2" pintype="passive"/>
       <node ref="C9" pin="2" pintype="passive"/>
       <node ref="D6" pin="2" pinfunction="A2_2" pintype="passive"/>
@@ -2546,22 +2480,22 @@
       <node ref="U4" pin="5" pinfunction="GND2_5" pintype="power_in"/>
     </net>
     <net code="5" name="HBS_VCC" class="Power">
-      <node ref="C10" pin="1" pintype="passive"/>
-      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
       <node ref="U2" pin="17" pinfunction="VCC_17" pintype="power_out"/>
     </net>
     <net code="6" name="HBS_VRAW" class="Power">
-      <node ref="C11" pin="1" pintype="passive"/>
-      <node ref="C22" pin="1" pintype="passive"/>
-      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
       <node ref="U2" pin="18" pinfunction="VRAW_18" pintype="power_out"/>
       <node ref="U2" pin="19" pinfunction="EN_19" pintype="input"/>
       <node ref="U3" pin="2" pinfunction="EN_2" pintype="input"/>
       <node ref="U3" pin="3" pinfunction="IN_3" pintype="power_in"/>
     </net>
-    <net code="7" name="Net-(C7-Pad1)" class="Default">
-      <node ref="C7" pin="1" pintype="passive"/>
+    <net code="7" name="Net-(C5-Pad1)" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
       <node ref="R4" pin="2" pintype="passive"/>
     </net>
     <net code="8" name="Net-(D1-A)" class="P1P2">
@@ -2572,14 +2506,12 @@
     </net>
     <net code="9" name="Net-(D1-K)" class="P1P2">
       <node ref="C1" pin="1" pintype="passive"/>
-      <node ref="C2" pin="1" pintype="passive"/>
       <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
     </net>
     <net code="10" name="Net-(D2-K)" class="P1P2">
-      <node ref="C3" pin="1" pintype="passive"/>
-      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
       <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
@@ -2592,19 +2524,17 @@
     </net>
     <net code="12" name="Net-(D6-A1)" class="P1P2">
       <node ref="C1" pin="2" pintype="passive"/>
-      <node ref="C2" pin="2" pintype="passive"/>
       <node ref="D6" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="R2" pin="1" pintype="passive"/>
     </net>
     <net code="13" name="Net-(D7-A1)" class="P1P2">
-      <node ref="C3" pin="2" pintype="passive"/>
-      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
       <node ref="D7" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="R3" pin="1" pintype="passive"/>
     </net>
     <net code="14" name="Net-(J2-Pin_1)" class="Default">
-      <node ref="C15" pin="1" pintype="passive"/>
-      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
       <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="R15" pin="1" pintype="passive"/>
       <node ref="U4" pin="1" pinfunction="VCC1_1" pintype="power_in"/>
@@ -2639,12 +2569,12 @@
       <node ref="U2" pin="7" pinfunction="BIO_7" pintype="bidirectional"/>
     </net>
     <net code="21" name="Net-(U2-CAPN)" class="Default">
-      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
       <node ref="U2" pin="4" pinfunction="CAPN_4" pintype="passive"/>
     </net>
     <net code="22" name="Net-(U2-CAPP)" class="Default">
+      <node ref="C3" pin="2" pintype="passive"/>
       <node ref="C5" pin="2" pintype="passive"/>
-      <node ref="C7" pin="2" pintype="passive"/>
       <node ref="U2" pin="15" pinfunction="CAPP_15" pintype="passive"/>
     </net>
     <net code="23" name="Net-(U2-DTA)" class="Default">
@@ -2652,7 +2582,7 @@
       <node ref="U2" pin="24" pinfunction="DTA_24" pintype="input"/>
     </net>
     <net code="24" name="Net-(U2-HNA)" class="Default">
-      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
       <node ref="U2" pin="5" pinfunction="HNA_5" pintype="passive"/>
     </net>
     <net code="25" name="Net-(U2-HP)" class="P1P2">
@@ -2660,7 +2590,7 @@
       <node ref="U2" pin="10" pinfunction="HP_10" pintype="power_in"/>
     </net>
     <net code="26" name="Net-(U2-HPA)" class="Default">
-      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
       <node ref="R4" pin="1" pintype="passive"/>
       <node ref="U2" pin="14" pinfunction="HPA_14" pintype="passive"/>
     </net>
@@ -2683,11 +2613,11 @@
       <node ref="U2" pin="22" pinfunction="TVT_22" pintype="input"/>
     </net>
     <net code="31" name="Net-(U3-BST)" class="Default">
-      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C10" pin="1" pintype="passive"/>
       <node ref="U3" pin="6" pinfunction="BST_6" pintype="passive"/>
     </net>
     <net code="32" name="Net-(U3-SW)" class="Default">
-      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
       <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U3" pin="5" pinfunction="SW_5" pintype="output"/>
     </net>
@@ -2716,8 +2646,8 @@
       <node ref="U1" pin="31" pinfunction="TXD0_31" pintype="bidirectional"/>
     </net>
     <net code="38" name="X10A_GND" class="Default">
-      <node ref="C15" pin="2" pintype="passive"/>
-      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
       <node ref="J2" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="U4" pin="4" pinfunction="GND1_4" pintype="power_in"/>
     </net>

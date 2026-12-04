@@ -191,8 +191,8 @@
   {
     "ref": "C1",
     "symbol": "C",
-    "value": "22uF 50V X7R",
-    "footprint": "C1812",
+    "value": "2.2uF 50V X7R",
+    "footprint": "C0805",
     "nets": {
       "1": "P1",
       "2": "HBS_AC_A"
@@ -203,38 +203,17 @@
     "uuid": "f4e790ed-e891-4306-83df-8ef698e83965",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553",
-    "manufacturer": "PSA",
-    "mpn": "FS43X226K500ERG",
-    "lcsc": "C22388553",
-    "url": "https://www.lcsc.com/product-detail/C22388553.html"
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL21B225KBYNNNE",
+    "lcsc": "C2762602",
+    "url": "https://www.lcsc.com/product-detail/C2762602.html"
   },
   {
     "ref": "C2",
     "symbol": "C",
-    "value": "22uF 50V X7R",
-    "footprint": "C1812",
-    "nets": {
-      "1": "P1",
-      "2": "HBS_AC_A"
-    },
-    "x": 112.5,
-    "y": 99.5,
-    "angle": 0,
-    "uuid": "8988fac1-faa8-4187-aaac-7d63ee77ef6f",
-    "sheet": "p1p2",
-    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553",
-    "manufacturer": "PSA",
-    "mpn": "FS43X226K500ERG",
-    "lcsc": "C22388553",
-    "url": "https://www.lcsc.com/product-detail/C22388553.html"
-  },
-  {
-    "ref": "C3",
-    "symbol": "C",
-    "value": "22uF 50V X7R",
-    "footprint": "C1812",
+    "value": "2.2uF 50V X7R",
+    "footprint": "C0805",
     "nets": {
       "1": "P2",
       "2": "HBS_AC_B"
@@ -245,32 +224,11 @@
     "uuid": "45ad131b-291f-4a0e-b4b0-f1f5c90d907e",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553",
-    "manufacturer": "PSA",
-    "mpn": "FS43X226K500ERG",
-    "lcsc": "C22388553",
-    "url": "https://www.lcsc.com/product-detail/C22388553.html"
-  },
-  {
-    "ref": "C4",
-    "symbol": "C",
-    "value": "22uF 50V X7R",
-    "footprint": "C1812",
-    "nets": {
-      "1": "P2",
-      "2": "HBS_AC_B"
-    },
-    "x": 112.5,
-    "y": 70.5,
-    "angle": 0,
-    "uuid": "fa031f27-bb61-47a4-bc40-496be9238c6f",
-    "sheet": "p1p2",
-    "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553",
-    "manufacturer": "PSA",
-    "mpn": "FS43X226K500ERG",
-    "lcsc": "C22388553",
-    "url": "https://www.lcsc.com/product-detail/C22388553.html"
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL21B225KBYNNNE",
+    "lcsc": "C2762602",
+    "url": "https://www.lcsc.com/product-detail/C2762602.html"
   },
   {
     "ref": "R2",
@@ -357,7 +315,7 @@
     "url": "https://www.lcsc.com/product-detail/C113952.html"
   },
   {
-    "ref": "C5",
+    "ref": "C3",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0805",
@@ -378,7 +336,7 @@
     "url": "https://www.lcsc.com/product-detail/C49678.html"
   },
   {
-    "ref": "C6",
+    "ref": "C4",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0805",
@@ -399,7 +357,7 @@
     "url": "https://www.lcsc.com/product-detail/C49678.html"
   },
   {
-    "ref": "C7",
+    "ref": "C5",
     "symbol": "C",
     "value": "1uF 50V X7R",
     "footprint": "C0805",
@@ -441,7 +399,7 @@
     "url": "https://www.lcsc.com/product-detail/C17501.html"
   },
   {
-    "ref": "C8",
+    "ref": "C6",
     "symbol": "CP",
     "value": "330uF 35V",
     "footprint": "CP10",
@@ -462,7 +420,7 @@
     "url": "https://www.lcsc.com/product-detail/C445105.html"
   },
   {
-    "ref": "C9",
+    "ref": "C7",
     "symbol": "C",
     "value": "1uF 50V X7R",
     "footprint": "C0805",
@@ -483,7 +441,7 @@
     "url": "https://www.lcsc.com/product-detail/C126592.html"
   },
   {
-    "ref": "C10",
+    "ref": "C8",
     "symbol": "C",
     "value": "22uF 25V X7R",
     "footprint": "C1210",
@@ -697,7 +655,7 @@
     "url": "https://www.lcsc.com/product-detail/C780769.html"
   },
   {
-    "ref": "C11",
+    "ref": "C9",
     "symbol": "C",
     "value": "10uF 50V X7R",
     "footprint": "C1210",
@@ -718,7 +676,7 @@
     "url": "https://www.lcsc.com/product-detail/C138687.html"
   },
   {
-    "ref": "C22",
+    "ref": "C20",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0805",
@@ -739,7 +697,7 @@
     "url": "https://www.lcsc.com/product-detail/C49678.html"
   },
   {
-    "ref": "C12",
+    "ref": "C10",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0603",
@@ -781,7 +739,7 @@
     "url": "https://www.lcsc.com/product-detail/C18222026.html"
   },
   {
-    "ref": "C13",
+    "ref": "C11",
     "symbol": "C",
     "value": "22uF 25V X7R",
     "footprint": "C1210",
@@ -802,7 +760,7 @@
     "url": "https://www.lcsc.com/product-detail/C309062.html"
   },
   {
-    "ref": "C14",
+    "ref": "C12",
     "symbol": "C",
     "value": "22uF 25V X7R",
     "footprint": "C1210",
@@ -873,7 +831,7 @@
     "url": "https://www.lcsc.com/product-detail/C5216430.html"
   },
   {
-    "ref": "C15",
+    "ref": "C13",
     "symbol": "C",
     "value": "10uF 16V X7R",
     "footprint": "C0805",
@@ -894,7 +852,7 @@
     "url": "https://www.lcsc.com/product-detail/C2182156.html"
   },
   {
-    "ref": "C16",
+    "ref": "C14",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0805",
@@ -915,7 +873,7 @@
     "url": "https://www.lcsc.com/product-detail/C49678.html"
   },
   {
-    "ref": "C17",
+    "ref": "C15",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0805",
@@ -980,7 +938,7 @@
   {
     "ref": "R14",
     "symbol": "R",
-    "value": "180k 1%",
+    "value": "33k 1%",
     "footprint": "R0805",
     "nets": {
       "1": "GND",
@@ -992,11 +950,11 @@
     "uuid": "d6e6788f-bbdc-4b3f-962b-56b32906a4fa",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17633",
     "manufacturer": "UNI-ROYAL",
-    "mpn": "0805W8F1803T5E",
-    "lcsc": "C17501",
-    "url": "https://www.lcsc.com/product-detail/C17501.html"
+    "mpn": "0805W8F3302T5E",
+    "lcsc": "C17633",
+    "url": "https://www.lcsc.com/product-detail/C17633.html"
   },
   {
     "ref": "U1",
@@ -1072,7 +1030,7 @@
     "url": "https://www.lcsc.com/product-detail/C124375.html"
   },
   {
-    "ref": "C18",
+    "ref": "C16",
     "symbol": "C",
     "value": "100nF 50V X7R",
     "footprint": "C0805",
@@ -1093,7 +1051,7 @@
     "url": "https://www.lcsc.com/product-detail/C49678.html"
   },
   {
-    "ref": "C19",
+    "ref": "C17",
     "symbol": "C",
     "value": "10uF 16V X7R",
     "footprint": "C0805",
@@ -1114,7 +1072,7 @@
     "url": "https://www.lcsc.com/product-detail/C2182156.html"
   },
   {
-    "ref": "C20",
+    "ref": "C18",
     "symbol": "C",
     "value": "22uF 25V X7R",
     "footprint": "C1210",
@@ -1135,7 +1093,7 @@
     "url": "https://www.lcsc.com/product-detail/C309062.html"
   },
   {
-    "ref": "C21",
+    "ref": "C19",
     "symbol": "C",
     "value": "1uF 50V X7R",
     "footprint": "C0805",

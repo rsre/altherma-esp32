@@ -32,12 +32,12 @@ def check_netlist():
         ('U3','1'):'+3V3_BUCK',('U3','2'):'HBS_VRAW',('U3','3'):'HBS_VRAW',
         ('U3','4'):'GND',('U3','5'):'BUCK_SW',('U3','6'):'BUCK_BST',
         ('L1','1'):'BUCK_SW',('L1','2'):'+3V3_BUCK',
-        ('C13','1'):'+3V3_BUCK',('C14','1'):'+3V3_BUCK',
-        ('C11','1'):'HBS_VRAW',('C11','2'):'GND',
-        ('C22','1'):'HBS_VRAW',('C22','2'):'GND',
-        ('C12','1'):'BUCK_BST',('C12','2'):'BUCK_SW',
-        ('C13','2'):'GND',('C14','2'):'GND',
-        ('C20','1'):'+3V3',('C20','2'):'GND',
+        ('C11','1'):'+3V3_BUCK',('C12','1'):'+3V3_BUCK',
+        ('C9','1'):'HBS_VRAW',('C9','2'):'GND',
+        ('C20','1'):'HBS_VRAW',('C20','2'):'GND',
+        ('C10','1'):'BUCK_BST',('C10','2'):'BUCK_SW',
+        ('C11','2'):'GND',('C12','2'):'GND',
+        ('C18','1'):'+3V3',('C18','2'):'GND',
         ('J1','1'):'P1',('J1','2'):'P2',
         ('D1','1'):'P1',('D1','2'):'BUS_NEG',('D2','1'):'P2',('D2','2'):'BUS_NEG',
         ('D3','1'):'BUS_POS',('D3','2'):'P1',('D4','1'):'BUS_POS',('D4','2'):'P2',
@@ -46,6 +46,7 @@ def check_netlist():
         ('D6','1'):'HBS_AC_A',('D6','2'):'GND',('D7','1'):'HBS_AC_B',('D7','2'):'GND',
         ('R2','1'):'HBS_AC_A',('R2','2'):'HBS_AIO',('R3','1'):'HBS_AC_B',('R3','2'):'HBS_BIO',
         ('R13','1'):'HBS_AIO',('R13','2'):'HBS_BIO',
+        ('C1','1'):'P1',('C1','2'):'HBS_AC_A',('C2','1'):'P2',('C2','2'):'HBS_AC_B',
         ('U2','24'):'HBS_DTA',('R14','2'):'HBS_DTA',('R14','1'):'GND',
         ('R11','1'):'+3V3',('R11','2'):'P1P2_ENABLE',
         ('J2','1'):'X10A_5V',('J2','5'):'X10A_GND',
@@ -53,7 +54,7 @@ def check_netlist():
         ('U4','5'):'GND',('U4','6'):'X10A_RX',('U4','7'):'X10A_TX',('U4','8'):'+3V3',
     }
     assert {pin for pin,net in nets.items() if net=='HBS_VCC'} == {
-        ('U2','17'),('C9','1'),('C10','1'),('R6','1')}, 'VCC must not power external logic'
+        ('U2','17'),('C7','1'),('C8','1'),('R6','1')}, 'VCC must not power external logic'
     for pin,net in expected.items():
         assert nets.get(pin)==net,(pin,nets.get(pin),net)
     for pin in ['6','17','18','26','27','28']:
@@ -87,8 +88,8 @@ def check_netlist():
     # AP63203 Figure 21: fixed-output FB senses the output directly; the
     # bootstrap capacitor is between BST and SW, never BST and ground.
     for name,group_pins in {
-        'BUCK_BST':{('U3','6'),('C12','1')},
-        'BUCK_SW':{('U3','5'),('C12','2'),('L1','1')},
+        'BUCK_BST':{('U3','6'),('C10','1')},
+        'BUCK_SW':{('U3','5'),('C10','2'),('L1','1')},
     }.items():
         assert {pin for pin,net in nets.items() if net==name}==group_pins,(name,'buck pin group')
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())
@@ -96,15 +97,15 @@ def check_netlist():
     assert fitted=={p['ref'] for p in design if not p['ref'].startswith('TP')}
     values={c.get('ref'):c.findtext('value') for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
     assert set(values)=={p['ref'] for p in design}, 'Schematic and design component lists differ'
-    for ref,value in {'D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R14':'180k 1%',
-                      'C10':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
+    for ref,value in {'C1':'2.2uF 50V X7R','C2':'2.2uF 50V X7R','D5':'SMBJ16A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R14':'33k 1%',
+                      'C8':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
                       'U3':'AP63203WU-7','R11':'20k 1%','R13':'1k 1%'}.items():
         assert values[ref]==value,(ref,values[ref])
     # Table 2 lists nominal capacitor values. Bias derating and ripple-current
     # heating require manufacturer curves/bench checks; this is not that proof.
     buck_caps={}
-    for ref,capacitance,min_voltage in [('C11',10,32),('C22',.1,50),('C12',.1,6.3),
-                                        ('C13',22,6.3),('C14',22,6.3)]:
+    for ref,capacitance,min_voltage in [('C9',10,32),('C20',.1,50),('C10',.1,6.3),
+                                        ('C11',22,6.3),('C12',22,6.3)]:
         match=re.fullmatch(r'(\d+(?:\.\d+)?)(u|n)F (\d+(?:\.\d+)?)V (X[57]R)',values[ref])
         assert match,(ref,'buck capacitor specification',values[ref])
         nominal=float(match[1])*(.001 if match[2]=='n' else 1)
@@ -112,7 +113,8 @@ def check_netlist():
         assert abs(nominal-capacitance)<1e-9 and voltage>=min_voltage,(ref,'buck capacitor specification',values[ref])
         buck_caps[ref]={'nominal_uF':nominal,'rated_V':voltage,'dielectric':match[4]}
     assert values['L1'].startswith('3.9uH '),('L1','AP63203 Table 2 inductance',values['L1'])
-    return dict(scope='Daikin P1/P2 and X10A only',unused_gpios=[20,21,22],
+    assert all(p['footprint']=='C0805' for p in design if p['ref'] in ['C1','C2'])
+    return dict(hbs_bitrate_target=57600,hbs_coupling_uF_per_leg=2.2,hbs_dta_resistance_ohms=33000,hbs_dta_nominal_us=33,scope='Daikin P1/P2 and X10A only',unused_gpios=[20,21,22],
                 barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
                 purchasing_lines=len(manifest['parts']),programming='J3 UART0, 3.3 V logic',
                 controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect',hbs_signal_isolators=[],

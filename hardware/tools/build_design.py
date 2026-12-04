@@ -314,7 +314,7 @@ def make_circuit():
     populate(c)
 
     p.note('P1/P2 — polarity-independent bridge; bus-referenced controller ground',20,17,1.8)
-    p.note('9600 bit/s HBS target. Thresholds and coupling require validation on the actual Daikin model.\nX10A ground is isolated on sheet 3. This board does not provide mains isolation.',20,27)
+    p.note('57600 bit/s HBS target. Thresholds and coupling require validation on the actual Daikin model.\nX10A ground is isolated on sheet 3. This board does not provide mains isolation.',20,27)
     p.add('J1','J2','P1 / P2','JST_EH_2',{'1':'P1','2':'P2'},40.64,58.42,60,94,90)
     for ref,nets,sx_,sy,bx,by in [
         ('D1',{'1':'P1','2':'BUS_NEG'},91.44,53.34,63,89),
@@ -331,21 +331,19 @@ def make_circuit():
            '18':'HBS_VRAW','19':'HBS_VRAW','20':'GND','21':'HBS_TVL','22':'HBS_TVT',
            '23':'HBS_SRA','24':'HBS_DTA','25':'GND'},271.78,71.12,84,105)
     passives=[
-        ('C1','C','22uF 50V X7R','C1210','P1','HBS_AC_A',33.02,119.38,64,101),
-        ('C2','C','22uF 50V X7R','C1210','P1','HBS_AC_A',73.66,119.38,64,107),
-        ('C3','C','22uF 50V X7R','C1210','P2','HBS_AC_B',114.3,119.38,70,101),
-        ('C4','C','22uF 50V X7R','C1210','P2','HBS_AC_B',154.94,119.38,70,107),
+        ('C1','C','2.2uF 50V X7R','C0805','P1','HBS_AC_A',33.02,119.38,64,101),
+        ('C2','C','2.2uF 50V X7R','C0805','P2','HBS_AC_B',114.3,119.38,70,101),
         ('R2','R','4.7R 1% pulse-rated','R1206','HBS_AC_A','HBS_AIO',33.02,144.78,76,101),
         ('R3','R','4.7R 1% pulse-rated','R1206','HBS_AC_B','HBS_BIO',73.66,144.78,76,107),
         ('D6','TVS','SMAJ5.0A','SMA','HBS_AC_A','GND',114.3,144.78,68,114),
         ('D7','TVS','SMAJ5.0A','SMA','HBS_AC_B','GND',154.94,144.78,74,114),
-        ('C5','C','100nF 50V','C0805','HBS_HPA','HBS_CAPP',210.82,124.46,89,109),
-        ('C6','C','100nF 50V','C0805','HBS_CAPN','HBS_HNA',251.46,124.46,83,111),
-        ('C7','C','1uF 50V','C0805','HBS_DAMP','HBS_CAPP',292.1,124.46,90,114),
+        ('C3','C','100nF 50V','C0805','HBS_HPA','HBS_CAPP',210.82,124.46,89,109),
+        ('C4','C','100nF 50V','C0805','HBS_CAPN','HBS_HNA',251.46,124.46,83,111),
+        ('C5','C','1uF 50V','C0805','HBS_DAMP','HBS_CAPP',292.1,124.46,90,114),
         ('R4','R','180k 1%','R0805','HBS_HPA','HBS_DAMP',332.74,124.46,90,118),
-        ('C8','CP','330uF 35V','CP10','HBS_VRAW','GND',373.38,124.46,82,122),
-        ('C9','C','1uF 16V','C0805','HBS_VCC','GND',210.82,152.4,89,101),
-        ('C10','C','22uF 25V X7R','C1210','HBS_VCC','GND',251.46,152.4,89,97),
+        ('C6','CP','330uF 35V','CP10','HBS_VRAW','GND',373.38,124.46,82,122),
+        ('C7','C','1uF 16V','C0805','HBS_VCC','GND',210.82,152.4,89,101),
+        ('C8','C','22uF 25V X7R','C1210','HBS_VCC','GND',251.46,152.4,89,97),
         ('R5','R','62k 1%','R0805','HBS_SRA','GND',292.1,152.4,83,116),
         ('R6','R','27k 1%','R0805','HBS_VCC','HBS_TVL',332.74,152.4,79,105),
         ('R7','R','4.3k 1%','R0805','HBS_TVL','HBS_TVT',373.38,152.4,79,109),
@@ -355,17 +353,17 @@ def make_circuit():
     ]
     for ref,symbol,value,fp,a,b,sx_,sy,bx,by in passives:
         p.add(ref,symbol,value,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    p.add('R14','R','180k 1%','R0805',{'1':'GND','2':'HBS_DTA'},233.68,139.7,100,112)
+    p.add('R14','R','33k 1%','R0805',{'1':'GND','2':'HBS_DTA'},233.68,139.7,100,112)
     p.note('BUS POWER — buck from VRAW; CA-IF42088 VCC powers the transceiver only',20,196,1.5)
     p.add('U3','AP63203','AP63203WU-7','TSOT26',
           {'1':'+3V3_BUCK','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
-        ('C11','C','10uF 50V X7R','C1210','HBS_VRAW','GND',119.38,224.79,92,124),
-        ('C22','C','100nF 50V X7R','C0805','HBS_VRAW','GND',144.78,224.79,98,126),
-        ('C12','C','100nF 50V X7R','C0603','BUCK_BST','BUCK_SW',160.02,224.79,97,122),
+        ('C9','C','10uF 50V X7R','C1210','HBS_VRAW','GND',119.38,224.79,92,124),
+        ('C20','C','100nF 50V X7R','C0805','HBS_VRAW','GND',144.78,224.79,98,126),
+        ('C10','C','100nF 50V X7R','C0603','BUCK_BST','BUCK_SW',160.02,224.79,97,122),
         ('L1','L','3.9uH MNR4030T3R9MT','L_MNR4030','BUCK_SW','+3V3_BUCK',200.66,224.79,103,126),
-        ('C13','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',241.3,224.79,104,132),
-        ('C14','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',281.94,224.79,109,132),
+        ('C11','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',241.3,224.79,104,132),
+        ('C12','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',281.94,224.79,109,132),
     ]: p.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
     p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nGPIO0 drives U2 RST directly: LOW enables TX; HIGH or high-impedance disables TX through R11.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)
@@ -378,9 +376,9 @@ def make_circuit():
           {'1':'X10A_5V','2':'DAIKIN_RX','3':'DAIKIN_TX','4':'X10A_GND',
            '5':'GND','6':'X10A_RX','7':'X10A_TX','8':'+3V3'},152.4,152.4,89,76)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
-        ('C15','C','10uF 16V','C0805','X10A_5V','X10A_GND',40.64,203.2,68,62),
-        ('C16','C','100nF 16V','C0805','X10A_5V','X10A_GND',91.44,203.2,83,76),
-        ('C17','C','100nF 16V','C0805','+3V3','GND',193.04,203.2,95,76),
+        ('C13','C','10uF 16V','C0805','X10A_5V','X10A_GND',40.64,203.2,68,62),
+        ('C14','C','100nF 16V','C0805','X10A_5V','X10A_GND',91.44,203.2,83,76),
+        ('C15','C','100nF 16V','C0805','+3V3','GND',193.04,203.2,95,76),
         ('R15','R','10k 1%','R0805','X10A_5V','DAIKIN_TX',243.84,203.2,78,78),
         ('R16','R','10k 1%','R0805','+3V3','X10A_TX',294.64,203.2,99,72),
     ]: x.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
@@ -393,15 +391,15 @@ def make_circuit():
     placement = {
         'U2':(88,107.5),
         'J1':(56,100),'D1':(65,90),'D2':(73,90),'D3':(65,99),'D4':(73,99),
-        'D5':(82,90),'R1':(82,96),'C1':(64,107),'C2':(64,114),'C3':(71,107),'C4':(71,114),
+        'D5':(82,90),'R1':(82,96),'C1':(64,107),'C2':(71,107),
         'R2':(78,104),'R3':(78,110),'D6':(65,122),'D7':(74,122),
         'R6':(82.5,101),'R7':(82.5,105),'R8':(82.5,109),
-        'C5':(94,109),'C6':(86,112),'C7':(94,113),'R4':(94,117),'C8':(85,130),
-        'C9':(94,103),'C10':(94,99),'R5':(86,116),'R9':(94,106),
+        'C3':(94,109),'C4':(86,112),'C5':(94,113),'R4':(94,117),'C6':(85,130),
+        'C7':(94,103),'C8':(94,99),'R5':(86,116),'R9':(94,106),
         'R10':(120,102),'R11':(99,73),'R12':(120,110),
         'R14':(99,114),
-        'U3':(101,126),'C11':(95,124),'C22':(98,127),'C12':(100,121),'L1':(108,126),
-        'C13':(106,133),'C14':(113,133),
+        'U3':(101,126),'C9':(95,124),'C20':(98,127),'C10':(100,121),'L1':(108,126),
+        'C11':(106,133),'C12':(113,133),
         'TP1':(115,86),'TP2':(103,99),
     }
     for part in parts:

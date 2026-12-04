@@ -6,6 +6,9 @@
 
 ## HBS pin assignment
 
+The P1/P2 target bitrate is **57.6 kbit/s (57600 bit/s)**. Configure the HBS
+driver for that target; UART0 firmware-installation baud is independent.
+
 Use ESP32 GPIO numbers in firmware: TX = GPIO1 (module pad 13),
 RX = GPIO6 (module pad 15), enable = GPIO0 (module pad 12).
 

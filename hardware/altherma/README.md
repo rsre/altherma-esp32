@@ -11,7 +11,7 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 
 - `review/schematic.pdf`: the current consolidated sheet.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 32 grouped LCSC purchasing lines for 59 fitted references.
+- `review/lcsc-bom.csv`: 33 grouped LCSC purchasing lines for 57 fitted references.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
@@ -23,20 +23,24 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 - `design.json`: input to the board placement script.
 
 The saved PCB has 12 DRC errors, 2 warnings and 5 unrouted connections,
-including the three direct HBS signal paths and existing +3V3 gaps at R16/C17.
+including the three direct HBS signal paths and existing +3V3 gaps at R16/C15.
 Open findings include X10A isolation clearances, the H1 antenna/courtyard
-overlap and C17's ground thermal. Schematic parity and ERC
+overlap and C15's ground thermal. Schematic parity and ERC
 pass; [review/drc.json](review/drc.json) records the current layout findings.
 
 ## Circuit
 
 P1/P2 feeds a Schottky bridge and the CA-IF42088 active inductor.
+The HBS target is 57.6 kbit/s. C1/C2 each provide 2.2 µF / 50 V X7R
+AC coupling in 0805, one capacitor per bus leg. R14 = 33 kΩ sets a nominal
+33 µs dynamic-termination interval. Effective capacitance and waveforms
+require verification at the actual bus voltage.
 
 A separate AP63203 buck converts VRAW directly to 3.3 V. The transceiver's internal VCC regulator
 supplies its own circuit; it is not the ESP32 power source.
-C8 is a general-purpose 330 µF / 35 V aluminium electrolytic reservoir on
-VRAW. C11 is the local 10 µF ceramic input bypass for the buck converter.
-C22 is a parallel 100 nF / 50 V X7R MLCC between C11 and U3, beside the
+C6 is a general-purpose 330 µF / 35 V aluminium electrolytic reservoir on
+VRAW. C9 is the local 10 µF ceramic input bypass for the buck converter.
+C20 is a parallel 100 nF / 50 V X7R MLCC between C9 and U3, beside the
 regulator's VIN/GND pins, for high-frequency input bypassing.
 L1 is a 3.9 µH MNR4030T3R9MT shielded inductor in a 4 × 4 mm body,
 matching the AP63203 recommended nominal inductance. See
@@ -52,7 +56,7 @@ enabling its output.
 Chipanalog section 11.1 specifies TVS protection with series
 4.7 Ω resistors and residual-current steering through the IC's internal
 rail clamps.
-C10 is **22 µF / 25 V in 1210** to leave effective-capacitance
+C8 is **22 µF / 25 V in 1210** to leave effective-capacitance
 margin for the VCC reservoir.
 
 X10A is an **isolated UART data interface**. J2 pin 1 supplies the Daikin
@@ -63,8 +67,8 @@ path connects X10A to the controller supply. The isolator translates between
 `GND`, with a 3 mm functional-isolation rule and copper exclusions.
 
 U3 AP63203WU-7 supplies `+3V3_BUCK` directly from VRAW. Removing
-JP1 disconnects controller power; U3 feedback and C13/C14 remain connected
-before the jumper. C20 provides local
+JP1 disconnects controller power; U3 feedback and C11/C12 remain connected
+before the jumper. C18 provides local
 22 µF decoupling on the switched rail. JP1 switches controller power; the
 HBS signal pins remain connected. R11 disables TX during reset while +3V3
 is valid; opening JP1 does not guarantee a disabled transmitter.
@@ -72,21 +76,21 @@ is valid; opening JP1 does not guarantee a disabled transmitter.
 Both 3.3 V rails, HBS_VRAW and HBS_VCC use 25 mil (0.635 mm) main feeds and
 10 mil (0.254 mm) distribution branches or short fine-pitch escapes at U2.
 The `Power` netclass supplies the main-route defaults. HBS_VRAW uses a
-bottom-layer feed to C8 through paired 0.6 mm / 0.3 mm vias. The local buck
-connections use traces and local copper zones. U3 pin 4 and C11/C22 ground
-pads use solid plane connections; C22 sits closer to U3 than the 10 µF C11.
-HBS_VCC connects U2 pin 17 to C9/C10 and R6, with a short 10 mil escape
+bottom-layer feed to C6 through paired 0.6 mm / 0.3 mm vias. The local buck
+connections use traces and local copper zones. U3 pin 4 and C9/C20 ground
+pads use solid plane connections; C20 sits closer to U3 than the 10 µF C9.
+HBS_VCC connects U2 pin 17 to C7/C8 and R6, with a short 10 mil escape
 before the 25 mil local distribution path.
 The ESP32 feed uses the front layer with a short bottom-layer hop around the
 reset-capacitor pads; each transition has two 1.0 mm / 0.65 mm vias and nearby
 ground returns. U3's feedback senses the output before JP1 through a separate
 0.2 mm trace mainly on the bottom layer, with two 0.6 mm / 0.3 mm transition
 vias. Twelve ground-stitching vias surround the module's ground lands,
-with local ground vias for C18/C19 and solid ground connections for C18/C19/C20.
+with local ground vias for C16/C17 and solid ground connections for C16/C17/C18.
 See [Espressif's power-layout guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html#power-supply).
 
 The P1/P2 connector input network uses 25 mil main feeds through J1, the
-D1–D4 bridge, D5–D7 protection and C1–C4 AC coupling. AIO between R2, R13
+D1–D4 bridge, D5–D7 protection and C1/C2 AC coupling. AIO between R2, R13
 and U2 pin 11 uses 8 mil traces. HP and HN use 25 mil feeds and 18 mil
 sections through the R9 pad corridor, narrowing to 12 mil at U2; HN has
 one short 10 mil bend between R9 and U2. Other U2 approaches use 10 mil

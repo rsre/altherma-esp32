@@ -67,7 +67,7 @@
       "evidence_sha256": "e747c2af988e970b299fbeec394c68e216d2e7216b0b1a4ded74fd17c56be16f",
       "value": "CA-IF42088",
       "footprint": "CA_IF42088_QFN24",
-      "note": "DTA pin 24 uses R14=180k for the 9.6kbps application; EP uses project pad number 25.",
+      "note": "DTA pin 24 uses R14=33k, nominal 33 us dynamic termination, for the 57.6 kbit/s target; EP uses project pad number 25.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },
@@ -268,42 +268,40 @@
       }
     },
     {
+      "value": "2.2uF 50V X7R",
+      "footprint": "C0805",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21B225KBYNNNE",
+      "lcsc": "C2762602",
+      "url": "https://www.lcsc.com/product-detail/C2762602.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602",
       "references": [
         "C1",
-        "C2",
-        "C3",
-        "C4"
+        "C2"
       ],
-      "lcsc": "C22388553",
-      "manufacturer": "PSA",
-      "mpn": "FS43X226K500ERG",
-      "package": "1812",
-      "url": "https://www.lcsc.com/product-detail/C22388553.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553",
-      "stock": 755,
-      "minimum_order": 1,
-      "order_multiple": 1,
+      "package": "0805",
+      "stock": 51260,
+      "minimum_order": 10,
+      "order_multiple": 10,
+      "checked_at": "2026-12-04T16:32:43.578523+00:00",
+      "evidence_sha256": "6cb35b88b5fd11024a9f6f30087d830b5265cf506dceb82b40608db80d3601e8",
       "specifications": {
-        "Capacitance": "22uF",
+        "Capacitance": "2.2uF",
         "Temperature Coefficient": "X7R",
         "Tolerance": "±10%",
         "Voltage Rating": "50V"
       },
-      "evidence_sha256": "a88760f9baed76669a83ed621395c72550e45c4528d767c767b366f82733bb6a",
-      "value": "22uF 50V X7R",
-      "footprint": "C1812",
-      "note": "22 uF / 50 V X7R in 1812. Check effective capacitance at bus bias before release.",
-      "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
+      "datasheet_sha256": "60d2289c4f6ae7a9aeae0810ab4ce598134ec4dd58bbcd14e0b7cf1743bff684",
+      "note": "One 2.2 uF / 50 V X7R coupling capacitor per bus leg for the 57.6 kbit/s target. Imperial 0805. Nominal capacitance; effective capacitance and waveforms require verification at actual bus bias."
     },
     {
       "references": [
-        "C5",
-        "C6",
+        "C3",
+        "C4",
+        "C14",
+        "C15",
         "C16",
-        "C17",
-        "C18",
-        "C22"
+        "C20"
       ],
       "lcsc": "C49678",
       "manufacturer": "YAGEO",
@@ -334,7 +332,7 @@
       "url": "https://www.lcsc.com/product-detail/C1591.html",
       "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1591",
       "references": [
-        "C12"
+        "C10"
       ],
       "package": "0603",
       "stock": 902100,
@@ -354,9 +352,9 @@
     },
     {
       "references": [
+        "C5",
         "C7",
-        "C9",
-        "C21"
+        "C19"
       ],
       "lcsc": "C126592",
       "manufacturer": "muRata",
@@ -380,7 +378,7 @@
     },
     {
       "references": [
-        "C8"
+        "C6"
       ],
       "lcsc": "C445105",
       "manufacturer": "Nichicon",
@@ -428,8 +426,8 @@
     },
     {
       "references": [
-        "C15",
-        "C19"
+        "C13",
+        "C17"
       ],
       "lcsc": "C2182156",
       "manufacturer": "Taiyo Yuden",
@@ -453,7 +451,7 @@
     },
     {
       "references": [
-        "C11"
+        "C9"
       ],
       "lcsc": "C138687",
       "manufacturer": "Samsung Electro-Mechanics",
@@ -476,10 +474,10 @@
     },
     {
       "references": [
-        "C13",
-        "C14",
-        "C20",
-        "C10"
+        "C11",
+        "C12",
+        "C18",
+        "C8"
       ],
       "lcsc": "C309062",
       "manufacturer": "Samsung Electro-Mechanics",
@@ -559,8 +557,7 @@
     },
     {
       "references": [
-        "R4",
-        "R14"
+        "R4"
       ],
       "lcsc": "C17501",
       "manufacturer": "UNI-ROYAL",
@@ -584,6 +581,34 @@
       "value": "180k 1%",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
+    },
+    {
+      "value": "33k 1%",
+      "footprint": "R0805",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0805W8F3302T5E",
+      "lcsc": "C17633",
+      "url": "https://www.lcsc.com/product-detail/C17633.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17633",
+      "references": [
+        "R14"
+      ],
+      "package": "0805",
+      "stock": 190700,
+      "minimum_order": 100,
+      "order_multiple": 100,
+      "checked_at": "2026-12-04T16:33:11.927219+00:00",
+      "evidence_sha256": "3ab501e60576f1a6e066667d6ae719f893618d0fbafd6c4593d8eb3ad0c95706",
+      "specifications": {
+        "Power(Watts)": "125mW",
+        "Resistance": "33kΩ",
+        "Voltage Rating": "150V",
+        "Type": "Thick Film Resistor",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Tolerance": "±1%",
+        "Operating Temperature": "-55℃~+155℃"
+      },
+      "note": "33 kOhm DTA resistor gives approximately 33 us dynamic termination, close to the 34 us unprogrammed default, for the 57.6 kbit/s target."
     },
     {
       "references": [
