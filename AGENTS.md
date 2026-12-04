@@ -140,6 +140,11 @@ kicad-cli pcb drc hardware/altherma/altherma.kicad_pcb \
 
 Review all regenerated geometry and repeat the electrical/layout checks.
 
+Keep only one current JLCPCB Gerber/drill export package under
+`hardware/altherma/fabrication/jlcpcb/`. Replace superseded exports when
+generating a new package; retain source commit/hash and validation metadata
+in the current package. Previous exports remain available through Git history.
+
 Hardware validation can be repeated after exporting the KiCad XML netlist. The
 negative control uses a temporary board and leaves the design unchanged. It also
 checks UART connectivity, HBS signal paths/default-high parts, X10A isolation

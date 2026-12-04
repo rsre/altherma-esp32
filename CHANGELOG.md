@@ -6,6 +6,26 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-05
 
+- Keep only the current e85941b JLCPCB export; remove the superseded
+  7e8e0fd-working-8e492d8b review package. Add agent instructions to keep
+  a single current export on future regenerations, preserving its source
+  hashes and validation metadata. Older committed exports remain in Git.
+
+- Generate a JLCPCB Gerber/Excellon package from commit e85941b,
+  input PCB SHA-256
+  f506a8a04be028b5dd42738d38f707e4c98223cb51a71c718435e6899d3657b9.
+  Store it under hardware/altherma/fabrication/jlcpcb/e85941b/ and link
+  the current hardware notes to its package instructions.
+- Include nine Gerber layers, separate PTH/NPTH Excellon drills and Gerber
+  job metadata in a flat 12-file ZIP. Record source/output hashes, plot
+  settings, drill report and DRC outside the archive. Refill existing zones
+  only on a temporary copy; preserve repository schematic and PCB files.
+- Verify zero DRC errors, warnings, unrouted connections or schematic-parity
+  findings. Match all 57 plated and four non-plated hole locations/diameters
+  to the PCB, check Gerber headers/layer functions and ZIP member contents,
+  and verify archive CRC and SHA-256. No external CAM or visual Gerber
+  review is claimed; electrical and RF validation limits still apply.
+
 - Mark all four unconnected mechanical mounting holes as board-only, retaining
   their BOM/placement-file exclusions, UUIDs, positions and drill geometry.
   Rename the lower-left duplicate H4 (UUID

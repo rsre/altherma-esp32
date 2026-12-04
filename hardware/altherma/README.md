@@ -19,7 +19,7 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
   P1/P2 protection connectivity and a deliberately failing
   X10A (1.0 mm) clearance control.
 - PCB SVG/PNG previews in `review/` show the current component placement.
-- [JLCPCB fabrication snapshot](fabrication/jlcpcb/7e8e0fd-working-8e492d8b/README.md): review ZIP with Gerbers, split drills, source hashes and DRC report.
+- [JLCPCB fabrication package](fabrication/jlcpcb/e85941b/README.md): Gerber ZIP, separate PTH/NPTH drills, source hashes and passing DRC/parity report.
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints. The RS logo uses a 6 mm nominal height.
 - `design.json`: input to the board placement script.
 

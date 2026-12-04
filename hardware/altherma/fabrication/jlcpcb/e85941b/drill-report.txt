@@ -1,5 +1,5 @@
 Drill report for altherma.kicad_pcb
-Created on 2026-12-04T22:04:04
+Created on 2026-12-05T00:35:26
 
 Copper Layer Stackup:
     =============================================================
@@ -10,16 +10,16 @@ Copper Layer Stackup:
 Drill file 'altherma-PTH.drl' contains
     plated through holes:
     =============================================================
-    T1  0.300mm  0.0118"  (40 holes))
+    T1  0.300mm  0.0118"  (44 holes))
     T2  0.950mm  0.0374"  (5 holes))
     T3  1.000mm  0.0394"  (8 holes))
 
-    Total plated holes count 53
+    Total plated holes count 57
 
 
 Drill file 'altherma-NPTH.drl' contains
     unplated through holes:
     =============================================================
-    T1  3.200mm  0.1260"  (4 holes))
+    T1  2.700mm  0.1063"  (4 holes))
 
     Total unplated holes count 4

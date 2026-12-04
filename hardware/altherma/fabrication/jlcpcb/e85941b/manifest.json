@@ -1,0 +1,115 @@
+{
+  "status": "generated_drc_and_parity_passed",
+  "generated_at": "2026-12-04T23:35:23+00:00",
+  "base_commit": "e85941b21a045f89000ac4c84c51fd0cb4fd0404",
+  "source_worktree_modified": false,
+  "source_files": {
+    "altherma.kicad_dru": "6a24502ec79d6197a1d9ff03edb6bdaa53ae0c03847fb5cc900be69799221744",
+    "altherma.kicad_pcb": "f506a8a04be028b5dd42738d38f707e4c98223cb51a71c718435e6899d3657b9",
+    "altherma.kicad_sch": "65e23df7a863a20d24e3b58a08155c80b4cbe7fcfce337f9825ed5c2e7e45f23",
+    "altherma.kicad_pro": "471b620b31a1ed22881bcbc0582d754a6985c3b9b8e5908679b95676b41e6133"
+  },
+  "plot_source_sha256": "6156c8d8b5271aefaa62ef8a83f65c193d28609652520e93c1484edb45f1b813",
+  "repository_sources_modified_by_export": false,
+  "source_matches_working_tree_at_finish": true,
+  "existing_zones_refilled_on_temporary_copy": true,
+  "tool": {
+    "name": "KiCad CLI",
+    "version": "10.0.8"
+  },
+  "settings": {
+    "gerber_format": "RS-274X with X2 metadata",
+    "protel_extensions": true,
+    "units": "mm",
+    "gerber_coordinate_format": "4.6",
+    "origin": "absolute",
+    "scaling": "1:1",
+    "subtract_mask_from_silkscreen": true,
+    "drill_format": "Excellon",
+    "drill_zero_format": "decimal",
+    "drill_mirror_y": false,
+    "separate_plated_nonplated_drills": true,
+    "include_paste_layers": true
+  },
+  "validation": {
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "unrouted_connections": 0,
+    "schematic_parity_findings": 0,
+    "invalid_outline_findings": 0,
+    "pth_holes": 57,
+    "npth_holes": 4,
+    "all_drill_coordinates_and_diameters_match_board": true,
+    "gerber_headers_and_layer_functions_checked": true,
+    "zip_crc_and_member_contents_checked": true,
+    "external_cam_or_visual_review_performed": false
+  },
+  "files": [
+    {
+      "name": "altherma-B_Cu.gbl",
+      "bytes": 40146,
+      "sha256": "19b97d9ac66882c1d4f26e5ff4b94da7bb819c621ffef9576b5e1aa6dd02072c"
+    },
+    {
+      "name": "altherma-B_Mask.gbs",
+      "bytes": 2072,
+      "sha256": "98ad2afdba4aa5bc45d4d21edb2782d1073fc322aa6bc88f217dfe7f9f21140c"
+    },
+    {
+      "name": "altherma-B_Paste.gbp",
+      "bytes": 452,
+      "sha256": "ab7834b5eed535f8cd3f87f5dbcbb3b8e60e5184f3eecaafd863b7ebc35a1e64"
+    },
+    {
+      "name": "altherma-B_Silkscreen.gbo",
+      "bytes": 2082,
+      "sha256": "94be946a006b2269a597be6414b59485a5a814290461e51dce12b375d41332ff"
+    },
+    {
+      "name": "altherma-Edge_Cuts.gm1",
+      "bytes": 1230,
+      "sha256": "aa86111be47f212196b1c8c98e53d56105956b60fb0601f7d5e856841c2b87e4"
+    },
+    {
+      "name": "altherma-F_Cu.gtl",
+      "bytes": 258352,
+      "sha256": "feb1567f395986f2a2e3818e559caf2f397f956e80993ce0bc1e26a470c00e47"
+    },
+    {
+      "name": "altherma-F_Mask.gts",
+      "bytes": 12972,
+      "sha256": "211c44e03c457ac362e9d7983b476c71fb77cb71793749c12eb76b2890860163"
+    },
+    {
+      "name": "altherma-F_Paste.gtp",
+      "bytes": 10789,
+      "sha256": "f00dac6710ad6dad4bcdc22bac7c35cb7420dae6200443502884bce1490dda57"
+    },
+    {
+      "name": "altherma-F_Silkscreen.gto",
+      "bytes": 128657,
+      "sha256": "29307b339062f90b6bcba946102980994a5d001bbec872b5ef570c1893bc5dc6"
+    },
+    {
+      "name": "altherma-NPTH.drl",
+      "bytes": 393,
+      "sha256": "9147613b643030af91041ebacd62ae6f3bb6838aaf4f3cae2f6b1e657ce99fa3"
+    },
+    {
+      "name": "altherma-PTH.drl",
+      "bytes": 1366,
+      "sha256": "14e0c5f5d89a65e26808c790c3a721e8b2d74502a6a5f9d6662b3fd7736f9163"
+    },
+    {
+      "name": "altherma-job.gbrjob",
+      "bytes": 2696,
+      "sha256": "8725ba3b3c3ae86e6d73bbcaa33b157c5649ea2da99900d11772df58bfdc9b16"
+    }
+  ],
+  "archive": {
+    "name": "altherma-jlcpcb-e85941b.zip",
+    "bytes": 115063,
+    "sha256": "8798532fc5c6a2e00ea4635da9e659d2178df30b31d8fee8ff8b944daa79e045"
+  },
+  "source_guidance": "https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9"
+}
