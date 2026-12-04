@@ -6,6 +6,18 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Change C8 from the low-impedance Rubycon 35ZLH330MEFC10X12.5 (C75177)
+  to the general-purpose Nichicon UVZ1V331MPD (C445105). Keep 330 µF / 35 V,
+  the CP10 footprint, polarity, placement and copper unchanged. Remove the
+  low-ESR requirement from its value; retain C11 as the local ceramic buck bypass.
+- Update C8's schematic/PCB fields, recipe, design data, both BOMs and sourcing
+  snapshot. Record the replacement's own stock timestamp and evidence hashes;
+  use the manufacturer's 1000-hour / 105 °C endurance rating rather than the
+  distributor's 10000-hour listing. Include the current Nichicon VZ datasheet.
+- Refresh the netlist, schematic PDF and review reports. ERC, DRC, schematic
+  parity, hardware connectivity and the X10A clearance negative control pass;
+  verify C8's fields agree across the design, manifest and BOMs.
+
 - Include the latest manual PCB save: narrow the two rectifier-return
   segments from D5 pin 2 toward U2 pin 8 from 25 mil to 10 mil and retain
   the updated footprint field IDs. Update the current routing note and

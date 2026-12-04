@@ -19,7 +19,7 @@ C5,100nF 50V X7R,Altherma:C0805,YAGEO,CC0805KRX7R9BB104,C49678,https://www.lcsc.
 C6,100nF 50V X7R,Altherma:C0805,YAGEO,CC0805KRX7R9BB104,C49678,https://www.lcsc.com/product-detail/C49678.html,https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678
 C7,1uF 50V X7R,Altherma:C0805,muRata,GCM21BR71H105KA03L,C126592,https://www.lcsc.com/product-detail/C126592.html,https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592
 R4,180k 1%,Altherma:R0805,UNI-ROYAL,0805W8F1803T5E,C17501,https://www.lcsc.com/product-detail/C17501.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501
-C8,330uF 35V low ESR,Altherma:CP10,Rubycon,35ZLH330MEFC10X12.5,C75177,https://www.lcsc.com/product-detail/C75177.html,https://datasheet.lcsc.com/datasheet/pdf/17ccbf5356ca99ece6c03375e1292f63.pdf?productCode=C75177
+C8,330uF 35V,Altherma:CP10,Nichicon,UVZ1V331MPD,C445105,https://www.lcsc.com/product-detail/C445105.html,https://www.nichicon.co.jp/english/products/pdf/e-vz.pdf
 C9,1uF 50V X7R,Altherma:C0805,muRata,GCM21BR71H105KA03L,C126592,https://www.lcsc.com/product-detail/C126592.html,https://datasheet.lcsc.com/datasheet/pdf/6beb6aadc59c4859a9ac0124ad65d21f.pdf?productCode=C126592
 C10,22uF 25V X7R,Altherma:C1210,Samsung Electro-Mechanics,CL32B226KAJNNNE,C309062,https://www.lcsc.com/product-detail/C309062.html,https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C309062
 R5,62k 1%,Altherma:R0805,UNI-ROYAL,0805W8F6202T5E,C17783,https://www.lcsc.com/product-detail/C17783.html,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17783

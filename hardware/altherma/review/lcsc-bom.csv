@@ -10,7 +10,7 @@ SMAJ5.0A,"D6,D7",Altherma:SMA,C113952,MDD(Microdiode Semiconductor),SMAJ5.0A,2,3
 22uF 50V X7R,"C1,C2,C3,C4",Altherma:C1812,C22388553,PSA,FS43X226K500ERG,4,755,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C22388553.html
 100nF 50V X7R,"C5,C6,C12,C20,C21,C22,C15,C16,C17,C18",Altherma:C0805,C49678,YAGEO,CC0805KRX7R9BB104,10,4899820,20,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C49678.html
 1uF 50V X7R,"C7,C9,C25",Altherma:C0805,C126592,muRata,GCM21BR71H105KA03L,3,11990,5,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C126592.html
-330uF 35V low ESR,C8,Altherma:CP10,C75177,Rubycon,35ZLH330MEFC10X12.5,1,30110,5,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C75177.html
+330uF 35V,C8,Altherma:CP10,C445105,Nichicon,UVZ1V331MPD,1,110,5,2026-12-04T11:01:39.145625+00:00,https://www.lcsc.com/product-detail/C445105.html
 10uF 16V X7R,"C19,C23",Altherma:C0805,C2182156,Taiyo Yuden,EMK212BB7106KG-T,2,20590,5,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C2182156.html
 10uF 50V X7R,C11,Altherma:C1210,C138687,Samsung Electro-Mechanics,CL32B106KBJNNNE,1,19531,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C138687.html
 22uF 25V X7R,"C13,C14,C24,C10",Altherma:C1210,C309062,Samsung Electro-Mechanics,CL32B226KAJNNNE,4,39537,1,2026-11-27T23:30:26+00:00,https://www.lcsc.com/product-detail/C309062.html

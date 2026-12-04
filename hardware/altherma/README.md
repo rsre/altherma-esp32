@@ -28,6 +28,8 @@ P1/P2 feeds a Schottky bridge and the CA-IF42088 active inductor.
 
 A separate AP63203 buck converts VRAW directly to 3.3 V. The transceiver's internal VCC regulator
 supplies its own circuit; it is not the ESP32 power source.
+C8 is a general-purpose 330 µF / 35 V aluminium electrolytic reservoir on
+VRAW. C11 is the local 10 µF ceramic input bypass for the buck converter.
 
 U5/U6 CA-IS3720HS devices carry DIN, RST and DOUT, matching Greg Davill's
 fitted two-isolator arrangement. U5 directly drives U2 DIN/RST; U6 returns

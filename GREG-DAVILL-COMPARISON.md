@@ -271,7 +271,8 @@ charge for load transients at the same voltage, while increasing startup
 charging demand. It does not increase the bus's sustainable current or energy
 supply. Its interaction with the active inductor and buck startup needs
 measurement under the actual ESP32 load; the larger value alone does
-not establish improved stability. Our 35 V rating is recorded in the BOM.
+not establish improved stability. C8 is a general-purpose Nichicon VZ
+electrolytic rated at 35 V, with no low-ESR requirement.
 
 ### 17. Transceiver VCC reservoir
 

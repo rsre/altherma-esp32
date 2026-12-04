@@ -443,7 +443,7 @@
   {
     "ref": "C8",
     "symbol": "CP",
-    "value": "330uF 35V low ESR",
+    "value": "330uF 35V",
     "footprint": "CP10",
     "nets": {
       "2": "GND",
@@ -455,11 +455,11 @@
     "uuid": "7fc06254-fce8-4d27-898c-458b6a1df488",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/17ccbf5356ca99ece6c03375e1292f63.pdf?productCode=C75177",
-    "manufacturer": "Rubycon",
-    "mpn": "35ZLH330MEFC10X12.5",
-    "lcsc": "C75177",
-    "url": "https://www.lcsc.com/product-detail/C75177.html"
+    "datasheet": "https://www.nichicon.co.jp/english/products/pdf/e-vz.pdf",
+    "manufacturer": "Nichicon",
+    "mpn": "UVZ1V331MPD",
+    "lcsc": "C445105",
+    "url": "https://www.lcsc.com/product-detail/C445105.html"
   },
   {
     "ref": "C9",

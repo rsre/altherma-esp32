@@ -118,7 +118,7 @@
       (place U1 129900 -51800 front 0 (PN "ESP32-C6-MINI-1-H8"))
     )
     (component Altherma:CP10
-      (place C8 134112 -97454.323 front -90 (PN "330uF 35V low ESR"))
+      (place C8 134112 -97454.323 front -90 (PN "330uF 35V"))
     )
     (component Altherma:TP1
       (place TP2 132080 -63754 front 0 (PN P1P2_RX))

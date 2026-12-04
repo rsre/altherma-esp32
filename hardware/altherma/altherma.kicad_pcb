@@ -7015,7 +7015,7 @@
 				)
 			)
 		)
-		(property "Value" "330uF 35V low ESR"
+		(property "Value" "330uF 35V"
 			(at 2.5 6.25 90)
 			(layer "F.Fab")
 			(uuid "1e6903e4-e4f2-47c9-ba09-d956ef63e55b")
@@ -7026,7 +7026,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/17ccbf5356ca99ece6c03375e1292f63.pdf?productCode=C75177"
+		(property "Datasheet" "https://www.nichicon.co.jp/english/products/pdf/e-vz.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7048,7 +7048,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Rubycon"
+		(property "Manufacturer" "Nichicon"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7061,7 +7061,7 @@
 				)
 			)
 		)
-		(property "MPN" "35ZLH330MEFC10X12.5"
+		(property "MPN" "UVZ1V331MPD"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7074,7 +7074,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C75177"
+		(property "LCSC" "C445105"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7087,7 +7087,7 @@
 				)
 			)
 		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C75177.html"
+		(property "LCSC URL" "https://www.lcsc.com/product-detail/C445105.html"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")

@@ -5,7 +5,7 @@ number and LCSC order code, grouped into **32 purchasing lines**. The selections
 were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
 inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
 package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). H8 module, HBS isolator and AP63203 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
+[lcsc-parts.json](lcsc-parts.json). H8 module, HBS isolator, AP63203 and C8 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
 ordering a batch. No stock is reserved by this design.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
@@ -31,10 +31,18 @@ recorded in [CHANGELOG.md](../../CHANGELOG.md).
 | L1 | MetalLions MNR6028T4R7MT | [C18222083](https://www.lcsc.com/product-detail/C18222083.html) | 4.7 µH ±20%, Isat ≥3 A, DCR ≤39 mΩ; manufacturer land dimensions |
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | Manufacturer-sized lands; top two contacts common, bottom two contacts common |
 | C1–C4 | PSA FS43X226K500ERG | [C22388553](https://www.lcsc.com/product-detail/C22388553.html) | 22 µF / 50 V X7R in 1812; two parallel capacitors per bus leg |
+| C8 | Nichicon UVZ1V331MPD | [C445105](https://www.lcsc.com/product-detail/C445105.html) | General-purpose 330 µF / 35 V electrolytic; 10 × 12.5 mm body, 5 mm lead spacing; CP10 footprint |
 
 U4 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
 
 ## Electrical checks behind the selections
+
+C8 uses the standard VZ series, with no low-ESR requirement. The
+[Nichicon datasheet](../../docs/lcsc/Nichicon-VZ.pdf) specifies 350 mA RMS
+ripple current at 120 Hz / 105 °C and 1000-hour endurance at 105 °C
+(CAT.8100Z). These manufacturer ratings govern the selection; the distributor's
+10000-hour catalog entry is retained separately in the sourcing snapshot.
+C11 remains the 10 µF / 50 V X7R ceramic input bypass beside U3.
 
 U1 uses the MINI-1 pin definitions, recommended land pattern and antenna
 exclusion in the [Espressif module datasheet](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf).

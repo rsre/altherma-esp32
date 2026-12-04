@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/ricardo/Documents/GitHub/altherma-esp32/hardware/altherma/altherma.kicad_sch</source>
-    <date>2026-12-03T13:23:06</date>
+    <source>/var/folders/yw/bc45n5353cgd8b8bs6pfctb40000gn/T/altherma-c8-general-z5_79opw/after/altherma.kicad_sch</source>
+    <date>2026-12-04T12:04:52</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -256,23 +256,23 @@
       </units>
     </comp>
     <comp ref="C8">
-      <value>330uF 35V low ESR</value>
+      <value>330uF 35V</value>
       <footprint>Altherma:CP10</footprint>
-      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/17ccbf5356ca99ece6c03375e1292f63.pdf?productCode=C75177</datasheet>
+      <datasheet>https://www.nichicon.co.jp/english/products/pdf/e-vz.pdf</datasheet>
       <fields>
-        <field name="Manufacturer">Rubycon</field>
-        <field name="MPN">35ZLH330MEFC10X12.5</field>
-        <field name="LCSC">C75177</field>
-        <field name="LCSC URL">https://www.lcsc.com/product-detail/C75177.html</field>
+        <field name="Manufacturer">Nichicon</field>
+        <field name="MPN">UVZ1V331MPD</field>
+        <field name="LCSC">C445105</field>
+        <field name="LCSC URL">https://www.lcsc.com/product-detail/C445105.html</field>
         <field name="Footprint">Altherma:CP10</field>
-        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/17ccbf5356ca99ece6c03375e1292f63.pdf?productCode=C75177</field>
+        <field name="Datasheet">https://www.nichicon.co.jp/english/products/pdf/e-vz.pdf</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Altherma" part="CP" description="Polarized capacitor"/>
-      <property name="Manufacturer" value="Rubycon"/>
-      <property name="MPN" value="35ZLH330MEFC10X12.5"/>
-      <property name="LCSC" value="C75177"/>
-      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C75177.html"/>
+      <property name="Manufacturer" value="Nichicon"/>
+      <property name="MPN" value="UVZ1V331MPD"/>
+      <property name="LCSC" value="C445105"/>
+      <property name="LCSC URL" value="https://www.lcsc.com/product-detail/C445105.html"/>
       <property name="Sheetname" value="altherma"/>
       <property name="Sheetfile" value="altherma.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -2691,7 +2691,7 @@
     </library>
   </libraries>
   <nets>
-    <net code="1" name="+3V3" class="Default">
+    <net code="1" name="+3V3" class="Power">
       <node ref="C15" pin="1" pintype="passive"/>
       <node ref="C18" pin="1" pintype="passive"/>
       <node ref="C21" pin="1" pintype="passive"/>
@@ -2712,7 +2712,7 @@
       <node ref="U5" pin="1" pinfunction="VDDA_1" pintype="power_in"/>
       <node ref="U6" pin="8" pinfunction="VDDB_8" pintype="power_in"/>
     </net>
-    <net code="2" name="+3V3_BUCK" class="Default">
+    <net code="2" name="+3V3_BUCK" class="Power">
       <node ref="C13" pin="1" pintype="passive"/>
       <node ref="C14" pin="1" pintype="passive"/>
       <node ref="C16" pin="1" pintype="passive"/>
@@ -2802,13 +2802,13 @@
       <node ref="U2" pin="3" pinfunction="RST_3" pintype="input"/>
       <node ref="U5" pin="6" pinfunction="VO2_6" pintype="output"/>
     </net>
-    <net code="8" name="HBS_VCC" class="Default">
+    <net code="8" name="HBS_VCC" class="Power">
       <node ref="C10" pin="1" pintype="passive"/>
       <node ref="C9" pin="1" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
       <node ref="U2" pin="17" pinfunction="VCC_17" pintype="power_out"/>
     </net>
-    <net code="9" name="HBS_VRAW" class="Default">
+    <net code="9" name="HBS_VRAW" class="Power">
       <node ref="C11" pin="1" pintype="passive"/>
       <node ref="C8" pin="1" pintype="passive"/>
       <node ref="U2" pin="18" pinfunction="VRAW_18" pintype="power_out"/>
@@ -2820,39 +2820,39 @@
       <node ref="C7" pin="1" pintype="passive"/>
       <node ref="R4" pin="2" pintype="passive"/>
     </net>
-    <net code="11" name="Net-(D1-A)" class="Default">
+    <net code="11" name="Net-(D1-A)" class="P1P2">
       <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D5" pin="2" pinfunction="A2_2" pintype="passive"/>
       <node ref="U2" pin="8" pinfunction="HN_8" pintype="power_in"/>
     </net>
-    <net code="12" name="Net-(D1-K)" class="Default">
+    <net code="12" name="Net-(D1-K)" class="P1P2">
       <node ref="C1" pin="1" pintype="passive"/>
       <node ref="C2" pin="1" pintype="passive"/>
       <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
     </net>
-    <net code="13" name="Net-(D2-K)" class="Default">
+    <net code="13" name="Net-(D2-K)" class="P1P2">
       <node ref="C3" pin="1" pintype="passive"/>
       <node ref="C4" pin="1" pintype="passive"/>
       <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="14" name="Net-(D3-K)" class="Default">
+    <net code="14" name="Net-(D3-K)" class="P1P2">
       <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D5" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="R1" pin="1" pintype="passive"/>
     </net>
-    <net code="15" name="Net-(D6-A1)" class="Default">
+    <net code="15" name="Net-(D6-A1)" class="P1P2">
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C2" pin="2" pintype="passive"/>
       <node ref="D6" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="R2" pin="1" pintype="passive"/>
     </net>
-    <net code="16" name="Net-(D7-A1)" class="Default">
+    <net code="16" name="Net-(D7-A1)" class="P1P2">
       <node ref="C3" pin="2" pintype="passive"/>
       <node ref="C4" pin="2" pintype="passive"/>
       <node ref="D7" pin="1" pinfunction="A1_1" pintype="passive"/>
@@ -2883,12 +2883,12 @@
       <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="23" pinfunction="IO9_23" pintype="bidirectional"/>
     </net>
-    <net code="22" name="Net-(U2-AIO)" class="Default">
+    <net code="22" name="Net-(U2-AIO)" class="P1P2">
       <node ref="R13" pin="1" pintype="passive"/>
       <node ref="R2" pin="2" pintype="passive"/>
       <node ref="U2" pin="11" pinfunction="AIO_11" pintype="bidirectional"/>
     </net>
-    <net code="23" name="Net-(U2-BIO)" class="Default">
+    <net code="23" name="Net-(U2-BIO)" class="P1P2">
       <node ref="R13" pin="2" pintype="passive"/>
       <node ref="R3" pin="2" pintype="passive"/>
       <node ref="R9" pin="2" pintype="passive"/>
@@ -2911,7 +2911,7 @@
       <node ref="C6" pin="2" pintype="passive"/>
       <node ref="U2" pin="5" pinfunction="HNA_5" pintype="passive"/>
     </net>
-    <net code="28" name="Net-(U2-HP)" class="Default">
+    <net code="28" name="Net-(U2-HP)" class="P1P2">
       <node ref="R1" pin="2" pintype="passive"/>
       <node ref="U2" pin="10" pinfunction="HP_10" pintype="power_in"/>
     </net>
@@ -2924,7 +2924,7 @@
       <node ref="R5" pin="1" pintype="passive"/>
       <node ref="U2" pin="23" pinfunction="SRA_23" pintype="input"/>
     </net>
-    <net code="31" name="Net-(U2-TERM)" class="Default">
+    <net code="31" name="Net-(U2-TERM)" class="P1P2">
       <node ref="R9" pin="1" pintype="passive"/>
       <node ref="U2" pin="12" pinfunction="TERM_12" pintype="passive"/>
     </net>
