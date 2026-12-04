@@ -15,15 +15,18 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/'hardware/altherma'
 POWER_NETS = ['+3V3_BUCK', '+3V3', 'HBS_VRAW', 'HBS_VCC']
 POWER_TRACK_WIDTH = .635  # 25 mil main supply routing
+P1P2_INPUT_NETS = ['P1', 'P2', 'BUS_POS', 'BUS_NEG', 'HBS_HP',
+                   'HBS_AC_A', 'HBS_AC_B', 'HBS_AIO', 'HBS_BIO', 'HBS_TERM']
 
 
 def sync_dsn_netclasses(path,aliases=None):
-    """Carry project supply widths into standalone pcbnew's routing export."""
+    """Carry project supply/input widths into standalone pcbnew's routing export."""
     import copy
     import re
     from sexpr import Atom, parse, dump, child
     aliases=aliases or {}
     power_nets=[aliases.get(name,name) for name in POWER_NETS]
+    input_nets=[aliases.get(name,name) for name in P1P2_INPUT_NETS]
     source=path.read_text().replace('(clearance 200)', '(clearance 150)')
     # KiCad may export explicit classes after a board has been saved by the
     # GUI/DRC; a fresh standalone board can put everything in kicad_default.
@@ -38,7 +41,8 @@ def sync_dsn_netclasses(path,aliases=None):
                 if depth==0:
                     end=start+token.end();break
         spans.append((start,end,parse(source[start:end])))
-    groups=[('Power',power_nets,round(POWER_TRACK_WIDTH*1000),150)]
+    groups=[('Power',power_nets,round(POWER_TRACK_WIDTH*1000),150),
+            ('P1P2',input_nets,round(POWER_TRACK_WIDTH*1000),150)]
     assigned={n for _,names,_,_ in groups for n in names}
     original=next(n for _,_,n in spans if n[1]=='kicad_default')
     members={n for _,_,c in spans for n in c[2:] if not isinstance(n,list)}
@@ -219,6 +223,13 @@ def main():
     patterns=project['net_settings'].setdefault('netclass_patterns',[])
     patterns[:]=[p for p in patterns if p.get('netclass')!='Power']
     patterns.extend({'netclass':'Power','pattern':aliases.get(name,name)} for name in POWER_NETS)
+    inputs=next((c for c in classes if c['name']=='P1P2'),None)
+    if inputs is None:
+        inputs=copy.deepcopy(classes[0]);inputs['name']='P1P2';classes.append(inputs)
+    inputs.update(clearance=.15,track_width=POWER_TRACK_WIDTH,
+                  via_diameter=.6,via_drill=.3,priority=0)
+    patterns[:]=[p for p in patterns if p.get('netclass')!='P1P2']
+    patterns.extend({'netclass':'P1P2','pattern':aliases.get(name,name)} for name in P1P2_INPUT_NETS)
     project['schematic']['top_level_sheets']=[{'filename':'altherma.kicad_sch','name':'altherma','uuid':root_uuid}]
     from sexpr import parse, children, child, prop
     sheets=children(parse((OUT/'altherma.kicad_sch').read_text()), 'sheet')

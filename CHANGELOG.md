@@ -6,6 +6,21 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Widen the P1/P2 connector, bridge, TVS and AC-coupling input network to
+  25 mil (0.635 mm), with 10 mil (0.254 mm) U2 approaches where component
+  clearances limit width. Cover J1, D1–D7, C1–C4 and R1/R2/R3/R9/R13.
+- Adjust the two bridge-output corridors and U2 fan-in paths without moving
+  components. Remove the redundant outward U2 pin 9 ground branch, widen
+  its existing direct connection to the exposed pad to 10 mil, and move
+  the adjacent ground-stitching via clear of the wider input route.
+- Add a P1P2 netclass and matching generator/routing-export defaults for
+  all ten input nets; retain the schematic's existing automatic net names.
+- Verify all input pin groups through routes at least 10 mil wide, with
+  67 segments at 25 mil and 17 segments at 10 mil. ERC, DRC, schematic parity
+  and the 3 mm X10A negative control pass. Preserve footprint identities,
+  placements, both ground-zone boundaries and all unrelated routing; refresh
+  the routing export, reports and PCB previews.
+
 - Widen HBS_VCC routing through C9/C10 and R6 to 25 mil (0.635 mm), keeping
   a short 10 mil (0.254 mm) escape from U2 pin 17 for fine-pitch clearance.
   Add HBS_VCC to the Power netclass and routing export; preserve all component

@@ -57,6 +57,10 @@ before JP1, with a separate quiet connection. Preserve module ground stitching,
 solid local decoupling returns and the antenna/isolation exclusions. Keep
 U3 pin 4 and C11 ground solidly connected, with a broad local return and
 nearby ground vias. HBS_VRAW uses paired 0.6 mm / 0.3 mm transition vias.
+The P1/P2 connector, bridge, TVS and AC-coupling input network uses the
+`P1P2` netclass with 25 mil main routing and 10 mil U2 approaches where
+fine-pitch pads or passive-component clearances limit width. Keep U2 pin 9
+connected directly inward to its exposed ground pad.
 
 ### Logo maintenance
 

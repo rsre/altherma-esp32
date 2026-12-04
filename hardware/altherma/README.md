@@ -74,6 +74,12 @@ before JP1. Twelve ground-stitching vias surround the module's ground lands,
 with local ground vias for C22/C23 and solid ground connections for C22/C23/C24.
 See [Espressif's power-layout guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html#power-supply).
 
+The P1/P2 connector input network uses 25 mil traces through J1, the D1–D4
+bridge, D5–D7 protection, C1–C4 AC coupling and the R1/R2/R3/R9/R13 branches.
+U2 approaches use 10 mil traces where fine-pitch pads and adjacent passives
+limit clearance. The `P1P2` netclass supplies 25 mil routing defaults for
+these nets. U2 pin 9 connects directly inward to its exposed ground pad.
+
 Firmware installation uses J3 UART with 3.3 V logic. Connect adapter GND to
 pin 1, adapter RX to pin 2 (ESP TX), and adapter TX to pin 3 (ESP RX). Pin 4 is
 a 3.3 V reference; leave the adapter's power output disconnected. Power the
