@@ -79,6 +79,7 @@ bridge, D5–D7 protection, C1–C4 AC coupling and the R1/R2/R3/R9/R13 branches
 U2 approaches use 10 mil traces where fine-pitch pads and adjacent passives
 limit clearance. The `P1P2` netclass supplies 25 mil routing defaults for
 these nets. U2 pin 9 connects directly inward to its exposed ground pad.
+The rectifier-return branch from D5 pin 2 toward U2 pin 8 uses 10 mil traces.
 
 Firmware installation uses J3 UART with 3.3 V logic. Connect adapter GND to
 pin 1, adapter RX to pin 2 (ESP TX), and adapter TX to pin 3 (ESP RX). Pin 4 is

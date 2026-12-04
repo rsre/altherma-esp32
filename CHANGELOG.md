@@ -6,6 +6,13 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Include the latest manual PCB save: narrow the two rectifier-return
+  segments from D5 pin 2 toward U2 pin 8 from 25 mil to 10 mil and retain
+  the updated footprint field IDs. Update the current routing note and
+  refresh the filled board, routing export, previews and electrical reports.
+  ERC, DRC and schematic parity pass with zero findings; connectivity and
+  the 3 mm X10A negative control pass.
+
 - Widen the P1/P2 connector, bridge, TVS and AC-coupling input network to
   25 mil (0.635 mm), with 10 mil (0.254 mm) U2 approaches where component
   clearances limit width. Cover J1, D1–D7, C1–C4 and R1/R2/R3/R9/R13.
