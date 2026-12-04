@@ -6,6 +6,14 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-04
 
+- Refine the manual buck layout: straighten the 25 mil +3V3_BUCK trace
+  around C12, reshape the SW copper zone, add a short C12-to-SW trace,
+  adjust the local GND-zone boundary and move one ground via 0.1016 mm.
+  Preserve component positions and the saved pad/teardrop settings; retain
+  the project's 0.9 × 0.95 mm undrilled pad-edit defaults. Refresh existing
+  fills, the routing export and PCB previews. DRC and schematic parity pass
+  with zero findings and zero unrouted connections.
+
 - Extend the buck's local front-layer GND zone 0.254 mm to the right and
   refresh its fill plus the surrounding ground plane. Preserve all component
   placements, pads, tracks and vias; update PCB review exports. DRC and
