@@ -76,13 +76,13 @@
       (place R15 146683.1 -57073.8 front 180 (PN "10k 1%"))
     )
     (component Altherma:R1206
-      (place R9 121697 -67589.4 front 90 (PN "82R 1%"))
+      (place R9 121767.6 -67589.4 front 90 (PN "82R 1%"))
       (place R13 116972.6 -66802 front 90 (PN "1k 1%"))
       (place R2 116972.6 -71628 front 90 (PN "4.7R 1% 0.5W anti-surge"))
     )
     (component Altherma:C0805
       (place C19 110454.4 -52578 front 0 (PN "100nF 50V X7R"))
-      (place C2 109440.2 -59999.8 front 0 (PN "2.2uF 50V X7R"))
+      (place C2 109336.8 -59918.6 front 0 (PN "2.2uF 50V X7R"))
       (place C5 120249.2 -72950.7 front 0 (PN "1uF 50V X7R"))
       (place C1 107899.2 -76911.2 front 0 (PN "2.2uF 50V X7R"))
       (place C15 139202.2 -58877.2 front 0 (PN "100nF 50V X7R"))
@@ -103,8 +103,8 @@
       (place U2 125301.8 -67487 front -90 (PN "CA-IF42088"))
     )
     (component Altherma:R1206::1
-      (place R1 119334.8 -67589.4 front -90 (PN "1R 1% 0.75W pulse-rated"))
-      (place R3 119320.8 -62971.6 front -90 (PN "4.7R 1% 0.5W anti-surge"))
+      (place R1 119430.8 -67589.4 front -90 (PN "1R 1% 0.75W pulse-rated"))
+      (place R3 119430.8 -62951.9 front -90 (PN "4.7R 1% 0.5W anti-surge"))
     )
     (component Altherma:R0805::1
       (place R5 130455.4 -68199 front 0 (PN "62k 1%"))
@@ -125,10 +125,10 @@
     (component Altherma:SMA
       (place D2 107523.8 -66548 front 0 (PN SS14))
       (place D1 107523.8 -70358 front 0 (PN SS14))
-      (place D7 114698 -61041.2 front 0 (PN SMAJ5.0A))
+      (place D7 114757.2 -61036.2 front 0 (PN SMAJ5.0A))
     )
     (component Altherma:SMB
-      (place D5 113492.8 -66548 front -90 (PN SMBJ24A))
+      (place D5 113436.4 -66598.8 front -90 (PN SMBJ24A))
     )
     (component Altherma:ESP32_C6_MINI_1
       (place U1 129900 -51800 front 0 (PN "ESP32-C6-MINI-1-H8"))

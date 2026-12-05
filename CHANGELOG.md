@@ -6,6 +6,17 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-05
 
+- Save manual C2, D5, D7, R1, R3 and R9 placement adjustments; retain
+  tracks, vias, board outline and component identities. Refill existing
+  zones on the checked copy and refresh the routing export, PCB previews
+  and DRC report without changing placement or routing.
+- Schematic parity passes with no unrouted connections or DRC warnings.
+  Two clearance errors remain between R1 pad 2 (HP) and AIO traces:
+  0.0944 mm and 0.1343 mm against the required 0.1500 mm. The unchanged
+  schematic retains passing ERC and hardware-connectivity results.
+  The existing e85941b Gerber package does not include these placement
+  edits and requires regeneration for this layout.
+
 - Keep only the current e85941b JLCPCB export; remove the superseded
   7e8e0fd-working-8e492d8b review package. Add agent instructions to keep
   a single current export on future regenerations, preserving its source
