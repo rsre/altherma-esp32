@@ -116,7 +116,7 @@ def rect_footprint(name, pads, outline, description, drill=1.0):
 def setup_libraries():
     for name, source in {
         'R': 'Device:R', 'C': 'Device:C', 'CP': 'Device:C_Polarized',
-        'D': 'Device:D_Schottky', 'TVS': 'Device:D_TVS', 'L': 'Device:L',
+        'D': 'Device:D_Schottky', 'TVS': 'Device:D_Zener', 'L': 'Device:L',
         'AP63203': 'Regulator_Switching:AP63203WU',
         'ISO6721': 'Isolator:ISO6721BD',
         'J2': 'Connector_Generic:Conn_01x02',
@@ -128,6 +128,10 @@ def setup_libraries():
         'SolderJumper_2_Bridged': 'Jumper:SolderJumper_2_Bridged',
     }.items():
         standard(name, source)
+    # Unidirectional TVS parts use the Zener outline: pad 1 cathode, pad 2 anode.
+    prop(symbols['TVS'], 'Value')[2] = 'D_TVS_Unidirectional'
+    prop(symbols['TVS'], 'Description')[2] = 'Unidirectional transient-voltage-suppression diode'
+    prop(symbols['TVS'], 'ki_keywords')[2] = 'diode TVS unidirectional'
     from schematic_power import ground_definitions
     symbols.update(ground_definitions(symbols['GND']))
     for name, source in {

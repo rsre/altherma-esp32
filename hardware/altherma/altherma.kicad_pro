@@ -612,11 +612,11 @@
       },
       {
         "netclass": "P1P2",
-        "pattern": "Net-(D6-A1)"
+        "pattern": "Net-(D6-K)"
       },
       {
         "netclass": "P1P2",
-        "pattern": "Net-(D7-A1)"
+        "pattern": "Net-(D7-K)"
       },
       {
         "netclass": "P1P2",

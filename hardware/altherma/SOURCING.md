@@ -160,6 +160,11 @@ as described in Chipanalog section 11.1.
 C8 is 22 µF / 25 V in 1210, providing capacitance margin for absorbing
 residual surge current at VCC.
 
+D5–D7 are unidirectional TVS parts. Their schematic symbols and PCB pad
+functions identify pin 1 as cathode (K) and pin 2 as anode (A).
+D5's cathode connects to BUS_POS and its anode to BUS_NEG; D6/D7 cathodes
+connect to the AC-coupling protection nodes and their anodes to GND.
+
 Coupling-capacitor effective capacitance at bus bias, buck stability and thermal behavior remain bench release checks.
 
 ## Parts outside the fitted PCB BOM

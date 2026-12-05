@@ -27,7 +27,8 @@ Review reports are validation snapshots. Each fabrication export records its
 own source hash and DRC report; use that report to assess its files. The
 current checks report zero ERC/DRC errors and zero unrouted connections.
 ERC reports 54 warnings, including 50 footprint-filter mismatches; schematic
-parity reports those 50 filter warnings and no errors. No check categories are
+parity reports those 50 filter warnings and no errors. PCB DRC also reports
+one dangling-via warning. No check categories are
 ignored. Hardware connectivity is checked separately.
 H1–H4 are board-only mechanical holes, excluded from the BOM and placement
 files. The custom antenna clearance requires RF validation;

@@ -1338,7 +1338,7 @@
     (net "Net-(U1-IO8)"
       (pins R18-1 U1-22)
     )
-    (net "Net-(D7-A1)"
+    (net "Net-(D7-K)"
       (pins R3-1 C2-2 D7-1)
     )
     (net "Net-(D2-K)"
@@ -1422,7 +1422,7 @@
     (net +3V3_BUCK
       (pins JP1-1 L1-2 C11-1 U3-1 C12-1)
     )
-    (net "Net-(D6-A1)"
+    (net "Net-(D6-K)"
       (pins C1-2 D6-1 R2-1)
     )
     (net "unconnected-(J2-Pin_4-Pad4)"
@@ -1440,7 +1440,7 @@
   (rule
     (width 635)
     (clearance 150)))
-    (class "P1P2" "Net-(D1-K)" "Net-(D2-K)" "Net-(D3-K)" "Net-(D1-A)" "Net-(U2-HP)" "Net-(D6-A1)" "Net-(D7-A1)" "Net-(U2-AIO)" "Net-(U2-BIO)" "Net-(U2-TERM)"
+    (class "P1P2" "Net-(D1-K)" "Net-(D2-K)" "Net-(D3-K)" "Net-(D1-A)" "Net-(U2-HP)" "Net-(D6-K)" "Net-(D7-K)" "Net-(U2-AIO)" "Net-(U2-BIO)" "Net-(U2-TERM)"
   (circuit
     (use_via "Via[0-1]_600:300_um"))
   (rule
@@ -1708,10 +1708,10 @@
     (wire (path F.Cu 200  133094 -56705.9  133100 -56700)(net "Net-(U1-IO8)")(type route))
     (wire (path F.Cu 200  133100 -59049.1  133069 -59080.4)(net "Net-(U1-IO8)")(type route))
     (wire (path F.Cu 200  133094 -58623.2  133094 -56705.9)(net "Net-(U1-IO8)")(type route))
-    (wire (path F.Cu 635  110390 -59999.8  111657 -59999.8  112698 -61041.2)(net "Net-(D7-A1)")(type route))
-    (wire (path F.Cu 635  114070 -62412.8  118417 -62412.8)(net "Net-(D7-A1)")(type route))
-    (wire (path F.Cu 635  112698 -61041.2  114070 -62412.8)(net "Net-(D7-A1)")(type route))
-    (wire (path F.Cu 635  118417 -62412.8  119321 -61509.1)(net "Net-(D7-A1)")(type route))
+    (wire (path F.Cu 635  110390 -59999.8  111657 -59999.8  112698 -61041.2)(net "Net-(D7-K)")(type route))
+    (wire (path F.Cu 635  114070 -62412.8  118417 -62412.8)(net "Net-(D7-K)")(type route))
+    (wire (path F.Cu 635  112698 -61041.2  114070 -62412.8)(net "Net-(D7-K)")(type route))
+    (wire (path F.Cu 635  118417 -62412.8  119321 -61509.1)(net "Net-(D7-K)")(type route))
     (wire (path F.Cu 635  106697 -59999.8  108490 -59999.8)(net "Net-(D2-K)")(type route))
     (wire (path F.Cu 635  105524 -61173  106697 -59999.8)(net "Net-(D2-K)")(type route))
     (wire (path F.Cu 635  100874 -67076  102932 -67076  103460 -66548  105524 -66548)(net "Net-(D2-K)")(type route))
@@ -1743,12 +1743,12 @@
     (wire (path B.Cu 200  117008 -54076.6  117008 -57505.6)(net +3V3_BUCK)(type route))
     (wire (path B.Cu 200  108473 -58547  106898 -56972.2)(net +3V3_BUCK)(type route))
     (wire (path B.Cu 200  106898 -49885.6  107838 -48945.8)(net +3V3_BUCK)(type route))
-    (wire (path F.Cu 635  115844 -73090.5  116973 -73090.5)(net "Net-(D6-A1)")(type route))
-    (wire (path F.Cu 635  114668 -71914  115844 -73090.5)(net "Net-(D6-A1)")(type route))
-    (wire (path F.Cu 635  111588 -72440.8  112115 -71914)(net "Net-(D6-A1)")(type route))
-    (wire (path F.Cu 635  108849 -76911.2  110191 -76911.2  111588 -75514.2  111588 -72440.8)(net "Net-(D6-A1)")(type route))
-    (wire (path F.Cu 635  113366 -71914  114668 -71914)(net "Net-(D6-A1)")(type route))
-    (wire (path F.Cu 635  112115 -71914  113366 -71914)(net "Net-(D6-A1)")(type route))
+    (wire (path F.Cu 635  115844 -73090.5  116973 -73090.5)(net "Net-(D6-K)")(type route))
+    (wire (path F.Cu 635  114668 -71914  115844 -73090.5)(net "Net-(D6-K)")(type route))
+    (wire (path F.Cu 635  111588 -72440.8  112115 -71914)(net "Net-(D6-K)")(type route))
+    (wire (path F.Cu 635  108849 -76911.2  110191 -76911.2  111588 -75514.2  111588 -72440.8)(net "Net-(D6-K)")(type route))
+    (wire (path F.Cu 635  113366 -71914  114668 -71914)(net "Net-(D6-K)")(type route))
+    (wire (path F.Cu 635  112115 -71914  113366 -71914)(net "Net-(D6-K)")(type route))
     (via "Via[0-1]_600:300_um"  132944 -61417.2 (net +3V3)(type route))
     (via "Via[0-1]_600:300_um"  131191 -61417.2 (net +3V3)(type route))
     (via "Via[0-1]_600:300_um"  120792 -57978 (net +3V3)(type route))

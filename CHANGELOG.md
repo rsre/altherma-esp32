@@ -8,6 +8,25 @@ belong in the READMEs, sourcing notes and design files.
 
 ### 2026-12-05
 
+- Save manual PCB edits removing 424 stitching vias (28 vias remain),
+  rerouting the bottom-layer HBS_VRAW feed and adding the bottom-layer
+  input-network copper-pour exclusion. Retain the component placements.
+  Fresh DRC reports zero errors and unrouted connections, one dangling-via
+  warning and 50 footprint-filter parity warnings. The current fabrication
+  package predates these layout edits and requires regeneration for this PCB.
+- Add docs/lcsc/CA-IF42088_English.pdf as a local datasheet reference.
+- Use unidirectional TVS graphics and K/A pin names for D5 SMBJ24A and
+  D6/D7 SMAJ5.0A. Keep the local TVS symbol identity, pin 1 cathode,
+  pin 2 anode, component/pin UUIDs, positions and all wiring unchanged.
+  Update the local library, schematic cache and generator source together.
+- Synchronize automatic net names Net-(D6-A1) -> Net-(D6-K) and
+  Net-(D7-A1) -> Net-(D7-K) in PCB metadata, netclass assignments,
+  XML netlist and the routing export. Preserve physical connectivity,
+  placement, tracks, vias and copper geometry for the symbol correction.
+- Refresh the schematic PDF and ERC/DRC snapshots. Verify unchanged complete
+  pin groups and generator/library/cache agreement, zero ERC/DRC errors and
+  zero unrouted connections. The 54 ERC and 50 footprint-filter parity
+  warnings remain visible, with no ignored checks.
 - Enable all nine formerly ignored ERC/DRC check categories as warnings, with
   no ERC or DRC exclusions. Fresh checks report zero errors and zero unrouted
   connections, 54 ERC warnings (50 footprint filters, three four-way junctions,
