@@ -6,6 +6,22 @@ belong in the READMEs, sourcing notes and design files.
 
 ## 2026-12-05
 
+- Generate the JLCPCB Gerber/Excellon package from commit b525863,
+  including its via stitching, with input PCB SHA-256
+  c182028f9da8d4dc79fde31bc9b38db8e9246ad30855992942f67cc58219b3ea.
+  Keep only hardware/altherma/fabrication/jlcpcb/b525863/, replacing
+  the e85941b export, and update the package link and current DRC report.
+- Include nine Gerber layers, separate PTH/NPTH drills and Gerber job
+  metadata in a flat 12-file ZIP, with source/output hashes, settings,
+  drill report and DRC outside the archive. Refill existing zones on a
+  temporary copy; preserve repository schematic, PCB placement and routing.
+- Verify zero DRC errors, warnings, unrouted connections or parity findings.
+  Match all 466 plated and four non-plated hole locations/diameters to the
+  board; check Gerber headers, layer functions, archive CRC and member
+  hashes. KiCad normalizes a zero-radius keepout fillet in the temporary
+  plot copy; loaded keepout geometry and settings remain equivalent.
+  No external CAM or visual Gerber validation is claimed.
+
 - Save manual C2, D5, D7, R1, R3 and R9 placement adjustments; retain
   tracks, vias, board outline and component identities. Refill existing
   zones on the checked copy and refresh the routing export, PCB previews

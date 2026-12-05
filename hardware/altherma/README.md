@@ -19,20 +19,17 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
   P1/P2 protection connectivity and a deliberately failing
   X10A (1.0 mm) clearance control.
 - PCB SVG/PNG previews in `review/` show the current component placement.
-- [JLCPCB fabrication package](fabrication/jlcpcb/e85941b/README.md): Gerber ZIP, separate PTH/NPTH drills, source hashes and passing DRC/parity report.
+- [JLCPCB fabrication package](fabrication/jlcpcb/b525863/README.md): Gerber ZIP, separate PTH/NPTH drills, source hashes and passing DRC/parity report.
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints. The RS logo uses a 6 mm nominal height.
 - `design.json`: input to the board placement script.
 
-The PCB has two clearance errors between R1 pad 2 and the AIO traces,
-with no DRC warnings or unrouted connections.
 Review reports are validation snapshots. Each fabrication export records its
 own source hash and DRC report; use that report to assess its files. The
 checked design passes ERC, hardware connectivity and schematic parity.
 H1–H4 are board-only mechanical holes, excluded from the BOM and placement
 files. The custom antenna clearance requires RF validation;
 see the [module layout notes](../../docs/esp32-c6/esp32-c6-mini-1.md#pcb-and-validation-limits).
-See [review/drc.json](review/drc.json) and the fabrication snapshot notes. The linked
-Gerber package does not match the current PCB; regenerate it before ordering.
+See [review/drc.json](review/drc.json) and the fabrication package notes.
 
 ## Circuit
 

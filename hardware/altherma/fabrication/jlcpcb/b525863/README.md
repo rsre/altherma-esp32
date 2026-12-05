@@ -1,7 +1,7 @@
 # JLCPCB Gerber export
 
-Source commit: `e85941b21a045f89000ac4c84c51fd0cb4fd0404`. Working-tree design changes included: False.
-Input PCB SHA-256: `f506a8a04be028b5dd42738d38f707e4c98223cb51a71c718435e6899d3657b9`.
+Source commit: `b525863fcec7896a040d4dd841d5e8ac7771ed46`. Working-tree design changes included: False.
+Input PCB SHA-256: `c182028f9da8d4dc79fde31bc9b38db8e9246ad30855992942f67cc58219b3ea`.
 Existing copper zones are refilled on a temporary copy. Repository schematic,
 PCB geometry, routing, outline and existing zone fills are unchanged.
 
@@ -10,7 +10,7 @@ zero warnings and zero unrouted connections**. See `drc.json`.
 
 ## Package
 
-[altherma-jlcpcb-e85941b.zip](altherma-jlcpcb-e85941b.zip) contains twelve files at the archive root:
+[altherma-jlcpcb-b525863.zip](altherma-jlcpcb-b525863.zip) contains twelve files at the archive root:
 
 - Front/back copper, solder mask, silkscreen and solder paste: eight Gerbers.
 - Board outline: `altherma-Edge_Cuts.gm1`.
@@ -31,7 +31,7 @@ are included for stencil use. These settings follow
 [JLCPCB's KiCad export guide](https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9).
 
 All nine Gerber layer functions/headers and archive contents are checked.
-The 57 plated and 4 non-plated drill locations and diameters
+The 466 plated and 4 non-plated drill locations and diameters
 match the board within Excellon's coordinate precision. Board geometry is
 unchanged by export. No external CAM or visual Gerber review is claimed.
 Inspect the archive in a Gerber viewer before ordering.
