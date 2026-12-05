@@ -19364,14 +19364,6 @@
 		(uuid "1b857a67-b897-451f-a570-35a56b60e313")
 	)
 	(via
-		(at 125.3018 67.487)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "1bbb92eb-4e13-46f4-bf79-dd3d1c14dc40")
-	)
-	(via
 		(at 99 61)
 		(size 0.6)
 		(drill 0.3)
@@ -27413,7 +27405,6 @@
 		(fill
 			(thermal_gap 0.5)
 			(thermal_bridge_width 0.5)
-			(smoothing fillet)
 			(island_removal_mode 0)
 		)
 		(polygon

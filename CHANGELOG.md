@@ -4,6 +4,29 @@ Significant project changes, newest first. Dated entries summarize Git history;
 commit IDs identify the detailed changes. Current operation and circuit details
 belong in the READMEs, sourcing notes and design files.
 
+## Unreleased
+
+### 2026-12-05
+
+- Enable all nine formerly ignored ERC/DRC check categories as warnings, with
+  no ERC or DRC exclusions. Fresh checks report zero errors and zero unrouted
+  connections, 54 ERC warnings (50 footprint filters, three four-way junctions,
+  one single global label), and 50 schematic-parity footprint-filter warnings.
+  Refresh the current ERC/DRC snapshots without suppressing these findings.
+- Record the removal of the 0.6 mm / 0.3 mm GND via at U2's exposed-pad center
+  (125.3018, 67.4870 mm). The PCB has no drill in this soldering surface;
+  remaining ground connectivity passes DRC. The saved PCB also omits a
+  zero-radius keepout fillet setting; placement and routing are retained.
+- Replace the b525863 fabrication export with
+  hardware/altherma/fabrication/jlcpcb/1ff427d-working-2ef054d6/, generated
+  from the current working tree based on 1ff427d. Input PCB SHA-256 is
+  2ef054d6d91e920affc47bb74435b38363aa4e92f942005d68dd9158f029dc7c.
+  Preserve source/project hashes and full warning reports in the package.
+- Verify all 465 plated holes (452 vias and 13 component holes), four NPTH
+  holes, absent QFN center drill, Gerber layer headers, ZIP CRC and member
+  hashes. Refill only a temporary copy; the resulting plot PCB is byte-identical
+  to the input PCB. No external CAM acceptance is claimed.
+
 ## 2026-12-05
 
 - Generate the JLCPCB Gerber/Excellon package from commit b525863,
