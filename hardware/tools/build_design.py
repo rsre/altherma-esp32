@@ -117,7 +117,7 @@ def setup_libraries():
     for name, source in {
         'R': 'Device:R', 'C': 'Device:C', 'CP': 'Device:C_Polarized',
         'D': 'Device:D_Schottky', 'TVS': 'Device:D_Zener', 'L': 'Device:L',
-        'AP63203': 'Regulator_Switching:AP63203WU',
+        'LMR51420': 'Regulator_Switching:AP63203WU',
         'ISO6721': 'Isolator:ISO6721BD',
         'J2': 'Connector_Generic:Conn_01x02',
         'J4': 'Connector_Generic:Conn_02x02_Odd_Even', 'J5': 'Connector_Generic:Conn_01x05',
@@ -128,6 +128,8 @@ def setup_libraries():
         'SolderJumper_2_Bridged': 'Jumper:SolderJumper_2_Bridged',
     }.items():
         standard(name, source)
+    from buck_converter import regulator_symbol, regulator_footprint, inductor_footprint
+    symbols['LMR51420'] = regulator_symbol(symbols['LMR51420'])
     # Unidirectional TVS parts use the Zener outline: pad 1 cathode, pad 2 anode.
     prop(symbols['TVS'], 'Value')[2] = 'D_TVS_Unidirectional'
     prop(symbols['TVS'], 'Description')[2] = 'Unidirectional transient-voltage-suppression diode'
@@ -142,6 +144,7 @@ def setup_libraries():
         'SOIC16W': 'Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm',
         'SW_TS5215A': 'Button_Switch_SMD:SW_SPST_TL3342',
         'R0805': 'Resistor_SMD:R_0805_2012Metric',
+        'R0603': 'Resistor_SMD:R_0603_1608Metric',
         'R1206': 'Resistor_SMD:R_1206_3216Metric',
         'C0603': 'Capacitor_SMD:C_0603_1608Metric',
         'C0805': 'Capacitor_SMD:C_0805_2012Metric',
@@ -153,7 +156,6 @@ def setup_libraries():
         'TSOT26': 'Package_TO_SOT_SMD:TSOT-23-6',
         'TSSOP16': 'Package_SO:TSSOP-16_4.4x5mm_P0.65mm',
         'SOIC8': 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
-        'L_MNR4030': 'Inductor_SMD:L_Bourns-SRN6028',
         'CA_IF42088_QFN24': 'Package_DFN_QFN:TQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm',
         'JST_EH_2': 'Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical',
         'JST_EH_5': 'Connector_JST:JST_EH_B5B-EH-A_1x05_P2.50mm_Vertical',
@@ -164,6 +166,8 @@ def setup_libraries():
     }.items():
         copy_footprint(name, source)
 
+    footprints['TI_DDC_6'] = regulator_footprint(footprints['TSOT26'])
+    footprints['L_HCTC4030'] = inductor_footprint()
     # Edge-mounted MINI-1: antenna overhangs the carrier's upper edge.
     # Project antenna exclusion and right courtyard boundary; RF validation
     # is required for these custom margins. Clip off-board silkscreen only.
@@ -372,15 +376,16 @@ def make_circuit():
         p.add(ref,symbol,value,fp,{'1':a,'2':b},sx_,sy,bx,by)
     p.add('R14','R','33k 1%','R0805',{'1':'GND','2':'HBS_DTA'},233.68,139.7,100,112)
     p.note('BUS POWER — buck from VRAW; CA-IF42088 VCC powers the transceiver only',20,196,1.5)
-    p.add('U3','AP63203','AP63203WU-7','TSOT26',
-          {'1':'+3V3_BUCK','2':'HBS_VRAW','3':'HBS_VRAW','4':'GND','5':'BUCK_SW','6':'BUCK_BST'},68.58,224.79,97,126)
+    p.add('U3','LMR51420','LMR51420YDDCR','TI_DDC_6',
+          {'1':'GND','2':'BUCK_SW','3':'HBS_VRAW','4':'BUCK_FB','5':'HBS_VRAW','6':'BUCK_BST'},68.58,224.79,97,126)
+    p.add('R20','R','100k 1%','R0603',{'1':'+3V3_BUCK','2':'BUCK_FB'},330.2,250.19,120,126)
+    p.add('R21','R','22.1k 1%','R0603',{'1':'BUCK_FB','2':'GND'},345.44,250.19,124,126)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
         ('C9','C','10uF 50V X7R','C1210','HBS_VRAW','GND',119.38,224.79,92,124),
-        ('C19','C','100nF 50V X7R','C0805','HBS_VRAW','GND',144.78,224.79,98,126),
+        ('C18','C','100nF 50V X7R','C0805','HBS_VRAW','GND',144.78,224.79,98,126),
         ('C10','C','100nF 50V X7R','C0603','BUCK_BST','BUCK_SW',160.02,224.79,97,122),
-        ('L1','L','3.9uH MNR4030T3R9MT','L_MNR4030','BUCK_SW','+3V3_BUCK',200.66,224.79,103,126),
+        ('L1','L','3.3uH HCTC-4030-3R3-M','L_HCTC4030','BUCK_SW','+3V3_BUCK',200.66,224.79,103,126),
         ('C11','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',241.3,224.79,104,132),
-        ('C12','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',281.94,224.79,109,132),
     ]: p.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
     p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nGPIO0 drives U2 RST directly: LOW enables TX; HIGH or high-impedance disables TX through R11.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)
@@ -393,9 +398,9 @@ def make_circuit():
           {'1':'X10A_5V','2':'DAIKIN_RX','3':'DAIKIN_TX','4':'X10A_GND',
            '5':'GND','6':'X10A_RX','7':'X10A_TX','8':'+3V3'},152.4,152.4,89,76)
     for ref,sym,val,fp,a,b,sx_,sy,bx,by in [
-        ('C13','C','10uF 16V','C0805','X10A_5V','X10A_GND',40.64,203.2,68,62),
-        ('C14','C','100nF 16V','C0805','X10A_5V','X10A_GND',91.44,203.2,83,76),
-        ('C15','C','100nF 16V','C0805','+3V3','GND',193.04,203.2,95,76),
+        ('C12','C','10uF 16V','C0805','X10A_5V','X10A_GND',40.64,203.2,68,62),
+        ('C13','C','100nF 16V','C0805','X10A_5V','X10A_GND',91.44,203.2,83,76),
+        ('C14','C','100nF 16V','C0805','+3V3','GND',193.04,203.2,95,76),
         ('R15','R','10k 1%','R0805','X10A_5V','DAIKIN_TX',243.84,203.2,78,78),
         ('R16','R','10k 1%','R0805','+3V3','X10A_TX',294.64,203.2,99,72),
     ]: x.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
@@ -415,8 +420,8 @@ def make_circuit():
         'C7':(94,103),'C8':(94,99),'R5':(86,116),'R9':(94,106),
         'R10':(120,102),'R11':(99,73),'R12':(120,110),
         'R14':(99,114),
-        'U3':(101,126),'C9':(95,124),'C19':(98,127),'C10':(100,121),'L1':(108,126),
-        'C11':(106,133),'C12':(113,133),
+        'U3':(101,126),'C9':(95,124),'C18':(98,127),'C10':(100,121),'L1':(108,126),
+        'C11':(106,133),
     }
     for part in parts:
         if part['ref'] in placement:

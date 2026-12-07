@@ -18,10 +18,10 @@ Project history is recorded in [CHANGELOG.md](../../CHANGELOG.md).
   [Official source](https://dl.espressif.com/dl/schematics/esp32-c6-devkitm-1-schematics.pdf).
 - [Espressif hardware schematic checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/schematic-checklist.html)
   and [PCB checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html).
-- [AP63203 manufacturer datasheet, local PDF](../lcsc/AP63203.pdf): regulator pinout,
+- [LMR51420YDDCR manufacturer datasheet, local PDF](../lcsc/LMR51420.pdf): regulator pinout,
   output filter, soft start and thermal requirements.
 The controller supply, reset and boot circuitry follow Espressif's references,
-adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
+adapted for P1/P2 power and UART0 firmware installation. U3 LMR51420YDDCR supplies
 3.3 V directly from VRAW through JP1. See the
 [LCSC sourcing notes](../../hardware/altherma/SOURCING.md).
 
@@ -54,10 +54,10 @@ adapted for P1/P2 power and UART0 firmware installation. U3 AP63203 supplies
 
 ## Power and programming
 
-The P1/P2-derived AP63203 buck supplies +3V3_BUCK directly. JP1 connects
-that rail to +3V3. Feedback and the two 22 µF output capacitors remain before
+The P1/P2-derived LMR51420YDDCR buck supplies +3V3_BUCK directly. JP1 connects
+that rail to +3V3. Feedback and the 22 µF output capacitor remain before
 JP1, so opening the jumper disconnects the controller without opening feedback.
-C16 (100 nF) and C17 (22 µF) provide external supply decoupling, matching
+C15 (100 nF) and C16 (22 µF) provide external supply decoupling, matching
 [Figure 9-1 of the module datasheet, page 40](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf#page=40).
 JP1 is a normally closed copper bridge: cut to disconnect power and solder
 to reconnect.
@@ -98,9 +98,9 @@ has manual placement, routing and ground-zone work in progress; review the
 current board and DRC report before fabrication.
 
 The carrier uses 25 mil main 3.3 V feeds and 10 mil power branches. Its short
-main-feed layer hop uses paired vias at each transition. Twelve ground vias
-stitch the module's ground-land region to both ground pours; C16 has
-a nearby ground via and C17 has a solid ground connection. The [hardware notes](../../hardware/altherma/README.md)
+main-feed layer hop uses paired vias at each transition. Ground vias
+stitch the module's ground-land region to both ground pours; C15 has
+a nearby ground via and C16 has a solid ground connection. The [hardware notes](../../hardware/altherma/README.md)
 describe the supply routing and regulator sense connection.
 
 GND and X10A_GND are separate domains with a 1.5 mm functional-isolation

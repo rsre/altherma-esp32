@@ -56,12 +56,14 @@ Power routing uses 25 mil (0.635 mm) main feeds on +3V3, +3V3_BUCK,
 HBS_VRAW and HBS_VCC, with 10 mil (0.254 mm) distribution/sense branches and
 short U2 fine-pitch escapes. Keep all four rails in the `Power` netclass. Prefer
 front-layer main feeds; necessary ESP32 main-feed layer transitions use paired
-1.0 mm / 0.65 mm vias with nearby ground returns. Sense U3 feedback at C11
-before JP1, with a separate quiet connection. Preserve module ground stitching,
+1.0 mm / 0.65 mm vias with nearby ground returns. Sense U3 feedback through R20 = 100 kΩ and R21 = 22.1 kΩ (both 1% 0603) at C11
+before JP1, with a separate quiet connection. U3 is LMR51420YDDCR:
+pin 1 GND, 2 SW, 3 VIN, 4 FB, 5 EN, 6 CB. L1 is a 3.3 µH
+HCTC-4030-3R3-M with manufacturer 1.8 × 4.6 mm lands on 3.2 mm centers. Preserve module ground stitching,
 solid local decoupling returns and the antenna/isolation exclusions. Keep
-U3 pin 4 and C9/C19 ground solidly connected, with a broad local return and
+U3 pin 1 and C9/C18 ground solidly connected, with a broad local return and
 nearby ground vias. HBS_VRAW uses paired 0.6 mm / 0.3 mm transition vias.
-C19 is the 100 nF / 50 V MLCC input bypass, in parallel with C9 and placed
+C18 is the 100 nF / 50 V MLCC input bypass, in parallel with C9 and placed
 between C9 and U3 beside the regulator's VIN/GND pins.
 The P1/P2 connector, bridge, TVS and AC-coupling input network uses the
 `P1P2` netclass with 25 mil main routing and 10 mil U2 approaches where
@@ -120,7 +122,7 @@ P1/P2 logic shares GND with the controller; preserve the separate X10A_GND
 domain. JP1 switches controller power without disconnecting HBS GPIOs;
 R11 provides TX disable only while +3V3 is valid. JP1 is a normally closed
 solder bridge with no purchased header or shunt. The module uses external
-C16 = 100 nF and C17 = 22 µF decoupling; C18 is the EN capacitor.
+C15 = 100 nF and C16 = 22 µF decoupling; C17 is the EN capacitor.
 `c6_routing.py` pre-routes the main regulator connections before general routing.
 
 `KICAD_SHARE` can override the installed symbol/footprint root; `KICAD_CLI`

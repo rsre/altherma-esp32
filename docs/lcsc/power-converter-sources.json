@@ -1,0 +1,51 @@
+{
+  "retrieved_at": "2026-12-06T23:07:14.690275+00:00",
+  "sources": [
+    {
+      "file": "LMR51420.pdf",
+      "manufacturer": "Texas Instruments",
+      "description": "SLUSEF6C; DDC0006A land example on PDF page 31",
+      "source_url": "https://www.ti.com/lit/ds/symlink/lmr51420.pdf",
+      "sha256": "8cc7e8bc4ef9adbaaebf47d6059a847796b004ad3cd82ce99102a0fa590693ea"
+    },
+    {
+      "file": "PSPMAA0503.pdf",
+      "manufacturer": "PROD Technology",
+      "description": "0503 package sheet, VER 3.0, 2019-10-09",
+      "source_url": "https://datasheet.lcsc.com/datasheet/pdf/fa1e594fc8b03386dbfd8dc2f7d38a5f.pdf",
+      "sha256": "d1844bc8e1946ce570438d7ca5ee59a565e0caac8d15ed5d0f10bf6405671d06",
+      "scope": "Historical source record; see CHANGELOG.md"
+    },
+    {
+      "file": "PSPMAA-Series.pdf",
+      "manufacturer": "PROD Technology",
+      "description": "0503 land pattern on PDF page 9, printed page 4/21",
+      "source_url": "https://atta.szlcsc.com/upload/public/pdf/source/20250411/CB116617A2C5E2CD42197D8BDE1F2766.pdf",
+      "sha256": "cc5b5baf99b3b1b796fb4ee027827d204f1f96e8b85d1a12ad9f3d380030c0bf",
+      "scope": "Historical source record; see CHANGELOG.md"
+    },
+    {
+      "file": "UNI-ROYAL-Chip-Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "0603 dimensions and ratings for R20/R21, pages 4-5",
+      "source_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf",
+      "sha256": "11cd644d5d8a34a6d12775afb80bf58d8fc11f0c3b700dbd0f7a59942ceaa5ef",
+      "verified_at": "2026-12-06T23:53:26.957224+00:00",
+      "lcsc_parts": [
+        "C25803",
+        "C25961"
+      ]
+    },
+    {
+      "file": "HCTC-4030.pdf",
+      "manufacturer": "Shenzhen YOUCHI Electronics Co., Ltd.",
+      "description": "HCTC-4030 V1.0, 2026-09-30; package and lands PDF p3; electrical ratings PDF p4",
+      "source_url": "https://datasheet.lcsc.com/datasheet/pdf/f3f380454244923a38550af8ef2d978d.pdf",
+      "sha256": "7dbfd8832d975b4e3a2db3f287157cc507d0ab4730d73711ed62e04c649fb449",
+      "retrieved_at": "2026-12-07T00:36:41.323773+00:00",
+      "lcsc_parts": [
+        "C56277581"
+      ]
+    }
+  ]
+}

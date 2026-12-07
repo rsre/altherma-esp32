@@ -29,7 +29,7 @@ and bus margins remain unmeasured.
 | HBS transceiver | MAX22088 | Chipanalog CA-IF42088 |
 | Isolation location | Two fitted CA-IS3720HS devices on transmit, receive and reset signals | Direct HBS GPIO connections; separate X10A UART isolation |
 | HBS digital supply | Transceiver VCC | Direct ESP32 3.3 V logic; R10/R11/R12 pull-ups after JP1 |
-| Controller supply | AOZ1280 buck converts VRAW directly to 3.3 V | AP63203 converts VRAW directly to 3.3 V |
+| Controller supply | AOZ1280 buck converts VRAW directly to 3.3 V | LMR51420YDDCR converts VRAW directly to 3.3 V |
 | Supply connection | Controller powered through its VRAW header | P1/P2 supply through the 3.3 V buck; JP1 disconnects controller power |
 | X10A | No interface | Isolated UART using ISO6721, including 5 V/3.3 V translation |
 | Temperature sensors | No dedicated connections | No dedicated connections |
@@ -100,31 +100,30 @@ isolation circuit and functional-isolation layout rules.
 
 ### 5. Buck converter
 
-Both designs convert VRAW directly to 3.3 V. Our AP63203 provides fixed
-3.3 V output with integrated synchronous rectification; Greg uses AOZ1280.
+Both designs convert VRAW directly to 3.3 V. Our LMR51420YDDCR uses
+integrated synchronous rectification and an external feedback divider;
+Greg uses AOZ1280CI with an external Schottky diode.
 
-| Characteristic | AOZ1280CI | AP63203WU-7 |
+| Characteristic | AOZ1280CI | LMR51420YDDCR |
 | --- | --- | --- |
 | Rectification | External Schottky diode | Integrated synchronous MOSFET |
-| Output setting | External feedback divider | Fixed 3.3 V |
-| Operating input range | 3–26 V | 3.8–32 V |
+| Output setting | External feedback divider | R20/R21 feedback divider; nominal 3.315 V |
+| Operating input range | 3–26 V | 4.5–36 V |
 | Rated output current | 1.2 A | 2 A |
-| Typical quiescent current | 1 mA | 22 µA |
+| Typical quiescent current | 1 mA | 40 µA, non-switching PFM variant |
 | Switching frequency | 1.5 MHz | 1.1 MHz |
 
-The AP63203 reduces external component count and idle consumption. These
-ratings do not imply that our Daikin bus can supply 2 A, or that whole-board
-power consumption improves in the same ratio as quiescent current. Switching
-losses, load, input voltage and the upstream power budget still matter.
+The regulator ratings do not establish the available Daikin-port current or
+whole-board consumption. Switching losses, load, input voltage and the upstream
+power budget still matter. The saved PCB has zero unrouted connections;
+manufacturing and bench validation remain open.
 Sources: [AOZ1280CI datasheet](https://www.aosmd.com/sites/default/files/res/datasheets/AOZ1280CI.pdf),
-[AP63203 family datasheet](docs/lcsc/AP63203.pdf).
-
-Our dated manifest records zero immediate LCSC stock at its check timestamp;
-this is not a statement of live availability. See [sourcing notes](hardware/altherma/SOURCING.md).
+[LMR51420 datasheet](docs/lcsc/LMR51420.pdf).
+See [sourcing notes](hardware/altherma/SOURCING.md) for dated inventory.
 
 ### 6. Supply connection and disconnect
 
-JP1 connects +3V3_BUCK to the controller's +3V3 rail. Feedback and C11/C12
+JP1 connects +3V3_BUCK to the controller's +3V3 rail. Feedback and C11
 remain before the jumper, allowing the buck to regulate with JP1 open. It is
 a controller power disconnect, not a power-source selector. X10A and the UART
 adapter are not alternate controller supplies. This replaces the separate
@@ -164,7 +163,7 @@ Use 3.3 V logic, cross TX/RX, and power the board through P1/P2 with JP1 closed;
 J3's 3.3 V pin is a reference. There is no automatic DTR/RTS reset circuit.
 The programming ground shares HBS ground, so this header does not isolate a
 connected computer. J3 also provides GND and controller +3V3 probe access,
-so separate test-point pads are omitted. Probe the buck output at C11/C12
+so separate test-point pads are omitted. Probe the buck output at C11
 or JP1 pad 1, and U2 DOUT at R10 pad 2. JP1 is a normally closed solder bridge.
 See the [programming procedure](docs/esp32-c6/esp32-c6-mini-1.md).
 

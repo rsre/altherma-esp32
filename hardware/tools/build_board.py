@@ -153,13 +153,15 @@ def main():
         fp.SetUuid(pcb.KIID(part['uuid']))
         fp.SetPosition(v(part['x'],part['y']))
         fp.SetOrientationDegrees(part['angle'])
+        if part.get('side')=='B.Cu':
+            fp.Flip(fp.GetPosition(),False)
         fp.Reference().SetTextSize(v(.8,.8)); fp.Reference().SetTextThickness(pcb.FromMM(.12))
         style_reference(fp)
         for field in fp.GetFields():
             if field.GetName() in ['Manufacturer','MPN','LCSC','LCSC URL']:
                 field.SetVisible(False)
         fp.Value().SetVisible(False)
-        if part['ref'] in ['C15']:
+        if part['ref'] in ['C14']:
             fp.Reference().SetLayer(pcb.B_SilkS)
             fp.Reference().SetMirrored(True)
             fp.Reference().SetPosition(v(part['x'],part['y']))

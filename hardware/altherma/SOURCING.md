@@ -1,12 +1,12 @@
 # LCSC sourcing
 
-All **55 purchased PCB component references** have an exact manufacturer part
-number and LCSC order code, grouped into **32 purchasing lines**. The selections
-were checked on **28 November 2026 (Europe/Madrid)** using LCSC's product-page
-inventory data. The exact UTC timestamp, immediate stock, minimum quantities,
-package specifications, datasheet URLs and source-page hashes are recorded in
-[lcsc-parts.json](lcsc-parts.json). H8 module, AP63203, C6, C10, L1, coupling-capacitor, R14, D5 and J3 selections carry their own later check timestamps. Stock is a dated snapshot; recheck before
-ordering a batch. No stock is reserved by this design.
+All **56 purchased PCB component references** have an exact manufacturer part
+number and LCSC order code, grouped into **34 purchasing lines**. Inventory is
+a dated snapshot in [lcsc-parts.json](lcsc-parts.json), with per-line UTC
+timestamps, immediate stock, minimum quantities, specifications and source hashes.
+U3 has a check from **6 December 2026**; L1 and R20/R21 have checks from
+**7 December 2026 (Europe/Madrid)**. Recheck before ordering;
+no stock is reserved. LCSC availability does not establish JLCPCB assembly stock.
 
 Use [review/lcsc-bom.csv](review/lcsc-bom.csv) for grouped ordering and
 [review/bom.csv](review/bom.csv) for individual references. The schematic and
@@ -24,11 +24,12 @@ recorded in [CHANGELOG.md](../../CHANGELOG.md).
 | --- | --- | --- | --- |
 | U1 | Espressif ESP32-C6-MINI-1-H8 | [C42403058](https://www.lcsc.com/product-detail/C42403058.html) | 8 MB flash; −40 to +105 °C module rating; MINI-1 land pattern and antenna exclusion |
 | U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | QFN24 land pattern; R14 = 33 kΩ on DTA pin 24; 57.6 kbit/s target |
-| U3 | Diodes AP63203WU-7 | [C780769](https://www.lcsc.com/product-detail/C780769.html) | Fixed 3.3 V buck from VRAW; TSOT26 pinout and land pattern |
+| U3 | Texas Instruments LMR51420YDDCR | [C5383002](https://www.lcsc.com/product-detail/C5383002.html) | 1.1 MHz PFM synchronous buck; R20/R21 set nominal 3.315 V; TI DDC0006A lands |
+| R20/R21 | UNI-ROYAL 100 kΩ / 22.1 kΩ, 1%, 0603 | [C25803](https://www.lcsc.com/product-detail/C25803.html) / [C25961](https://www.lcsc.com/product-detail/C25961.html) | Feedback divider senses C11 before JP1 |
 | J3 | Ckmtw B-2100S04P-B110 | [C124362](https://www.lcsc.com/product-detail/C124362.html) | Straight male 2×2, 2.54 mm pitch and row spacing; 1 GND, 2 ESP TX, 3 ESP RX, 4 +3V3 reference |
 | R9 | UNI-ROYAL 1206W4F820JT5E | [C17980](https://www.lcsc.com/product-detail/C17980.html) | 82 Ω ±1%, 250 mW, 1206; 1.8 mm copper pad gap for routing beneath the body |
 | D5 | MDD SMBJ24A | [C123819](https://www.lcsc.com/product-detail/C123819.html) | 24 V standoff; 38.9 V tabulated clamp exceeds U2’s 28 V absolute maximum; complete surge protection remains unvalidated |
-| L1 | MetalLions MNR4030T3R9MT | [C18222026](https://www.lcsc.com/product-detail/C18222026.html) | 3.9 µH ±20%; 4 × 4 × 3 mm; conservative Isat 3 A / Irms 2.1 A; DCR 57 mΩ typical, 74 mΩ maximum |
+| L1 | YOUCHI HCTC-4030-3R3-M | [C56277581](https://www.lcsc.com/product-detail/C56277581.html) | 3.3 µH ±20%; 4 × 4 × 3 mm; Isat 8 A typical / Irms 7.5 A typical; DCR 32 mΩ typical, 35 mΩ maximum |
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | Manufacturer-sized lands; top two contacts common, bottom two contacts common |
 | C1/C2 | Samsung CL21B225KBYNNNE | [C2762602](https://www.lcsc.com/product-detail/C2762602.html) | 2.2 µF / 50 V X7R, imperial 0805; one per bus leg |
 | C6 | Nichicon UVZ1V331MPD | [C445105](https://www.lcsc.com/product-detail/C445105.html) | General-purpose 330 µF / 35 V electrolytic; 10 × 12.5 mm body, 5 mm lead spacing; CP10 footprint |
@@ -84,9 +85,9 @@ VRAW–GND. D5's rated clamp exceeds these limits; this selection alone does
 not establish U2 pin protection. R1 and internal protection participate in
 the surge path, but actual pin voltages, current sharing, temperature and
 layout overshoot require validation. Verify normal rectified bus voltage
-against the TVS standoff rating on the target unit. The downstream AP63203
-has a 32 V recommended input maximum and C6 is rated 35 V; those limits also
-require checking against the actual residual surge voltage. Complete surge
+against the TVS standoff rating on the target unit. The downstream LMR51420
+has a 36 V recommended input maximum and 38 V absolute maximum; C6 is rated
+35 V. These limits also require checking against the actual residual surge voltage. Complete surge
 protection remains an unresolved validation item.
 
 P1/P2 powers the controller; X10A supplies only its isolated UART side.
@@ -96,40 +97,61 @@ holes and 1.7 mm pads. Pin 1 is square. The supplier listing confirms the
 2.54 mm pitch and row spacing; the manufacturer PDF is unavailable to the
 export tooling, so its recommended land pattern is not independently verified.
 
-U3 AP63203WU-7 converts VRAW directly to 3.3 V. JP1 connects +3V3_BUCK to +3V3;
-feedback stays on +3V3_BUCK before the jumper. C11/C12 provide 2 × 22 µF
-ceramic output capacitance, with C17 providing 22 µF local bypass after JP1.
-L1 uses the 3.9 µH value recommended for AP63203 in Table 2. At 24 V input,
-it gives about 0.66 A nominal inductor ripple at 1.1 MHz in continuous conduction.
-The [MNR40 manufacturer datasheet](../../docs/lcsc/MNR40-Series.pdf), pages 1
-and 4–5, defines the package, lands and current ratings. Use 74 mΩ maximum
-DCR, 3.0 A saturation and 2.1 A thermal-current figures; LCSC's 57 mΩ,
-3.3 A and 2.3 A figures are typical values. The 2.1 A thermal figure provides
-the buck datasheet's 35% current margin up to approximately 1.55 A load,
-subject to temperature and layout. This selection serves the controller load;
-continuous 2 A output is not validated, and the actual P1/P2 power budget is
-model dependent. The 4 ms soft start
-charges 66 µF nominal combined output/MCU bulk capacitance at about 54 mA
-before load current (bias and tolerance reduce actual capacitance).
+U3 LMR51420YDDCR converts VRAW to nominal 3.315 V using R20 = 100 kΩ
+and R21 = 22.1 kΩ (both 1%). R20 senses C11 before JP1; R21 returns to quiet
+GND. The 0.6 V reference and resistor tolerances give approximately 3.212–3.420 V
+before ripple, transients and temperature effects. EN is tied to VIN. JP1 switches
+the controller rail; feedback stays connected when it opens.
 
-### AP63203 component audit
+R20/R21 use imperial 0603 (1608 metric), 1.6 × 0.8 mm bodies and the local
+R0603 IPC nominal footprint with its matching STEP reference. Their 100 mW
+ratings at 70 °C and 75 V maximum working voltage exceed the nominal divider
+stresses: approximately 74 µW / 2.715 V on R20 and 16 µW / 0.6 V on R21.
+The manufacturer PDF covers body dimensions and ratings on pages 4–5.
 
-The fitted parts match the nominal selections in
-[Table 2 and Figure 21, pages 12–14](https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf#page=12).
-Voltage ratings below are those of the selected parts, not values prescribed
-by Table 2. C9's 50 V rating exceeds the regulator's 32 V input range;
-C10's 50 V rating covers the bootstrap differential voltage; C11/C12's
-25 V ratings provide margin above the 3.3 V output.
+L1 is 3.3 µH, with manufacturer typical 8 A saturation current at 30% inductance
+drop and 7.5 A thermal current at 40 °C rise. The table is referenced to 25 °C;
+a separate thermal note also cites 20 °C. Its saturation column headed “Max.”
+lists 7.5 A, below the typical figure; this does not establish a guaranteed hot
+minimum. U3's tabulated high-side peak limit reaches 5.1 A; verify hot saturation,
+thermal rise and fault behavior. At 24 V input, 3.315 V output
+and 1.1 MHz, nominal continuous-mode ripple is about 0.79 A peak-to-peak.
+The regulator rating does not establish a 2 A board or Daikin-port output rating.
+The upstream U2 and 35 V C6 constrain the system below U3's 36 V input capability.
 
-| Function | Datasheet recommendation | Fitted implementation |
-| --- | --- | --- |
-| Input bypass | 10 µF nominal, low-ESR ceramic or suitable electrolytic | C9, 10 µF / 50 V X7R, Samsung CL32B106KBJNNNE, between VIN and GND |
-| Additional high-frequency input bypass | Parallel ceramic bypass beside VIN/GND | C19, 100 nF / 50 V X7R, Yageo CC0805KRX7R9BB104 (C49678), 0805, between C9 and U3 |
-| Bootstrap | 100 nF ceramic between BST and SW | C10, 100 nF / 50 V X7R, Samsung CL10B104KB8NNNC (C1591), imperial 0603 (1608 metric) |
-| Output filter | 2 × 22 µF nominal, low-ESR ceramic | C11/C12, each 22 µF / 25 V X7R, Samsung CL32B226KAJNNNE, before JP1 |
-| Feedback | Direct output sense for fixed 3.3 V AP63203 | U3 pin 1 on +3V3_BUCK; no external divider or feed-forward capacitor |
-| Enable | EN may connect directly to VIN for automatic startup | U3 pins 2 and 3 share HBS_VRAW |
-| Power ground | Ground return for IC and input/output bypass | U3 pin 4 and C9/C11/C12 returns share GND |
+### LMR51420 component audit
+
+The [TI datasheet](../../docs/lcsc/LMR51420.pdf), table 9-2 and sections
+9.2.2.4–9.2.2.7, supplies nominal filter and bypass guidance. The placed TI
+DDC-6 footprint follows the DDC0006A land example: 1.1 × 0.6 mm lands,
+0.95 mm pitch and 2.7 mm between pad-row centers. L1 follows the
+[YOUCHI drawing](../../docs/lcsc/HCTC-4030.pdf#page=3): 1.8 × 4.6 mm
+lands on 3.2 mm centers, with a 1.4 mm gap and 5 mm overall span. Its local
+STEP model uses a nominal 4 × 4 mm body and 3 mm maximum height, with
+illustrative terminals and chamfers. The electrical table on PDF page 4 lists
+32 mΩ typical / 35 mΩ maximum DCR and 60 V typical withstand voltage.
+
+| Function | Fitted implementation |
+| --- | --- |
+| Input bypass | C9, 10 µF / 50 V X7R, plus C18, 100 nF / 50 V X7R, beside VIN/GND |
+| Bootstrap | C10, 100 nF / 50 V X7R between U3 CB pin 6 and SW pin 2 |
+| Inductor | L1, 3.3 µH YOUCHI HCTC-4030-3R3-M |
+| Output filter | C11, 22 µF / 25 V X7R before JP1; C16, 22 µF after JP1 |
+| Feedback | R20, 100 kΩ from C11 to U3 pin 4; R21, 22.1 kΩ from pin 4 to GND |
+| Enable | U3 EN pin 5 tied directly to VIN pin 3 on HBS_VRAW |
+| Power ground | U3 pin 1, input/output capacitor returns and R21 return share GND |
+
+TI's 1.1 MHz table uses 2 × 10 µF nominal output capacitance. The fitted
+22 µF plus controller bulk require effective-capacitance and transient checks.
+The typical 4 ms soft start charges the nominal combined 44 µF to 3.315 V at
+about 36 mA before load current. Actual bus startup and power allowance remain
+model dependent. C9 is out of stock in the latest availability check.
+
+The PCB regulator connections are routed, with L1 and R20/R21 on the front
+layer. The current checked board has zero unrouted connections. Confirm quiet
+feedback behavior and regulator return paths during electrical validation.
+The DRC report governs remaining layout findings. No bench stability, thermal,
+surge or RF validation is claimed.
 
 [Samsung's input-capacitor data](https://product.samsungsem.com/mlcc/CL32B106KBJNNN.do)
 and [output-capacitor data](https://product.samsungsem.com/mlcc/CL32B226KAJNNN.do)
@@ -141,14 +163,14 @@ field sized for the space between its pads.
 This verifies nominal part selection and schematic topology. Effective capacitance
 under DC bias, input ripple-current heating and transient stability require
 manufacturer characteristic data and bench verification. C6 is the upstream
-general-purpose reservoir. The controller's C16 = 100 nF and C17 = 22 µF
+general-purpose reservoir. The controller's C15 = 100 nF and C16 = 22 µF
 are the external supply-decoupling pair shown in the
 [MINI-1 peripheral schematic, Figure 9-1, page 40](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf#page=40).
 Effective capacitance and the actual controller supply transients need bench checks.
 
 The PCB routing is edited manually. Its current DRC report, including unrouted
 connections, governs layout status; nominal component agreement does not establish
-compliance with the layout recommendations on page 15. Those recommendations
+compliance with the TI layout recommendations in section 9.4. Those recommendations
 include a short input switching loop, nearby bootstrap capacitor, quiet output
 sense connection, capacitor ground vias and a broad ground plane under U3.
 
@@ -180,7 +202,12 @@ External assemblies not implied by the PCB order list:
 ## Source documents and maintenance
 
 The reviewed manufacturer PDFs are in [docs/lcsc](../../docs/lcsc/): CA-IF42088,
-AP63203, TS5215A, MNR40, SMBJ TVS.
+LMR51420, HCTC-4030, TS5215A, SMBJ TVS.
+The LMR51420 PDF is TI SLUSEF6C; the YOUCHI HCTC-4030 PDF is V1.0,
+2026-09-30, with the package/land drawing on PDF page 3. Supplier page and
+manufacturer-PDF hashes are retained in the manifest.
+The [power-converter source index](../../docs/lcsc/README.md) links the local
+TI, YOUCHI and UNI-ROYAL PDFs and their retrieval/hash records.
 The [MAX22088 reference](../../docs/max22088.pdf) remains useful for
 comparison with Greg Davill's HBS circuit; the fitted transceiver is CA-IF42088.
 

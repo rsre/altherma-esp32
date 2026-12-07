@@ -9,27 +9,36 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 
 ## Review files
 
+- [Design review snapshot](review/design-review-2026-12-05.md): source-hashed electrical,
+  layout, datasheet and manufacturing findings, supplier availability and
+  release checks and supporting evidence. Use the current reports below for
+  working-tree connectivity and routing status.
 - `review/schematic.pdf`: the current consolidated sheet.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
-- `review/lcsc-bom.csv`: 32 grouped LCSC purchasing lines for 55 purchased references; JP1 is a PCB solder bridge.
+- `review/lcsc-bom.csv`: 34 grouped LCSC purchasing lines for 56 purchased references; JP1 is a PCB solder bridge.
 - [Sourcing notes](SOURCING.md) and `lcsc-parts.json`: checked stock, datasheets and substitution rationale.
 - `review/netlist.xml`: exported by KiCad, independently consumed by the board builder.
 - `review/drc.json` and `review/erc.json`: saved electrical/layout checks.
+- [Regulator validation](review/regulator-validation.json): source hashes,
+  pinout/footprint checks, generator checks and current unrouted status.
 - `review/hardware-validation.json`: UART and power connectivity, X10A isolation,
   P1/P2 protection connectivity and a deliberately failing
   X10A (1.0 mm) clearance control.
-- PCB SVG/PNG previews in `review/` show the current component placement.
-- [JLCPCB fabrication package](fabrication/jlcpcb/1ff427d-working-2ef054d6/README.md): Gerber ZIP, separate PTH/NPTH drills, source hashes and full ERC/DRC reports with all check categories enabled.
+- PCB top/bottom SVG/PNG previews in `review/` show the current component placement.
+  R20/R21 and L1 use the front layer; the saved board has no unrouted connections.
+- [JLCPCB fabrication package](fabrication/jlcpcb/1ff427d-working-2ef054d6/README.md): source-hashed Gerber/drill snapshot with its own validation. The current
+  layout requires a fresh matching fabrication export.
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints. The RS logo uses a 6 mm nominal height.
 - `design.json`: input to the board placement script.
 
 Review reports are validation snapshots. Each fabrication export records its
 own source hash and DRC report; use that report to assess its files. The
-current checks report zero ERC/DRC errors and zero unrouted connections.
-ERC reports 54 warnings, including 50 footprint-filter mismatches; schematic
-parity reports those 50 filter warnings and no errors. PCB DRC also reports
-one dangling-via warning. No check categories are
-ignored. Hardware connectivity is checked separately.
+current checks report zero ERC errors (54 warnings), zero geometric DRC
+errors (one warning), and **zero unrouted connections**. Schematic parity
+has zero errors and 50 footprint-filter warnings. JP1's placed footprint differs
+from its library copy; its warning remains visible. No check categories are
+ignored. Connectivity and the isolation negative control pass separately.
+Bench validation and a matching fabrication export remain outstanding.
 H1–H4 are board-only mechanical holes, excluded from the BOM and placement
 files. The custom antenna clearance requires RF validation;
 see the [module layout notes](../../docs/esp32-c6/esp32-c6-mini-1.md#pcb-and-validation-limits).
@@ -43,15 +52,16 @@ AC coupling in 0805, one capacitor per bus leg. R14 = 33 kΩ sets a nominal
 33 µs dynamic-termination interval. Effective capacitance and waveforms
 require verification at the actual bus voltage.
 
-A separate AP63203 buck converts VRAW directly to 3.3 V. The transceiver's internal VCC regulator
+A separate LMR51420YDDCR buck converts VRAW directly to 3.3 V. The transceiver's internal VCC regulator
 supplies its own circuit; it is not the ESP32 power source.
 C6 is a general-purpose 330 µF / 35 V aluminium electrolytic reservoir on
 VRAW. C9 is the local 10 µF ceramic input bypass for the buck converter.
-C19 is a parallel 100 nF / 50 V X7R MLCC between C9 and U3, beside the
+C18 is a parallel 100 nF / 50 V X7R MLCC between C9 and U3, beside the
 regulator's VIN/GND pins, for high-frequency input bypassing.
-L1 is a 3.9 µH MNR4030T3R9MT shielded inductor in a 4 × 4 mm body,
-matching the AP63203 recommended nominal inductance. See
-[sourcing notes](SOURCING.md) for maximum resistance and current/thermal limits.
+L1 is a YOUCHI HCTC-4030-3R3-M 3.3 µH molded inductor with a
+4 × 4 mm nominal body and 3 mm maximum height. R20 = 100 kΩ and R21 = 22.1 kΩ, both 1% 0603, set nominal
+3.315 V through U3's 0.6 V feedback reference. See
+[sourcing notes](SOURCING.md) for ratings, source drawings and validation limits.
 
 GPIO1 connects directly to U2 DIN (pin 2), GPIO6 reads U2's open-drain
 DOUT (pin 1), and GPIO0 drives U2 RST (pin 3). R10 = 4.7 kΩ pulls DOUT
@@ -73,9 +83,9 @@ path connects X10A to the controller supply. The isolator translates between
 5 V and 3.3 V and defaults high for UART idle. `X10A_GND` stays separate from
 `GND`, with a 1.5 mm functional-isolation rule and copper exclusions.
 
-U3 AP63203WU-7 supplies `+3V3_BUCK` directly from VRAW. JP1 is a normally
-closed copper solder bridge. Cutting it disconnects controller power; U3 feedback and C11/C12 remain connected
-before the jumper. C16 (100 nF) and C17 (22 µF) provide external module
+U3 LMR51420YDDCR supplies `+3V3_BUCK` directly from VRAW. JP1 is a normally
+closed copper solder bridge. Cutting it disconnects controller power; U3 feedback and C11 remain connected
+before the jumper. C15 (100 nF) and C16 (22 µF) provide external module
 decoupling on the controller rail, matching the
 [MINI-1 datasheet, §9, Figure 9-1, page 40](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf#page=40). JP1 switches controller power; the
 HBS signal pins remain connected. R11 disables TX during reset while +3V3
@@ -85,16 +95,15 @@ Both 3.3 V rails, HBS_VRAW and HBS_VCC use 25 mil (0.635 mm) main feeds and
 10 mil (0.254 mm) distribution branches or short fine-pitch escapes at U2.
 The `Power` netclass supplies the main-route defaults. HBS_VRAW uses a
 bottom-layer feed to C6 through paired 0.6 mm / 0.3 mm vias. The local buck
-connections use traces and local copper zones. U3 pin 4 and C9/C19 ground
-pads use solid plane connections; C19 sits closer to U3 than the 10 µF C9.
+connections are routed. U3 pin 1 requires a broad local GND return to C9/C18;
+VIN is pin 3 and EN is pin 5. L1 and R20/R21 use front-layer placements.
 HBS_VCC connects U2 pin 17 to C7/C8 and R6, with a short 10 mil escape
 before the 25 mil local distribution path.
 The ESP32 feed uses the front layer with a short bottom-layer hop around the
 reset-capacitor pads; each transition has two 1.0 mm / 0.65 mm vias and nearby
-ground returns. U3's feedback senses the output before JP1 through a separate
-0.2 mm trace mainly on the bottom layer, with two 0.6 mm / 0.3 mm transition
-vias. Twelve ground-stitching vias surround the module's ground lands,
-with a nearby ground via for C16 and solid ground connections for C16/C17.
+ground returns. U3's feedback divider must sense C11 before JP1 through a separate
+quiet connection, with R21 returning to local GND. Ground-stitching vias surround the module's ground lands,
+with a nearby ground via for C15 and solid ground connections for C15/C16.
 
 The P1/P2 connector input network uses 25 mil main feeds through J1, the
 D1–D4 bridge, D5–D7 protection and C1/C2 AC coupling. AIO between R2, R13
@@ -136,7 +145,7 @@ Orient the connector so the square pin-1 pad is at the upper left:
 ```
 
 J3 pin 1 provides controller/HBS GND and pin 4 provides +3V3 after JP1.
-Probe +3V3_BUCK at C11/C12 or JP1 pad 1; probe P1P2_RX at R10 pad 2.
+Probe +3V3_BUCK at C11 or JP1 pad 1; probe P1P2_RX at R10 pad 2.
 There are no dedicated test-point pads.
 
 ## GPIO and startup
@@ -168,9 +177,9 @@ UART symbols. Firmware protocol support for the exact unit must be confirmed.
   adapted from Espressif's reference; P1/P2 supplies the controller and J3
   provides UART firmware installation.
 - [LCSC sourcing notes and manufacturer PDFs](SOURCING.md): CA-IF42088,
-  AP63203, ISO6721, the inductor,
+  LMR51420, ISO6721, the inductor,
   connectors, switches and passives.
-- [AP63203 datasheet](../../docs/lcsc/AP63203.pdf),
+- [LMR51420 datasheet](../../docs/lcsc/LMR51420.pdf),
   3.3 V fixed-output circuit and inductor/output-capacitor selection.
 - [ISO6721 manufacturer datasheet](https://www.ti.com/lit/ds/symlink/iso6721.pdf).
 - [ESPAltherma](https://github.com/raomin/ESPAltherma), five-pin X10A convention,

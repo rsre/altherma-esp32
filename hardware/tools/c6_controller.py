@@ -15,9 +15,9 @@ def populate(c):
     add('JP1','SolderJumper_2_Bridged','DAIKIN POWER ENABLE',
         'Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm',
         {'1':'+3V3_BUCK','2':'+3V3'},119,78,bom=False)
-    add('C16','C','100nF 16V','C0805',{'1':'+3V3','2':'GND'},130,47.5)
-    add('C17','C','22uF 25V X7R','C1210',{'1':'+3V3','2':'GND'},122,86)
-    add('C18','C','1uF 10V X7R','C0805',{'1':'ESP_EN','2':'GND'},130,54.5)
+    add('C15','C','100nF 16V','C0805',{'1':'+3V3','2':'GND'},130,47.5)
+    add('C16','C','22uF 25V X7R','C1210',{'1':'+3V3','2':'GND'},122,86)
+    add('C17','C','1uF 10V X7R','C0805',{'1':'ESP_EN','2':'GND'},130,54.5)
     for ref,net,x,y in [('R17','ESP_EN',133,58.5),('R18','BOOT_IO8',125,60),('R19','BOOT_IO9',129,60)]:
         pins={'1':net,'2':'+3V3'} if ref=='R18' else {'1':'+3V3','2':net}
         add(ref,'R','10k 1%','R0805',pins,x,y,180 if ref=='R18' else 0)
@@ -35,15 +35,15 @@ def layout(l):
     l.note('ESP32-C6-MINI-1 — Daikin interfaces and UART firmware installation',20.32,17.78,2)
     l.note('GPIO4/5/15 reserved; GPIO8/9 used only for boot. Hold BOOT, tap RESET, release BOOT to download.',20.32,27.94,1.1)
     l.place('U1',96.52,78.74)
-    l.place('C16',43.18,44.45)
-    l.join('C16.1','U1.3',(96.52,40.64))
-    l.wire('GND',l.p('C16.2'),(43.18,111.76),(96.52,111.76),l.p('U1.1'))
-    l.place('R17',25.4,66.04); l.place('C18',25.4,87.63)
-    l.join('R17.2','C18.1'); l.join('U1.8','R17.2',(35.56,l.p('U1.8')[1]),(35.56,l.p('R17.2')[1]))
+    l.place('C15',43.18,44.45)
+    l.join('C15.1','U1.3',(96.52,40.64))
+    l.wire('GND',l.p('C15.2'),(43.18,111.76),(96.52,111.76),l.p('U1.1'))
+    l.place('R17',25.4,66.04); l.place('C17',25.4,87.63)
+    l.join('R17.2','C17.1'); l.join('U1.8','R17.2',(35.56,l.p('U1.8')[1]),(35.56,l.p('R17.2')[1]))
     l.place('SW1',48.26,93.98)
-    l.join('SW1.1','C18.1',(35.56,93.98),(35.56,80.01),(25.4,80.01))
+    l.join('SW1.1','C17.1',(35.56,93.98),(35.56,80.01),(25.4,80.01))
     l.join('SW1.2','U1.1',(58.42,93.98),(58.42,111.76),(96.52,111.76))
-    l.join('C18.2','C16.2',(25.4,111.76),(43.18,111.76))
+    l.join('C17.2','C15.2',(25.4,111.76),(43.18,111.76))
     l.place('R18',139.7,88.9,180); l.place('R19',157.48,88.9); l.place('SW2',177.8,104.14,180)
     l.join('R18.2','R19.1')
     # Keep both boot straps wired within the controller block.
@@ -54,8 +54,8 @@ def layout(l):
 
     l.note('POWER — P1/P2 supply; JP1 is a normally closed solder bridge',20.32,132.08,1.4)
     l.place('JP1',40.64,148.59)
-    l.place('C17',96.52,175.26)
-    l.join('JP1.2','C17.1',(96.52,148.59))
+    l.place('C16',96.52,175.26)
+    l.join('JP1.2','C16.1',(96.52,148.59))
     l.place('#FLG07',20.32,148.59); l.join('#FLG07.1','JP1.1')
     l.place('#FLG01',96.52,151.13)
     l.place('#FLG02',96.52,179.07)
@@ -95,5 +95,5 @@ def adjust_placement(parts):
     existing={p['ref']:p for p in json.loads(path.read_text())} if path.exists() else {}
     for part in parts:
         if part['ref'] in existing:
-            for key in ['x','y','angle']:
-                part[key]=existing[part['ref']][key]
+            for key in ['x','y','angle','side']:
+                if key in existing[part['ref']]:part[key]=existing[part['ref']][key]

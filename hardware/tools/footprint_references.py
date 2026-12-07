@@ -20,6 +20,7 @@ class ReferenceStyle(NamedTuple):
 REFERENCE_STYLES = {
     'R1206': ReferenceStyle(.8, .6, .1),
     'R0805': ReferenceStyle(.5, .4, .08, angle=90),
+    'R0603': ReferenceStyle(.5, .32, .08, angle=90),
     'C0603': ReferenceStyle(.5, .32, .08, angle=90),
     'C0805': ReferenceStyle(.5, .4, .08, angle=90),
     'C1210': ReferenceStyle(.8, .6, .1),
@@ -28,12 +29,13 @@ REFERENCE_STYLES = {
     'SMB': ReferenceStyle(.8, .6, .1),
     'SOIC8': ReferenceStyle(.8, .6, .1),
     'SW_TS5215A': ReferenceStyle(.8, .6, .1),
-    'L_MNR4030': ReferenceStyle(.8, .6, .1),
+    'L_HCTC4030': ReferenceStyle(.8, .6, .1),
     'CP10': ReferenceStyle(.8, .6, .1, y=2.5),
     'ESP32_C6_MINI_1': ReferenceStyle(.8, .6, .1, x=-4.1),
     # Use the pad-free corner inside the QFN courtyard, outside its exposed pad.
     'CA_IF42088_QFN24': ReferenceStyle(.5, .32, .08, x=1.76, y=1.73),
     'TSOT26': ReferenceStyle(.6, .45, .08, angle=90),
+    'TI_DDC_6': ReferenceStyle(.6, .45, .08, angle=90),
     # Header2's pin-one silk divider occupies the space between its two pins.
     'Header2': ReferenceStyle(.5, .4, .08, x=.65, y=-1.3),
     'Header2x2': ReferenceStyle(.5, .4, .08, x=2.54, y=1.27),

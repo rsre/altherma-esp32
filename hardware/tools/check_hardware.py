@@ -28,15 +28,17 @@ def check_netlist():
         ('U1','12'):'P1P2_ENABLE',('U1','13'):'P1P2_TX',('U1','15'):'P1P2_RX',
         ('U2','1'):'P1P2_RX',('U2','2'):'P1P2_TX',('U2','3'):'P1P2_ENABLE',
         ('JP1','1'):'+3V3_BUCK',('JP1','2'):'+3V3',
-        ('U3','1'):'+3V3_BUCK',('U3','2'):'HBS_VRAW',('U3','3'):'HBS_VRAW',
-        ('U3','4'):'GND',('U3','5'):'BUCK_SW',('U3','6'):'BUCK_BST',
+        ('U3','1'):'GND',('U3','2'):'BUCK_SW',('U3','3'):'HBS_VRAW',
+        ('U3','4'):'BUCK_FB',('U3','5'):'HBS_VRAW',('U3','6'):'BUCK_BST',
+        ('R20','1'):'+3V3_BUCK',('R20','2'):'BUCK_FB',
+        ('R21','1'):'BUCK_FB',('R21','2'):'GND',
         ('L1','1'):'BUCK_SW',('L1','2'):'+3V3_BUCK',
-        ('C11','1'):'+3V3_BUCK',('C12','1'):'+3V3_BUCK',
+        ('C11','1'):'+3V3_BUCK',
         ('C9','1'):'HBS_VRAW',('C9','2'):'GND',
-        ('C19','1'):'HBS_VRAW',('C19','2'):'GND',
+        ('C18','1'):'HBS_VRAW',('C18','2'):'GND',
         ('C10','1'):'BUCK_BST',('C10','2'):'BUCK_SW',
-        ('C11','2'):'GND',('C12','2'):'GND',
-        ('C17','1'):'+3V3',('C17','2'):'GND',
+        ('C11','2'):'GND',
+        ('C16','1'):'+3V3',('C16','2'):'GND',
         ('J1','1'):'P1',('J1','2'):'P2',
         ('D1','1'):'P1',('D1','2'):'BUS_NEG',('D2','1'):'P2',('D2','2'):'BUS_NEG',
         ('D3','1'):'BUS_POS',('D3','2'):'P1',('D4','1'):'BUS_POS',('D4','2'):'P2',
@@ -84,11 +86,11 @@ def check_netlist():
         assert sorted(numbers)==list(range(1,len(numbers)+1)),(prefix,'non-sequential references',numbers)
     assert not any(p['ref'].startswith('TP') for p in design)
     assert aliases['+3V3_BUCK'] != aliases['+3V3'], 'JP1 must disconnect the controller'
-    # AP63203 Figure 21: fixed-output FB senses the output directly; the
-    # bootstrap capacitor is between BST and SW, never BST and ground.
+    # LMR51420 uses a 0.6 V feedback divider and CB-to-SW bootstrap capacitor.
     for name,group_pins in {
         'BUCK_BST':{('U3','6'),('C10','1')},
-        'BUCK_SW':{('U3','5'),('C10','2'),('L1','1')},
+        'BUCK_SW':{('U3','2'),('C10','2'),('L1','1')},
+        'BUCK_FB':{('U3','4'),('R20','2'),('R21','1')},
     }.items():
         assert {pin for pin,net in nets.items() if net==name}==group_pins,(name,'buck pin group')
     manifest=json.loads((OUT/'lcsc-parts.json').read_text())
@@ -97,27 +99,35 @@ def check_netlist():
     values={c.get('ref'):c.findtext('value') for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
     assert set(values)=={p['ref'] for p in design}, 'Schematic and design component lists differ'
     for ref,value in {'C1':'2.2uF 50V X7R','C2':'2.2uF 50V X7R','D5':'SMBJ24A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R14':'33k 1%',
-                      'C8':'22uF 25V X7R','C16':'100nF 50V X7R','C17':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
-                      'U3':'AP63203WU-7','R11':'20k 1%','R13':'1k 1%'}.items():
+                      'C8':'22uF 25V X7R','C15':'100nF 50V X7R','C16':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
+                      'U3':'LMR51420YDDCR','R20':'100k 1%','R21':'22.1k 1%',
+                      'R11':'20k 1%','R13':'1k 1%'}.items():
         assert values[ref]==value,(ref,values[ref])
-    # Table 2 lists nominal capacitor values. Bias derating and ripple-current
+    # Capacitors meet nominal TI requirements. Bias derating and ripple-current
     # heating require manufacturer curves/bench checks; this is not that proof.
     buck_caps={}
-    for ref,capacitance,min_voltage in [('C9',10,32),('C19',.1,50),('C10',.1,6.3),
-                                        ('C11',22,6.3),('C12',22,6.3)]:
+    for ref,capacitance,min_voltage in [('C9',10,36),('C18',.1,50),('C10',.1,16),
+                                        ('C11',22,6.3)]:
         match=re.fullmatch(r'(\d+(?:\.\d+)?)(u|n)F (\d+(?:\.\d+)?)V (X[57]R)',values[ref])
         assert match,(ref,'buck capacitor specification',values[ref])
         nominal=float(match[1])*(.001 if match[2]=='n' else 1)
         voltage=float(match[3])
         assert abs(nominal-capacitance)<1e-9 and voltage>=min_voltage,(ref,'buck capacitor specification',values[ref])
         buck_caps[ref]={'nominal_uF':nominal,'rated_V':voltage,'dielectric':match[4]}
-    assert values['L1'].startswith('3.9uH '),('L1','AP63203 Table 2 inductance',values['L1'])
+    assert values['L1']=='3.3uH HCTC-4030-3R3-M',('L1','TI Table 9-2 inductance',values['L1'])
+    assert next(p for p in design if p['ref']=='U3')['footprint']=='TI_DDC_6'
+    assert all(p['footprint']=='R0603' for p in design if p['ref'] in ['R20','R21'])
+    vout=.6*(1+100/22.1)
+    # Divider worst-case resistance and reference tolerance, excluding PFM ripple.
+    vout_min=.591*(1+100*.99/(22.1*1.01))
+    vout_max=.609*(1+100*1.01/(22.1*.99))
+    assert 3.0<vout_min<vout<vout_max<3.6
     assert all(p['footprint']=='C0805' for p in design if p['ref'] in ['C1','C2'])
     assert next(p for p in design if p['ref']=='J3')['footprint']=='Header2x2'
     return dict(hbs_bitrate_target=57600,hbs_coupling_uF_per_leg=2.2,hbs_dta_resistance_ohms=33000,hbs_dta_nominal_us=33,scope='Daikin P1/P2 and X10A only',unused_gpios=[20,21,22],
                 barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
                 purchasing_lines=len(manifest['parts']),programming='J3 2x2 2.54mm UART0 header, 3.3 V logic',
-                controller_power='P1/P2, AP63203 single-stage 3.3 V buck, JP1 disconnect',hbs_signal_isolators=[],
+                controller_power='P1/P2, LMR51420YDDCR single-stage 3.3 V buck, JP1 disconnect',hbs_signal_isolators=[],
                 hbs_logic='direct GPIO; DOUT open-drain with R10 pull-up to +3V3',
                 hbs_drive_guard='none; GPIOs directly drive U2 DIN/RST',
                 hbs_external_logic_supply='+3V3 pull-ups after JP1; shared GND',
@@ -125,9 +135,12 @@ def check_netlist():
                 hbs_whole_board_galvanic_isolation=False,shared_power_return='GND',
                 test_points={},
                 supply_probe_access='J3.1 GND; J3.4 +3V3 after JP1',
-                buck_converter=dict(part='AP63203WU-7',inductance_uH=3.9,
-                                    capacitors=buck_caps,feedback='direct output sense before JP1',
-                                    enable='tied to VIN',bootstrap='BST to SW',
+                buck_converter=dict(part='LMR51420YDDCR',inductance_uH=3.3,
+                                    capacitors=buck_caps,feedback='R20/R21 divider senses C11 before JP1',
+                                    feedback_upper_ohms=100000,feedback_lower_ohms=22100,
+                                    nominal_output_V=vout,divider_reference_bounds_V=[vout_min,vout_max],
+                                    switching_Hz=1100000,mode='PFM at light load',
+                                    enable='tied to VIN',bootstrap='CB to SW',
                                     validation_scope='Nominal values and schematic topology; bias, ripple heating, layout and thermal behavior need separate verification'))
 
 

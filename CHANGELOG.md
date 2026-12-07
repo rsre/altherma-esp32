@@ -6,6 +6,100 @@ belong in the READMEs, sourcing notes and design files.
 
 ## Unreleased
 
+### 2026-12-07
+
+- Save the manually edited regulator placement/routing and ground stitching,
+  with 354 track segments and 284 vias. Keep the saved JP1 geometry and
+  ESP32 footprint-library antenna/courtyard/silkscreen edits. Record JP1's
+  placed-footprint/library difference as a visible warning.
+- Synchronize the manually removed C12 output capacitor with the BOM,
+  sourcing manifest, recipes, validation and documentation. C11 supplies
+  22 µF before JP1, with controller bulk after JP1; effective capacitance,
+  stability and load-transient behavior remain unvalidated.
+- Close the capacitor reference gap while preserving component/pad UUIDs,
+  placements, wires, tracks, vias and zones: C13→C12, C14→C13, C15→C14,
+  C16→C15, C17→C16, C18→C17 and C19→C18. Synchronize schematic/PCB
+  references, recipes, BOMs, sourcing records and current docs together.
+  The BOM contains 34 purchasing lines for 56 purchased references.
+- Refresh the schematic, routing export, PCB previews and source-hashed
+  validation. Verify zero ERC errors (54 warnings), zero geometric DRC errors
+  (one JP1 library warning), zero schematic-parity errors (50 footprint-filter
+  warnings) and zero unrouted connections. Connectivity and the 1.5 mm
+  isolation negative control pass. Preserve the fabrication snapshot with its
+  source hashes; a matching export and bench validation remain outstanding.
+
+- Replace L1 PROD PSPMAA0503-3R3M-ANP (C436534) with YOUCHI
+  HCTC-4030-3R3-M (C56277581), retaining 3.3 µH ±20%. Reduce nominal
+  body area by about 43%, from 5.4 × 5.2 mm to 4 × 4 mm, at 3 mm maximum
+  height. Use the manufacturer 1.8 × 4.6 mm lands on 3.2 mm centers.
+  Preserve L1's component/pad UUIDs, nets, manually saved position, orientation
+  and front side, and preserve all existing copper without routing.
+- Update the L1 recipe, footprint, simplified STEP envelope, schematic and PCB
+  annotations, BOMs and sourcing evidence. Add YOUCHI HCTC-4030 V1.0
+  (2026-09-30) with its source hash; retain audited PROD PDF source records.
+  Manufacturer data gives 32/35 mΩ typical/maximum DCR, 8 A typical
+  saturation current at 30% inductance drop and 7.5 A typical thermal current.
+  Record the ambiguous saturation-column heading and thermal ambient notes;
+  hot saturation, fault and thermal validation remain outstanding.
+- Verify zero ERC errors (55 warnings), zero geometric DRC errors (three
+  warnings), zero schematic-parity errors (51 footprint-filter warnings) and
+  14 unrouted connections. Preserve all 355 existing track/via objects.
+  Connectivity and the 1.5 mm X10A isolation negative control pass. Exercise
+  the updated generators in a temporary directory and verify model dimensions.
+
+- Reduce R20/R21 from 0805 to imperial 0603 (1608 metric): R20 uses
+  UNI-ROYAL 0603WAF1003T5E (C25803), replacing 0805W8F1003T5E
+  (C149504); R21 uses 0603WAF2212T5E (C25961), replacing
+  0805W8F2212T5E (C17552). Keep 100 kΩ / 22.1 kΩ, 1% tolerance,
+  nominal 3.315 V output, component/pad UUIDs, positions and front side.
+  Their 1.6 × 0.8 mm bodies occupy about 49% less area. Use a local
+  KiCad IPC nominal R0603 footprint and matching 0603 STEP reference.
+- Refresh feedback-resistor stock/specification evidence, BOMs, source notes,
+  previews and electrical/layout reports. Confirm 100 mW / 75 V ratings
+  against less than 0.1 mW total nominal divider dissipation. Retain the
+  shared manufacturer PDF, which covers 0603 dimensions and ratings.
+  Preserve all copper; the 14 unrouted connections remain open. Synchronize
+  affected placement metadata with the manually saved front-layer PCB positions.
+
+- Replace U3 AP63203WU-7 (LCSC C780769) with Texas Instruments
+  LMR51420YDDCR (C5383002), a 1.1 MHz PFM synchronous buck. Preserve the
+  schematic/PCB component identities, physical-pad UUIDs and footprint center.
+  Physical pin functions change as follows: 1 FB → GND, 2 EN → SW,
+  3 VIN unchanged, 4 GND → FB, 5 SW → EN, 6 BST → CB. Rename the automatic
+  bootstrap net Net-(U3-BST) → Net-(U3-CB). Use TI DDC0006A lands:
+  1.1 × 0.6 mm pads, 0.95 mm pitch and 2.7 mm row-center spacing.
+- Add consecutive references R20 = 100 kΩ and R21 = 22.1 kΩ, both 1% 0805,
+  for nominal 3.315 V output. Sense C11 before JP1 and return the divider to
+  GND. Existing component references are unchanged; no renumbering is required.
+- Replace L1 MNR4030T3R9MT, 3.9 µH, with PROD Tech
+  PSPMAA0503-3R3M-ANP (C436534), 3.3 µH. Its typical 6 A saturation rating
+  provides nominal margin above U3's tabulated 5.1 A maximum peak limit;
+  hot saturation/fault behavior remains a bench check. Add the manufacturer's
+  1.8 × 2.5 mm lands on 4 mm centers and a matching local STEP envelope.
+  Preserve L1's center and pad UUIDs; place it on B.Cu with provisional
+  bottom-layer feedback-resistor placements. Update recipes, libraries, board,
+  sourcing manifest, BOMs and the model builder together (34 lines, 57 parts).
+- Correct stale schematic/PCB supplier fields on R13 from the R2/R3 anti-surge part to
+  its existing 1 kΩ UNI-ROYAL 1206W4F1001T5E selection (C4410), matching the
+  schematic/BOM. Keep R13's value, geometry, placement and connectivity intact.
+- Remove 13 regulator-area track segments, two output-sense vias and four
+  incompatible local copper zones. Preserve 608 existing track/via objects,
+  all ground vias, unrelated footprint geometry, antenna and isolation
+  exclusions. Clear derived zone fills; add no routing or pours. Leave 14
+  connections unrouted as requested. The fabrication snapshot is not suitable
+  for the changed design; complete the regulator layout before a new export.
+- Save TI LMR51420, PROD PSPMAA series/package and UNI-ROYAL resistor
+  datasheets with source hashes and dated sourcing evidence. Update hardware,
+  controller, comparison and sourcing notes; refresh schematic/PCB previews,
+  netlist, routing export and validation reports. Keep source-hashed review
+  evidence and manufacturer PDFs intact.
+- Verify zero ERC errors (55 warnings), zero geometric DRC errors (three
+  warnings), 14 unrouted connections and zero schematic-parity errors
+  (51 footprint-filter warnings). Connectivity, divider bounds and the 1.5 mm
+  X10A isolation negative control pass. Exercise generators only in an isolated
+  temporary directory; do not regenerate over the manually edited design.
+  No bench, thermal, surge, RF or fabrication acceptance is claimed.
+
 ### 2026-12-05
 
 - Save manual PCB edits removing 424 stitching vias (28 vias remain),
@@ -45,6 +139,15 @@ belong in the READMEs, sourcing notes and design files.
   holes, absent QFN center drill, Gerber layer headers, ZIP CRC and member
   hashes. Refill only a temporary copy; the resulting plot PCB is byte-identical
   to the input PCB. No external CAM acceptance is claimed.
+- Add a full PCB design review covering reference circuits, component ratings,
+  placement/routing, JLCPCB fabrication/assembly and all 32 LCSC purchasing lines.
+  Record 20 findings with priorities, evidence and release checks.
+- Preserve fresh ERC, refilled-copy DRC/parity, connectivity and isolation
+  negative-control results, geometry measurements, source hashes and supplier
+  snapshots alongside the report. Record zero immediate LCSC stock for U3
+  AP63203WU-7 and distinguish catalog presence from assembly allocation.
+- Leave schematic, PCB geometry, routing, component selections and current
+  fabrication exports unchanged.
 
 ## 2026-12-05
 

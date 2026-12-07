@@ -1,8 +1,11 @@
 # JLCPCB Gerber export
 
-The package contains the current working-tree PCB based on commit
+The package contains the source-hashed PCB snapshot based on commit
 `1ff427df2f7d9a93ccc6fbe3574f217219e5518c`. Uncommitted design changes are included.
 Input PCB SHA-256: `2ef054d6d91e920affc47bb74435b38363aa4e92f942005d68dd9158f029dc7c`.
+**Current fabrication status: this package predates the working-tree design.**
+Validate and export a matching package before fabrication. See the [current hardware notes](../../../README.md).
+
 Project settings SHA-256: `6d61dd3a785ae59e5ffa275e6b61a8efcc506296c749504a0afa4da05269c96a`.
 
 U2's exposed pad contains no center drill. The package has **465 plated holes**
@@ -53,5 +56,6 @@ No external CAM or visual Gerber acceptance is claimed. Inspect the uploaded
 archive in a Gerber viewer before ordering.
 
 Current electrical/RF limits and open manufacturing work are in the
-[hardware notes](../../../README.md) and [sourcing notes](../../../SOURCING.md).
+[hardware notes](../../../README.md), [sourcing notes](../../../SOURCING.md)
+and [design review snapshot](../../../review/design-review-2026-12-05.md).
 Changes and resolved findings are recorded in [CHANGELOG.md](../../../../../CHANGELOG.md).
