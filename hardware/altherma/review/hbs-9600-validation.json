@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-12-08T18:26:09.505456+00:00",
+  "base_commit": "8ba9bf45f74dbbdda711c0339804888a2da04865",
+  "status": "design_updated_layout_work_required_not_for_fabrication",
+  "target_bit_rate": 9600,
+  "selected_values": {
+    "C1": {
+      "value": "22uF 50V X7R",
+      "footprint": "C1812",
+      "mpn": "FS43X226K500ERG",
+      "lcsc": "C22388553"
+    },
+    "C2": {
+      "value": "22uF 50V X7R",
+      "footprint": "C1812",
+      "mpn": "FS43X226K500ERG",
+      "lcsc": "C22388553"
+    },
+    "C3": {
+      "value": "470nF 50V X7R",
+      "footprint": "C0805",
+      "mpn": "CL21B474KBFNNNE",
+      "lcsc": "C13967"
+    },
+    "C4": {
+      "value": "470nF 50V X7R",
+      "footprint": "C0805",
+      "mpn": "CL21B474KBFNNNE",
+      "lcsc": "C13967"
+    },
+    "R13": {
+      "value": "240R 1%",
+      "footprint": "R1206",
+      "mpn": "1206W4F2400T5E",
+      "lcsc": "C17961"
+    },
+    "R14": {
+      "value": "180k 1%",
+      "footprint": "R0805",
+      "mpn": "0805W8F1803T5E",
+      "lcsc": "C17501"
+    }
+  },
+  "geometry_audit": {
+    "passed": true,
+    "counts": {
+      "segment": 343,
+      "arc": 0,
+      "via": 376,
+      "zone": 8
+    },
+    "footprint_placements_preserved": 62,
+    "footprint_and_pad_uuids_preserved": true,
+    "pad_net_assignments_preserved": true,
+    "schematic_wiring_junctions_labels_and_symbol_placements_preserved": true,
+    "unrelated_footprints_preserved": true,
+    "source_board_zones_refilled": false,
+    "source_board_routed": false
+  },
+  "selection_consistency": {
+    "passed": true,
+    "purchased_references": 56,
+    "purchasing_lines": 34,
+    "scope": "Manifest, design, placed-board values/packages/MPNs, BOMs and canonical sourcing evidence hashes. Hardware checker independently verifies netlist values/connectivity. Generator recipe constants checked statically against all six selections; no generated schematic/library replacements retained."
+  },
+  "checks": {
+    "erc": {
+      "total": 54,
+      "severities": {
+        "warning": 54
+      },
+      "types": {
+        "footprint_filter": 50,
+        "four_way_junction": 3,
+        "single_global_label": 1
+      }
+    },
+    "drc_saved_geometry": {
+      "total": 63,
+      "severities": {
+        "error": 45,
+        "warning": 18
+      },
+      "types": {
+        "clearance": 7,
+        "shorting_items": 12,
+        "hole_clearance": 3,
+        "courtyards_overlap": 6,
+        "starved_thermal": 1,
+        "solder_mask_bridge": 16,
+        "track_dangling": 4,
+        "silk_overlap": 1,
+        "silk_over_copper": 13
+      }
+    },
+    "unrouted": {
+      "total": 2,
+      "severities": {
+        "error": 2
+      },
+      "types": {
+        "unconnected_items": 2
+      }
+    },
+    "schematic_parity": {
+      "total": 50,
+      "severities": {
+        "warning": 50
+      },
+      "types": {
+        "footprint_filters_mismatch": 50
+      }
+    },
+    "hardware_connectivity": "passed",
+    "x10a_isolation_negative_control": {
+      "passed": true,
+      "required_clearance_mm": 1.5,
+      "deliberate_clearance_mm": 1.0,
+      "rule_report": "Infracci\u00f3n de margen (regla 'X10A functional isolation' margen 1.5000 mm; real 1.0000 mm)"
+    },
+    "firmware": "Four sanitizer-backed host test suites and both ESPHome configuration checks passed; existing profiles already use 9600 bit/s. No firmware compilation or flashing in this change."
+  },
+  "layout_work_remaining": [
+    {
+      "area": "C1",
+      "work": "Place the 1812 package clear of D3 and GND stitching vias; repair its local trace entries, copper/hole clearances, courtyard and silkscreen conflicts."
+    },
+    {
+      "area": "C2",
+      "work": "Place the 1812 package clear of R20/R21, D4/D5/D7 and nearby copper. Remove detected shorts involving rectified bus, HBS_VRAW, +3V3_BUCK and feedback copper; reconnect both C2 pads (two unrouted items)."
+    },
+    {
+      "area": "Ground zones",
+      "work": "Review/refill existing zones after local layout work; retain X10A and antenna exclusions. Saved geometry has an incomplete U1 pad 11 thermal connection."
+    },
+    {
+      "area": "Mechanical",
+      "work": "Check 1812 component body/height against enclosure and nearby components."
+    },
+    {
+      "area": "Validation and manufacturing",
+      "work": "Repeat DRC and schematic parity after layout work; review updated package models/geometry and generate a matching fabrication export only when layout is acceptable."
+    }
+  ],
+  "bench_validation_remaining": [
+    "CA-IF42088/Daikin 9600 bit/s signal amplitude, pulse droop, threshold margin and actual DTA interval.",
+    "Effective C1/C2 capacitance at actual bus bias.",
+    "Combined termination loading with installed Daikin controllers; R13=240 Ohm is provisional.",
+    "Daikin bus-current allowance, VRAW/3.3 V startup, ESP32 Wi-Fi load transients, damping and thermals with 470 nF active-inductor capacitors."
+  ],
+  "fabrication": {
+    "current_sources_ready": false,
+    "package_regenerated": false,
+    "retained_package": "fabrication/jlcpcb/271c750",
+    "retained_package_matches_current_sources": false
+  },
+  "source_files": {
+    "altherma.kicad_sch": "ee95e0a6efc5d18d0c1ab951033b8ad41a0d7b345836d2c6c1d6f7ca2126d52b",
+    "altherma.kicad_pcb": "7f62aeb5342424c800752a737ba157b002db1985c93f0928ad54ce4e31886c6d",
+    "altherma.kicad_pro": "73e5cabe9b86690adc79b2c851b403ef0cfffcfcdfa22865535765d4035a6999",
+    "altherma.kicad_dru": "6a24502ec79d6197a1d9ff03edb6bdaa53ae0c03847fb5cc900be69799221744",
+    "design.json": "af0e23228eaff1e3ba878185109dddd4ddcf13c9c2c875eb483171eba1acbc96",
+    "lcsc-parts.json": "17ee4666fa8ebba1b9eb7d3090d9a120a30390d064b297b955a7fd0059de3598"
+  },
+  "review_files": {
+    "review/netlist.xml": "ef1e3732ee3d98fca09dc7274d1fd8172fd2eb4e3d74df891cf91db7dd53c9dc",
+    "review/erc.json": "ff87d91346fca4bfbd0c8837c550201d8f975554f110fd1b0557c36b5d81652c",
+    "review/drc.json": "a2b486789fcae44631ffec4573cdb4810b6155a476549bb9f013309ea4305c5d",
+    "review/bom.csv": "1f87af7d514b1f680fab67b46316b69066aee3dd866f607218043f3843384ee2",
+    "review/lcsc-bom.csv": "d8c6090d8c5bd47f379b9c139f31fa111bebebc2fb44e61cc23d92bfc0e997f5",
+    "review/hardware-validation.json": "669fcd8f6bb8a2908b1a370682d7743ee69c90488d5ee6bd7dbd7f802f8f8473",
+    "review/schematic.pdf": "950e15e7115b9523482429071f86616f62b87da776f1095e61f417d4683d579d",
+    "review/pcb-top.svg": "0b94a9d4b25efad2a40d43c845cd2fbcdd170c00649c6273e6892023a4936a95",
+    "review/pcb-bottom.svg": "59e94c8a1cfb95d6ce1b56c3e304d315ec298586c74a45fb883582d530aef9f3"
+  }
+}

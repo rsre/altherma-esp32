@@ -67,7 +67,7 @@
       "evidence_sha256": "e747c2af988e970b299fbeec394c68e216d2e7216b0b1a4ded74fd17c56be16f",
       "value": "CA-IF42088",
       "footprint": "CA_IF42088_QFN24",
-      "note": "DTA pin 24 uses R14=33k, nominal 33 us dynamic termination, for the 57.6 kbit/s target; EP uses project pad number 25.",
+      "note": "DTA pin 24 uses R14=180k, nominal 180 us dynamic termination, for 9.6 kbit/s; EP uses project pad number 25. Coupling, termination and bus-powered load margin require target-unit validation.",
       "lifecycle": "normal",
       "checked_at": "2026-11-27T23:30:26+00:00"
     },
@@ -295,36 +295,63 @@
       ]
     },
     {
-      "value": "2.2uF 50V X7R",
-      "footprint": "C0805",
-      "manufacturer": "Samsung Electro-Mechanics",
-      "mpn": "CL21B225KBYNNNE",
-      "lcsc": "C2762602",
-      "url": "https://www.lcsc.com/product-detail/C2762602.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602",
       "references": [
         "C1",
         "C2"
       ],
-      "package": "0805",
-      "stock": 51260,
-      "minimum_order": 10,
-      "order_multiple": 10,
-      "checked_at": "2026-12-04T16:32:43.578523+00:00",
-      "evidence_sha256": "6cb35b88b5fd11024a9f6f30087d830b5265cf506dceb82b40608db80d3601e8",
+      "value": "22uF 50V X7R",
+      "footprint": "C1812",
+      "manufacturer": "PSA",
+      "mpn": "FS43X226K500ERG",
+      "lcsc": "C22388553",
+      "url": "https://www.lcsc.com/product-detail/C22388553.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553",
+      "package": "1812",
+      "stock": 2409,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "checked_at": "2026-12-08T18:16:03.191613+00:00",
+      "evidence_sha256": "4bc381424b83eb3c50fd72c91a46798d40daa68e20930ee061dd33d980f0b96e",
       "specifications": {
-        "Capacitance": "2.2uF",
+        "Capacitance": "22uF",
         "Temperature Coefficient": "X7R",
         "Tolerance": "\u00b110%",
         "Voltage Rating": "50V"
       },
-      "datasheet_sha256": "60d2289c4f6ae7a9aeae0810ab4ce598134ec4dd58bbcd14e0b7cf1743bff684",
-      "note": "One 2.2 uF / 50 V X7R coupling capacitor per bus leg for the 57.6 kbit/s target. Imperial 0805. Nominal capacitance; effective capacitance and waveforms require verification at actual bus bias."
+      "datasheet_sha256": "063fdd4418e9469941441e86b02fe2d74a66b71f85aa2359a5bc502b0e70f24b",
+      "lifecycle": "normal",
+      "note": "One 22 uF / 50 V X7R 1812 coupling capacitor per leg for 9.6 kbit/s. Nominal MAX22088 EV-kit guidance; verify effective capacitance, droop and signal margins at actual Daikin bus bias."
     },
     {
       "references": [
         "C3",
-        "C4",
+        "C4"
+      ],
+      "value": "470nF 50V X7R",
+      "footprint": "C0805",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21B474KBFNNNE",
+      "lcsc": "C13967",
+      "url": "https://www.lcsc.com/product-detail/C13967.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C13967",
+      "package": "0805",
+      "stock": 317040,
+      "minimum_order": 20,
+      "order_multiple": 20,
+      "checked_at": "2026-12-08T18:16:03.346245+00:00",
+      "evidence_sha256": "854068627c0c7cff5f10a541d4f761c2ab957e3c801e7b0eeca958f7aa29ecf0",
+      "specifications": {
+        "Capacitance": "470nF",
+        "Temperature Coefficient": "X7R",
+        "Tolerance": "\u00b110%",
+        "Voltage Rating": "50V"
+      },
+      "datasheet_sha256": "96baebe4bd0ce363e87be28b5b003f511f1502e084a6fc4f02333ded56c808f6",
+      "lifecycle": "normal",
+      "note": "Active-inductor control for 9.6 kbit/s; 470 nF follows MAX22088 EV-kit guidance and needs CA-IF42088 validation. CA load table lists 150 mA at 400 nF and 120 mA at 500 nF; verify VRAW/3V3 startup and Wi-Fi transients."
+    },
+    {
+      "references": [
         "C13",
         "C14",
         "C15",
@@ -582,7 +609,8 @@
     },
     {
       "references": [
-        "R4"
+        "R4",
+        "R14"
       ],
       "lcsc": "C17501",
       "manufacturer": "UNI-ROYAL",
@@ -605,35 +633,8 @@
       "evidence_sha256": "deab298e45784ca1ae0c3db20cf22caa672e710928102ba3cbf1d512a8cdc138",
       "value": "180k 1%",
       "lifecycle": "normal",
-      "checked_at": "2026-11-27T23:30:26+00:00"
-    },
-    {
-      "value": "33k 1%",
-      "footprint": "R0805",
-      "manufacturer": "UNI-ROYAL",
-      "mpn": "0805W8F3302T5E",
-      "lcsc": "C17633",
-      "url": "https://www.lcsc.com/product-detail/C17633.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17633",
-      "references": [
-        "R14"
-      ],
-      "package": "0805",
-      "stock": 190700,
-      "minimum_order": 100,
-      "order_multiple": 100,
-      "checked_at": "2026-12-04T16:33:11.927219+00:00",
-      "evidence_sha256": "3ab501e60576f1a6e066667d6ae719f893618d0fbafd6c4593d8eb3ad0c95706",
-      "specifications": {
-        "Power(Watts)": "125mW",
-        "Resistance": "33k\u03a9",
-        "Voltage Rating": "150V",
-        "Type": "Thick Film Resistor",
-        "Temperature Coefficient": "\u00b1100ppm/\u2103",
-        "Tolerance": "\u00b11%",
-        "Operating Temperature": "-55\u2103~+155\u2103"
-      },
-      "note": "33 kOhm DTA resistor gives approximately 33 us dynamic termination, close to the 34 us unprogrammed default, for the 57.6 kbit/s target."
+      "checked_at": "2026-11-27T23:30:26+00:00",
+      "note": "R4 provides active-inductor damping. R14 sets nominal 180 us DTA for 9.6 kbit/s, within the CA-IF42088 recommended 120-200 kOhm range. Waveforms need bench validation."
     },
     {
       "references": [
@@ -979,17 +980,21 @@
       "references": [
         "R13"
       ],
-      "lcsc": "C4410",
+      "value": "240R 1%",
+      "footprint": "R1206",
       "manufacturer": "UNI-ROYAL",
-      "mpn": "1206W4F1001T5E",
+      "mpn": "1206W4F2400T5E",
+      "lcsc": "C17961",
+      "url": "https://www.lcsc.com/product-detail/C17961.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17961",
       "package": "1206",
-      "url": "https://www.lcsc.com/product-detail/C4410.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f42da6c80a0747bae77c2f98f4e46d1d.pdf?productCode=C4410",
-      "stock": 489200,
+      "stock": 90800,
       "minimum_order": 100,
       "order_multiple": 100,
+      "checked_at": "2026-12-08T18:16:03.247584+00:00",
+      "evidence_sha256": "788103d25827aa12cbc9e766af507f68fef9aa4acbfc47fec260967c2c048a19",
       "specifications": {
-        "Resistance": "1k\u03a9",
+        "Resistance": "240\u03a9",
         "Power(Watts)": "250mW",
         "Voltage Rating": "200V",
         "Type": "Thick Film Resistor",
@@ -997,12 +1002,9 @@
         "Tolerance": "\u00b11%",
         "Operating Temperature": "-55\u2103~+155\u2103"
       },
-      "evidence_sha256": "481c3e5fab9df3861197ebc0399e1acb8212b70383c926d19c8721994ca41cd2",
+      "datasheet_sha256": "11cd644d5d8a34a6d12775afb80bf58d8fc11f0c3b700dbd0f7a59942ceaa5ef",
       "lifecycle": "normal",
-      "checked_at": "2026-12-02T19:49:12.339074+00:00",
-      "value": "1k 1%",
-      "footprint": "R1206",
-      "note": "1k across HBS_AIO/HBS_BIO; 1206, 250mW, 1%."
+      "note": "Provisional 9.6 kbit/s remote-side static termination from MAX22088 EV-kit table 2. Verify combined loading with the installed Daikin controllers and adjust population/value only after bus measurements. 250 mW, 1206."
     },
     {
       "references": [

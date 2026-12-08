@@ -23,7 +23,7 @@ recorded in [CHANGELOG.md](../../CHANGELOG.md).
 | References | Selected part | LCSC | Design consequence |
 | --- | --- | --- | --- |
 | U1 | Espressif ESP32-C6-MINI-1-H8 | [C42403058](https://www.lcsc.com/product-detail/C42403058.html) | 8 MB flash; −40 to +105 °C module rating; MINI-1 land pattern and antenna exclusion |
-| U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | QFN24 land pattern; R14 = 33 kΩ on DTA pin 24; 57.6 kbit/s target |
+| U2 | Chipanalog CA-IF42088 | [C39673499](https://www.lcsc.com/product-detail/C39673499.html) | QFN24 land pattern; R14 = 180 kΩ on DTA pin 24; 9.6 kbit/s target |
 | U3 | Texas Instruments LMR51420YDDCR | [C5383002](https://www.lcsc.com/product-detail/C5383002.html) | 1.1 MHz PFM synchronous buck; R20/R21 set nominal 3.315 V; TI DDC0006A lands |
 | R20/R21 | UNI-ROYAL 100 kΩ / 22.1 kΩ, 1%, 0603 | [C25803](https://www.lcsc.com/product-detail/C25803.html) / [C25961](https://www.lcsc.com/product-detail/C25961.html) | Feedback divider senses C11 before JP1 |
 | J3 | Ckmtw B-2100S04P-B110 | [C124362](https://www.lcsc.com/product-detail/C124362.html) | Straight male 2×2, 2.54 mm pitch and row spacing; 1 GND, 2 ESP TX, 3 ESP RX, 4 +3V3 reference |
@@ -31,7 +31,10 @@ recorded in [CHANGELOG.md](../../CHANGELOG.md).
 | D5 | MDD SMBJ24A | [C123819](https://www.lcsc.com/product-detail/C123819.html) | 24 V standoff; 38.9 V tabulated clamp exceeds U2’s 28 V absolute maximum; complete surge protection remains unvalidated |
 | L1 | YOUCHI HCTC-4030-3R3-M | [C56277581](https://www.lcsc.com/product-detail/C56277581.html) | 3.3 µH ±20%; 4 × 4 × 3 mm; Isat 8 A typical / Irms 7.5 A typical; DCR 32 mΩ typical, 35 mΩ maximum |
 | SW1, SW2 | SHOU HAN TS5215A 160gf | [C412369](https://www.lcsc.com/product-detail/C412369.html) | Manufacturer-sized lands; top two contacts common, bottom two contacts common |
-| C1/C2 | Samsung CL21B225KBYNNNE | [C2762602](https://www.lcsc.com/product-detail/C2762602.html) | 2.2 µF / 50 V X7R, imperial 0805; one per bus leg |
+| C1/C2 | PSA FS43X226K500ERG | [C22388553](https://www.lcsc.com/product-detail/C22388553.html) | 22 µF / 50 V X7R, imperial 1812; one per bus leg; local PCB layout requires work |
+| C3/C4 | Samsung CL21B474KBFNNNE | [C13967](https://www.lcsc.com/product-detail/C13967.html) | 470 nF / 50 V X7R, 0805; active-inductor control |
+| R13 | UNI-ROYAL 1206W4F2400T5E | [C17961](https://www.lcsc.com/product-detail/C17961.html) | 240 Ω ±1%, 250 mW, 1206; provisional static termination |
+| R14 | UNI-ROYAL 0805W8F1803T5E | [C17501](https://www.lcsc.com/product-detail/C17501.html) | 180 kΩ ±1%, 0805; nominal 180 µs DTA |
 | C6 | Nichicon UVZ1V331MPD | [C445105](https://www.lcsc.com/product-detail/C445105.html) | General-purpose 330 µF / 35 V electrolytic; 10 × 12.5 mm body, 5 mm lead spacing; CP10 footprint |
 
 U4 ISO6721BDR ([C5216430](https://www.lcsc.com/product-detail/C5216430.html))
@@ -49,23 +52,39 @@ U1 uses the MINI-1 pin definitions, recommended land pattern and antenna
 exclusion in the [Espressif module datasheet](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf).
 The controller uses a 3.3 V supply and Espressif's reset/boot arrangement.
 
-The CA-IF42088 manufacturer datasheet identifies pad 24 as DTA. The HBS
-bitrate target is 57.6 kbit/s. C1/C2 each provide 2.2 µF / 50 V X7R coupling,
-matching the nominal capacitor values in the CA typical application and
-[MAX22088 evaluation-guide table 2 at 57.6 kbit/s](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX22088EVKIT.pdf#page=4).
-The selected Samsung part is imperial 0805. Nominal capacitance does not
-establish effective capacitance under bus DC bias; confirm signal amplitude
-and pulse droop on the target equipment.
+The CA-IF42088 manufacturer datasheet identifies pad 24 as DTA and supports
+9.6 kbit/s. C1/C2 each provide one 22 µF / 50 V X7R 1812 coupling capacitor.
+The [PSA manufacturer catalog](../../docs/lcsc/PSA-MLCC.pdf) and LCSC selection
+identify FS43X226K500ERG. Effective capacitance under bus DC bias, signal
+amplitude and pulse droop require checks on the target equipment.
 
-R14 uses UNI-ROYAL 0805W8F3302T5E ([C17633](https://www.lcsc.com/product-detail/C17633.html)),
-33 kΩ ±1% in 0805. The manufacturer's relation tDTA = RDTA / 1 kΩ (µs)
-gives approximately 33 µs, close to the 34 µs default with DTA unprogrammed.
-This is a timing selection for bench validation, not a measured interval.
-C3/C4 are 100 nF active-inductor capacitors, as recommended for 57.6 kbit/s;
-R5 = 62 kΩ sets the nominal 1 µs slew time. C5/R4 provide active-inductor
-damping and C6 is the 330 µF VRAW reservoir. The CA part specifies up to
-300 mA from its active inductor and 90 mA from VCC; these are device limits,
-not Daikin-port current ratings.
+C3/C4 = 470 nF, C1/C2 = 22 µF, R13 = 240 Ω remote-side static termination
+and R9 = 82 Ω dynamic termination follow the
+[MAX22088 evaluation-guide table 2 at 9.6 kbit/s](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX22088EVKIT.pdf#page=4).
+These are reference values for a different transceiver, not validation of the
+CA implementation or the installed Daikin topology. R13 is provisional: verify
+combined termination loading with the existing Daikin controllers before
+accepting its population/value. The MAX guide also calls for manufacturer
+consultation below 20 kbit/s; it is not an unconditional low-rate approval.
+
+R14 uses UNI-ROYAL 0805W8F1803T5E ([C17501](https://www.lcsc.com/product-detail/C17501.html)),
+180 kΩ ±1% in 0805. The [CA manufacturer section 10.6](../../docs/lcsc/CA-IF42088.pdf#page=16)
+recommends 120–200 kΩ at 9.6 kbit/s. Its relation tDTA = RDTA / 1 kΩ (µs)
+gives nominal 180 µs; this is a timing selection for bench validation, not a
+measured interval. R5 = 62 kΩ sets nominal 1 µs edges. C5/R4 provide
+active-inductor damping and C6 is the 330 µF VRAW reservoir.
+
+The [CA active-inductor load table](../../docs/lcsc/CA-IF42088.pdf#page=14)
+lists maximum transient load currents of 150 mA at 400 nF and 120 mA at
+500 nF; it does not specify an exact 470 nF limit. These are VRAW-side device
+limits, not ESP32 3.3 V current ratings or Daikin-port current allowances.
+Verify bus-current allowance, VRAW/3.3 V startup, Wi-Fi bursts, droop, damping
+and thermals with the actual board. U2 VCC supplies transceiver-local loads
+only and has a separate 90 mA device limit.
+
+[Dated LCSC evidence and source hashes](../../docs/lcsc/hbs-9600-sources.json)
+cover C1/C2, C3/C4 and R13; R14 shares the R4 part and its existing dated
+snapshot. The 1812 C1/C2 footprint layout requires work before fabrication.
 
 The P1/P2 GPIO interface uses direct, non-inverting connections. R10 = 4.7 kΩ
 pulls U2 DOUT up to the switched +3V3 rail. R12 = 10 kΩ biases DIN HIGH;

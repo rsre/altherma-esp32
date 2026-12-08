@@ -335,7 +335,7 @@ def make_circuit():
     populate(c)
 
     p.note('P1/P2 — polarity-independent bridge; bus-referenced controller ground',20,17,1.8)
-    p.note('57600 bit/s HBS target. Thresholds and coupling require validation on the actual Daikin model.\nX10A ground is isolated on sheet 3. This board does not provide mains isolation.',20,27)
+    p.note('9600 bit/s HBS target. Thresholds and coupling require validation on the actual Daikin model.\nX10A ground is isolated on sheet 3. This board does not provide mains isolation.',20,27)
     p.add('J1','J2','P1 / P2','JST_EH_2',{'1':'P1','2':'P2'},40.64,58.42,60,94,90)
     for ref,nets,sx_,sy,bx,by in [
         ('D1',{'1':'P1','2':'BUS_NEG'},91.44,53.34,63,89),
@@ -352,14 +352,14 @@ def make_circuit():
            '18':'HBS_VRAW','19':'HBS_VRAW','20':'GND','21':'HBS_TVL','22':'HBS_TVT',
            '23':'HBS_SRA','24':'HBS_DTA','25':'GND'},271.78,71.12,84,105)
     passives=[
-        ('C1','C','2.2uF 50V X7R','C0805','P1','HBS_AC_A',33.02,119.38,64,101),
-        ('C2','C','2.2uF 50V X7R','C0805','P2','HBS_AC_B',114.3,119.38,70,101),
+        ('C1','C','22uF 50V X7R','C1812','P1','HBS_AC_A',33.02,119.38,64,101),
+        ('C2','C','22uF 50V X7R','C1812','P2','HBS_AC_B',114.3,119.38,70,101),
         ('R2','R','4.7R 1% pulse-rated','R1206','HBS_AC_A','HBS_AIO',33.02,144.78,76,101),
         ('R3','R','4.7R 1% pulse-rated','R1206','HBS_AC_B','HBS_BIO',73.66,144.78,76,107),
         ('D6','TVS','SMAJ5.0A','SMA','HBS_AC_A','GND',114.3,144.78,68,114),
         ('D7','TVS','SMAJ5.0A','SMA','HBS_AC_B','GND',154.94,144.78,74,114),
-        ('C3','C','100nF 50V','C0805','HBS_HPA','HBS_CAPP',210.82,124.46,89,109),
-        ('C4','C','100nF 50V','C0805','HBS_CAPN','HBS_HNA',251.46,124.46,83,111),
+        ('C3','C','470nF 50V X7R','C0805','HBS_HPA','HBS_CAPP',210.82,124.46,89,109),
+        ('C4','C','470nF 50V X7R','C0805','HBS_CAPN','HBS_HNA',251.46,124.46,83,111),
         ('C5','C','1uF 50V','C0805','HBS_DAMP','HBS_CAPP',292.1,124.46,90,114),
         ('R4','R','180k 1%','R0805','HBS_HPA','HBS_DAMP',332.74,124.46,90,118),
         ('C6','CP','330uF 35V','CP10','HBS_VRAW','GND',373.38,124.46,82,122),
@@ -370,11 +370,11 @@ def make_circuit():
         ('R7','R','4.3k 1%','R0805','HBS_TVL','HBS_TVT',373.38,152.4,79,109),
         ('R8','R','20k 1%','R0805','HBS_TVT','GND',33.02,175.26,79,113),
         ('R9','R','82R 1%','R1206','HBS_TERM','HBS_BIO',73.66,175.26,89,105),
-        ('R13','R','1k 1%','R1206','HBS_AIO','HBS_BIO',121.92,185.42,131,100),
+        ('R13','R','240R 1%','R1206','HBS_AIO','HBS_BIO',121.92,185.42,131,100),
     ]
     for ref,symbol,value,fp,a,b,sx_,sy,bx,by in passives:
         p.add(ref,symbol,value,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    p.add('R14','R','33k 1%','R0805',{'1':'GND','2':'HBS_DTA'},233.68,139.7,100,112)
+    p.add('R14','R','180k 1%','R0805',{'1':'GND','2':'HBS_DTA'},233.68,139.7,100,112)
     p.note('BUS POWER — buck from VRAW; CA-IF42088 VCC powers the transceiver only',20,196,1.5)
     p.add('U3','LMR51420','LMR51420YDDCR','TI_DDC_6',
           {'1':'GND','2':'BUCK_SW','3':'HBS_VRAW','4':'BUCK_FB','5':'HBS_VRAW','6':'BUCK_BST'},68.58,224.79,97,126)
@@ -387,7 +387,7 @@ def make_circuit():
         ('L1','L','3.3uH HCTC-4030-3R3-M','L_HCTC4030','BUCK_SW','+3V3_BUCK',200.66,224.79,103,126),
         ('C11','C','22uF 25V X7R','C1210','+3V3_BUCK','GND',241.3,224.79,104,132),
     ]: p.add(ref,sym,val,fp,{'1':a,'2':b},sx_,sy,bx,by)
-    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nGPIO0 drives U2 RST directly: LOW enables TX; HIGH or high-impedance disables TX through R11.\nPower budget: VRAW active inductor 300mA maximum minus internal use; actual bus allowance is model dependent.',20,258,1.15)
+    p.note('RX pulse decoding is required; P1/P2 DOUT is not an ordinary full-bit UART waveform.\nGPIO0 drives U2 RST directly: LOW enables TX; HIGH or high-impedance disables TX through R11.\nPower budget: verify 470nF active-inductor load transients at VRAW and 3V3; actual bus allowance is model dependent.',20,258,1.15)
     p.add('#FLG03','FLAG','PWR_FLAG','',{'1':'BUS_NEG'},363.22,224.79,0,0,bom=False)
     p.add('#FLG04','FLAG','PWR_FLAG','',{'1':'HBS_HP'},388.62,224.79,0,0,bom=False)
 

@@ -8,6 +8,35 @@ belong in the READMEs, sourcing notes and design files.
 
 ### 2026-12-08
 
+- Set the HBS hardware target to 9600 bit/s, matching the existing EAVX16S23DJ6V7
+  firmware. Change C1/C2 from 2.2 µF / 50 V X7R 0805 to one PSA
+  FS43X226K500ERG 22 µF / 50 V X7R 1812 per bus leg; change C3/C4 from
+  100 nF to Samsung CL21B474KBFNNNE 470 nF / 50 V X7R 0805. Change R14
+  from 33 kΩ to 180 kΩ (nominal 180 µs DTA), sharing R4's existing part,
+  and R13 from 1 kΩ to provisional 240 Ω static termination. Retain R5 = 62 kΩ
+  and R9 = 82 Ω. The capacitor/static-termination choices use MAX22088 EV-kit
+  guidance; CA-IF42088 timing uses its own 120–200 kΩ recommendation.
+- Synchronize the active schematic, placed PCB packages/values, recipes,
+  sourcing/BOM records, hardware checks and current documentation. Preserve
+  component and pad UUIDs, all placements, copper and isolation domains.
+  As requested, leave the larger C1/C2 footprint layout work outstanding;
+  the source-hashed fabrication export is not for the current design.
+  Record actual ERC/DRC/connectivity results separately without claiming a
+  fabrication-ready board or physical validation.
+- Record dated LCSC evidence and source hashes for the new passive selections.
+  Require effective-capacitance, pulse-droop, installed termination loading,
+  VRAW/3.3 V startup, Wi-Fi load-transient and thermal checks. The CA table
+  gives 150 mA at 400 nF and 120 mA at 500 nF; no exact 470 nF limit or
+  actual Daikin current allowance is established.
+- Verify zero ERC errors (54 warnings), zero schematic-parity errors
+  (50 footprint-filter warnings), nominal component/BOM consistency, hardware
+  connectivity and the X10A isolation negative control. The preserved board
+  geometry has 45 DRC errors, 18 warnings and two unrouted C2 connections;
+  C1/C2 require placement, local routing and clearance work. The initial board
+  check already reports the U1 pad 11 incomplete thermal connection. Firmware
+  host sanitizer tests and both existing 9600 bit/s profile checks pass; no
+  device is flashed and no new fabrication export is generated.
+
 - Add the isolated GPIO18/19 X10A ESPHome component at 9600 baud, 8E1,
   using ESPAltherma **beta** commit
   `f1fbfca4b4c870b9424f0894e5c9cae8fc1babb9` and the EPGA D /

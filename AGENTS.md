@@ -32,9 +32,14 @@ These instructions apply to `hardware/altherma/` and its supporting scripts in
 
 ### Schematic editing
 
-The P1/P2 firmware target is 9.6 kbit/s (9600 bit/s) for EAVX16S23DJ6V7. C1/C2 are single 2.2 µF / 50 V X7R 0805
-coupling capacitors, one per bus leg. R14 = 33 kΩ sets nominal 33 µs DTA
-timing; effective capacitance, bus voltage and waveforms require bench checks.
+The P1/P2 hardware and firmware target is 9.6 kbit/s (9600 bit/s) for
+EAVX16S23DJ6V7. C1/C2 are single 22 µF / 50 V X7R 1812 coupling
+capacitors, one per bus leg. C3/C4 are 470 nF active-inductor control
+capacitors. R14 = 180 kΩ sets nominal 180 µs DTA timing. R13 = 240 Ω
+is provisional static termination; verify combined loading on the installed
+Daikin bus. Effective capacitance, bus voltage, waveforms and VRAW/3.3 V
+load-transient margin require bench checks. The C1/C2 footprint layout
+requires review; preserve placements and routing unless that work is requested.
 
 Local circuit blocks use orthogonal wires and junction dots, including the
 bridge, converters, controller and Daikin interfaces.

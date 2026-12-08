@@ -5113,7 +5113,7 @@
 		)
 		(uuid "1eeb14c2-2f4d-548d-abf7-6e5372a32002")
 	)
-	(text "P1/P2 Connection — 57.6 kbit/s"
+	(text "P1/P2 Connection — 9.6 kbit/s"
 		(exclude_from_sim no)
 		(at 40.132 156.464 0)
 		(effects
@@ -8490,7 +8490,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF 50V X7R"
+		(property "Value" "470nF 50V X7R"
 			(at 147.828 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8511,7 +8511,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C13967"
 			(at 146.05 341.63 0)
 			(hide yes)
 			(show_name no)
@@ -8532,7 +8532,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 138.43 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -8543,7 +8543,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0805KRX7R9BB104"
+		(property "MPN" "CL21B474KBFNNNE"
 			(at 138.43 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -8554,7 +8554,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C49678"
+		(property "LCSC" "C13967"
 			(at 138.43 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -8565,7 +8565,7 @@
 				)
 			)
 		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C49678.html"
+		(property "LCSC URL" "https://www.lcsc.com/product-detail/C13967.html"
 			(at 138.43 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -9646,7 +9646,7 @@
 				)
 			)
 		)
-		(property "Value" "1k 1%"
+		(property "Value" "240R 1%"
 			(at 146.812 202.184 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9667,7 +9667,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f42da6c80a0747bae77c2f98f4e46d1d.pdf?productCode=C4410"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17961"
 			(at 264.16 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -9699,7 +9699,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F1001T5E"
+		(property "MPN" "1206W4F2400T5E"
 			(at 170.18 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -9710,7 +9710,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4410"
+		(property "LCSC" "C17961"
 			(at 170.18 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -9721,7 +9721,7 @@
 				)
 			)
 		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C4410.html"
+		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17961.html"
 			(at 170.18 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -10653,7 +10653,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2uF 50V X7R"
+		(property "Value" "22uF 50V X7R"
 			(at 172.72 209.55 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10663,7 +10663,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Altherma:C0805"
+		(property "Footprint" "Altherma:C1812"
 			(at 110.49 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -10674,7 +10674,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553"
 			(at 110.49 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -10695,7 +10695,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "PSA"
 			(at 161.29 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -10706,7 +10706,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B225KBYNNNE"
+		(property "MPN" "FS43X226K500ERG"
 			(at 161.29 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -10717,7 +10717,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2762602"
+		(property "LCSC" "C22388553"
 			(at 161.29 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -10728,7 +10728,7 @@
 				)
 			)
 		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C2762602.html"
+		(property "LCSC URL" "https://www.lcsc.com/product-detail/C22388553.html"
 			(at 161.29 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -11547,7 +11547,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF 50V X7R"
+		(property "Value" "470nF 50V X7R"
 			(at 128.27 221.234 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11568,7 +11568,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C13967"
 			(at 196.85 288.29 0)
 			(hide yes)
 			(show_name no)
@@ -11589,7 +11589,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 125.73 252.73 0)
 			(hide yes)
 			(show_name no)
@@ -11600,7 +11600,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0805KRX7R9BB104"
+		(property "MPN" "CL21B474KBFNNNE"
 			(at 125.73 252.73 0)
 			(hide yes)
 			(show_name no)
@@ -11611,7 +11611,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C49678"
+		(property "LCSC" "C13967"
 			(at 125.73 252.73 0)
 			(hide yes)
 			(show_name no)
@@ -11622,7 +11622,7 @@
 				)
 			)
 		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C49678.html"
+		(property "LCSC URL" "https://www.lcsc.com/product-detail/C13967.html"
 			(at 125.73 252.73 0)
 			(hide yes)
 			(show_name no)
@@ -14569,7 +14569,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "33k 1%"
+		(property "Value" "180k 1%"
 			(at 89.408 226.822 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14591,7 +14591,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17633"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501"
 			(at 63.5 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -14623,7 +14623,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F3302T5E"
+		(property "MPN" "0805W8F1803T5E"
 			(at 63.5 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -14634,7 +14634,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17633"
+		(property "LCSC" "C17501"
 			(at 63.5 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -14645,7 +14645,7 @@
 				)
 			)
 		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17633.html"
+		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17501.html"
 			(at 63.5 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -16169,7 +16169,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2uF 50V X7R"
+		(property "Value" "22uF 50V X7R"
 			(at 172.466 189.484 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16179,7 +16179,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Altherma:C0805"
+		(property "Footprint" "Altherma:C1812"
 			(at 191.77 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -16190,7 +16190,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553"
 			(at 191.77 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -16211,7 +16211,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "PSA"
 			(at 161.29 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -16222,7 +16222,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B225KBYNNNE"
+		(property "MPN" "FS43X226K500ERG"
 			(at 161.29 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -16233,7 +16233,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2762602"
+		(property "LCSC" "C22388553"
 			(at 161.29 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -16244,7 +16244,7 @@
 				)
 			)
 		)
-		(property "LCSC URL" "https://www.lcsc.com/product-detail/C2762602.html"
+		(property "LCSC URL" "https://www.lcsc.com/product-detail/C22388553.html"
 			(at 161.29 193.04 0)
 			(hide yes)
 			(show_name no)

@@ -20,32 +20,43 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 - `review/hardware-validation.json`: UART and power connectivity, X10A isolation,
   P1/P2 protection connectivity and a deliberately failing
   X10A (1.0 mm) clearance control.
-- PCB top/bottom SVG/PNG previews in `review/` show the current component placement.
-  R20/R21 and L1 use the front layer; the saved board has no unrouted connections.
-- [JLCPCB fabrication package](fabrication/jlcpcb/271c750/README.md): current
-  source-hashed Gerber/drill export with its own validation reports.
+- PCB top/bottom SVG previews in `review/` show the current component placement.
+  R20/R21 and L1 use the front layer. The C1/C2 area requires layout work;
+  use the current DRC report for clearance and unrouted findings.
+- [JLCPCB fabrication package](fabrication/jlcpcb/271c750/README.md): a
+  source-hashed export for its recorded commit. Its sources do not match the
+  current 9600 bit/s design; do not manufacture this design from that package.
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints. The RS logo uses a 6 mm nominal height.
 - `design.json`: input to the board placement script.
 
-Review reports are validation snapshots. Each fabrication export records its
-own source hash and DRC report; use that report to assess its files. The
-fabrication checks report zero ERC errors (54 warnings), zero geometric DRC
-errors or warnings, and **zero unrouted connections**. Schematic parity
-has zero errors and 50 footprint-filter warnings. No check categories or findings
-are ignored/excluded. Connectivity and the isolation negative control pass separately.
-Bench validation remains outstanding.
+Review reports are validation snapshots. The current schematic and PCB checks
+are in `review/erc.json`, `review/drc.json` and `review/hardware-validation.json`.
+ERC reports zero errors and 54 warnings. Schematic parity reports zero errors
+and 50 footprint-filter warnings. Saved-board DRC reports 45 errors and
+18 warnings, plus two unrouted C2 connections. The 1812 coupling-capacitor
+footprint placement requires clearance and connectivity work before fabrication;
+see the detailed report for the affected parts and copper. Connectivity and the
+X10A isolation negative control pass separately. Bench validation remains outstanding.
 H1–H4 are board-only mechanical holes, excluded from the BOM and placement
 files. The custom antenna clearance requires RF validation;
 see the [module layout notes](../../docs/esp32-c6/esp32-c6-mini-1.md#pcb-and-validation-limits).
-See [review/drc.json](review/drc.json) and the fabrication package notes.
+[Layout and validation details](review/hbs-9600-validation.json) record source
+hashes, preserved geometry and the outstanding layout findings.
 
 ## Circuit
 
 P1/P2 feeds a Schottky bridge and the CA-IF42088 active inductor.
-The HBS target is 57.6 kbit/s. C1/C2 each provide 2.2 µF / 50 V X7R
-AC coupling in 0805, one capacitor per bus leg. R14 = 33 kΩ sets a nominal
-33 µs dynamic-termination interval. Effective capacitance and waveforms
-require verification at the actual bus voltage.
+The HBS target is 9.6 kbit/s (9600 bit/s), matching the firmware. C1/C2
+each provide 22 µF / 50 V X7R AC coupling in 1812, one capacitor per bus
+leg. C3/C4 are 470 nF / 50 V X7R active-inductor control capacitors.
+R14 = 180 kΩ sets a nominal 180 µs dynamic-termination interval; R9 = 82 Ω
+provides dynamic termination. R13 = 240 Ω is provisional static termination
+and requires a combined-loading check with the installed Daikin controllers.
+The capacitor and static-termination choices follow MAX22088 evaluation-guide
+9.6 kbit/s guidance and require CA-IF42088/Daikin bench validation.
+Check effective coupling capacitance, pulse droop, threshold margins,
+VRAW/3.3 V startup and Wi-Fi load transients; see [sourcing limits](SOURCING.md).
+The larger C1/C2 footprints require local layout work before fabrication.
 
 A separate LMR51420YDDCR buck converts VRAW directly to 3.3 V. The transceiver's internal VCC regulator
 supplies its own circuit; it is not the ESP32 power source.

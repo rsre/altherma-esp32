@@ -1,0 +1,258 @@
+{
+  "scope": "9.6 kbit/s HBS passive selections; stock is a dated LCSC snapshot, not an availability guarantee.",
+  "evidence_hash_format": "SHA-256 of UTF-8 compact JSON, sorted keys, ensure_ascii=False, over each evidence object. page_sha256 hashes the retrieved product HTML.",
+  "parts": [
+    {
+      "url": "https://www.lcsc.com/product-detail/C22388553.html",
+      "checked_at": "2026-12-08T18:16:03.191613+00:00",
+      "page_sha256": "f8906676d0b5b3d37d96caaebb406b9a1ad5c8fe2855955310ef8fe2da850a55",
+      "evidence_sha256": "4bc381424b83eb3c50fd72c91a46798d40daa68e20930ee061dd33d980f0b96e",
+      "evidence": {
+        "productCode": "C22388553",
+        "productModel": "FS43X226K500ERG",
+        "brandNameEn": "PSA",
+        "encapStandard": "1812",
+        "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553",
+        "split": 1,
+        "minBuyNumber": 1,
+        "overseasStockVO": {
+          "total": 2409,
+          "shipImmediately": 2409,
+          "ship3Days": 0
+        },
+        "paramVOList": [
+          {
+            "paramCode": "param_10951_n",
+            "paramName": "\u5bb9\u503c",
+            "paramNameEn": "Capacitance",
+            "paramValue": "22uF",
+            "paramValueEn": "22uF",
+            "paramValueEnForSearch": 22000000,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 1
+          },
+          {
+            "paramCode": "param_10927",
+            "paramName": "\u6e29\u5ea6\u7cfb\u6570",
+            "paramNameEn": "Temperature Coefficient",
+            "paramValue": "X7R",
+            "paramValueEn": "X7R",
+            "paramValueEnForSearch": -1,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 4
+          },
+          {
+            "paramCode": "param_10923_s",
+            "paramName": "\u7cbe\u5ea6",
+            "paramNameEn": "Tolerance",
+            "paramValue": "\u00b110%",
+            "paramValueEn": "\u00b110%",
+            "paramValueEnForSearch": null,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 2
+          },
+          {
+            "paramCode": "param_10924_n",
+            "paramName": "\u989d\u5b9a\u7535\u538b",
+            "paramNameEn": "Voltage Rating",
+            "paramValue": "50V",
+            "paramValueEn": "50V",
+            "paramValueEnForSearch": 50,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 3
+          }
+        ],
+        "productCycle": "normal"
+      }
+    },
+    {
+      "url": "https://www.lcsc.com/product-detail/C13967.html",
+      "checked_at": "2026-12-08T18:16:03.346245+00:00",
+      "page_sha256": "248baa49b8be136bcb3a78976aad0123d8f453e0b15a21a092500d1a3fc428d6",
+      "evidence_sha256": "854068627c0c7cff5f10a541d4f761c2ab957e3c801e7b0eeca958f7aa29ecf0",
+      "evidence": {
+        "productCode": "C13967",
+        "productModel": "CL21B474KBFNNNE",
+        "brandNameEn": "Samsung Electro-Mechanics",
+        "encapStandard": "0805",
+        "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C13967",
+        "split": 20,
+        "minBuyNumber": 20,
+        "overseasStockVO": {
+          "total": 317040,
+          "shipImmediately": 317040,
+          "ship3Days": 0
+        },
+        "paramVOList": [
+          {
+            "paramCode": "param_10951_n",
+            "paramName": "\u5bb9\u503c",
+            "paramNameEn": "Capacitance",
+            "paramValue": "470nF",
+            "paramValueEn": "470nF",
+            "paramValueEnForSearch": 470000,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 1
+          },
+          {
+            "paramCode": "param_10927",
+            "paramName": "\u6e29\u5ea6\u7cfb\u6570",
+            "paramNameEn": "Temperature Coefficient",
+            "paramValue": "X7R",
+            "paramValueEn": "X7R",
+            "paramValueEnForSearch": -1,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 4
+          },
+          {
+            "paramCode": "param_10923_s",
+            "paramName": "\u7cbe\u5ea6",
+            "paramNameEn": "Tolerance",
+            "paramValue": "\u00b110%",
+            "paramValueEn": "\u00b110%",
+            "paramValueEnForSearch": null,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 2
+          },
+          {
+            "paramCode": "param_10924_n",
+            "paramName": "\u989d\u5b9a\u7535\u538b",
+            "paramNameEn": "Voltage Rating",
+            "paramValue": "50V",
+            "paramValueEn": "50V",
+            "paramValueEnForSearch": 50,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 3
+          }
+        ],
+        "productCycle": "normal"
+      }
+    },
+    {
+      "url": "https://www.lcsc.com/product-detail/C17961.html",
+      "checked_at": "2026-12-08T18:16:03.247584+00:00",
+      "page_sha256": "5025e9589a24e2a99a0add37082c4cccd070757ff091608b9092a60698eb9ee9",
+      "evidence_sha256": "788103d25827aa12cbc9e766af507f68fef9aa4acbfc47fec260967c2c048a19",
+      "evidence": {
+        "productCode": "C17961",
+        "productModel": "1206W4F2400T5E",
+        "brandNameEn": "UNI-ROYAL",
+        "encapStandard": "1206",
+        "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17961",
+        "split": 100,
+        "minBuyNumber": 100,
+        "overseasStockVO": {
+          "total": 90800,
+          "shipImmediately": 90800,
+          "ship3Days": 0
+        },
+        "paramVOList": [
+          {
+            "paramCode": "param_11205_n",
+            "paramName": "\u963b\u503c",
+            "paramNameEn": "Resistance",
+            "paramValue": "240\u03a9",
+            "paramValueEn": "240\u03a9",
+            "paramValueEnForSearch": 240,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 7
+          },
+          {
+            "paramCode": "param_10837_n",
+            "paramName": "\u529f\u7387",
+            "paramNameEn": "Power(Watts)",
+            "paramValue": "250mW",
+            "paramValueEn": "250mW",
+            "paramValueEnForSearch": 0.25,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 20
+          },
+          {
+            "paramCode": "param_11204_n",
+            "paramName": "\u6700\u5927\u5de5\u4f5c\u7535\u538b",
+            "paramNameEn": "Voltage Rating",
+            "paramValue": "200V",
+            "paramValueEn": "200V",
+            "paramValueEnForSearch": 200,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 18
+          },
+          {
+            "paramCode": "param_11202",
+            "paramName": "\u7535\u963b\u7c7b\u578b",
+            "paramNameEn": "Type",
+            "paramValue": "\u539a\u819c\u7535\u963b",
+            "paramValueEn": "Thick Film Resistor",
+            "paramValueEnForSearch": -1,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 1
+          },
+          {
+            "paramCode": "param_11185_s",
+            "paramName": "\u6e29\u5ea6\u7cfb\u6570",
+            "paramNameEn": "Temperature Coefficient",
+            "paramValue": "\u00b1100ppm/\u2103",
+            "paramValueEn": "\u00b1100ppm/\u2103",
+            "paramValueEnForSearch": null,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 25
+          },
+          {
+            "paramCode": "param_11206_s",
+            "paramName": "\u7cbe\u5ea6",
+            "paramNameEn": "Tolerance",
+            "paramValue": "\u00b11%",
+            "paramValueEn": "\u00b11%",
+            "paramValueEnForSearch": null,
+            "isMain": true,
+            "sortNumber": 1,
+            "sort": 13
+          },
+          {
+            "paramCode": "param_11156_s",
+            "paramName": "\u5de5\u4f5c\u6e29\u5ea6",
+            "paramNameEn": "Operating Temperature",
+            "paramValue": "-55\u2103~+155\u2103",
+            "paramValueEn": "-55\u2103~+155\u2103",
+            "paramValueEnForSearch": null,
+            "isMain": false,
+            "sortNumber": 1,
+            "sort": 30
+          }
+        ],
+        "productCycle": "normal"
+      }
+    }
+  ],
+  "design_guidance": [
+    {
+      "title": "Chipanalog CA-IF42088, Version 1.00",
+      "path": "CA-IF42088.pdf",
+      "sha256": "122d2f62121b39bf8f12ab66f6d06d8331d5df3b7bc3fe899ff5d53b1a84c973",
+      "sections": [
+        "10.4: active-inductor/load tradeoff",
+        "10.6: DTA 120-200 kOhm at 9.6 kbit/s",
+        "10.7: slew rate"
+      ]
+    },
+    {
+      "title": "Analog Devices MAX22088 Evaluation Kit, Rev 2",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX22088EVKIT.pdf",
+      "section": "Table 2: 22 uF coupling, 470 nF active-inductor capacitors, 240 Ohm remote static termination, 82 Ohm dynamic termination at 9.6 kbit/s",
+      "validation_limit": "Reference guidance for another transceiver, not proof of CA-IF42088 or Daikin interoperability."
+    }
+  ]
+}

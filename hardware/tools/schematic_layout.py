@@ -220,7 +220,7 @@ def x10a(l):
 
 def p1p2(l):
     l.note('P1/P2 — HBS transceiver and bus-derived power',25.4,20.32,2)
-    l.note('57600 bit/s target. Verify thresholds, signal margin and current allowance on the actual Daikin unit.',25.4,31.75)
+    l.note('9600 bit/s target. Verify thresholds, signal margin and current allowance on the actual Daikin unit.',25.4,31.75)
     # Bridge: each bus line connects to one upper and one lower diode.
     l.place('J1',30.48,71.12,mirror='y')
     for ref,xx,yy in [('D3',63.5,58.42),('D4',101.6,58.42),('D1',63.5,88.9),('D2',101.6,88.9)]: l.place(ref,xx,yy,270)
@@ -273,7 +273,7 @@ def p1p2(l):
     l.place('C4',322.58,160.02,90)
     l.join('U2.4','C4.1',(297.18,l.p('U2.4')[1]),(297.18,160.02))
     l.join('U2.5','C4.2',(292.1,l.p('U2.5')[1]),(292.1,152.4),(386.08,152.4),(386.08,160.02))
-    # AC coupling: one 2.2 uF capacitor, TVS and series resistor per bus leg.
+    # AC coupling: one 22 uF capacitor, TVS and series resistor per bus leg.
     for cap,r,d,yy,bus,ac,out in [
         ('C1','R2','D6',134.62,'P1','HBS_AC_A','HBS_AIO'),
         ('C2','R3','D7',172.72,'P2','HBS_AC_B','HBS_BIO')]:

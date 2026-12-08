@@ -53,12 +53,12 @@ drives U2 RST directly.
 | --- | --- | --- |
 | Rectifier | Two BAT54S dual Schottky packages | Four individual SS14 diodes |
 | Main TVS | 24 V bidirectional TVS across the incoming bus | D5, SMBJ24A unidirectional TVS across the rectified supply |
-| AC coupling | One 10 µF capacitor per bus leg | One 2.2 µF / 50 V X7R 0805 capacitor per leg; 57.6 kbit/s target |
+| AC coupling | One 10 µF capacitor per bus leg | One 22 µF / 50 V X7R 1812 capacitor per leg; 9.6 kbit/s target |
 | Signal protection | BSD9C051V bidirectional TVSs on the IC side of the 4.7 Ω resistors; schematic labels say 5.6 V | D6/D7, SMAJ5.0A unidirectional TVSs on the coupling side of those resistors |
 | VRAW reservoir | 220 µF | C6, 330 µF / 35 V |
 | Transceiver VCC reservoir | 10 µF plus 1 µF | C8/C7, 22 µF plus 1 µF |
-| AIO/BIO parallel resistor | R13, 1 kΩ across AIO/BIO | R13, 1 kΩ across the transceiver AIO/BIO nodes |
-| DTA configuration | No dedicated DTA resistor shown | R14, 33 kΩ, sets nominal 33 µs termination for the 57.6 kbit/s target |
+| AIO/BIO parallel resistor | R13, 1 kΩ across AIO/BIO | R13, provisional 240 Ω across the transceiver AIO/BIO nodes; verify installed bus loading |
+| DTA configuration | No dedicated DTA resistor shown | R14, 180 kΩ, sets nominal 180 µs termination for the 9.6 kbit/s target |
 
 ## Per-item analysis
 
@@ -241,13 +241,14 @@ is validated. [CA-IF42088 operating description](docs/lcsc/CA-IF42088.pdf).
 
 ### 15. AC coupling
 
-Our C1 and C2 are each 2.2 µF / 50 V X7R in 0805, one per bus leg,
+Our C1 and C2 are each 22 µF / 50 V X7R in 1812, one per bus leg,
 compared with Greg's 10 µF per leg. They block bus DC while passing data.
-The project target is 57.6 kbit/s, for which the CA-IF42088 typical application
-and Analog Devices' MAX22088 evaluation-guide table 2 use 2.2 µF coupling.
-The MAX guide is supporting reference guidance; it does not validate our
-CA implementation or the actual Daikin bus.
-[CA typical application](docs/lcsc/CA-IF42088.pdf#page=1),
+The project target is 9.6 kbit/s. Analog Devices' MAX22088 evaluation-guide
+table 2 specifies 22 µF coupling, 470 nF active-inductor capacitors and
+240 Ω remote static termination at this rate; our C3/C4 and provisional R13
+follow those values. The MAX guide is supporting reference guidance; it does
+not validate our CA implementation or the actual Daikin bus. Combined bus
+loading and the larger C1/C2 footprint layout require verification.
 [MAX22088 evaluation-kit guide](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX22088EVKIT.pdf#page=4).
 
 Each capacitor needs its full applied-voltage rating. Effective capacitance
@@ -276,11 +277,12 @@ overshoot as part of signal-protection validation.
 
 ### 18. Dynamic-termination configuration
 
-R14 = 33 kΩ configures CA-IF42088 DTA for a nominal 33 µs interval, close
-to the manufacturer's 34 µs unprogrammed default, for the 57.6 kbit/s target.
-Greg's MAX22088 has no corresponding DTA resistor in its schematic. Our
-selection follows the CA relation tDTA = RDTA / 1 kΩ (µs) and still requires
-waveform verification. [CA dynamic-termination section](docs/lcsc/CA-IF42088.pdf#page=16).
+R14 = 180 kΩ configures CA-IF42088 DTA for a nominal 180 µs interval
+at the 9.6 kbit/s target, within the manufacturer's recommended 120–200 kΩ
+range. Greg's MAX22088 has no corresponding DTA resistor in its schematic.
+Our selection follows the CA relation tDTA = RDTA / 1 kΩ (µs) and still
+requires waveform verification.
+[CA dynamic-termination section](docs/lcsc/CA-IF42088.pdf#page=16).
 
 ### 19. Transmit-enable path and pull-up
 

@@ -191,8 +191,8 @@
   {
     "ref": "C1",
     "symbol": "C",
-    "value": "2.2uF 50V X7R",
-    "footprint": "C0805",
+    "value": "22uF 50V X7R",
+    "footprint": "C1812",
     "nets": {
       "1": "P1",
       "2": "HBS_AC_A"
@@ -203,17 +203,17 @@
     "uuid": "f4e790ed-e891-4306-83df-8ef698e83965",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602",
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL21B225KBYNNNE",
-    "lcsc": "C2762602",
-    "url": "https://www.lcsc.com/product-detail/C2762602.html"
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553",
+    "manufacturer": "PSA",
+    "mpn": "FS43X226K500ERG",
+    "lcsc": "C22388553",
+    "url": "https://www.lcsc.com/product-detail/C22388553.html"
   },
   {
     "ref": "C2",
     "symbol": "C",
-    "value": "2.2uF 50V X7R",
-    "footprint": "C0805",
+    "value": "22uF 50V X7R",
+    "footprint": "C1812",
     "nets": {
       "1": "P2",
       "2": "HBS_AC_B"
@@ -224,11 +224,11 @@
     "uuid": "45ad131b-291f-4a0e-b4b0-f1f5c90d907e",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/795373d432c2f73e9e5af1f8f1a729a4.pdf?productCode=C2762602",
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL21B225KBYNNNE",
-    "lcsc": "C2762602",
-    "url": "https://www.lcsc.com/product-detail/C2762602.html"
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6d674a36775233078560a32aee3b487e.pdf?productCode=C22388553",
+    "manufacturer": "PSA",
+    "mpn": "FS43X226K500ERG",
+    "lcsc": "C22388553",
+    "url": "https://www.lcsc.com/product-detail/C22388553.html"
   },
   {
     "ref": "R2",
@@ -317,7 +317,7 @@
   {
     "ref": "C3",
     "symbol": "C",
-    "value": "100nF 50V X7R",
+    "value": "470nF 50V X7R",
     "footprint": "C0805",
     "nets": {
       "2": "HBS_CAPP",
@@ -329,16 +329,16 @@
     "uuid": "0213a438-95a9-4cac-a864-6ab399288ac2",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678",
-    "manufacturer": "YAGEO",
-    "mpn": "CC0805KRX7R9BB104",
-    "lcsc": "C49678",
-    "url": "https://www.lcsc.com/product-detail/C49678.html"
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C13967",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL21B474KBFNNNE",
+    "lcsc": "C13967",
+    "url": "https://www.lcsc.com/product-detail/C13967.html"
   },
   {
     "ref": "C4",
     "symbol": "C",
-    "value": "100nF 50V X7R",
+    "value": "470nF 50V X7R",
     "footprint": "C0805",
     "nets": {
       "1": "HBS_CAPN",
@@ -350,11 +350,11 @@
     "uuid": "6282f10d-e18f-40cf-9980-0f2ecda98a54",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678",
-    "manufacturer": "YAGEO",
-    "mpn": "CC0805KRX7R9BB104",
-    "lcsc": "C49678",
-    "url": "https://www.lcsc.com/product-detail/C49678.html"
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C13967",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL21B474KBFNNNE",
+    "lcsc": "C13967",
+    "url": "https://www.lcsc.com/product-detail/C13967.html"
   },
   {
     "ref": "C5",
@@ -917,7 +917,7 @@
   {
     "ref": "R14",
     "symbol": "R",
-    "value": "33k 1%",
+    "value": "180k 1%",
     "footprint": "R0805",
     "nets": {
       "1": "GND",
@@ -929,11 +929,11 @@
     "uuid": "d6e6788f-bbdc-4b3f-962b-56b32906a4fa",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17633",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17501",
     "manufacturer": "UNI-ROYAL",
-    "mpn": "0805W8F3302T5E",
-    "lcsc": "C17633",
-    "url": "https://www.lcsc.com/product-detail/C17633.html"
+    "mpn": "0805W8F1803T5E",
+    "lcsc": "C17501",
+    "url": "https://www.lcsc.com/product-detail/C17501.html"
   },
   {
     "ref": "U1",
@@ -1199,7 +1199,7 @@
   {
     "ref": "R13",
     "symbol": "R",
-    "value": "1k 1%",
+    "value": "240R 1%",
     "footprint": "R1206",
     "nets": {
       "1": "HBS_AIO",
@@ -1211,11 +1211,11 @@
     "uuid": "1b115cc4-c69d-43f8-99d1-3c59aca7c36f",
     "sheet": "p1p2",
     "sheet_uuid": "73f3f36f-8c64-5959-8665-d4b0d01e21b2",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f42da6c80a0747bae77c2f98f4e46d1d.pdf?productCode=C4410",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17961",
     "manufacturer": "UNI-ROYAL",
-    "mpn": "1206W4F1001T5E",
-    "lcsc": "C4410",
-    "url": "https://www.lcsc.com/product-detail/C4410.html"
+    "mpn": "1206W4F2400T5E",
+    "lcsc": "C17961",
+    "url": "https://www.lcsc.com/product-detail/C17961.html"
   },
   {
     "ref": "R20",

@@ -17,3 +17,9 @@ manufacturer attribution and SHA-256 hashes. Other PDFs in this directory
 support the source-hashed design-review evidence; use the current sourcing
 manifest to identify fitted parts. Design changes are in
 [CHANGELOG.md](../../CHANGELOG.md).
+
+[HBS 9600 bit/s source records](hbs-9600-sources.json) cover the coupling,
+active-inductor and static-termination selections. [PSA MLCC catalog](PSA-MLCC.pdf)
+supports the fitted FS43X226K500ERG 1812 coupling capacitors. Nominal values,
+combined Daikin termination loading and bus-powered transients require bench
+validation; the C1/C2 PCB layout requires work before fabrication.

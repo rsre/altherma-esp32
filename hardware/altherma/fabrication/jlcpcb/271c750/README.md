@@ -1,5 +1,9 @@
 # JLCPCB Gerber export
 
+**Not for the current 9600 bit/s design.** This package is valid only for the
+recorded source hashes below. Complete the current C1/C2 layout and validation
+before generating fabrication files for the working design.
+
 [altherma-jlcpcb-271c750.zip](altherma-jlcpcb-271c750.zip) contains the fabrication files for commit
 `271c7504574d3c0a6958e87d744abe264f827923`. The design sources are clean at export.
 PCB SHA-256: `650be262e792fb9f27b8f0c71af8d7da6e718a84f52757c91fe586270c7492e3`.

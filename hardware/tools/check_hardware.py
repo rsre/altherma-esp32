@@ -98,10 +98,11 @@ def check_netlist():
     assert fitted=={p['ref'] for p in design if p.get('bom') is not False and not p['ref'].startswith('TP')}
     values={c.get('ref'):c.findtext('value') for c in ET.parse(OUT/'review/netlist.xml').getroot().find('components')}
     assert set(values)=={p['ref'] for p in design}, 'Schematic and design component lists differ'
-    for ref,value in {'C1':'2.2uF 50V X7R','C2':'2.2uF 50V X7R','D5':'SMBJ24A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R14':'33k 1%',
+    for ref,value in {'C1':'22uF 50V X7R','C2':'22uF 50V X7R',
+                      'C3':'470nF 50V X7R','C4':'470nF 50V X7R','R5':'62k 1%','R9':'82R 1%','D5':'SMBJ24A','D6':'SMAJ5.0A','D7':'SMAJ5.0A','R14':'180k 1%',
                       'C8':'22uF 25V X7R','C15':'100nF 50V X7R','C16':'22uF 25V X7R','U1':'ESP32-C6-MINI-1-H8',
                       'U3':'LMR51420YDDCR','R20':'100k 1%','R21':'22.1k 1%',
-                      'R11':'20k 1%','R13':'1k 1%'}.items():
+                      'R11':'20k 1%','R13':'240R 1%'}.items():
         assert values[ref]==value,(ref,values[ref])
     # Capacitors meet nominal TI requirements. Bias derating and ripple-current
     # heating require manufacturer curves/bench checks; this is not that proof.
@@ -122,9 +123,12 @@ def check_netlist():
     vout_min=.591*(1+100*.99/(22.1*1.01))
     vout_max=.609*(1+100*1.01/(22.1*.99))
     assert 3.0<vout_min<vout<vout_max<3.6
-    assert all(p['footprint']=='C0805' for p in design if p['ref'] in ['C1','C2'])
+    assert all(p['footprint']=='C1812' for p in design if p['ref'] in ['C1','C2'])
     assert next(p for p in design if p['ref']=='J3')['footprint']=='Header2x2'
-    return dict(hbs_bitrate_target=57600,hbs_coupling_uF_per_leg=2.2,hbs_dta_resistance_ohms=33000,hbs_dta_nominal_us=33,scope='Daikin P1/P2 and X10A only',unused_gpios=[20,21,22],
+    return dict(hbs_bitrate_target=9600,hbs_coupling_uF_per_leg=22,hbs_active_inductor_nF=470,
+                hbs_static_termination_ohms=240,hbs_dynamic_termination_ohms=82,
+                hbs_dta_resistance_ohms=180000,hbs_dta_nominal_us=180,
+                hbs_validation_scope='Nominal values and connectivity only; CA/Daikin signaling, combined termination loading, active-inductor load transients and PCB layout require separate validation',scope='Daikin P1/P2 and X10A only',unused_gpios=[20,21,22],
                 barrier_crossing_components=sorted(crossing),fitted_references=len(fitted),
                 purchasing_lines=len(manifest['parts']),programming='J3 2x2 2.54mm UART0 header, 3.3 V logic',
                 controller_power='P1/P2, LMR51420YDDCR single-stage 3.3 V buck, JP1 disconnect',hbs_signal_isolators=[],

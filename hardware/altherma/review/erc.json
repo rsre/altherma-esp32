@@ -1,0 +1,854 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T19:25:40",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/a75c1872-2d39-547a-a2b5-d08d69772e81",
+            "violations": [
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R6 [R]",
+                            "pos": {
+                                "x": 53.34,
+                                "y": 200.66
+                            },
+                            "uuid": "d630cc40-cecb-4a7b-aa40-dce336c119ad"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R7 [R]",
+                            "pos": {
+                                "x": 59.69,
+                                "y": 207.01
+                            },
+                            "uuid": "0a0bbdf7-a3f9-46a6-a528-4ba826bf8286"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R8 [R]",
+                            "pos": {
+                                "x": 59.69,
+                                "y": 217.17
+                            },
+                            "uuid": "1af5731e-f991-42f3-bd89-caa7d6e2f845"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R11 [R]",
+                            "pos": {
+                                "x": 67.31,
+                                "y": 185.42
+                            },
+                            "uuid": "12e54916-674a-4091-b4ba-a7680860a906"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R5 [R]",
+                            "pos": {
+                                "x": 71.12,
+                                "y": 217.17
+                            },
+                            "uuid": "62388d57-1c1f-4d99-952c-d8f4f6f79476"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Cuatro ítems conectados a 711200, 2235200",
+                    "items": [
+                        {
+                            "description": "Hilo vertical, longitud 2.54 mm",
+                            "pos": {
+                                "x": 71.12,
+                                "y": 220.98
+                            },
+                            "uuid": "3f7b4522-ef79-408c-9aed-be0f621ebac1"
+                        },
+                        {
+                            "description": "Hilo horizontal, longitud 7.62 mm",
+                            "pos": {
+                                "x": 71.12,
+                                "y": 223.52
+                            },
+                            "uuid": "f8cdf2c2-eb9f-4297-b583-b7af974e2c33"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "La huella asignada (header2x2) no coincide con los filtros de huellas (Connector*:*_2x??_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo J3 [J4]",
+                            "pos": {
+                                "x": 78.74,
+                                "y": 100.33
+                            },
+                            "uuid": "3a26cc71-4342-56a4-bb3b-d0c70f274668"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R14 [R]",
+                            "pos": {
+                                "x": 85.09,
+                                "y": 223.52
+                            },
+                            "uuid": "d6e6788f-bbdc-4b3f-962b-56b32906a4fa"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c1210) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C16 [C]",
+                            "pos": {
+                                "x": 101.6,
+                                "y": 82.55
+                            },
+                            "uuid": "3ecf5483-c5b5-5044-bdc5-11d89f3b8c4b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c0805) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C15 [C]",
+                            "pos": {
+                                "x": 119.38,
+                                "y": 82.55
+                            },
+                            "uuid": "bdb7ecc1-e90b-52a3-9123-6d13df7a8581"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r1206) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R9 [R]",
+                            "pos": {
+                                "x": 128.27,
+                                "y": 205.74
+                            },
+                            "uuid": "6b79337b-4872-41f6-9a39-a1067a743f94"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c0805) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C4 [C]",
+                            "pos": {
+                                "x": 128.27,
+                                "y": 217.17
+                            },
+                            "uuid": "6282f10d-e18f-40cf-9980-0f2ecda98a54"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R17 [R]",
+                            "pos": {
+                                "x": 134.62,
+                                "y": 64.77
+                            },
+                            "uuid": "4adf1f04-3457-5a6c-944e-aa592923fc19"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Global label only appears once in the schematic",
+                    "items": [
+                        {
+                            "description": "Etiqueta global «ESP_EN»",
+                            "pos": {
+                                "x": 134.62,
+                                "y": 73.66
+                            },
+                            "uuid": "2319a30f-9972-5639-90b6-25a84be1051d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "single_global_label"
+                },
+                {
+                    "description": "La huella asignada (c0805) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C17 [C]",
+                            "pos": {
+                                "x": 134.62,
+                                "y": 116.84
+                            },
+                            "uuid": "ff19bff5-4111-5577-aa18-46745f4d6fc7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c0805) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C5 [C]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 219.71
+                            },
+                            "uuid": "c548436e-cac5-46e0-ba70-cd37b223ba40"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R4 [R]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 232.41
+                            },
+                            "uuid": "7a10e5da-51c4-4044-88ba-477e066260b0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r1206) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R13 [R]",
+                            "pos": {
+                                "x": 140.97,
+                                "y": 203.2
+                            },
+                            "uuid": "1b115cc4-c69d-43f8-99d1-3c59aca7c36f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c1210) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C8 [C]",
+                            "pos": {
+                                "x": 148.59,
+                                "y": 185.42
+                            },
+                            "uuid": "fed63245-cb44-4f64-a479-5e987598f57b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c0805) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C7 [C]",
+                            "pos": {
+                                "x": 148.59,
+                                "y": 193.04
+                            },
+                            "uuid": "f0bba1ce-d44c-42a3-a710-efd5ed1c2153"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R10 [R]",
+                            "pos": {
+                                "x": 154.94,
+                                "y": 63.5
+                            },
+                            "uuid": "4713212c-63e9-4a90-8ebd-1f8593dd797a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r1206) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R2 [R]",
+                            "pos": {
+                                "x": 154.94,
+                                "y": 200.66
+                            },
+                            "uuid": "d41a02f7-555a-44b0-a53f-9cfbd065dbd8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r1206) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R3 [R]",
+                            "pos": {
+                                "x": 154.94,
+                                "y": 205.74
+                            },
+                            "uuid": "9c6e9592-f179-4797-ba8a-c8e349f4c383"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c0805) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C3 [C]",
+                            "pos": {
+                                "x": 156.21,
+                                "y": 224.79
+                            },
+                            "uuid": "0213a438-95a9-4cac-a864-6ab399288ac2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (sma) no coincide con los filtros de huellas (TO-???* *_Diode_* *SingleDiode* D_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo D6 [TVS]",
+                            "pos": {
+                                "x": 165.1,
+                                "y": 185.42
+                            },
+                            "uuid": "f7cbd9fe-5fd2-4fe5-aaa1-1819b5ceade5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (sma) no coincide con los filtros de huellas (TO-???* *_Diode_* *SingleDiode* D_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo D7 [TVS]",
+                            "pos": {
+                                "x": 165.1,
+                                "y": 220.98
+                            },
+                            "uuid": "d800600b-6373-4e22-8c87-4f3da1a74e42"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R18 [R]",
+                            "pos": {
+                                "x": 168.91,
+                                "y": 102.87
+                            },
+                            "uuid": "cbca7a86-6cf9-596d-930e-b8029dd37329"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R19 [R]",
+                            "pos": {
+                                "x": 168.91,
+                                "y": 113.03
+                            },
+                            "uuid": "ce06934b-5f12-5283-87a6-196ccbaa09d2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R12 [R]",
+                            "pos": {
+                                "x": 170.18,
+                                "y": 62.23
+                            },
+                            "uuid": "6925c220-d747-49e2-a5d6-86746309162c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c1812) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C1 [C]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 193.04
+                            },
+                            "uuid": "f4e790ed-e891-4306-83df-8ef698e83965"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c1812) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C2 [C]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 205.74
+                            },
+                            "uuid": "45ad131b-291f-4a0e-b4b0-f1f5c90d907e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (sma) no coincide con los filtros de huellas (TO-???* *_Diode_* *SingleDiode* D_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo D2 [D]",
+                            "pos": {
+                                "x": 184.15,
+                                "y": 195.58
+                            },
+                            "uuid": "eaa755a0-2f15-4d28-8901-f6f8ff6b1804"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Cuatro ítems conectados a 1841500, 2044700",
+                    "items": [
+                        {
+                            "description": "Hilo horizontal, longitud 13.97 mm",
+                            "pos": {
+                                "x": 184.15,
+                                "y": 204.47
+                            },
+                            "uuid": "911ad478-1575-4610-9ee0-2c6201f08d83"
+                        },
+                        {
+                            "description": "Hilo horizontal, longitud 2.54 mm",
+                            "pos": {
+                                "x": 181.61,
+                                "y": 204.47
+                            },
+                            "uuid": "90ca3161-122a-4b91-86fc-e7c6f8efe2f1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "La huella asignada (sma) no coincide con los filtros de huellas (TO-???* *_Diode_* *SingleDiode* D_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo D4 [D]",
+                            "pos": {
+                                "x": 184.15,
+                                "y": 210.82
+                            },
+                            "uuid": "608cddc2-6a84-4e94-83c3-81e72509f5f2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r1206) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R1 [R]",
+                            "pos": {
+                                "x": 190.5,
+                                "y": 170.18
+                            },
+                            "uuid": "8e86d665-4b9f-48f8-b530-f978d6597e6a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (sma) no coincide con los filtros de huellas (TO-???* *_Diode_* *SingleDiode* D_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo D1 [D]",
+                            "pos": {
+                                "x": 195.58,
+                                "y": 195.58
+                            },
+                            "uuid": "4ce49f5e-f236-4076-8742-a801be25a3bd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (sma) no coincide con los filtros de huellas (TO-???* *_Diode_* *SingleDiode* D_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo D3 [D]",
+                            "pos": {
+                                "x": 195.58,
+                                "y": 210.82
+                            },
+                            "uuid": "1ab5dd86-765a-445b-8778-00ba4fce4c85"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (jst_eh_2) no coincide con los filtros de huellas (Connector*:*_1x??_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo J1 [J2]",
+                            "pos": {
+                                "x": 203.2,
+                                "y": 201.93
+                            },
+                            "uuid": "85bf67a2-339a-465a-a114-6c113732f8f4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (smb) no coincide con los filtros de huellas (TO-???* *_Diode_* *SingleDiode* D_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo D5 [TVS]",
+                            "pos": {
+                                "x": 209.55,
+                                "y": 203.2
+                            },
+                            "uuid": "31dbf91f-f36b-4417-9c65-146f1e7aa3fe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c0805) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C13 [C]",
+                            "pos": {
+                                "x": 254.0,
+                                "y": 57.15
+                            },
+                            "uuid": "049f50ea-42fd-4fba-a7de-b91dd1958f9e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (cp10) no coincide con los filtros de huellas (CP_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C6 [CP]",
+                            "pos": {
+                                "x": 265.43,
+                                "y": 173.99
+                            },
+                            "uuid": "7fc06254-fce8-4d27-898c-458b6a1df488"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c0805) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C12 [C]",
+                            "pos": {
+                                "x": 273.05,
+                                "y": 57.15
+                            },
+                            "uuid": "25447a20-23cb-432d-98b3-834ba69117d5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c1210) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C9 [C]",
+                            "pos": {
+                                "x": 273.05,
+                                "y": 173.99
+                            },
+                            "uuid": "e559e675-7d8d-4798-8455-8b11b33981ec"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c0805) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C18 [C]",
+                            "pos": {
+                                "x": 280.67,
+                                "y": 173.99
+                            },
+                            "uuid": "15eeac73-f48e-4f83-b076-fa5852d87af4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (jst_eh_5) no coincide con los filtros de huellas (Connector*:*_1x??_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo J2 [J5]",
+                            "pos": {
+                                "x": 290.83,
+                                "y": 57.15
+                            },
+                            "uuid": "ad5dda2c-cd34-4161-85cc-725de935693c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Cuatro ítems conectados a 3073400, 482600",
+                    "items": [
+                        {
+                            "description": "Symbol R15 Pin 1 [Pasivo, Línea]",
+                            "pos": {
+                                "x": 307.34,
+                                "y": 48.26
+                            },
+                            "uuid": "e82c3ba0-ddb4-409b-bc81-3d17f1fdb21b"
+                        },
+                        {
+                            "description": "Hilo horizontal, longitud 12.70 mm",
+                            "pos": {
+                                "x": 307.34,
+                                "y": 48.26
+                            },
+                            "uuid": "4c2f2354-c85c-4190-9659-11e8396eb66c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R15 [R]",
+                            "pos": {
+                                "x": 307.34,
+                                "y": 52.07
+                            },
+                            "uuid": "3b1ae694-4f0a-475e-af29-f7073d92c7bc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0603) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R21 [R]",
+                            "pos": {
+                                "x": 308.61,
+                                "y": 196.85
+                            },
+                            "uuid": "301737f7-a419-4f58-aadf-8d07efd70519"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c0603) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C10 [C]",
+                            "pos": {
+                                "x": 317.5,
+                                "y": 175.26
+                            },
+                            "uuid": "e065a27a-cc8f-4e04-899c-4d1372135ab1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0603) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R20 [R]",
+                            "pos": {
+                                "x": 327.66,
+                                "y": 190.5
+                            },
+                            "uuid": "bfba66c0-c80e-4639-850d-0560b4160099"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (soic8) no coincide con los filtros de huellas (*SOIC*3.9x4.9mm*P1.27mm*)",
+                    "items": [
+                        {
+                            "description": "Símbolo U4 [ISO6721]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 58.42
+                            },
+                            "uuid": "eefaa9d1-79c7-4ff7-a7db-9da71b543f85"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c1210) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C11 [C]",
+                            "pos": {
+                                "x": 341.63,
+                                "y": 173.99
+                            },
+                            "uuid": "fee6a0e9-a049-426d-bdb4-e6e1713f6775"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (r0805) no coincide con los filtros de huellas (R_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo R16 [R]",
+                            "pos": {
+                                "x": 349.25,
+                                "y": 52.07
+                            },
+                            "uuid": "13877656-0dca-403d-8430-8289a271b80f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "La huella asignada (c0805) no coincide con los filtros de huellas (C_*)",
+                    "items": [
+                        {
+                            "description": "Símbolo C14 [C]",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 54.61
+                            },
+                            "uuid": "6ca49d99-9012-4d95-8158-0458c76f0ca8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                }
+            ]
+        }
+    ],
+    "source": "altherma.kicad_sch"
+}

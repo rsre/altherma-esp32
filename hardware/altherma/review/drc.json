@@ -1,0 +1,2231 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T19:25:42",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "Altherma:C1812 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C1",
+                    "pos": {
+                        "x": 111.0242,
+                        "y": 78.6788
+                    },
+                    "uuid": "755d2b18-5122-48ae-bf83-0c4504a2d71a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C1812 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C2",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 62.8444
+                    },
+                    "uuid": "4a1b48d5-3af4-408e-b4cf-14fe45d41cae"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C0805 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C3",
+                    "pos": {
+                        "x": 126.1682,
+                        "y": 73.3975
+                    },
+                    "uuid": "97000774-cc0e-4075-97dd-b87ef18c5161"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C0805 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C4",
+                    "pos": {
+                        "x": 127.2,
+                        "y": 65.22
+                    },
+                    "uuid": "13d5616a-2d3f-4ce6-9634-19f9e79bf52a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C0805 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C5",
+                    "pos": {
+                        "x": 123.3742,
+                        "y": 74.7183
+                    },
+                    "uuid": "6415dc5e-e94f-42f4-b68f-f04cbffa02ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:CP10 no coincide con los filtros de huella del símbolo (CP_*)",
+            "items": [
+                {
+                    "description": "Huella C6",
+                    "pos": {
+                        "x": 105.17,
+                        "y": 54.2
+                    },
+                    "uuid": "58a9629b-1e96-442b-bdd3-21001eb2cdaf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C0805 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C7",
+                    "pos": {
+                        "x": 129.4956,
+                        "y": 73.1943
+                    },
+                    "uuid": "ad1b88e7-54c4-4658-9a93-7a397957f87d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C1210 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C8",
+                    "pos": {
+                        "x": 129.4956,
+                        "y": 75.7851
+                    },
+                    "uuid": "6bd351ad-84e0-45cf-bc46-a766e192c003"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C1210 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C9",
+                    "pos": {
+                        "x": 108.9,
+                        "y": 58.94
+                    },
+                    "uuid": "c34a4705-1da8-4448-9a82-b5c3f17a5279"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C0603 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C10",
+                    "pos": {
+                        "x": 116.8736,
+                        "y": 57.7787
+                    },
+                    "uuid": "17eba654-791d-4ee8-97c3-81e74a939ed7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C1210 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C11",
+                    "pos": {
+                        "x": 118.592233,
+                        "y": 52.5885
+                    },
+                    "uuid": "87e8035c-d389-40b0-b31e-e570ffcf8a15"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C0805 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C12",
+                    "pos": {
+                        "x": 150.39,
+                        "y": 60.08
+                    },
+                    "uuid": "44eda55e-1c1b-4dbd-a61a-81cff29216f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C0805 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C13",
+                    "pos": {
+                        "x": 150.4,
+                        "y": 58.12
+                    },
+                    "uuid": "2fbb7f5a-00da-4ad6-af5d-4aa1456f105d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C0805 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C14",
+                    "pos": {
+                        "x": 142.61,
+                        "y": 60.08
+                    },
+                    "uuid": "75d7ab5c-ef20-4593-b5b2-b81504360002"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C0805 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C15",
+                    "pos": {
+                        "x": 125.1974,
+                        "y": 50.2054
+                    },
+                    "uuid": "871c52bd-41f8-4285-b51c-833fdebb268f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C1210 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C16",
+                    "pos": {
+                        "x": 124.5624,
+                        "y": 54.2186
+                    },
+                    "uuid": "bc1d22cf-b93c-453f-8571-167bcf6ccdcf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C0805 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C17",
+                    "pos": {
+                        "x": 133.9858,
+                        "y": 67.0964
+                    },
+                    "uuid": "4522ea81-ed4d-4aaf-9b4e-2a50724f7563"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:C0805 no coincide con los filtros de huella del símbolo (C_*)",
+            "items": [
+                {
+                    "description": "Huella C18",
+                    "pos": {
+                        "x": 111.7287,
+                        "y": 56.8557
+                    },
+                    "uuid": "0ebf8509-52c7-421d-aff8-b148ef1bb9d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:SMA no coincide con los filtros de huella del símbolo (TO-???* *_Diode_* *SingleDiode* D_*)",
+            "items": [
+                {
+                    "description": "Huella D1",
+                    "pos": {
+                        "x": 110.6488,
+                        "y": 72.1256
+                    },
+                    "uuid": "42fbfc14-cbad-4a4b-a52b-ec88e9dcd12a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:SMA no coincide con los filtros de huella del símbolo (TO-???* *_Diode_* *SingleDiode* D_*)",
+            "items": [
+                {
+                    "description": "Huella D2",
+                    "pos": {
+                        "x": 110.6488,
+                        "y": 68.3156
+                    },
+                    "uuid": "40a6b87d-0d65-4244-b78f-49312cc25bea"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:SMA no coincide con los filtros de huella del símbolo (TO-???* *_Diode_* *SingleDiode* D_*)",
+            "items": [
+                {
+                    "description": "Huella D3",
+                    "pos": {
+                        "x": 110.6488,
+                        "y": 75.9356
+                    },
+                    "uuid": "8650bcd9-9a65-437b-a723-2c8a02d5849d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:SMA no coincide con los filtros de huella del símbolo (TO-???* *_Diode_* *SingleDiode* D_*)",
+            "items": [
+                {
+                    "description": "Huella D4",
+                    "pos": {
+                        "x": 110.6488,
+                        "y": 64.5056
+                    },
+                    "uuid": "a8377e29-11b1-4411-be77-c83e83188b4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:SMB no coincide con los filtros de huella del símbolo (TO-???* *_Diode_* *SingleDiode* D_*)",
+            "items": [
+                {
+                    "description": "Huella D5",
+                    "pos": {
+                        "x": 116.5614,
+                        "y": 68.3664
+                    },
+                    "uuid": "449e9eb5-fb05-4289-a5dd-a534ec65e077"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:SMA no coincide con los filtros de huella del símbolo (TO-???* *_Diode_* *SingleDiode* D_*)",
+            "items": [
+                {
+                    "description": "Huella D6",
+                    "pos": {
+                        "x": 116.4908,
+                        "y": 75.6816
+                    },
+                    "uuid": "ae7a314d-2fd9-453a-a70c-733864dcc1d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:SMA no coincide con los filtros de huella del símbolo (TO-???* *_Diode_* *SingleDiode* D_*)",
+            "items": [
+                {
+                    "description": "Huella D7",
+                    "pos": {
+                        "x": 119.8634,
+                        "y": 62.88
+                    },
+                    "uuid": "ce6b81cd-e7f5-4f98-968e-a731026ccfa5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:JST_EH_2 no coincide con los filtros de huella del símbolo (Connector*:*_1x??_*)",
+            "items": [
+                {
+                    "description": "Huella J1",
+                    "pos": {
+                        "x": 103.9988,
+                        "y": 71.3436
+                    },
+                    "uuid": "b8846eb7-4871-4809-a1d2-e353b91c7a87"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:JST_EH_5 no coincide con los filtros de huella del símbolo (Connector*:*_1x??_*)",
+            "items": [
+                {
+                    "description": "Huella J2",
+                    "pos": {
+                        "x": 150.08,
+                        "y": 64.12
+                    },
+                    "uuid": "030f2ace-aa59-4325-bb75-47b98f872faa"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:Header2x2 no coincide con los filtros de huella del símbolo (Connector*:*_2x??_*)",
+            "items": [
+                {
+                    "description": "Huella J3",
+                    "pos": {
+                        "x": 144.205,
+                        "y": 51.905
+                    },
+                    "uuid": "da74b794-7fc7-4621-9e97-3ce239ff0032"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R1206 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R1",
+                    "pos": {
+                        "x": 122.5558,
+                        "y": 69.357
+                    },
+                    "uuid": "2599caab-0c30-4a34-84d0-01f229c8f3fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R1206 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R2",
+                    "pos": {
+                        "x": 120.0976,
+                        "y": 73.3956
+                    },
+                    "uuid": "fed2289a-3260-42c0-8f6a-ce161b413a9f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R1206 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R3",
+                    "pos": {
+                        "x": 124.4862,
+                        "y": 64.6326
+                    },
+                    "uuid": "32dc9546-49dc-423c-816b-098045e32041"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R4",
+                    "pos": {
+                        "x": 123.3488,
+                        "y": 72.6863
+                    },
+                    "uuid": "8347227e-1b3b-4af1-a1fa-390a57737b12"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R5",
+                    "pos": {
+                        "x": 133.5804,
+                        "y": 69.9666
+                    },
+                    "uuid": "27803268-b073-40e5-b605-83fd0e687746"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R6",
+                    "pos": {
+                        "x": 133.5934,
+                        "y": 75.8482
+                    },
+                    "uuid": "cf77bdab-ae55-4f5c-b160-daa446f4432f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R7",
+                    "pos": {
+                        "x": 133.5934,
+                        "y": 73.9178
+                    },
+                    "uuid": "dbc9eaf6-8a71-4b08-8135-70c63c77f7eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R8",
+                    "pos": {
+                        "x": 133.5804,
+                        "y": 71.9986
+                    },
+                    "uuid": "ca56b99a-6e70-41c4-a8e4-0a4592693fd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R1206 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R9",
+                    "pos": {
+                        "x": 124.8926,
+                        "y": 69.357
+                    },
+                    "uuid": "08fc57c5-73c7-4770-8006-aa15937f4972"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R10",
+                    "pos": {
+                        "x": 131.5275,
+                        "y": 60.36
+                    },
+                    "uuid": "02a5e5b1-0f5e-4a61-84d0-40f356482e26"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R11",
+                    "pos": {
+                        "x": 127.2802,
+                        "y": 60.3908
+                    },
+                    "uuid": "e6251bb3-a94d-484e-b690-6929647d0262"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R12",
+                    "pos": {
+                        "x": 129.8964,
+                        "y": 63.1594
+                    },
+                    "uuid": "a49c7059-c1ca-4658-95e7-aa443bed7002"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R1206 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R13",
+                    "pos": {
+                        "x": 120.0976,
+                        "y": 68.5696
+                    },
+                    "uuid": "6843edf8-b092-47cb-9a71-2e47e10e726f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R14",
+                    "pos": {
+                        "x": 131.934,
+                        "y": 67.0857
+                    },
+                    "uuid": "c551c170-0cf4-4f86-a90e-cabbb9a2cb0f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R15",
+                    "pos": {
+                        "x": 146.99,
+                        "y": 60.08
+                    },
+                    "uuid": "e996672a-fea5-4ab8-9f6c-45d1a2b3d7b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R16",
+                    "pos": {
+                        "x": 138.8626,
+                        "y": 60.3654
+                    },
+                    "uuid": "8650699e-ff24-4704-9019-0779c5a90e63"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R17",
+                    "pos": {
+                        "x": 134.2652,
+                        "y": 64.2516
+                    },
+                    "uuid": "0d83e5bf-7755-4b45-a7f2-482604ca14fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R18",
+                    "pos": {
+                        "x": 135.3066,
+                        "y": 60.3908
+                    },
+                    "uuid": "2cfeaeb6-d78c-48c2-8e01-51b934660d26"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0805 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R19",
+                    "pos": {
+                        "x": 136.094,
+                        "y": 62.3466
+                    },
+                    "uuid": "e5c810f3-3a3d-4145-a303-09906cd1ecb4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0603 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R20",
+                    "pos": {
+                        "x": 114.9664,
+                        "y": 59.9977
+                    },
+                    "uuid": "6a97d87d-f102-433c-9af5-e160ce8f104a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:R0603 no coincide con los filtros de huella del símbolo (R_*)",
+            "items": [
+                {
+                    "description": "Huella R21",
+                    "pos": {
+                        "x": 111.9946,
+                        "y": 59.9977
+                    },
+                    "uuid": "4c8e1b89-484e-445d-9bc3-80fe669de416"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Altherma:SOIC8 no coincide con los filtros de huella del símbolo (*SOIC*3.9x4.9mm*P1.27mm*)",
+            "items": [
+                {
+                    "description": "Huella U4",
+                    "pos": {
+                        "x": 144.906039,
+                        "y": 56.402619
+                    },
+                    "uuid": "0da3bf24-2518-44f9-b006-833cb0f2528d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        }
+    ],
+    "source": "altherma.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [Net-(D7-K)] en (F.Cu), longitud 1.5814 mm",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 63.7944
+                    },
+                    "uuid": "5a92f425-1621-4369-b543-b974891ff5f5"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [Net-(D2-K)] en (F.Cu), longitud 1.1424 mm",
+                    "pos": {
+                        "x": 114.5598,
+                        "y": 62.7022
+                    },
+                    "uuid": "d0dccba2-f78d-4672-b0cd-49c05485bb2f"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Infracción de margen (clase de nodo 'P1P2' margen 0.1500 mm; real 0.0298 mm)",
+            "items": [
+                {
+                    "description": "Pista [Net-(U3-FB)] en (F.Cu), longitud 0.3433 mm",
+                    "pos": {
+                        "x": 113.4814,
+                        "y": 59.976167
+                    },
+                    "uuid": "8336e170-d731-4b2b-987a-5f0658c7e4ef"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen (clase de nodo 'Power' margen 0.1500 mm; real 0.0182 mm)",
+            "items": [
+                {
+                    "description": "Pista [+3V3_BUCK] en (F.Cu), longitud 3.3232 mm",
+                    "pos": {
+                        "x": 115.4747,
+                        "y": 59.976167
+                    },
+                    "uuid": "374b3c67-44cc-4e53-9a33-a816257635b3"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes Net-(D3-K) y Net-(D7-K))",
+            "items": [
+                {
+                    "description": "Pista [Net-(D3-K)] en (F.Cu), longitud 0.8341 mm",
+                    "pos": {
+                        "x": 114.123,
+                        "y": 64.5056
+                    },
+                    "uuid": "f996d4f9-fa85-4877-91bc-621b2f109a18"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes Net-(D3-K) y Net-(D7-K))",
+            "items": [
+                {
+                    "description": "Pista [Net-(D3-K)] en (F.Cu), longitud 0.5515 mm",
+                    "pos": {
+                        "x": 114.7128,
+                        "y": 65.7756
+                    },
+                    "uuid": "d82b32d4-f72c-4ae6-8651-be1da3ec05f6"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes Net-(D3-K) y Net-(D7-K))",
+            "items": [
+                {
+                    "description": "Pista [Net-(D3-K)] en (F.Cu), longitud 1.4742 mm",
+                    "pos": {
+                        "x": 112.6488,
+                        "y": 64.5056
+                    },
+                    "uuid": "83e65248-23f0-4348-9466-42a0a9e7ed00"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes Net-(D3-K) y Net-(D7-K))",
+            "items": [
+                {
+                    "description": "Pista [Net-(D3-K)] en (F.Cu), longitud 0.6802 mm",
+                    "pos": {
+                        "x": 114.7128,
+                        "y": 65.0954
+                    },
+                    "uuid": "8af0cc53-3403-4449-8cb4-efdf544116a1"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes HBS_VRAW y Net-(D2-K))",
+            "items": [
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 114.9414,
+                        "y": 60.59
+                    },
+                    "uuid": "0549fee0-53c0-4d2e-844e-1b2bc92a2221"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes HBS_VRAW y Net-(D2-K))",
+            "items": [
+                {
+                    "description": "Pista [HBS_VRAW] en (F.Cu), longitud 0.9092 mm",
+                    "pos": {
+                        "x": 114.9414,
+                        "y": 60.59
+                    },
+                    "uuid": "621cefaf-d49c-4639-b30b-70f5a9cc4362"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes Net-(D6-K) y GND)",
+            "items": [
+                {
+                    "description": "Pad 2 [Net-(D6-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 113.0742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e77a29c-f3ea-48d0-b855-44be0a07f5bc"
+                },
+                {
+                    "description": "Vía [GND] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 79.5
+                    },
+                    "uuid": "b0db8cf5-cfa1-4299-9ad0-4c9a6e2bf6e4"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes GND y Net-(D1-K))",
+            "items": [
+                {
+                    "description": "Vía [GND] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 79.5
+                    },
+                    "uuid": "43eee9f2-2ed9-4821-acdd-2dc4f1883895"
+                },
+                {
+                    "description": "Pad 1 [Net-(D1-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 108.9742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e26696b-fdbd-42f7-a34d-4bdd4aa87fdf"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes Net-(D3-K) y Net-(D7-K))",
+            "items": [
+                {
+                    "description": "Pad 1 [Net-(D3-K)] de D5 en F.Cu",
+                    "pos": {
+                        "x": 116.5614,
+                        "y": 66.2164
+                    },
+                    "uuid": "d1add26c-8e25-491a-a49e-851066407e97"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                },
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 114.9414,
+                        "y": 60.59
+                    },
+                    "uuid": "0549fee0-53c0-4d2e-844e-1b2bc92a2221"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen (zona margen 0.2500 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                },
+                {
+                    "description": "Zona 'stitch_zone_1' [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 153.579187,
+                        "y": 41.735015
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen (zona margen 0.2500 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                },
+                {
+                    "description": "Zona 'stitch_zone_1' [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 153.579187,
+                        "y": 41.735015
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes +3V3_BUCK y Net-(D2-K))",
+            "items": [
+                {
+                    "description": "Pad 1 [+3V3_BUCK] de R20 en F.Cu",
+                    "pos": {
+                        "x": 115.7914,
+                        "y": 59.9977
+                    },
+                    "uuid": "41b2add5-ccf5-45d0-aec8-7adb0c3787f1"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.1242 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [Net-(D1-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 108.9742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e26696b-fdbd-42f7-a34d-4bdd4aa87fdf"
+                },
+                {
+                    "description": "Vía [GND] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 79.5
+                    },
+                    "uuid": "43eee9f2-2ed9-4821-acdd-2dc4f1883895"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen (zona margen 0.2500 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [Net-(D1-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 108.9742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e26696b-fdbd-42f7-a34d-4bdd4aa87fdf"
+                },
+                {
+                    "description": "Zona 'stitch_zone_1' [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 153.579187,
+                        "y": 41.735015
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen de orificio (regla 'General hole clearance' margen 0.2500 mm; real 0.0758 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [Net-(D6-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 113.0742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e77a29c-f3ea-48d0-b855-44be0a07f5bc"
+                },
+                {
+                    "description": "Vía [GND] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 79.5
+                    },
+                    "uuid": "b0db8cf5-cfa1-4299-9ad0-4c9a6e2bf6e4"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen (zona margen 0.2500 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [Net-(D6-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 113.0742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e77a29c-f3ea-48d0-b855-44be0a07f5bc"
+                },
+                {
+                    "description": "Zona 'stitch_zone_1' [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 153.579187,
+                        "y": 41.735015
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen (clase de nodo 'P1P2' margen 0.1500 mm; real 0.1432 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [Net-(D3-K)] de D3 en F.Cu",
+                    "pos": {
+                        "x": 112.6488,
+                        "y": 75.9356
+                    },
+                    "uuid": "15444eb8-90b5-49c3-9b08-7745ac1af483"
+                },
+                {
+                    "description": "Pad 2 [Net-(D6-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 113.0742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e77a29c-f3ea-48d0-b855-44be0a07f5bc"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes Net-(U3-FB) y Net-(D2-K))",
+            "items": [
+                {
+                    "description": "Pad 2 [Net-(U3-FB)] de R20 en F.Cu",
+                    "pos": {
+                        "x": 114.1414,
+                        "y": 59.9977
+                    },
+                    "uuid": "11118fa3-9e56-4d7b-8f00-ed82fef287f2"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Elementos conectando dos redes (redes Net-(D3-K) y Net-(D7-K))",
+            "items": [
+                {
+                    "description": "Pad 1 [Net-(D3-K)] de D4 en F.Cu",
+                    "pos": {
+                        "x": 112.6488,
+                        "y": 64.5056
+                    },
+                    "uuid": "a2e435cc-f0a5-436a-b1c4-b821fc312344"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Huella D5",
+                    "pos": {
+                        "x": 116.5614,
+                        "y": 68.3664
+                    },
+                    "uuid": "449e9eb5-fb05-4289-a5dd-a534ec65e077"
+                },
+                {
+                    "description": "Huella C2",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 62.8444
+                    },
+                    "uuid": "4a1b48d5-3af4-408e-b4cf-14fe45d41cae"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Huella C2",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 62.8444
+                    },
+                    "uuid": "4a1b48d5-3af4-408e-b4cf-14fe45d41cae"
+                },
+                {
+                    "description": "Huella R21",
+                    "pos": {
+                        "x": 111.9946,
+                        "y": 59.9977
+                    },
+                    "uuid": "4c8e1b89-484e-445d-9bc3-80fe669de416"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Huella C2",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 62.8444
+                    },
+                    "uuid": "4a1b48d5-3af4-408e-b4cf-14fe45d41cae"
+                },
+                {
+                    "description": "Huella R20",
+                    "pos": {
+                        "x": 114.9664,
+                        "y": 59.9977
+                    },
+                    "uuid": "6a97d87d-f102-433c-9af5-e160ce8f104a"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Huella C2",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 62.8444
+                    },
+                    "uuid": "4a1b48d5-3af4-408e-b4cf-14fe45d41cae"
+                },
+                {
+                    "description": "Huella D4",
+                    "pos": {
+                        "x": 110.6488,
+                        "y": 64.5056
+                    },
+                    "uuid": "a8377e29-11b1-4411-be77-c83e83188b4e"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Huella C2",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 62.8444
+                    },
+                    "uuid": "4a1b48d5-3af4-408e-b4cf-14fe45d41cae"
+                },
+                {
+                    "description": "Huella D7",
+                    "pos": {
+                        "x": 119.8634,
+                        "y": 62.88
+                    },
+                    "uuid": "ce6b81cd-e7f5-4f98-968e-a731026ccfa5"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Huella C1",
+                    "pos": {
+                        "x": 111.0242,
+                        "y": 78.6788
+                    },
+                    "uuid": "755d2b18-5122-48ae-bf83-0c4504a2d71a"
+                },
+                {
+                    "description": "Huella D3",
+                    "pos": {
+                        "x": 110.6488,
+                        "y": 75.9356
+                    },
+                    "uuid": "8650bcd9-9a65-437b-a723-2c8a02d5849d"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Conexión de alivio térmico a zona incompleta (capa F.Cu; zona cantidad de radios mínima 2; real 1)",
+            "items": [
+                {
+                    "description": "Zona 'stitch_zone_1' [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 153.579187,
+                        "y": 41.735015
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                },
+                {
+                    "description": "Pad 11 [GND] de U1 en F.Cu",
+                    "pos": {
+                        "x": 127.125,
+                        "y": 57.5676
+                    },
+                    "uuid": "2ecae485-2ae9-4f53-b495-9647cdee4dd1"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Vía [GND] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 79.5
+                    },
+                    "uuid": "b0db8cf5-cfa1-4299-9ad0-4c9a6e2bf6e4"
+                },
+                {
+                    "description": "Pad 2 [Net-(D6-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 113.0742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e77a29c-f3ea-48d0-b855-44be0a07f5bc"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pista [Net-(D3-K)] en (F.Cu), longitud 0.5515 mm",
+                    "pos": {
+                        "x": 114.7128,
+                        "y": 65.7756
+                    },
+                    "uuid": "d82b32d4-f72c-4ae6-8651-be1da3ec05f6"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pista [HBS_VRAW] en (F.Cu), longitud 0.9092 mm",
+                    "pos": {
+                        "x": 114.9414,
+                        "y": 60.59
+                    },
+                    "uuid": "621cefaf-d49c-4639-b30b-70f5a9cc4362"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pista [Net-(D3-K)] en (F.Cu), longitud 0.8341 mm",
+                    "pos": {
+                        "x": 114.123,
+                        "y": 64.5056
+                    },
+                    "uuid": "f996d4f9-fa85-4877-91bc-621b2f109a18"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                },
+                {
+                    "description": "Pad 1 [+3V3_BUCK] de R20 en F.Cu",
+                    "pos": {
+                        "x": 115.7914,
+                        "y": 59.9977
+                    },
+                    "uuid": "41b2add5-ccf5-45d0-aec8-7adb0c3787f1"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                },
+                {
+                    "description": "Pad 2 [Net-(U3-FB)] de R20 en F.Cu",
+                    "pos": {
+                        "x": 114.1414,
+                        "y": 59.9977
+                    },
+                    "uuid": "11118fa3-9e56-4d7b-8f00-ed82fef287f2"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Vía [GND] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 79.5
+                    },
+                    "uuid": "43eee9f2-2ed9-4821-acdd-2dc4f1883895"
+                },
+                {
+                    "description": "Pad 1 [Net-(D1-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 108.9742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e26696b-fdbd-42f7-a34d-4bdd4aa87fdf"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                },
+                {
+                    "description": "Zona 'stitch_zone_1' [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 153.579187,
+                        "y": 41.735015
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Vía [HBS_VRAW] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 114.9414,
+                        "y": 60.59
+                    },
+                    "uuid": "0549fee0-53c0-4d2e-844e-1b2bc92a2221"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                },
+                {
+                    "description": "Pad 1 [Net-(D3-K)] de D4 en F.Cu",
+                    "pos": {
+                        "x": 112.6488,
+                        "y": 64.5056
+                    },
+                    "uuid": "a2e435cc-f0a5-436a-b1c4-b821fc312344"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                },
+                {
+                    "description": "Pad 1 [Net-(D3-K)] de D5 en F.Cu",
+                    "pos": {
+                        "x": 116.5614,
+                        "y": 66.2164
+                    },
+                    "uuid": "d1add26c-8e25-491a-a49e-851066407e97"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                },
+                {
+                    "description": "Zona 'stitch_zone_1' [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 153.579187,
+                        "y": 41.735015
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pista [Net-(D3-K)] en (F.Cu), longitud 1.4742 mm",
+                    "pos": {
+                        "x": 112.6488,
+                        "y": 64.5056
+                    },
+                    "uuid": "83e65248-23f0-4348-9466-42a0a9e7ed00"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pista [Net-(D3-K)] en (F.Cu), longitud 0.6802 mm",
+                    "pos": {
+                        "x": 114.7128,
+                        "y": 65.0954
+                    },
+                    "uuid": "8af0cc53-3403-4449-8cb4-efdf544116a1"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pad 1 [Net-(D1-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 108.9742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e26696b-fdbd-42f7-a34d-4bdd4aa87fdf"
+                },
+                {
+                    "description": "Zona 'stitch_zone_1' [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 153.579187,
+                        "y": 41.735015
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "La apertura de máscara de soldadura frontal puentea elementos de redes diferentes",
+            "items": [
+                {
+                    "description": "Pad 2 [Net-(D6-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 113.0742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e77a29c-f3ea-48d0-b855-44be0a07f5bc"
+                },
+                {
+                    "description": "Zona 'stitch_zone_1' [GND] en F.Cu y B.Cu, prioridad 0",
+                    "pos": {
+                        "x": 153.579187,
+                        "y": 41.735015
+                    },
+                    "uuid": "19881a45-7ec4-43a7-9c90-66cc47c88c69"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [Net-(D7-K)] en (F.Cu), longitud 1.5814 mm",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 63.7944
+                    },
+                    "uuid": "5a92f425-1621-4369-b543-b974891ff5f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [Net-(D2-K)] en (F.Cu), longitud 1.1424 mm",
+                    "pos": {
+                        "x": 114.5598,
+                        "y": 62.7022
+                    },
+                    "uuid": "d0dccba2-f78d-4672-b0cd-49c05485bb2f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [Net-(D1-K)] en (F.Cu), longitud 0.9804 mm",
+                    "pos": {
+                        "x": 110.0742,
+                        "y": 78.6788
+                    },
+                    "uuid": "fb8e199b-88bc-4942-b8c6-6401b4791980"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [Net-(D6-K)] en (F.Cu), longitud 1.3416 mm",
+                    "pos": {
+                        "x": 111.9742,
+                        "y": 78.6788
+                    },
+                    "uuid": "684c7e05-4f5d-4564-a9e7-4c63218e59ba"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C2 en F.Silkscreen",
+                    "pos": {
+                        "x": 113.6576,
+                        "y": 61.683148
+                    },
+                    "uuid": "8f3be86a-e677-4998-8145-1a108be1eaca"
+                },
+                {
+                    "description": "Segmento de D4 en F.Silkscreen",
+                    "pos": {
+                        "x": 114.1588,
+                        "y": 62.8556
+                    },
+                    "uuid": "aaef667d-d418-4d4f-8a1d-63e651416f00"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D3 en F.Silkscreen",
+                    "pos": {
+                        "x": 114.1588,
+                        "y": 77.5856
+                    },
+                    "uuid": "7bf513de-e690-40fb-a6c4-4b2d341f2923"
+                },
+                {
+                    "description": "Pad 1 [Net-(D1-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 108.9742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e26696b-fdbd-42f7-a34d-4bdd4aa87fdf"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D3 en F.Silkscreen",
+                    "pos": {
+                        "x": 114.1588,
+                        "y": 77.5856
+                    },
+                    "uuid": "7bf513de-e690-40fb-a6c4-4b2d341f2923"
+                },
+                {
+                    "description": "Pad 2 [Net-(D6-K)] de C1 en F.Cu",
+                    "pos": {
+                        "x": 113.0742,
+                        "y": 78.6788
+                    },
+                    "uuid": "8e77a29c-f3ea-48d0-b855-44be0a07f5bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C2 en F.Silkscreen",
+                    "pos": {
+                        "x": 117.0776,
+                        "y": 61.683148
+                    },
+                    "uuid": "2aa3a3e7-cef6-460f-ae5a-85d9c15d2fb4"
+                },
+                {
+                    "description": "Pad 1 [Net-(D7-K)] de D7 en F.Cu",
+                    "pos": {
+                        "x": 117.8634,
+                        "y": 62.88
+                    },
+                    "uuid": "6b4835b0-a60c-40a6-ab80-0a05580252a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D7 en F.Silkscreen",
+                    "pos": {
+                        "x": 116.3534,
+                        "y": 61.23
+                    },
+                    "uuid": "15b7fadb-6de4-48a2-868a-38292e2f6e29"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D7 en F.Silkscreen",
+                    "pos": {
+                        "x": 116.3534,
+                        "y": 61.23
+                    },
+                    "uuid": "15b7fadb-6de4-48a2-868a-38292e2f6e29"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D7 en F.Silkscreen",
+                    "pos": {
+                        "x": 116.3534,
+                        "y": 61.23
+                    },
+                    "uuid": "c0859115-6e83-40a9-ba89-e4a298d4c663"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D7 en F.Silkscreen",
+                    "pos": {
+                        "x": 116.3534,
+                        "y": 64.53
+                    },
+                    "uuid": "9799f8d7-1774-4edd-8a2b-2e17fe7819ba"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D5 en F.Silkscreen",
+                    "pos": {
+                        "x": 114.4114,
+                        "y": 64.7064
+                    },
+                    "uuid": "bbf8b7ad-86e4-4ab7-93d3-a6b90dd6443a"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D5 en F.Silkscreen",
+                    "pos": {
+                        "x": 118.7114,
+                        "y": 64.7064
+                    },
+                    "uuid": "d22f57c2-8818-4ebf-b5e1-1c297c6b9fe3"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D4 en F.Silkscreen",
+                    "pos": {
+                        "x": 114.1588,
+                        "y": 66.1556
+                    },
+                    "uuid": "e490cd2f-c711-412d-9f65-819207921372"
+                },
+                {
+                    "description": "Pad 2 [Net-(D7-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 64.8944
+                    },
+                    "uuid": "fcb3df69-05d8-40f3-b7fc-abbe1e8ed521"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C2 en F.Silkscreen",
+                    "pos": {
+                        "x": 113.6576,
+                        "y": 61.683148
+                    },
+                    "uuid": "8f3be86a-e677-4998-8145-1a108be1eaca"
+                },
+                {
+                    "description": "Pad 1 [Net-(D3-K)] de D4 en F.Cu",
+                    "pos": {
+                        "x": 112.6488,
+                        "y": 64.5056
+                    },
+                    "uuid": "a2e435cc-f0a5-436a-b1c4-b821fc312344"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Campo de referencia de R20",
+                    "pos": {
+                        "x": 114.9664,
+                        "y": 59.9977
+                    },
+                    "uuid": "3748d680-836e-4e21-aa73-e0f7f7c0a4c5"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de R20 en F.Silkscreen",
+                    "pos": {
+                        "x": 115.203658,
+                        "y": 60.5202
+                    },
+                    "uuid": "ed497c06-ab13-47a5-9adc-824459cfc112"
+                },
+                {
+                    "description": "Pad 1 [Net-(D2-K)] de C2 en F.Cu",
+                    "pos": {
+                        "x": 115.3676,
+                        "y": 60.7944
+                    },
+                    "uuid": "cfedd3e7-e43a-4c45-ab00-98eb62cd8fae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}
