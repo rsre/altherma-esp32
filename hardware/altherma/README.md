@@ -9,10 +9,6 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
 
 ## Review files
 
-- [Design review snapshot](review/design-review-2026-12-05.md): source-hashed electrical,
-  layout, datasheet and manufacturing findings, supplier availability and
-  release checks and supporting evidence. Use the current reports below for
-  working-tree connectivity and routing status.
 - `review/schematic.pdf`: the current consolidated sheet.
 - `review/bom.csv`: per-reference values, footprints, manufacturer MPNs and LCSC codes.
 - `review/lcsc-bom.csv`: 34 grouped LCSC purchasing lines for 56 purchased references; JP1 is a PCB solder bridge.
