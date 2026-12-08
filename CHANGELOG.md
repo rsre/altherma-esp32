@@ -6,6 +6,26 @@ belong in the READMEs, sourcing notes and design files.
 
 ## Unreleased
 
+### 2026-12-08
+
+- Replace the 1ff427d-working-2ef054d6 JLCPCB export with the production
+  Gerber/Excellon package under hardware/altherma/fabrication/jlcpcb/271c750/,
+  generated from clean commit 271c7504574d3c0a6958e87d744abe264f827923.
+  Input PCB SHA-256 is
+  650be262e792fb9f27b8f0c71af8d7da6e718a84f52757c91fe586270c7492e3.
+- Include nine Gerber layers, separate PTH/NPTH drills and Gerber job metadata
+  in a flat 12-file ZIP. Preserve source/output hashes, export settings,
+  drill report and full electrical/layout/connectivity checks outside the ZIP.
+  Refill existing zones on a temporary copy; the plot PCB is byte-identical
+  to the saved source. Preserve schematic, PCB placement/routing and settings.
+- Verify zero ERC errors (54 warnings), zero layout DRC errors or warnings,
+  zero unrouted connections and zero schematic-parity errors (50 footprint-filter
+  warnings), with no ignored checks or exclusions. Connectivity and the 1.5 mm
+  isolation negative control pass. Match all 386 plated holes (373 vias and
+  13 component holes) and four NPTH holes to the board, verify the absent U2
+  center drill, Gerber headers/layer functions, job layer membership and ZIP
+  CRC/member contents. No external CAM, visual Gerber or bench acceptance is claimed.
+
 ### 2026-12-07
 
 - Save the manually edited regulator placement/routing and ground stitching,

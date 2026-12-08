@@ -1,0 +1,210 @@
+{
+  "source_files": {
+    "altherma.kicad_pcb": "650be262e792fb9f27b8f0c71af8d7da6e718a84f52757c91fe586270c7492e3",
+    "altherma.kicad_sch": "92486da50055c9909b89ace525765a5f8cf1bc98ec4a4547da9f4069cf98f11d",
+    "altherma.kicad_pro": "dbba01c374e52032031b1ea1f2510cadcba8f8229fd5a4aca490bf6c6bf8e863",
+    "altherma.kicad_dru": "6a24502ec79d6197a1d9ff03edb6bdaa53ae0c03847fb5cc900be69799221744"
+  },
+  "plot_source_sha256": "650be262e792fb9f27b8f0c71af8d7da6e718a84f52757c91fe586270c7492e3",
+  "base_commit": "271c7504574d3c0a6958e87d744abe264f827923",
+  "generated_at": "2026-12-08T11:18:42.384462+00:00",
+  "source_worktree_modified": false,
+  "status": "generated_no_errors_warnings_present",
+  "repository_sources_modified_by_export": false,
+  "source_matches_working_tree_at_finish": true,
+  "existing_zones_refilled_on_temporary_copy": true,
+  "plot_copy_identical_to_input_pcb": true,
+  "tool": {
+    "name": "KiCad CLI",
+    "version": "10.0.8"
+  },
+  "settings": {
+    "gerber_format": "RS-274X with X2 metadata",
+    "protel_extensions": true,
+    "units": "mm",
+    "gerber_coordinate_format": "4.6",
+    "origin": "absolute",
+    "scaling": "1:1",
+    "subtract_mask_from_silkscreen": true,
+    "drill_format": "Excellon",
+    "drill_zero_format": "decimal",
+    "drill_mirror_y": false,
+    "separate_plated_nonplated_drills": true,
+    "include_paste_layers": true
+  },
+  "export_commands": {
+    "netlist": [
+      "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+      "sch",
+      "export",
+      "netlist",
+      "--format",
+      "kicadxml",
+      "-o",
+      "EXPORT_WORKSPACE/review/netlist.xml",
+      "EXPORT_WORKSPACE/altherma.kicad_sch"
+    ],
+    "gerbers": [
+      "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+      "pcb",
+      "export",
+      "gerbers",
+      "--output",
+      "EXPORT_WORKSPACE/gerbers",
+      "--layers",
+      "F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts",
+      "--precision",
+      "6",
+      "--subtract-soldermask",
+      "EXPORT_WORKSPACE/altherma.kicad_pcb"
+    ],
+    "drills": [
+      "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+      "pcb",
+      "export",
+      "drill",
+      "--output",
+      "EXPORT_WORKSPACE/gerbers",
+      "--format",
+      "excellon",
+      "--drill-origin",
+      "absolute",
+      "--excellon-zeros-format",
+      "decimal",
+      "--excellon-units",
+      "mm",
+      "--excellon-separate-th",
+      "--generate-report",
+      "--report-path",
+      "EXPORT_WORKSPACE/drill-report.txt",
+      "EXPORT_WORKSPACE/altherma.kicad_pcb"
+    ]
+  },
+  "validation": {
+    "all_drill_coordinates_and_diameters_match_board": true,
+    "pth_holes": 386,
+    "npth_holes": 4,
+    "via_count": 373,
+    "qfn_center_drill_absent": true,
+    "gerber_headers_and_layer_functions_checked": true,
+    "gerber_job_layer_membership_checked": true,
+    "board_copper_layers": 2,
+    "board_thickness_mm": 1.6,
+    "erc_errors": 0,
+    "erc_warnings": 54,
+    "erc_warning_types": {
+      "footprint_filter": 50,
+      "four_way_junction": 3,
+      "single_global_label": 1
+    },
+    "drc_errors": 0,
+    "drc_layout_warnings": 0,
+    "unrouted_connections": 0,
+    "schematic_parity_errors": 0,
+    "schematic_parity_warnings": 50,
+    "schematic_parity_warning_types": {
+      "footprint_filters_mismatch": 50
+    },
+    "ignored_erc_checks": 0,
+    "ignored_drc_checks": 0,
+    "erc_exclusions": 0,
+    "drc_exclusions": 0,
+    "connectivity_check_passed": true,
+    "isolation_negative_control_passed": true,
+    "zip_crc_and_member_contents_checked": true,
+    "external_cam_or_visual_review_performed": false
+  },
+  "files": [
+    {
+      "name": "altherma-B_Cu.gbl",
+      "bytes": 70192,
+      "sha256": "05d5415a6f2940b7da01526a6e9a0bdad10cde7b5ee20411b35bde454eaeebac"
+    },
+    {
+      "name": "altherma-B_Mask.gbs",
+      "bytes": 2074,
+      "sha256": "986d54c7bb991e40abb2eb421e3799ce2af27a6fcb045c44f962d9018d403f0f"
+    },
+    {
+      "name": "altherma-B_Paste.gbp",
+      "bytes": 452,
+      "sha256": "f268dc24067403879f9a42eab63d77b21cbb34c1df5240b093c773cbec16ab28"
+    },
+    {
+      "name": "altherma-B_Silkscreen.gbo",
+      "bytes": 2084,
+      "sha256": "6835ccf5d922f864475d14532be55a616c9e00abf93bc5e41ec5d89f23f7ede2"
+    },
+    {
+      "name": "altherma-Edge_Cuts.gm1",
+      "bytes": 1181,
+      "sha256": "ce56feea522218986fe066a328d636ea6d2d9ca7357699846def35595a817bfe"
+    },
+    {
+      "name": "altherma-F_Cu.gtl",
+      "bytes": 242418,
+      "sha256": "93ed77016a749a52df019942e9a39873ad27b4d0bde247c4e50c66a721cdc07d"
+    },
+    {
+      "name": "altherma-F_Mask.gts",
+      "bytes": 13338,
+      "sha256": "5f9e9b5ea38f98c289552dceba95333429c21152d83ef4bbda398addc95e853c"
+    },
+    {
+      "name": "altherma-F_Paste.gtp",
+      "bytes": 11154,
+      "sha256": "d774b0ded1bcf2085d0eeb9e4ee9738908abb70a6f0601f96acbb47c05ed6e48"
+    },
+    {
+      "name": "altherma-F_Silkscreen.gto",
+      "bytes": 128808,
+      "sha256": "909acc80c1a8aa771d1f04af222282492af704b6dee3f0fd1b442383b8f84d85"
+    },
+    {
+      "name": "altherma-NPTH.drl",
+      "bytes": 380,
+      "sha256": "82271ba41ae7b387874f0e2dc5f6beaf7ead8d9e6c14153b2edb6af65ef648e4"
+    },
+    {
+      "name": "altherma-PTH.drl",
+      "bytes": 5695,
+      "sha256": "743e2f51fcba923e3baf88ec9ab09b8f730e9add9559fe2f84c15fd1a33ceb29"
+    },
+    {
+      "name": "altherma-job.gbrjob",
+      "bytes": 2692,
+      "sha256": "1146b4a4a1194d7d6f8cc8df5e82d38eded493d4f659be1f1f01596df29186d9"
+    }
+  ],
+  "archive": {
+    "name": "altherma-jlcpcb-271c750.zip",
+    "bytes": 118355,
+    "sha256": "648e2ec70baecfa41cd2f980b6ca58eddc8d99f4470840f0ecf8baca4eeea960"
+  },
+  "validation_artifacts": [
+    {
+      "name": "erc.json",
+      "sha256": "082a6c715833a0c81ab82c3cb18d06fa42a56a6d9b27de2248af56d774c5f746"
+    },
+    {
+      "name": "drc.json",
+      "sha256": "3cf7126e1cb374bc475c7be8ca50e9835d8d4a7dd18a540e0ef7d7c85a096df7"
+    },
+    {
+      "name": "drill-report.txt",
+      "sha256": "52cb401e2e079183ece9c40ed4b1f8e8f4549a7fcbe81221d8139b6b8d4b6da1"
+    },
+    {
+      "name": "hardware-validation.json",
+      "sha256": "fd720eed073e4179aa13bc27167971ee38762ca5b8375fca4af3e4b4befe1754"
+    },
+    {
+      "name": "export-validation.json",
+      "sha256": "22d2432c646d970716588d21780c2bcd3c47ee4e895218306d426a8017f93039"
+    },
+    {
+      "name": "export.log",
+      "sha256": "d59a928105883f845c8cf37632527fa903efc9b40005d732fb36b7f98b801c10"
+    }
+  ]
+}

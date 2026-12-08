@@ -22,19 +22,18 @@ Project history is in [CHANGELOG.md](../../CHANGELOG.md).
   X10A (1.0 mm) clearance control.
 - PCB top/bottom SVG/PNG previews in `review/` show the current component placement.
   R20/R21 and L1 use the front layer; the saved board has no unrouted connections.
-- [JLCPCB fabrication package](fabrication/jlcpcb/1ff427d-working-2ef054d6/README.md): source-hashed Gerber/drill snapshot with its own validation. The current
-  layout requires a fresh matching fabrication export.
+- [JLCPCB fabrication package](fabrication/jlcpcb/271c750/README.md): current
+  source-hashed Gerber/drill export with its own validation reports.
 - `review/footprints/`: SVG drawings of the C6 module, CA-IF42088 and RS logo footprints. The RS logo uses a 6 mm nominal height.
 - `design.json`: input to the board placement script.
 
 Review reports are validation snapshots. Each fabrication export records its
 own source hash and DRC report; use that report to assess its files. The
-current checks report zero ERC errors (54 warnings), zero geometric DRC
-errors (one warning), and **zero unrouted connections**. Schematic parity
-has zero errors and 50 footprint-filter warnings. JP1's placed footprint differs
-from its library copy; its warning remains visible. No check categories are
-ignored. Connectivity and the isolation negative control pass separately.
-Bench validation and a matching fabrication export remain outstanding.
+fabrication checks report zero ERC errors (54 warnings), zero geometric DRC
+errors or warnings, and **zero unrouted connections**. Schematic parity
+has zero errors and 50 footprint-filter warnings. No check categories or findings
+are ignored/excluded. Connectivity and the isolation negative control pass separately.
+Bench validation remains outstanding.
 H1–H4 are board-only mechanical holes, excluded from the BOM and placement
 files. The custom antenna clearance requires RF validation;
 see the [module layout notes](../../docs/esp32-c6/esp32-c6-mini-1.md#pcb-and-validation-limits).

@@ -1,0 +1,11 @@
+{
+  "all_drill_coordinates_and_diameters_match_board": true,
+  "pth_holes": 386,
+  "npth_holes": 4,
+  "via_count": 373,
+  "qfn_center_drill_absent": true,
+  "gerber_headers_and_layer_functions_checked": true,
+  "gerber_job_layer_membership_checked": true,
+  "board_copper_layers": 2,
+  "board_thickness_mm": 1.6
+}
