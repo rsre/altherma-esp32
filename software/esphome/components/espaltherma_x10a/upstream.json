@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/raomin/ESPAltherma",
+  "branch": "beta",
+  "commit": "f1fbfca4b4c870b9424f0894e5c9cae8fc1babb9",
+  "retrieved": "2026-12-08",
+  "original_sources": {
+    "LICENSE": "3428cf18c2b1ec3ea61f731ef0dc7813bc49cc03b2c0f15d14daa844cc404d26",
+    "include/catalog.h": "173a73f617fc0d73a000f061122f1a3063bbfb52665416ae461e7e3ca5edb911",
+    "include/catalog_data.h": "5e2a24fbfcf15f01cb14ad1b22e3352b16be87d19237d6cbdb4e3decd9bd8f07",
+    "include/labeldef.h": "ef27577b4bc98faccfc19f3e32fb5990d5af6d21acd77bba9e23e4c77c177a05",
+    "include/layoutfix.h": "fc6e5a9221078d15567e516686fca5e8d870fffb3fb56ba197e01198ca310680",
+    "include/stats.h": "e3ab987901b54509ac1045078ec9c6deea0302fea4c67cfcbe9ed8a605f26d74",
+    "include/survey.h": "d125bc4bd2db3b79f3b34c45f4b9c854bb98d14b11ac3ebbdaf496ea2d322580",
+    "include/detect.h": "cc89819b6aecafee4adb6374e8954bccc77d4048ecebffd9f40560dc7c6add3b",
+    "include/unitguard.h": "851e55188ffda77ae129b32dbeeeb8ab81302522cf48f3ca3816dff81009b1c9",
+    "include/converters.h": "d2330f7e753c10753221f8a202e4a9116ddf25775e381b2833c017351452153e",
+    "include/control.h": "08299643fdbf3897bc8eaeb055263c9ebe06ac4fb6fcf2e58ce38fccd76c8fcb",
+    "include/comm.h": "76bd3adb73e96885bd57c1d94f36e741177344e9cbdff25a6f401d910361bb35",
+    "definitions/Altherma(EPGA D EAB-EAV-EAVZ D(J) series 11-16kW).h": "620d78ffcbe00962ef4cf4cca93a6fac5bf2e1dd2a456dd9531846f90b0d6f6e",
+    "test/test_layoutfix/real_epga_series.h": "d0b86ed7caec8b938ce9d73ed065562bd68374b4afc9ff1b50b29641fe0d822f",
+    "doc/Daikin I protocol.md": "32f61930a0b2cf678ca7f18dbba3e79dc9d81829db8695219cce5727903b898f",
+    "doc/how-it-works.md": "1e47fc94fd4df49b4d80fa7a5bb470d99405dc66df2f9d4e3975a072111bcbed"
+  }
+}

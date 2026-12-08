@@ -1,6 +1,7 @@
 # Altherma ESP32 control
 
-Targeting a Daikin D6V7 through its P1/P2 and X10A interfaces.
+Targeting a Daikin EAVX16S23DJ6V7 (EPGA D / EAB-EAV-EAVZ D(J), 11–16 kW)
+through its P1/P2 and X10A interfaces.
 
 ## Features
 
@@ -14,7 +15,13 @@ Targeting a Daikin D6V7 through its P1/P2 and X10A interfaces.
 ## Notes
 
 - X10A uses 5 V TTL; U4 ISO6721 isolates its UART signals and translates them to ESP32 3.3 V logic.
-- ESPHome might be an option for firmware.
+- [ESPHome firmware](software/SOFT.md) provides experimental P1/P2 control and
+  receive-only diagnostics for the ESP32-C6 at 9,600 bit/s.
+- [X10A telemetry](software/docs/x10a.md) integrates ESPAltherma beta's EPGA
+  definition, layout checks, power/COP estimates and supported lifetime meters
+  through the isolated 9,600 baud 8E1 UART on GPIO18/19.
+- Parameter mappings, appliance acceptance, electrical behavior and simultaneous
+  live P1/P2/X10A timing require validation on the EAVX16S23DJ6V7.
 
 Project history and changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 

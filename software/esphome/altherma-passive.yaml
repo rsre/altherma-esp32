@@ -1,0 +1,5 @@
+# P1/P2 receive-only; X10A diagnostic polling remains enabled.
+packages:
+  firmware: !include altherma.yaml
+substitutions:
+  p1p2_control: "false"

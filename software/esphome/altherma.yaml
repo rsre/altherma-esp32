@@ -1,0 +1,201 @@
+substitutions:
+  device_name: altherma-esp32
+  friendly_name: Altherma ESP32
+  # Experimental E-series parameter control; exact-model mappings need bus validation.
+  p1p2_control: "true"
+  x10a_polling: "true"
+  x10a_power_estimates: "true"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.11.2
+  loop_interval: 1ms
+
+esp32:
+  variant: ESP32C6
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: UART0
+  baud_rate: 115200
+  level: DEBUG
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    encryption:
+      key: !secret api_encryption_key
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [daikin_altherma, homebus, espaltherma_x10a]
+
+# The isolated X10A UART is independent of P1/P2 and UART0 programming/logging.
+uart:
+  id: x10a_uart
+  tx_pin: GPIO18
+  rx_pin: GPIO19
+  baud_rate: 9600
+  data_bits: 8
+  parity: EVEN
+  stop_bits: 1
+  rx_buffer_size: 512
+
+time:
+  - platform: homeassistant
+    id: homeassistant_clock
+    timezone: Europe/Madrid
+
+espaltherma_x10a:
+  id: x10a_telemetry
+  uart_id: x10a_uart
+  time_id: homeassistant_clock
+  enabled: ${x10a_polling}
+  automatic_layout: true
+  power_estimates: ${x10a_power_estimates}
+  voltage: 230
+  phases: 1
+  power_factor: 1
+  auxiliary_watts: 100
+  heater_step_1_kw: 3
+  heater_step_2_kw: 3
+  update_interval: 30s
+  request_interval: 500ms
+  timeout: 300ms
+  stale_after: 120s
+  online:
+    name: X10A Online
+    entity_category: diagnostic
+  status:
+    name: X10A Status
+    entity_category: diagnostic
+  identification:
+    name: X10A Unit Identification
+    entity_category: diagnostic
+  detected_definition:
+    name: X10A Detected Definition
+    entity_category: diagnostic
+  layout_corrections:
+    name: X10A Layout Corrections
+    entity_category: diagnostic
+  meter_status:
+    name: X10A Meter Status
+    entity_category: diagnostic
+  failures:
+    name: X10A Read Failures
+    entity_category: diagnostic
+  stray_bytes:
+    name: X10A Stray Bytes
+    entity_category: diagnostic
+  echoes:
+    name: X10A Query Echoes
+    entity_category: diagnostic
+  cycles:
+    name: X10A Poll Cycles
+    entity_category: diagnostic
+
+daikin_altherma:
+  id: altherma_bus
+  model: EAVX16S23DJ6V7
+  rx_pin: GPIO6
+  tx_pin: GPIO1
+  enable_pin: GPIO0
+  bit_rate: 9600
+  enable_control: ${p1p2_control}
+
+  room_wall_temperature:
+    name: Experimental Wall Room Temperature
+  leaving_water_temperature:
+    name: Experimental Leaving Water Temperature
+  return_water_temperature:
+    name: Experimental Return Water Temperature
+  dhw_temperature:
+    name: Experimental DHW Tank Temperature
+  outdoor_temperature:
+    name: Experimental Outdoor Temperature
+  refrigerant_temperature:
+    name: Experimental Refrigerant Temperature
+  room_temperature:
+    name: Experimental Room Temperature
+  water_flow:
+    name: Experimental Water Flow
+  compressor_running:
+    name: Experimental Compressor Running
+  circulation_pump_running:
+    name: Experimental Circulation Pump Running
+  defrost_active:
+    name: Experimental Defrost Active
+  control_ready:
+    name: P1P2 Control Ready
+    entity_category: diagnostic
+  control_fault:
+    name: P1P2 Control Fault
+    entity_category: diagnostic
+  bus_status:
+    name: P1P2 Bus Status
+    entity_category: diagnostic
+
+  # Generic E-series candidates, NOT confirmed EAVX16S23DJ6V7 mappings.
+  # Each control requires an observed feedback parameter and a free auxiliary slot.
+  switches:
+    - name: Experimental Water Circuit Enabled
+      parameter_id: 0x002F
+      feedback_parameter_id: 0x002E
+    - name: Experimental Room Heating Enabled
+      parameter_id: 0x0031
+      feedback_parameter_id: 0x0030
+    - name: Experimental DHW Enabled
+      parameter_id: 0x0040
+      feedback_parameter_id: 0x003F
+  numbers:
+    - name: Experimental Room Heating Setpoint
+      parameter_id: 0x0000
+      feedback_parameter_id: 0x0000
+      min_value: 10
+      max_value: 30
+      step: 0.5
+    - name: Experimental DHW Setpoint
+      parameter_id: 0x0003
+      feedback_parameter_id: 0x0004
+      min_value: 30
+      max_value: 60
+      step: 1
+    - name: Experimental Leaving Water Heating Setpoint
+      parameter_id: 0x0006
+      feedback_parameter_id: 0x0006
+      min_value: 25
+      max_value: 55
+      step: 1
+    - name: Experimental Leaving Water Cooling Setpoint
+      parameter_id: 0x0007
+      feedback_parameter_id: 0x0007
+      min_value: 5
+      max_value: 22
+      step: 1
+
+binary_sensor:
+  - platform: status
+    name: Status
+
+sensor:
+  - platform: uptime
+    name: Uptime
+  - platform: wifi_signal
+    name: WiFi Signal
+    update_interval: 60s
+
+text_sensor:
+  - platform: version
+    name: ESPHome Version

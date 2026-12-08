@@ -32,7 +32,7 @@ These instructions apply to `hardware/altherma/` and its supporting scripts in
 
 ### Schematic editing
 
-The HBS target is 57.6 kbit/s. C1/C2 are single 2.2 µF / 50 V X7R 0805
+The P1/P2 firmware target is 9.6 kbit/s (9600 bit/s) for EAVX16S23DJ6V7. C1/C2 are single 2.2 µF / 50 V X7R 0805
 coupling capacitors, one per bus leg. R14 = 33 kΩ sets nominal 33 µs DTA
 timing; effective capacitance, bus voltage and waveforms require bench checks.
 

@@ -8,6 +8,104 @@ belong in the READMEs, sourcing notes and design files.
 
 ### 2026-12-08
 
+- Add the isolated GPIO18/19 X10A ESPHome component at 9600 baud, 8E1,
+  using ESPAltherma **beta** commit
+  `f1fbfca4b4c870b9424f0894e5c9cae8fc1babb9` and the EPGA D /
+  EAB-EAV-EAVZ D(J) 11–16 kW definition for EAVX16S23DJ6V7. Replace the
+  unconfigured X10A firmware path with nonblocking diagnostic reads; both
+  profiles poll X10A, including the P1/P2 receive-only profile. Preserve all
+  hardware sources, placements, connectivity, isolation domains and routing.
+- Expose 204 X10A register entities (175 selected-family fields and 29 alternate
+  layout labels), with beta's 29 recommended readings enabled by default;
+  add 18 power/energy/cycle statistics, 16 software-gated lifetime meters and
+  10 link/identification diagnostics. The complete firmware defines 273 entities,
+  92 enabled by default. Keep unknown, short, unsupported and stale readings
+  unavailable instead of treating them as zero/false measurements.
+- Port beta's signed conversion 119, bounded field decoding, register-layout
+  evidence checks, AS/model diagnostics, pre/post-poll restart guard and RTC
+  daily statistics. Gate lifetime reads through 19 exact software/address maps,
+  reject unloaded zero totals and retain monotonic counter values within a boot.
+  Include only read commands 40/4C/49/52; X10A writes remain outside the component.
+- Enable electrical-power/COP estimates with the owner's confirmed 230 V,
+  single-phase and 3 + 3 kW backup-heater settings; make the assumed power factor
+  1 and 100 W auxiliary demand explicit. Use Home Assistant time in Europe/Madrid
+  for daily statistics and suppress energy integration across missing readings.
+- Preserve the MIT license, original source hashes, pinned catalog and an
+  independent reproducible importer. Adapt Arduino formatting/math dependencies
+  to ESP-IDF and package beta implementation resources as private component
+  files. Document current entities, operating settings and validation limits.
+- Extend sanitizer checks with X10A framing, query echo/noise, 10000 malformed
+  streams, signed conversion, upstream EPGA layout-fixture replay, restart
+  holding, software-gated/monotonic meters, identification retries, reply
+  deadlines, stale expiry, power/COP and integration gaps. No local appliance,
+  electrical waveform or simultaneous live P1/P2/X10A validation is claimed.
+
+- Identify the firmware target as EAVX16S23DJ6V7, EPGA D / EAB-EAV-EAVZ
+  D(J) 11–16 kW, from the user's model information. Change both firmware
+  profiles and driver defaults from 57600 to 9600 bit/s as explicitly requested.
+  Update the root firmware instruction and target documentation; leave hardware
+  design sources, annotations, recipes, validation snapshots and fabrication
+  packages unchanged. Their 57600 bit/s annotations require separate reconciliation.
+- Replace the experimental ducted-AC climate/fan/filter mappings with an
+  independent Altherma E-series component and move the Greg Davill-derived
+  RMT/CRC support into a shared `homebus` component. Decode E-series water,
+  tank, room, outside and refrigerant temperatures, flow and operating flags.
+  Expose experimental parameter switches and setpoint numbers with explicit
+  read/write IDs; their applicability to this exact model remains unverified.
+- Discover a free F0/F1 auxiliary slot only after five completed unanswered
+  polls. Schedule polling/other responses 100/30 ms after capture completion,
+  cancel on new bus activity or more than 5 ms lateness, compare local packet
+  readback, and latch control off on ownership/readback/capture errors.
+  Use a 1 ms application loop interval; physical timing/coexistence need bench checks.
+- Require observed controller feedback before accepting writes; retain reported
+  bus state until feedback changes. Encode 8/16-bit E-series parameters, request
+  exchanges via 0x30, pad unused tuples with FF, limit each parameter to one
+  write per 10 s and expire queued/unconfirmed commands after 60 s without
+  automatic retries or reboot persistence. Do not send ducted 0x38 HVAC writes.
+- Extend sanitizer tests with E-series offsets and encoding, F0/F1 occupancy,
+  passive operation, reply deadlines, traffic cancellation, readback failures,
+  feedback/range/rate checks and 10000 malformed packets. Keep existing codec
+  and CRC checks. No appliance, X10A or live electrical validation is claimed.
+
+- Review Arnold Niessen's P1P2MQTT at commit
+  `56fa520da628e480125ab091a955b59ac53c95c3` and record source hashes,
+  E-series/ducted protocol differences, auxiliary-slot timing, model-specific
+  control IDs and validation limits in `software/docs/p1p2-protocol.md`.
+  Record its 9600 bit/s Daikin bus initialization as conflicting evidence
+  against the repository's 57600 bit/s target; retain both firmware profiles'
+  required 57600 bit/s setting pending resolution. Do not copy its implementation
+  or alter hardware sources, placements, connectivity or routing.
+- Correct signed f8.8 temperature decoding: `FA C0` now yields -5.25 °C
+  rather than +250.75 °C. Move Greg Davill's existing CRC table into the
+  shared packet header and check it against the documented 0xD9 reflected
+  generator with known vectors and 4000 polynomial comparisons. Keep the
+  ducted packet offsets and experimental controls explicitly unverified
+  for Altherma; no E-series write support or physical validation is claimed.
+
+- Add ESPHome 2026.11.2 firmware for the ESP32-C6-MINI-1-H8, based on
+  Greg Davill's `daikin_ducted` component at upstream commit
+  `8aa21f9f62a97f2832461fedd51e6c700d805b12`. Vendor the maintained component
+  with source hashes, author attribution and the RMT Apache-2.0 notices.
+- Adapt the ESP32-C3 reference to the C6 with 8 MB flash, GPIO1 TX,
+  GPIO6 RX and active-LOW GPIO0 transmit enable. Replace fixed 9600 bit/s
+  timing with configurable 9600/57600 bit/s RMT timing; both board profiles
+  target 57600 bit/s. Use the C6's native RMT symbol-block size.
+- Initialize the transmit-enable latch HIGH before enabling its output,
+  bracket transmissions with LOW/HIGH and disable TX on errors/shutdown.
+  Replace shared ping-pong RX buffers with a bounded queue of copied captures;
+  reject malformed/oversize captures and bound protocol reads and unit-name logs.
+- Include experimental auxiliary-controller replies at address 0xF0 and a
+  passive profile that refuses control and leaves TX disabled. Retain the
+  ducted-AC message mappings, 18–28 °C setpoints and 10 ms response delay as
+  unverified for the Altherma D6V7. Leave X10A unimplemented and its GPIOs unused.
+- Add encrypted Home Assistant API/OTA access, ignored WiFi/key configuration,
+  UART0 logging, diagnostics and board-specific setup/flashing instructions.
+  Replace the software placeholder and README's tentative ESPHome note.
+- Add isolated configuration/build checks and sanitizer-backed decoder tests
+  covering 8,000 round trips, framing/parity/truncation/capacity cases and
+  10,000 malformed captures. Keep physical signaling, D6V7 protocol mappings,
+  controller coexistence and response timing explicitly unvalidated.
+
 - Replace the 1ff427d-working-2ef054d6 JLCPCB export with the production
   Gerber/Excellon package under hardware/altherma/fabrication/jlcpcb/271c750/,
   generated from clean commit 271c7504574d3c0a6958e87d744abe264f827923.
