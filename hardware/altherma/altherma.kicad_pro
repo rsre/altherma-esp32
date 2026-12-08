@@ -639,7 +639,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "altherma.stl",
       "vrml": ""
     },
     "page_layout_descr_file": ""
